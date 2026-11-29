@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBAPraktis - Kurikulum Inti Manajemen & Kepemimpinan Praktis (Tanpa Gelar S2)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        execNavy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        stratEmerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        },
+                        leadGold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Animasi denyut pada counter badge */
+        .counter-badge {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .counter-pulse {
+            animation: badgePulse 0.45s ease-out;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.22); background-color: #f59e0b; color: #020617; }
+            100% { transform: scale(1); }
+        }
+        /* Sembunyikan scrollbar horizontal pada menu mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Styling Range Slider Eksekutif */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #059669;
+            border: 3px solid #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(2, 6, 23, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-stratEmerald-600 selection:text-white">
+
+    <!-- ================= 1. HEADER STICKY & NAVIGASI 5 TAB + LIVE COUNTER BADGES ================= -->
+    <header class="bg-gradient-to-r from-execNavy-950 via-execNavy-900 to-execNavy-950 text-white sticky top-0 z-40 shadow-xl border-b border-leadGold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand MBAPraktis -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="trackActivity('Logo Beranda MBAPraktis', 'Navigasi Utama'); switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-stratEmerald-600 via-stratEmerald-500 to-leadGold-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg border border-leadGold-400/50 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-chess-king"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="font-extrabold text-lg leading-tight tracking-tight text-white">MBAPraktis</h1>
+                            <span class="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-wider bg-execNavy-950 text-leadGold-400 border border-leadGold-500/40 px-2 py-0.5 rounded-full">Executive Lab</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 font-medium">Intisari Kurikulum S2 Manajemen untuk Praktisi</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop (5 Tab Utama) -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="trackActivity('Tab 1: Beranda', 'Navigasi Menu'); switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 bg-stratEmerald-600 text-white shadow border border-stratEmerald-500/60">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Beranda</span>
+                        <span id="nav-count-beranda" class="text-[10px] bg-execNavy-950 text-leadGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 2: 12 Kerangka MBA', 'Navigasi Menu'); switchTab('katalog')" id="nav-katalog" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>12 Kerangka MBA</span>
+                        <span id="nav-count-katalog" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 3: Komparasi', 'Navigasi Menu'); switchTab('komparasi')" id="nav-komparasi" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Komparasi</span>
+                        <span id="nav-count-komparasi" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 4: Simulator Manajer', 'Navigasi Menu'); switchTab('simulator')" id="nav-simulator" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Simulator Manajer</span>
+                        <span id="nav-count-simulator" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 5: Kuis Kasus', 'Navigasi Menu'); switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Kuis Kasus</span>
+                        <span id="nav-count-kuis" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                </nav>
+
+                <!-- Tombol Statistik Belajar -->
+                <button onclick="openAnalyticsModal()" class="flex items-center space-x-2 bg-gradient-to-r from-leadGold-500 to-leadGold-600 hover:from-leadGold-400 hover:to-leadGold-500 text-execNavy-950 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-lg transition transform active:scale-95">
+                    <i class="fa-solid fa-chart-pie text-sm"></i>
+                    <span class="hidden sm:inline">Statistik Belajar:</span>
+                    <span id="header-total-clicks" class="bg-execNavy-950 text-leadGold-400 px-2 py-0.5 rounded-md font-mono text-xs">0 Klik</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile & Tablet -->
+            <div class="lg:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2.5 border-t border-white/15 text-xs font-semibold">
+                <button onclick="trackActivity('Tab 1: Beranda', 'Navigasi Menu'); switchTab('beranda')" id="mob-nav-beranda" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-stratEmerald-600 text-white">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Beranda</span>
+                    <span id="mob-count-beranda" class="text-[10px] bg-execNavy-950 text-leadGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 2: 12 Kerangka MBA', 'Navigasi Menu'); switchTab('katalog')" id="mob-nav-katalog" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>12 Kerangka MBA</span>
+                    <span id="mob-count-katalog" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 3: Komparasi', 'Navigasi Menu'); switchTab('komparasi')" id="mob-nav-komparasi" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Komparasi</span>
+                    <span id="mob-count-komparasi" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 4: Simulator Manajer', 'Navigasi Menu'); switchTab('simulator')" id="mob-nav-simulator" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Simulator Manajer</span>
+                    <span id="mob-count-simulator" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 5: Kuis Kasus', 'Navigasi Menu'); switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Kuis Kasus</span>
+                    <span id="mob-count-kuis" class="text-[10px] bg-leadGold-500 text-execNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- =====================================================================
+             TAB 1: BERANDA (INTISARI KURIKULUM MBA DALAM SATU LAYAR)
+             ===================================================================== -->
+        <section id="sec-beranda" class="tab-content space-y-8">
+            <!-- Hero Banner Eksekutif -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-execNavy-950 via-execNavy-900 to-[#062c22] text-white p-6 sm:p-10 shadow-2xl border border-stratEmerald-500/30">
+                <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-chess-knight text-[16rem] text-leadGold-400"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-stratEmerald-600/25 text-emerald-300 border border-stratEmerald-500/40 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                            Executive Mini-MBA Curriculum
+                        </span>
+                        <span class="bg-leadGold-500/20 text-leadGold-400 border border-leadGold-500/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            Praktis • Teruji di Ruang Kelas & Kantor
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Kuasai Kerangka Berpikir Tingkat Magister (MBA) untuk Memecahkan Masalah Nyata di Kantor
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Menjadi manajer yang andal tidak mengharuskan Anda duduk di bangku S2 selama dua tahun dengan teori bertele-tele. Inti kurikulum sekolah bisnis terbaik sebenarnya berpusat pada <strong>cara mengambil keputusan di tengah keterbatasan sumber daya, menyelaraskan manusia, merapikan proses kerja, dan membaca kesehatan finansial</strong>. Pelajari kerangka klasiknya dan uji langsung pada simulator keputusan.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="trackActivity('CTA Hero: Eksplorasi 12 Kerangka MBA', 'Beranda'); switchTab('katalog')" class="bg-stratEmerald-600 hover:bg-stratEmerald-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Pelajari 12 Kerangka Inti MBA</span>
+                        </button>
+                        <button onclick="trackActivity('CTA Hero: Buka Simulator Manajer', 'Beranda'); switchTab('simulator')" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2">
+                            <i class="fa-solid fa-sliders text-leadGold-400"></i>
+                            <span>Uji Gaya Pimpin di Simulator Manajer</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 1: 4 FUNGSI KLASIK MANAJEMEN (POAC - GEORGE TERRY & HENRY FAYOL) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-stratEmerald-600">Fondasi Manajemen Klasik (George Terry & Henry Fayol)</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">4 Fungsi Utama Manajemen: Siklus POAC</h3>
+                    </div>
+                    <p class="text-xs text-slate-500">Klik setiap kartu POAC untuk membedah konsep akademik, alat praktis, & jebakan manajer baru</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- P: Planning -->
+                    <div onclick="openPoacModal('planning')" class="bg-slate-50 hover:bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-stratEmerald-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-execNavy-900 text-leadGold-400 flex items-center justify-center font-extrabold text-lg shadow">
+                                    P
+                                </div>
+                                <span id="badge-poac-planning" class="counter-badge bg-white text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg group-hover:text-stratEmerald-700 transition">1. Planning (Perencanaan)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Menetapkan arah tujuan, memetakan prioritas strategis, mengantisipasi risiko, dan mengalokasikan sumber daya sebelum eksekusi dimulai.</p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs font-extrabold text-stratEmerald-700 group-hover:underline">
+                            <span>Alat Praktis & Kesalahan Umum</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- O: Organizing -->
+                    <div onclick="openPoacModal('organizing')" class="bg-slate-50 hover:bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-stratEmerald-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-stratEmerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow">
+                                    O
+                                </div>
+                                <span id="badge-poac-organizing" class="counter-badge bg-white text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg group-hover:text-stratEmerald-700 transition">2. Organizing (Pengorganisasian)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Merancang struktur peran, membagi wewenang dan tanggung jawab secara jernih agar tidak terjadi tumpang tindih atau lempar tanggung jawab.</p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs font-extrabold text-stratEmerald-700 group-hover:underline">
+                            <span>Alat Praktis & Kesalahan Umum</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- A: Actuating / Leading -->
+                    <div onclick="openPoacModal('actuating')" class="bg-slate-50 hover:bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-stratEmerald-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-leadGold-500 text-execNavy-950 flex items-center justify-center font-extrabold text-lg shadow">
+                                    A
+                                </div>
+                                <span id="badge-poac-actuating" class="counter-badge bg-white text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg group-hover:text-stratEmerald-700 transition">3. Actuating / Leading</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Menggerakkan, melatih (<em>coaching</em>), memotivasi, dan menyelaraskan energi anggota tim agar bekerja dengan penuh kepemilikan (<em>ownership</em>).</p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs font-extrabold text-stratEmerald-700 group-hover:underline">
+                            <span>Alat Praktis & Kesalahan Umum</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+
+                    <!-- C: Controlling -->
+                    <div onclick="openPoacModal('controlling')" class="bg-slate-50 hover:bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-stratEmerald-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-execNavy-800 text-emerald-400 flex items-center justify-center font-extrabold text-lg shadow">
+                                    C
+                                </div>
+                                <span id="badge-poac-controlling" class="counter-badge bg-white text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg group-hover:text-stratEmerald-700 transition">4. Controlling (Pengendalian)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Mengukur realisasi kinerja terhadap standar target, mendeteksi penyimpangan sejak dini, dan melakukan koreksi berbasis data secara objektif.</p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs font-extrabold text-stratEmerald-700 group-hover:underline">
+                            <span>Alat Praktis & Kesalahan Umum</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAGIAN 2: 4 PILAR BISNIS INTI ALA SEKOLAH BISNIS (MBA CORE PILLARS) -->
+            <div class="space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-leadGold-700">Kurikulum Inti Sekolah Bisnis (Harvard / Wharton / INSEAD Core)</span>
+                    <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">4 Pilar Kompetensi Manajer Umum (General Manager)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pilar 1 -->
+                    <div onclick="trackActivity('Pilar MBA 1: Strategy & Competitive Advantage', 'Beranda', 'badge-mbapilar-1')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-execNavy-900 shadow-sm hover:shadow-lg transition cursor-pointer flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-execNavy-900 text-leadGold-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-chess"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base">1. Strategy & Competitive Advantage</h4>
+                                <span id="badge-mbapilar-1" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Strategi bukanlah sekadar bekerja lebih keras, melainkan memilih <strong>apa yang harus dilakukan dan apa yang sengaja tidak dilakukan</strong> agar organisasi memiliki keunggulan kompetitif berkelanjutan (<em>moat</em>) di pasar.
+                            </p>
+                            <div class="text-[11px] font-mono text-stratEmerald-700 font-semibold">
+                                Kerangka Kunci: Porter’s Five Forces • SWOT-TOWS • Blue Ocean • Pareto 80/20
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div onclick="trackActivity('Pilar MBA 2: People & Organizational Behavior', 'Beranda', 'badge-mbapilar-2')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-stratEmerald-600 shadow-sm hover:shadow-lg transition cursor-pointer flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-stratEmerald-600 text-white flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base">2. People & Organizational Behavior</h4>
+                                <span id="badge-mbapilar-2" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Ketika naik jabatan menjadi manajer, kesuksesan Anda tidak lagi diukur dari hasil kerja tangan Anda sendiri, melainkan dari <strong>seberapa jauh tim Anda bertumbuh, merasa aman berpendapat, dan mampu mengambil keputusan mandiri</strong>.
+                            </p>
+                            <div class="text-[11px] font-mono text-stratEmerald-700 font-semibold">
+                                Kerangka Kunci: Situational Leadership • Psychological Safety • Radical Candor • RACI
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div onclick="trackActivity('Pilar MBA 3: Operations & Process Excellence', 'Beranda', 'badge-mbapilar-3')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-leadGold-500 shadow-sm hover:shadow-lg transition cursor-pointer flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-leadGold-500 text-execNavy-950 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base">3. Operations & Process Excellence</h4>
+                                <span id="badge-mbapilar-3" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Sebagian besar masalah kinerja di perusahaan bukan disebabkan oleh karyawan yang malas, melainkan <strong>alur proses yang rumit, hambatan (<em>bottleneck</em>) tersembunyi, dan kurangnya standar perbaikan berkelanjutan</strong>.
+                            </p>
+                            <div class="text-[11px] font-mono text-stratEmerald-700 font-semibold">
+                                Kerangka Kunci: PDCA Deming • 5 Whys Root Cause • Lean Waste • Theory of Constraints
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 4 -->
+                    <div onclick="trackActivity('Pilar MBA 4: Finance for Non-Financial Managers', 'Beranda', 'badge-mbapilar-4')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-execNavy-900 shadow-sm hover:shadow-lg transition cursor-pointer flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-execNavy-800 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base">4. Finance for Non-Financial Managers</h4>
+                                <span id="badge-mbapilar-4" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Setiap keputusan operasional dan SDM pada akhirnya bermuara pada angka keuangan. Manajer wajib memahami perbedaan krusial antara <strong>laba di atas kertas (<em>Profit</em>) dengan uang tunai nyata (<em>Cash Flow</em>) serta kelayakan investasi (ROI)</strong>.
+                            </p>
+                            <div class="text-[11px] font-mono text-stratEmerald-700 font-semibold">
+                                Kerangka Kunci: Cash Flow vs Profit • Unit Economics • ROI & Payback Period
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: KATALOG 12 KERANGKA KERJA (FRAMEWORKS) INTI MBA & PRAKTIK HARIAN
+             ===================================================================== -->
+        <section id="sec-katalog" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-stratEmerald-600">Toolkit Pemecahan Masalah Eksekutif</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">12 Kerangka Kerja (Frameworks) Inti MBA & Praktik Harian</h3>
+                        <p class="text-xs text-slate-500 mt-1">Klik setiap kartu untuk mempelajari konsep akademik ringkas, langkah penerapan praktis, contoh kasus dunia kerja, dan jebakan umum.</p>
+                    </div>
+                    <!-- Filter Kategori & Pencarian Real-Time -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <select id="catalog-cat-filter" onchange="trackActivity('Filter Kerangka: ' + this.value, '12 Kerangka MBA'); renderCatalog12Grid()" class="bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-stratEmerald-600">
+                            <option value="all">Semua Kategori (12 Kerangka)</option>
+                            <option value="Strategi & Keputusan">Strategi & Keputusan</option>
+                            <option value="Kepemimpinan & Tim">Kepemimpinan & Tim</option>
+                            <option value="Operasional & Produktivitas">Operasional & Produktivitas</option>
+                            <option value="Keuangan & Kinerja">Keuangan & Kinerja</option>
+                        </select>
+                        <div class="relative sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="catalog-search" oninput="renderCatalog12Grid()" placeholder="Cari Eisenhower, OKR, RACI, Porter, Cash Flow..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-stratEmerald-600 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 12 Kartu Kerangka Kerja -->
+            <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: MATRIKS KOMPARASI KONSEP & GAYA MANAJERIAL
+             ===================================================================== -->
+        <section id="sec-komparasi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-stratEmerald-600">Komparasi Konsep Sekolah Bisnis</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Matriks Perbandingan Konsep & Gaya Manajerial</h3>
+                        <p class="text-xs text-slate-500 mt-1">Gunakan 3 preset utama di bawah atau pilih sendiri 2 hingga 3 konsep untuk dibandingkan pada 5 parameter kunci.</p>
+                    </div>
+                    <span id="badge-compare-view" class="counter-badge bg-stratEmerald-100 text-stratEmerald-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-stratEmerald-200 self-start md:self-auto">
+                        👁️ 0x komparasi dianalisis
+                    </span>
+                </div>
+
+                <!-- 3 Tombol Preset Cepat + Toggle 2/3 Kolom -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap gap-2 text-xs font-bold">
+                        <button onclick="applyComparePreset('leader_manager_coach')" id="preset-btn-leader_manager_coach" class="preset-btn px-3.5 py-2 rounded-xl bg-execNavy-900 text-leadGold-400 shadow transition">
+                            Preset 1: Leader vs Manager vs Coach
+                        </button>
+                        <button onclick="applyComparePreset('okr_kpi_bsc')" id="preset-btn-okr_kpi_bsc" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-stratEmerald-600 transition">
+                            Preset 2: OKR vs KPI vs Balanced Scorecard
+                        </button>
+                        <button onclick="applyComparePreset('micro_empower_deleg')" id="preset-btn-micro_empower_deleg" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-stratEmerald-600 transition">
+                            Preset 3: Micromanagement vs Empowerment vs Delegation
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start lg:self-auto">
+                        <button onclick="setCompareColumnCount(2)" id="btn-col-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">2 Kolom</button>
+                        <button onclick="setCompareColumnCount(3)" id="btn-col-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stratEmerald-600 text-white transition">3 Kolom</button>
+                    </div>
+                </div>
+
+                <!-- Dropdown Pemilih Konsep -->
+                <div id="compare-dropdowns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-execNavy-900 block">Konsep Pembanding 1</label>
+                        <select id="comp-dim-1" onchange="handleCompareDropdownChange(1)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-stratEmerald-600"></select>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-stratEmerald-700 block">Konsep Pembanding 2</label>
+                        <select id="comp-dim-2" onchange="handleCompareDropdownChange(2)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-stratEmerald-600"></select>
+                    </div>
+                    <div id="comp-dim-box-3" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-leadGold-700 block">Konsep Pembanding 3</label>
+                        <select id="comp-dim-3" onchange="handleCompareDropdownChange(3)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-stratEmerald-600"></select>
+                    </div>
+                </div>
+
+                <!-- Tabel Matriks 5 Parameter -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compare-matrix-table" class="w-full text-left text-xs border-collapse">
+                        <!-- Di-render dinamis oleh JS -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: SIMULATOR KEPUTUSAN MANAJER (EXECUTIVE DECISION LAB)
+             ===================================================================== -->
+        <section id="sec-simulator" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-stratEmerald-600">Executive Decision Lab</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Simulator Keputusan Manajer & Alokasi Sumber Daya</h3>
+                        <p class="text-xs text-slate-500 mt-1">Bayangkan Anda memimpin unit beranggotakan 12 staf di tengah tekanan target kuartalan. Atur 5 tuas kebijakan manajerial di bawah untuk mengamati dampaknya terhadap efektivitas tim, risiko burnout, dan kesehatan anggaran.</p>
+                    </div>
+                    <span id="badge-sim-run" class="counter-badge bg-stratEmerald-100 text-stratEmerald-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-stratEmerald-200 self-start sm:self-auto">
+                        👁️ 0x simulasi dijalankan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- 5 Slider Kebijakan Manajerial (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Slider 1 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">1. Alokasi Waktu untuk Strategi & Coaching Tim (vs Kerja Teknis Sendiri)</span>
+                                <span id="val-s1" class="bg-execNavy-900 text-leadGold-400 font-mono px-2.5 py-0.5 rounded-md">65%</span>
+                            </div>
+                            <input type="range" id="slider-1" min="10" max="100" value="65" oninput="runManagerSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>10% (Sibuk Kerja Teknis Sendiri)</span>
+                                <span>100% (Fokus Penuh Strategi & Coaching)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">2. Tingkat Delegasi & Otonomi Keputusan Staf</span>
+                                <span id="val-s2" class="bg-execNavy-900 text-leadGold-400 font-mono px-2.5 py-0.5 rounded-md">70%</span>
+                            </div>
+                            <input type="range" id="slider-2" min="10" max="100" value="70" oninput="runManagerSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>10% (Semua Harus Izin Manajer)</span>
+                                <span>100% (Otonomi Tinggi Berbasis RACI)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">3. Ketegasan Prioritas (Fokus 20% Proyek Berdampak Tinggi / Pareto)</span>
+                                <span id="val-s3" class="bg-execNavy-900 text-leadGold-400 font-mono px-2.5 py-0.5 rounded-md">75%</span>
+                            </div>
+                            <input type="range" id="slider-3" min="15" max="100" value="75" oninput="runManagerSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>15% (Terima Semua Permintaan Dadakan)</span>
+                                <span>100% (Disiplin Kuadran Eisenhower)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 4 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">4. Frekuensi Feedback Konstruktif & 1-on-1 Check-in</span>
+                                <span id="val-s4" class="bg-execNavy-900 text-leadGold-400 font-mono px-2.5 py-0.5 rounded-md">72%</span>
+                            </div>
+                            <input type="range" id="slider-4" min="10" max="100" value="72" oninput="runManagerSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>10% (Feedback Hanya Saat Evaluasi Tahunan)</span>
+                                <span>100% (1-on-1 Rutin & Radical Candor)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 5 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">5. Disiplin Anggaran & Efisiensi Biaya Operasional (ROI-Driven)</span>
+                                <span id="val-s5" class="bg-execNavy-900 text-leadGold-400 font-mono px-2.5 py-0.5 rounded-md">68%</span>
+                            </div>
+                            <input type="range" id="slider-5" min="15" max="100" value="68" oninput="runManagerSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>15% (Belanja Tanpa Hitung ROI)</span>
+                                <span>100% (Ketat Berbasis Unit Economics)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Output Proyeksi Real-Time (5 Cols) -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-execNavy-950 via-execNavy-900 to-[#062c22] text-white rounded-3xl p-6 flex flex-col justify-between space-y-5 shadow-2xl border border-leadGold-500/40 sticky top-20">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <span class="text-[11px] font-mono text-leadGold-400 uppercase tracking-widest font-bold">Dashboard Kinerja Divisi</span>
+                                <h4 class="text-xl font-extrabold">Evaluasi Keputusan Manajer</h4>
+                            </div>
+                            <span id="out-style-badge" class="text-[10px] font-extrabold px-3 py-1 rounded-full bg-stratEmerald-600/30 text-emerald-300 border border-stratEmerald-500/40">
+                                Empowering Coach
+                            </span>
+                        </div>
+
+                        <!-- 3 Kartu Metrik Proyeksi -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Indeks Efektivitas Manajerial</span>
+                                    <strong id="out-eff-score" class="text-2xl font-mono font-extrabold text-leadGold-400">78 / 100</strong>
+                                </div>
+                                <span id="out-eff-label" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Sangat Efektif</span>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Risiko Burnout Tim & Manajer</span>
+                                    <strong id="out-burnout-score" class="text-2xl font-mono font-extrabold text-sky-300">24%</strong>
+                                </div>
+                                <span id="out-burnout-badge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Risiko Rendah</span>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Proyeksi Pertumbuhan Kinerja Tim</span>
+                                    <strong id="out-growth-score" class="text-2xl font-mono font-extrabold text-emerald-300">+22.4%</strong>
+                                </div>
+                                <span class="text-[10px] font-mono text-slate-300 text-right">Target Kuartal:<br><strong>+15.0% QoQ</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Diagnosis & Saran Mentor MBA -->
+                        <div class="bg-execNavy-950/80 border border-leadGold-500/35 p-4 rounded-2xl space-y-1.5 text-xs">
+                            <h5 class="font-bold text-leadGold-400 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-user-tie"></i>
+                                <span>Diagnosis & Saran Mentor MBA:</span>
+                            </h5>
+                            <p id="out-mentor-advice" class="text-slate-200 leading-relaxed">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: KUIS STUDI KASUS MANAJERIAL (6 SOAL SCENARIO-BASED)
+             ===================================================================== -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-execNavy-900 text-leadGold-400 flex items-center justify-center font-bold text-xl shadow">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-xl">Kuis Studi Kasus Manajerial (6 Skenario Nyata di Kantor)</h3>
+                            <p class="text-xs text-slate-500">Uji insting keputusan manajerial Anda pada skenario staf berkinerja turun, banjir tugas mendadak, bottleneck proyek, kas kosong, konflik lintas divisi, dan resistensi perubahan.</p>
+                        </div>
+                    </div>
+                    <span id="badge-quiz-count" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200 self-start sm:self-auto">
+                        👁️ 0x soal dijawab
+                    </span>
+                </div>
+
+                <!-- Kontainer Kuis -->
+                <div id="quiz-container" class="max-w-3xl mx-auto">
+                    <!-- Di-render dinamis oleh JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-execNavy-950 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-stratEmerald-600 text-white flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-chess-king"></i>
+                </div>
+                <span class="font-bold text-slate-200">MBAPraktis • Kurikulum Inti Manajemen & Kepemimpinan Praktis (Tanpa Gelar S2)</span>
+            </div>
+            <p class="text-center sm:text-right text-slate-500">
+                Laboratorium Kepemimpinan & Manajemen Praktis dengan Pelacak Progres Belajar Real-Time.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING ACTION BUTTON (FAB) ANALITIK ================= -->
+    <button onclick="openAnalyticsModal(); trackActivity('Tombol Melayang Statistik Belajar', 'Navigasi Analitik')" class="fixed bottom-6 right-6 bg-gradient-to-r from-execNavy-950 via-execNavy-900 to-execNavy-950 text-white p-3.5 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition z-40 flex items-center space-x-3 border-2 border-leadGold-500/80">
+        <div class="relative">
+            <i class="fa-solid fa-chart-pie text-xl text-leadGold-400"></i>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-stratEmerald-500 rounded-full animate-ping"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-[10px] uppercase font-bold tracking-wider text-leadGold-400">Statistik Belajar</span>
+            <span id="fab-total-clicks" class="font-extrabold text-sm font-mono leading-none text-white">0 Interaksi</span>
+        </div>
+    </button>
+
+    <!-- ================= MODAL 1: PANEL ANALITIK AKTIVITAS BELAJAR ================= -->
+    <div id="modal-analytics" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 bg-execNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-execNavy-950 via-execNavy-900 to-execNavy-950 text-white p-5 flex items-center justify-between border-b border-leadGold-500/40">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-leadGold-500 text-execNavy-950 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Panel Analitik Aktivitas Belajar</h3>
+                        <p class="text-xs text-slate-300">Rekapitulasi interaksi & cakupan penguasaan 12 kerangka kerja inti MBA</p>
+                    </div>
+                </div>
+                <button onclick="closeAnalyticsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
+                <!-- 3 Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Total Klik / Interaksi</span>
+                        <strong id="modal-total-clicks" class="text-2xl text-stratEmerald-700 font-extrabold font-mono">0</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Tersimpan di browser Anda</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Kategori Teraktif</span>
+                        <strong id="modal-top-category" class="text-sm text-slate-800 font-extrabold block truncate mt-1">-</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Topik paling sering diklik</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Persentase Cakupan Materi</span>
+                        <div class="flex items-center space-x-2 mt-1.5">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div id="modal-progress-bar" class="bg-stratEmerald-600 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <span id="modal-progress-percent" class="text-xs font-extrabold text-stratEmerald-700 font-mono">0%</span>
+                        </div>
+                        <span id="modal-coverage-detail" class="text-[11px] text-slate-400 block mt-1">0 dari 12 kerangka MBA dipelajari</span>
+                    </div>
+                </div>
+
+                <!-- Chart & Top 5 Popular -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Doughnut Chart -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center items-center">
+                        <h4 class="text-xs font-extrabold text-slate-700 mb-3 uppercase tracking-wider">Distribusi Klik Per Kategori</h4>
+                        <div class="w-48 h-48 relative flex items-center justify-center">
+                            <canvas id="analyticsChart"></canvas>
+                            <p id="chart-empty-msg" class="text-xs text-slate-400 italic text-center hidden">Belum ada data klik untuk grafik.</p>
+                        </div>
+                    </div>
+
+                    <!-- Top 5 Materi Terpopuler -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Top 5 Materi Terpopuler</h4>
+                        <div id="top-5-list" class="space-y-2 text-xs">
+                            <!-- Di-render dinamis -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konfirmasi Reset Inline (Tanpa native alert/confirm) -->
+                <div id="reset-confirm-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 text-amber-950 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation text-leadGold-600 text-base"></i>
+                        <span><strong>Konfirmasi Reset:</strong> Yakin ingin menghapus seluruh riwayat aktivitas belajar MBAPraktis?</span>
+                    </div>
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="executeClearAnalytics()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Ya, Hapus Semua</button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Batal</button>
+                    </div>
+                </div>
+
+                <!-- Tabel Log Interaksi Lengkap -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tabel Log Interaksi Lengkap</h4>
+                        <button onclick="toggleResetConfirm(true)" class="text-rose-600 hover:text-rose-700 text-xs font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-100 text-slate-800 sticky top-0 font-bold">
+                                <tr>
+                                    <th class="p-2.5">Sub-Materi / Komponen</th>
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5 text-center">Jumlah Klik</th>
+                                    <th class="p-2.5 text-right">Waktu Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-log-tbody" class="divide-y divide-slate-100 bg-white">
+                                <!-- Di-render dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-slate-100 p-4 flex items-center justify-between border-t border-slate-200">
+                <button onclick="exportAnalyticsJSON()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-export text-stratEmerald-600"></i>
+                    <span>Ekspor JSON</span>
+                </button>
+                <button onclick="closeAnalyticsModal()" class="bg-execNavy-900 hover:bg-execNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: DETAIL POAC / KERANGKA MBA ================= -->
+    <div id="modal-detail" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-execNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div id="detail-modal-header" class="p-6 text-white relative bg-gradient-to-r from-execNavy-950 via-execNavy-900 to-[#062c22]">
+                <!-- Di-render dinamis -->
+            </div>
+            <div id="detail-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 custom-scrollbar flex-grow">
+                <!-- Di-render dinamis -->
+            </div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="bg-execNavy-900 hover:bg-execNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 space-y-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. DATASET LENGKAP MBAPRAKTIS:
+         *    - 4 Fungsi Klasik POAC (George Terry & Henry Fayol)
+         *    - 12 Kerangka Kerja Inti MBA & Praktik Harian
+         *    - Matriks Komparasi (3 Preset + Dropdown Bebas 2/3 Kolom, 5 Parameter)
+         *    - 6 Studi Kasus Manajerial Scenario-Based
+         * ------------------------------------------------------------------- */
+
+        const POAC_DETAILS = {
+            planning: {
+                trackName: 'POAC: Planning (Perencanaan)',
+                badgeId: 'badge-poac-planning',
+                title: '1. Planning (Perencanaan Strategis & Operasional)',
+                subtitle: 'Menentukan tujuan yang tepat sebelum menggerakkan sumber daya.',
+                academicConcept: 'Dalam teori manajemen Henry Fayol dan George R. Terry, Planning adalah fungsi fundamental pertama berupa proses pemilihan fakta dan pembuatan asumsi masa depan untuk merumuskan aktivitas yang diperlukan guna mencapai hasil yang diinginkan.',
+                practicalTools: '• OKR (Objectives & Key Results) untuk target kuartalan.\n• Eisenhower Matrix & Aturan Pareto 80/20 untuk menyaring prioritas harian.\n• Pre-Mortem Analysis: membayangkan proyek gagal di masa depan lalu memetakan pencegahannya hari ini.',
+                commonMistake: 'Terjebak "Analysis Paralysis" (terlalu lama merencanakan tanpa eksekusi) atau sebaliknya: langsung sibuk bekerja tanpa kejelasan definisi sukses sehingga tim berlari kencang ke arah yang keliru.'
+            },
+            organizing: {
+                trackName: 'POAC: Organizing (Pengorganisasian)',
+                badgeId: 'badge-poac-organizing',
+                title: '2. Organizing (Pengorganisasian & Pembagian Wewenang)',
+                subtitle: 'Menyusun struktur kerja, alur koordinasi, dan akuntabilitas yang jernih.',
+                academicConcept: 'Organizing adalah proses mengelompokkan aktivitas kerja, mengalokasikan sumber daya, serta menetapkan garis wewenang dan tanggung jawab antar-individu maupun antar-unit agar rencana dapat dieksekusi secara terkoordinasi.',
+                practicalTools: '• RACI Matrix (Responsible, Accountable, Consulted, Informed) untuk setiap proyek lintas anggota.\n• Delegation Matrix: memetakan tugas mana yang diputuskan staf sendiri dan mana yang butuh persetujuan manajer.\n• SOP Ringkas (1 halaman) untuk tugas berulang.',
+                commonMistake: 'Memberikan tanggung jawab besar kepada staf tanpa memberikan wewenang dan akses sumber daya yang sepadan, atau membiarkan dua orang merasa sama-sama bertanggung jawab sehingga tidak ada yang mengeksekusi.'
+            },
+            actuating: {
+                trackName: 'POAC: Actuating / Leading (Penggerakan & Kepemimpinan)',
+                badgeId: 'badge-poac-actuating',
+                title: '3. Actuating / Leading (Kepemimpinan & Penggerakan Tim)',
+                subtitle: 'Mengubah rencana di atas kertas menjadi energi tindakan nyata oleh tim.',
+                academicConcept: 'George Terry menyebut fungsi ini sebagai Actuating (menggerakkan anggota kelompok agar mau berusaha mencapai sasaran secara sadar dan antusias), yang dalam literatur MBA modern dipadukan dengan Transformational & Situational Leadership.',
+                practicalTools: '• Sesi 1-on-1 mingguan (15–30 menit) untuk mendengar hambatan staf dan melatih (coaching).\n• Situational Leadership (Hersey-Blanchard): menyesuaikan porsi arahan vs dukungan sesuai kompetensi staf.\n• Radical Candor: memberi umpan balik jujur dengan kepedulian tulus.',
+                commonMistake: 'Memimpin semua staf dengan satu gaya yang sama (misal: melepaskan staf baru tanpa arahan, atau melakukan micromanagement pada staf senior yang sudah ahli).'
+            },
+            controlling: {
+                trackName: 'POAC: Controlling (Pengendalian & Evaluasi)',
+                badgeId: 'badge-poac-controlling',
+                title: '4. Controlling (Pengendalian Kinerja & Koreksi Dini)',
+                subtitle: 'Memastikan eksekusi tetap berada di jalur target tanpa mematikan kreativitas.',
+                academicConcept: 'Controlling adalah proses sistematis menetapkan standar pengukuran kinerja, membandingkan hasil aktual dengan standar tersebut, dan mengambil tindakan korektif apabila terjadi deviasi.',
+                practicalTools: '• Leading Indicators (indikator awal yang bisa dikendalikan tiap minggu) vs Lagging Indicators (hasil akhir bulanan).\n• PDCA (Plan-Do-Check-Act) & Root Cause Analysis (5 Whys) saat target meleset.\n• Dashboard KPI mingguan yang transparan bagi seluruh tim.',
+                commonMistake: 'Menganggap Controlling sebagai kegiatan "mencari-cari kesalahan" (policing) setelah proyek selesai, bukan sistem peringatan dini untuk membantu tim berhasil.'
+            }
+        };
+
+        // 12 Kerangka Kerja Inti MBA & Praktik Harian
+        const CATALOG_12_DATA = [
+            {
+                id: 'eisenhower_pareto',
+                title: 'Eisenhower Matrix & Pareto 80/20',
+                category: 'Strategi & Keputusan',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                summary: 'Kerangka manajemen waktu dan prioritas untuk memisahkan aktivitas berdampak besar dari kesibukan semu yang menguras energi.',
+                academicConcept: 'Prinsip Pareto (Vilfredo Pareto) menyatakan 80% hasil berasal dari 20% penyebab utama. Dipadukan dengan Matriks Presiden Dwight D. Eisenhower yang membagi tugas berdasarkan sumbu Penting (Important) dan Mendesak (Urgent) ke dalam 4 kuadran.',
+                practicalSteps: '1. Daftar seluruh tugas tim minggu ini.\n2. Kuadran 1 (Penting & Mendesak): Kerjakan segera.\n3. Kuadran 2 (Penting, Tidak Mendesak — strategi, coaching, perbaikan sistem): Jadwalkan blok waktu khusus di kalender.\n4. Kuadran 3 (Mendesak, Tidak Penting — rapat tanpa agenda, interupsi rutin): Delegasikan.\n5. Kuadran 4 (Tidak Penting & Tidak Mendesak): Eliminasi.',
+                realWorldCase: 'Seorang Manajer Operasional selalu lembur hingga malam karena membalas ratusan pesan rutin. Setelah menerapkan Eisenhower Matrix, ia mendelegasikan persetujuan rutin di bawah Rp 5 juta kepada supervisor (Kuadran 3) dan mengalokasikan 3 jam setiap Selasa pagi untuk memperbaiki alur logistik (Kuadran 2), yang menurunkan keterlambatan pengiriman sebesar 40%.',
+                commonTrap: 'Terjebak "Urgency Trap": menganggap semua hal yang mendesak (bunyi notifikasi pesan atau permintaan mendadak) otomatis penting, sehingga proyek strategis kuartalan terus tertunda.'
+            },
+            {
+                id: 'okr_vs_kpi',
+                title: 'OKR (Objectives & Key Results) vs KPI',
+                category: 'Keuangan & Kinerja',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                summary: 'Sistem penyelarasan target ambisius tim (OKR) yang melengkapi indikator kesehatan operasional harian (KPI).',
+                academicConcept: 'Dipopulerkan oleh Andy Grove (Intel) dan John Doerr (Google). Objective adalah tujuan kualitatif yang menginspirasi ("Ke mana kita ingin melangkah?"), sedangkan Key Results adalah 3–5 metrik kuantitatif terukur yang membuktikan tercapainya Objective tersebut.',
+                practicalSteps: '1. Tetapkan 1–3 Objective per kuartal yang selaras dengan visi perusahaan.\n2. Rumuskan 3 Key Results terukur berbasis dampak (outcome), bukan sekadar daftar tugas (output).\n3. Lakukan check-in progres mingguan (15 menit) dengan skor 0.0 hingga 1.0.\n4. Pertahankan KPI operasional sebagai indikator kesehatan dasar (lampu hijau/merah).',
+                realWorldCase: 'Tim Layanan Pelanggan memiliki KPI waktu balas chat <2 menit. Untuk terobosan kuartalan, manajer menetapkan OKR: Objective "Menciptakan pengalaman pelanggan tanpa friksi", dengan KR1: Menurunkan tiket komplain berulang dari 30% menjadi 10%, dan KR2: Menaikkan skor kepuasan (CSAT) dari 3,8 menjadi 4,6.',
+                commonTrap: 'Menjadikan OKR sekadar daftar aktivitas harian (misal: "Mengadakan 10 rapat") dan menghukum staf jika skor OKR hanya mencapai 0.7 (70%), yang membuat tim takut memasang target ambisius.'
+            },
+            {
+                id: 'situational_leadership',
+                title: 'Situational Leadership (Hersey-Blanchard)',
+                category: 'Kepemimpinan & Tim',
+                badgeColor: 'bg-sky-100 text-sky-900',
+                summary: 'Model kepemimpinan adaptif yang menyesuaikan porsi arahan teknis dan dukungan emosional berdasarkan tingkat kesiapan tiap anggota tim.',
+                academicConcept: 'Dikembangkan oleh Paul Hersey dan Ken Blanchard. Tidak ada satu gaya kepemimpinan terbaik untuk semua situasi; pemimpin efektif menyesuaikan perilakunya antara Directive Behavior (arahan rinci) dan Supportive Behavior (dukungan & motivasi) sesuai tingkat kematangan staf pada tugas spesifik.',
+                practicalSteps: '1. S1 Directing (Kompetensi Rendah, Antusiasme Tinggi — staf baru): Berikan instruksi langkah demi langkah yang jelas dan pantau ketat.\n2. S2 Coaching (Kompetensi Mulai Tumbuh, Motivasi Turun — fase frustrasi): Jelaskan alasan di balik tugas dan dengarkan keluhannya.\n3. S3 Supporting (Kompetensi Tinggi, Kurang Percaya Diri): Fasilitasi ide mereka dan libatkan dalam pengambilan keputusan.\n4. S4 Delegating (Kompetensi Tinggi & Mandiri): Berikan tujuan akhir dan kepercayaan penuh.',
+                realWorldCase: 'Seorang staf analis keuangan senior (S4 untuk laporan bulanan) tiba-tiba diminta memimpin proyek migrasi sistem ERP baru. Karena ini tugas baru baginya, manajer tidak langsung melepasnya (S4), melainkan menerapkan gaya S1/S2 terlebih dahulu hingga ia menguasai alur proyek baru tersebut.',
+                commonTrap: 'Menilai kematangan staf secara umum, bukan per tugas spesifik. Staf senior yang ahli di satu bidang tetap membutuhkan arahan (S1) saat diberi tanggung jawab yang benar-benar baru.'
+            },
+            {
+                id: 'delegation_raci',
+                title: 'Delegation Matrix & RACI Chart',
+                category: 'Kepemimpinan & Tim',
+                badgeColor: 'bg-sky-100 text-sky-900',
+                summary: 'Alat kejelasan peran dan tingkat wewenang delegasi agar proyek berjalan mulus tanpa micromanaging maupun kekacauan koordinasi.',
+                academicConcept: 'RACI memetakan 4 peran dalam setiap aktivitas proyek: Responsible (pelaksana kerja), Accountable (pemilik keputusan akhir & penanggung jawab tunggal), Consulted (dimintai masukan dua arah), dan Informed (diberi kabar progres satu arah).',
+                practicalSteps: '1. Petakan tahapan utama proyek di baris tabel dan nama anggota tim di kolom.\n2. Pastikan setiap baris memiliki TEPAT SATU huruf "A" (Accountable).\n3. Tetapkan level delegasi (1: Lapor sebelum bertindak, 2: Rekomendasikan lalu minta izin, 3: Putuskan lalu laporkan, 4: Putuskan mandiri sepenuhnya).',
+                realWorldCase: 'Peluncuran kampanye pemasaran sering terlambat karena desain brosur direvisi berulang kali oleh 4 manajer berbeda. Setelah manajer menetapkan RACI (Desainer = R, Manajer Pemasaran = A tunggal, Tim Produk & Legal = C sebelum finalisasi), waktu persetujuan terpangkas dari 2 minggu menjadi 3 hari.',
+                commonTrap: 'Menaruh lebih dari satu orang sebagai "A" (Accountable) pada satu tugas yang sama—jika semua orang bertanggung jawab akhir, artinya tidak ada satu pun yang benar-benar bertanggung jawab.'
+            },
+            {
+                id: 'porters_swot_tows',
+                title: "Porter's Five Forces & SWOT-TOWS",
+                category: 'Strategi & Keputusan',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                summary: 'Analisis struktur persaingan industri dan perumusan langkah strategis dengan menyilangkan kekuatan internal serta peluang eksternal.',
+                academicConcept: 'Michael Porter (Harvard Business School) merumuskan 5 kekuatan yang menentukan daya tarik industri: rivalitas kompetitor, ancaman pendatang baru, ancaman produk substitusi, daya tawar pemasok, dan daya tawar pembeli. SWOT-TOWS mengubah daftar SWOT statis menjadi matriks aksi silang.',
+                practicalSteps: '1. Analisis 5 kekuatan Porter untuk melihat di mana margin keuntungan bisnis terancam.\n2. Susun faktor internal (Strengths, Weaknesses) dan eksternal (Opportunities, Threats).\n3. Silangkan menjadi 4 strategi aksi TOWS: SO (Agresif), WO (Benahi Kelemahan untuk Raih Peluang), ST (Gunakan Kekuatan Tangkal Ancaman), dan WT (Bertahan/Efisiensi).',
+                realWorldCase: 'Sebuah perusahaan distribusi menghadapi perang harga dari pesaing baru (Porter: Rivalitas Tinggi). Melalui matriks TOWS (Strategi ST), manajer memanfaatkan kekuatan armada gudang dingin mereka (Strength) untuk mengunci kontrak eksklusif dengan jaringan restoran (Opportunity) alih-alih ikut membanting harga.',
+                commonTrap: 'Berhenti hanya pada pembuatan daftar poin SWOT di slide presentasi tanpa menerjemahkannya menjadi rencana aksi silang (TOWS) yang konkret dan terukur.'
+            },
+            {
+                id: 'psychological_safety_candor',
+                title: 'Psychological Safety & Radical Candor',
+                category: 'Kepemimpinan & Tim',
+                badgeColor: 'bg-sky-100 text-sky-900',
+                summary: 'Membangun lingkungan tim yang aman untuk menyampaikan ide/kesalahan sekaligus berani memberi kritik membangun secara langsung.',
+                academicConcept: 'Psychological Safety (Prof. Amy Edmondson, Harvard; dikonfirmasi riset Google Project Aristotle) adalah keyakinan bersama bahwa anggota tim tidak akan dipermalukan atau dihukum saat bertanya, mengakui kesalahan, atau mengusulkan ide berbeda. Radical Candor (Kim Scott) memadukan Care Personally + Challenge Directly.',
+                practicalSteps: '1. Mulai rapat dengan mengakui ketidaktahuan atau kesalahan Anda sendiri sebagai pemimpin.\n2. Saat staf melaporkan masalah, ucapkan "Terima kasih sudah mengabarkan lebih awal" sebelum mencari solusi.\n3. Berikan kritik menggunakan formula SBI (Situation – Behavior – Impact) secara empat mata, dan berikan pujian di depan umum.',
+                realWorldCase: 'Dalam proyek pengembangan perangkat lunak, seorang staf junior menemukan celah keamanan sistem dua hari sebelum peluncuran. Karena budaya tim memiliki Psychological Safety tinggi, ia langsung melapor tanpa takut dimarahi, sehingga tim berhasil menambal celah tersebut sebelum merugikan nasabah.',
+                commonTrap: 'Salah mengartikan Psychological Safety sebagai "serba boleh tanpa standar kinerja", atau menerapkan "Obnoxious Aggression" (mengkritik keras tanpa kepedulian personal).'
+            },
+            {
+                id: 'pdca_5whys',
+                title: 'PDCA (Deming Cycle) & Root Cause (5 Whys)',
+                category: 'Operasional & Produktivitas',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                summary: 'Metode ilmiah pemecahan masalah hingga ke akar penyebabnya serta siklus perbaikan proses secara terus-menerus.',
+                academicConcept: 'Siklus Plan-Do-Check-Act (W. Edwards Deming) memperlakukan setiap perubahan operasional sebagai eksperimen terukur. Teknik 5 Whys (Sakichi Toyoda) menelusuri rantai sebab-akibat dengan bertanya "Mengapa?" secara berulang hingga menemukan cacat sistem, bukan menyalahkan manusia.',
+                practicalSteps: '1. Saat masalah muncul, tanyakan "Mengapa?" minimal 5 kali hingga menemukan akar masalah pada proses/sistem.\n2. Plan: Rancang perbaikan kecil berskala uji coba.\n3. Do: Jalankan uji coba selama 1–2 minggu.\n4. Check: Evaluasi datanya.\n5. Act: Jika berhasil, jadikan standar baru; jika belum, ulangi siklus.',
+                realWorldCase: 'Tagihan invoice sering terlambat dikirim ke klien. 5 Whys mengungkap: (1) Staf admin telat input → (2) Menunggu tanda tangan manajer → (3) Data pengiriman dari gudang baru masuk Jumat sore → (4) Gudang masih mencatat manual di kertas. Solusi Act: digitalisasi form serah terima gudang, keterlambatan turun 85%.',
+                commonTrap: 'Berhenti pada jawaban pertama ("Karena staf kurang teliti") yang berujung pada teguran personal, padahal sistem kerjanya sendiri yang rawan memicu kesalahan manusia.'
+            },
+            {
+                id: 'unit_economics_cashflow',
+                title: 'Unit Economics, ROI & Cash Flow vs Profit',
+                category: 'Keuangan & Kinerja',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                summary: 'Kecerdasan finansial esensial bagi manajer non-keuangan agar setiap keputusan operasional menghasilkan kas sehat dan imbal hasil positif.',
+                academicConcept: 'Profit (laba akuntansi) dicatat saat transaksi terjadi, sedangkan Cash Flow (arus kas) adalah uang tunai riil yang masuk dan keluar rekening. Unit Economics mengukur profitabilitas per satu unit produk/pelanggan (LTV vs CAC), sementara ROI mengukur kelayakan investasi.',
+                practicalSteps: '1. Sebelum mengajukan anggaran proyek/software baru, hitung ROI = [(Keuntungan/Penghematan - Biaya) / Biaya] x 100% dan Payback Period.\n2. Pantau perputaran piutang (AR): penjualan besar yang pembayarannya tertunda 90 hari dapat membuat perusahaan bangkrut karena kehabisan kas.\n3. Pastikan Customer Lifetime Value (LTV) minimal 3x lebih besar dari biaya akuisisi (CAC).',
+                realWorldCase: 'Divisi penjualan merayakan rekor omzet dan laba kuartalan tertinggi, namun perusahaan kesulitan membayar gaji bulan depan karena 80% penjualan dilakukan dengan tempo kredit 120 hari sementara pemasok wajib dibayar tunai. Manajer segera memperketat syarat termin pembayaran dan memberi diskon pelunasan cepat.',
+                commonTrap: 'Mengira perusahaan yang mencetak laba tinggi di laporan laba-rugi pasti memiliki uang tunai melimpah di rekening bank.'
+            },
+            {
+                id: 'first_principles_decision',
+                title: 'First Principles Thinking & Decision Matrix',
+                category: 'Strategi & Keputusan',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                summary: 'Cara mengambil keputusan kompleks secara jernih dengan membongkar asumsi lama dan menimbang opsi menggunakan bobot kriteria objektif.',
+                academicConcept: 'First Principles Thinking (Aristoteles, dipopulerkan oleh Elon Musk & Charlie Munger) membongkar masalah hingga ke kebenaran paling mendasar (fakta riil) alih-alih sekadar meniru kebiasaan lama ("dari dulu caranya memang begini"). Weighted Decision Matrix menghilangkan bias emosional dalam memilih alternatif.',
+                practicalSteps: '1. Identifikasi keputusan penting (misal: memilih vendor ERP atau ekspansi cabang).\n2. Tentukan 4–5 kriteria keputusan beserta bobot persentasenya (total 100%).\n3. Beri skor 1–10 pada setiap opsi secara objektif berdasarkan data.\n4. Kalikan skor dengan bobot untuk memperoleh pemenang yang dapat dipertanggungjawabkan secara rasional.',
+                realWorldCase: 'Tim logistik mengira satu-satunya cara mempercepat pengiriman adalah membeli 5 truk baru senilai Rp 4 miliar. Dengan First Principles (membongkar biaya per kilometer dan waktu tunggu bongkar muat), manajer menemukan bahwa menjalin kemitraan 3PL di 2 kota penyangga memangkas waktu kirim 35% dengan biaya sepersepuluhnya.',
+                commonTrap: 'Bias Konfirmasi (Confirmation Bias): manajer sudah memilih satu opsi favorit secara emosional terlebih dahulu, lalu mengutak-atik angka agar opsi favoritnya terlihat unggul.'
+            },
+            {
+                id: 'kotter_change_management',
+                title: "Kotter's 8-Step Change Management",
+                category: 'Kepemimpinan & Tim',
+                badgeColor: 'bg-sky-100 text-sky-900',
+                summary: 'Peta jalan 8 langkah teruji untuk memimpin transformasi sistem, struktur, atau budaya kerja tanpa memicu sabotase dan penolakan tim.',
+                academicConcept: 'Prof. John Kotter (Harvard Business School) menemukan bahwa 70% inisiatif perubahan organisasi gagal bukan karena teknologinya buruk, melainkan karena pemimpin melompati tahapan membangun urgensi, koalisi pendukung, dan kemenangan jangka pendek.',
+                practicalSteps: '1. Ciptakan rasa urgensi berbasis data nyata.\n2. Bentuk koalisi penggerak dari tokoh-tokoh berpengaruh lintas divisi.\n3. Rumuskan visi perubahan yang sederhana dalam 1 menit.\n4. Komunikasikan berulang kali dan singkirkan hambatan birokrasi.\n5. Ciptakan "Quick Wins" (kemenangan cepat dalam 30–60 hari) agar tim percaya perubahan ini berhasil, lalu tanamkan menjadi budaya baru.',
+                realWorldCase: 'Perusahaan menerapkan sistem CRM baru yang awalnya ditolak tim sales senior karena dianggap menambah beban administrasi. Manajer membentuk tim percontohan (koalisi) yang membuktikan dalam 4 minggu (Quick Win) bahwa fitur pengingat otomatis CRM menaikkan closing rate mereka 22%, sehingga anggota tim lain berbalik antusias mengadopsinya.',
+                commonTrap: 'Mengumumkan kebijakan baru lewat satu memo resmi lalu berharap seluruh karyawan langsung berubah keesokan harinya tanpa pendampingan dan bukti kemenangan cepat.'
+            },
+            {
+                id: 'lean_bottleneck_toc',
+                title: 'Lean Management & Bottleneck Theory (ToC)',
+                category: 'Operasional & Produktivitas',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                summary: 'Meningkatkan kapasitas output tim secara drastis dengan memangkas aktivitas tanpa nilai tambah dan melebarkan titik penyempitan utama.',
+                academicConcept: 'Lean Management (Toyota Production System) mengeliminasi 7 jenis pemborosan (Muda), seperti menunggu persetujuan, pekerjaan ulang (rework), dan rapat berlebihan. Theory of Constraints / ToC (Eliyahu Goldratt) menegaskan bahwa kecepatan seluruh rantai kerja ditentukan oleh satu titik tersempitnya (Bottleneck).',
+                practicalSteps: '1. Gambarkan seluruh tahapan proses kerja dari awal hingga selesai (Value Stream Mapping).\n2. Temukan di tahap mana pekerjaan paling sering menumpuk menunggu (itulah Bottleneck).\n3. Lindungi kapasitas titik Bottleneck dari pekerjaan tidak penting dan tambahkan dukungan di titik tersebut.\n4. Pangkas langkah persetujuan ganda yang tidak memberi nilai tambah bagi pelanggan.',
+                realWorldCase: 'Divisi kreatif mempekerjakan 3 desainer tambahan agar produksi konten lebih cepat, namun output tetap lambat. Analisis ToC menunjukkan Bottleneck berada pada proses review akhir yang hanya dilakukan oleh satu Direktur setiap Jumat. Setelah wewenang review dibagi ke 2 Kepala Tim, output naik 2x lipat tanpa menambah biaya.',
+                commonTrap: 'Mengoptimalkan bagian proses yang sebenarnya sudah cepat, padahal titik penyempitan (bottleneck) berada di tahap lain—yang justru membuat tumpukan pekerjaan semakin menggunung.'
+            },
+            {
+                id: 'stakeholder_upward_mgmt',
+                title: 'Stakeholder Mapping & Upward Management',
+                category: 'Strategi & Keputusan',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                summary: 'Seni mengelola ekspektasi atasan, membangun aliansi lintas divisi, dan memengaruhi pemangku kepentingan tanpa otoritas langsung.',
+                academicConcept: 'Stakeholder Power-Interest Grid memetakan pemangku kepentingan berdasarkan tingkat Kekuasaan (Power) dan Kepentingan (Interest). Upward Management adalah kemampuan proaktif menyelaraskan prioritas dengan atasan serta datang membawa opsi solusi, bukan sekadar membawa masalah.',
+                practicalSteps: '1. Petakan stakeholder proyek ke 4 kuadran: High Power–High Interest (Manage Closely), High Power–Low Interest (Keep Satisfied), Low Power–High Interest (Keep Informed), Low Power–Low Interest (Monitor).\n2. Saat melapor kendala ke atasan, gunakan format: "Situasi saat ini adalah X, dampaknya Y, dan saya sudah menyiapkan 2 opsi solusi (A dan B); saya merekomendasikan opsi A karena..."',
+                realWorldCase: 'Proyek integrasi data terhambat karena tim IT merasa proyek tersebut bukan prioritas mereka. Manajer proyek memetakan Kepala Divisi IT sebagai "High Power–Low Interest", lalu menyelaraskan proyek tersebut dengan target efisiensi server milik Kepala IT (WIIFM: What’s In It For Me), sehingga dukungan penuh langsung diberikan.',
+                commonTrap: 'Menganggap politik organisasi dan komunikasi dengan atasan sebagai hal kotor, sehingga proyek bagus yang dikerjakan tim gagal mendapat dukungan anggaran dari pimpinan puncak.'
+            }
+        ];
+
+        // Data Konsep Komparasi (Tab 3) — 5 Parameter Analisis
+        const COMPARE_CONCEPTS = {
+            leader: {
+                id: 'leader',
+                title: 'Leader (Pemimpin)',
+                badge: 'Arah • Visi • Inspirasi Perubahan',
+                headerBg: 'bg-execNavy-900',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Menetapkan arah jangka panjang ("Doing the right things"), membangun visi bersama, menginspirasi perubahan, dan menyelaraskan nilai budaya tim.',
+                    'Saat organisasi menghadapi perubahan besar, krisis arah, peluncuran inovasi baru, atau ketika moral dan semangat tim sedang menurun.',
+                    'Menciptakan komitmen emosional yang kuat, mendorong inovasi berani, dan membuat tim bergerak karena terinspirasi, bukan sekadar takut aturan.',
+                    'Jika terlalu dominan tanpa diimbangi fungsi Manager, visi besar hanya menjadi slogan indah tanpa eksekusi harian yang rapi dan tepat waktu.',
+                    'Menjelaskan kepada seluruh divisi mengapa perusahaan harus bertransformasi ke layanan digital agar tetap relevan 5 tahun ke depan.'
+                ]
+            },
+            manager: {
+                id: 'manager',
+                title: 'Manager (Manajer)',
+                badge: 'Sistem • Eksekusi • Prediktabilitas',
+                headerBg: 'bg-stratEmerald-700',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Merencanakan jadwal, mengatur anggaran, menyusun SOP, membagi tugas (RACI), dan mengendalikan kualitas eksekusi ("Doing things right").',
+                    'Saat proyek membutuhkan ketepatan tenggat waktu, efisiensi biaya, standar mutu konsisten, dan koordinasi operasional lintas unit.',
+                    'Menghasilkan keteraturan, kejelasan tanggung jawab, efisiensi sumber daya, serta pencapaian target operasional yang dapat diprediksi.',
+                    'Jika kaku berlebihan tanpa jiwa Leader/Coach, tim berubah menjadi birokratis, takut berinovasi, dan kehilangan motivasi intrinsik.',
+                    'Menyusun jadwal kerja kuartalan, membagi peran RACI proyek, dan memantau dashboard KPI mingguan agar anggaran tidak bocor.'
+                ]
+            },
+            coach: {
+                id: 'coach',
+                title: 'Coach (Pembina / Pelatih)',
+                badge: 'Pertanyaan • Potensi • Kemandirian Staf',
+                headerBg: 'bg-leadGold-600',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Menggali potensi anggota tim melalui pertanyaan reflektif, mendengarkan aktif, memberi umpan balik, dan melatih staf menemukan solusinya sendiri.',
+                    'Dalam sesi 1-on-1 rutin, pengembangan karier staf, atau saat anggota tim memiliki kompetensi dasar namun butuh meningkatkan kepercayaan diri.',
+                    'Melahirkan kader pemimpin baru yang mandiri sehingga manajer tidak lagi menjadi satu-satunya pusat pemecahan semua masalah teknis.',
+                    'Tidak cocok digunakan dalam kondisi darurat krisis (misal: server mati atau kecelakaan kerja) yang menuntut instruksi cepat dan tegas.',
+                    'Saat staf datang membawa masalah klien, manajer bertanya: "Menurut analisis kamu, apa 2 opsi terbaik beserta risikonya?" alih-alih langsung mendikte jawaban.'
+                ]
+            },
+            okr: {
+                id: 'okr',
+                title: 'OKR (Objectives & Key Results)',
+                badge: 'Terobosan • Fokus Kuartalan • Agile',
+                headerBg: 'bg-stratEmerald-700',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Mendorong terobosan pertumbuhan, inovasi, dan penyelarasan prioritas paling strategis dalam siklus pendek (biasanya setiap kuartal / 3 bulan).',
+                    'Saat tim ingin melakukan lompatan perubahan, meluncurkan produk/inisiatif baru, atau menyelaraskan fokus lintas divisi secara lincah.',
+                    'Transparan dari puncak hingga staf, fokus pada dampak (outcome), dan mendorong target ambisius (stretch goals) tanpa takut gagal.',
+                    'Jika disusun terlalu banyak (>5 Objective) atau dijadikan alat potong bonus secara kaku, tim akan bermain aman dan memasang target rendah.',
+                    'Objective: "Menjadi pilihan utama pelanggan UKM" — KR1: Menaikkan retensi pelanggan 90 hari dari 60% ke 82%.'
+                ]
+            },
+            kpi: {
+                id: 'kpi',
+                title: 'KPI (Key Performance Indicators)',
+                badge: 'Stabilitas • Operasional • Standar Mutu',
+                headerBg: 'bg-execNavy-900',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Mengukur kesehatan kinerja operasional harian/rutin ("business as usual") dan memastikan standar layanan minimum tetap terjaga.',
+                    'Untuk proses operasional berkelanjutan seperti produksi pabrik, layanan pelanggan, keuangan, penjualan rutin, dan kepatuhan SLA.',
+                    'Objektif, mudah diaudit, memberikan peringatan dini jika kualitas operasional menurun, dan sangat jelas kaitannya dengan evaluasi kinerja.',
+                    'Dapat memicu "tunnel vision" (staf hanya mengejar angka metrik dengan mengorbankan kepuasan pelanggan jangka panjang) jika desain KPI keliru.',
+                    'Menjaga tingkat cacat produksi di bawah 0,5%, waktu respons tiket dukungan di bawah 5 menit, dan ketepatan pengiriman di atas 98%.'
+                ]
+            },
+            bsc: {
+                id: 'bsc',
+                title: 'Balanced Scorecard (BSC)',
+                badge: '4 Perspektif • Strategi Korporat Holistik',
+                headerBg: 'bg-leadGold-600',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Menyeimbangkan pengukuran kinerja jangka pendek dan jangka panjang melalui 4 perspektif: Keuangan, Pelanggan, Proses Internal, dan Pembelajaran & Pertumbuhan.',
+                    'Pada perencanaan strategis tingkat korporasi atau divisi besar (tahunan hingga 5 tahunan) agar manajemen tidak hanya mengejar profit sesaat.',
+                    'Mencegah perusahaan mengorbankan pelatihan SDM dan kualitas proses demi mendongkrak laba jangka pendek semata.',
+                    'Cenderung berat dan birokratis jika diterapkan pada tim kecil atau startup yang membutuhkan kecepatan adaptasi mingguan.',
+                    'Peta Strategi Tahunan Divisi yang menyeimbangkan target pertumbuhan margin (Keuangan) dengan jam pelatihan sertifikasi tim (Learning & Growth).'
+                ]
+            },
+            micromanagement: {
+                id: 'micromanagement',
+                title: 'Micromanagement (Kontrol Berlebihan)',
+                badge: 'Detail Teknis • Ketergantungan Tinggi',
+                headerBg: 'bg-rose-800',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Manajer mengawasi, mengatur, dan mengoreksi setiap langkah teknis terkecil dari pekerjaan staf hingga pemilihan kata dalam email rutin.',
+                    'Hampir tidak pernah disarankan dalam jangka panjang; hanya relevan sementara saat menangani pemulihan pelanggaran kepatuhan serius atau krisis keselamatan.',
+                    'Memberikan rasa kendali semu jangka pendek bagi manajer yang cemas dan memastikan format kerja persis seperti selera pribadi manajer.',
+                    'Menghancurkan kepercayaan diri staf, memicu burnout manajer sendiri, memperlambat keputusan, dan membuat talenta terbaik mengundurkan diri.',
+                    'Manajer meminta seluruh staf mengirim tembusan (CC) setiap email rutin dan merevisi tata letak slide internal berulang kali sebelum rapat tim.'
+                ]
+            },
+            empowerment: {
+                id: 'empowerment',
+                title: 'Empowerment (Pemberdayaan Penuh)',
+                badge: 'Otonomi • Kepemilikan • Inovasi',
+                headerBg: 'bg-stratEmerald-700',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Memberikan kepercayaan, sumber daya, dan ruang inisiatif luas kepada tim untuk merancang cara kerja terbaik demi mencapai tujuan bersama.',
+                    'Ketika anggota tim sudah memiliki kompetensi tinggi, memahami visi organisasi, dan pekerjaan membutuhkan kreativitas serta kecepatan respons.',
+                    'Meningkatkan rasa memiliki (ownership), mempercepat inovasi di garis depan, dan membebaskan waktu manajer untuk fokus pada strategi.',
+                    'Jika diterapkan pada staf baru yang belum siap atau tanpa pagar batas (guardrails) yang jelas, dapat berujung pada kebingungan dan kesalahan mahal.',
+                    'Tim produk diberi kebebasan merancang fitur eksperimen baru selama tetap mematuhi standar keamanan data dan batas anggaran kuartalan.'
+                ]
+            },
+            delegation: {
+                id: 'delegation',
+                title: 'Delegation (Delegasi Terstruktur)',
+                badge: 'Wewenang Terukur • Check-in • Akuntabilitas',
+                headerBg: 'bg-execNavy-900',
+                params: [
+                    'Fokus Utama',
+                    'Kapan Digunakan',
+                    'Kelebihan Utama',
+                    'Risiko Jika Salah Terap',
+                    'Contoh Penerapan Nyata'
+                ],
+                values: [
+                    'Memindahkan tanggung jawab dan wewenang pelaksanaan tugas spesifik kepada staf disertai kejelasan hasil akhir, tenggat waktu, dan titik evaluasi.',
+                    'Dalam manajemen sehari-hari untuk mengembangkan kapasitas staf sekaligus mendistribusikan beban kerja divisi secara adil dan terukur.',
+                    'Jembatan emas antara kontrol dan otonomi: staf bertumbuh lewat praktik nyata sementara manajer tetap memegang akuntabilitas akhir.',
+                    'Berubah menjadi "abdication" (lepas tangan total) jika manajer melempar tugas tanpa menjelaskan konteks tujuan dan kriteria keberhasilannya.',
+                    'Manajer menugaskan analis senior memimpin presentasi anggaran proyek dengan panduan poin utama, lalu melakukan review draf 2 hari sebelum hari-H.'
+                ]
+            }
+        };
+
+        // 6 Soal Kuis Studi Kasus Manajerial (Tab 5)
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. Salah satu anggota tim Anda yang selama 2 tahun terakhir selalu berkinerja sangat baik tiba-tiba mengalami penurunan output dan tampak kurang percaya diri saat diberi tanggung jawab memimpin proyek lintas divisi baru. Berdasarkan kerangka Situational Leadership (Hersey-Blanchard), tindakan manajerial terbaik adalah...",
+                options: [
+                    "Langsung memberikan surat peringatan karena ia adalah staf senior yang seharusnya sudah mandiri",
+                    "Mengambil alih kembali seluruh proyek tersebut dan mengerjakannya sendiri agar cepat selesai",
+                    "Mengadakan sesi 1-on-1 dengan pendekatan Supporting/Coaching: mendengarkan hambatannya pada peran baru ini, memfasilitasi pemecahan masalah bersama, dan membangun kembali kepercayaan dirinya",
+                    "Membiarkannya tanpa komunikasi apa pun hingga evaluasi kinerja akhir tahun"
+                ],
+                answer: 2,
+                explain: "Menurut Hersey-Blanchard, kesiapan staf bersifat spesifik per tugas. Staf ahli yang menghadapi peran baru sering berada di fase S2/S3 (butuh dukungan emosional dan coaching, bukan dilepas total atau dihukum)."
+            },
+            {
+                q: "2. Anda baru saja diangkat menjadi Kepala Divisi. Setiap hari Anda menerima puluhan permintaan laporan mendadak dari berbagai pihak dan notifikasi pesan tiada henti, sehingga rencana perbaikan sistem kerja divisi tidak pernah tersentuh. Kerangka kerja MBA manakah yang paling tepat untuk mengatasi situasi ini?",
+                options: [
+                    "Eisenhower Matrix & Prinsip Pareto 80/20: memisahkan aktivitas Mendesak-Tapi-Tidak-Penting (Kuadran 3) untuk didelegasikan, serta memblokir jadwal khusus untuk proyek Penting-Tidak-Mendesak (Kuadran 2)",
+                    "Micromanagement: meminta seluruh staf melaporkan aktivitas mereka setiap 30 menit",
+                    "Porter's Five Forces: menganalisis daya tawar pemasok bahan baku",
+                    "Menghapus seluruh rapat koordinasi dan menolak semua komunikasi dari divisi lain"
+                ],
+                answer: 0,
+                explain: "Eisenhower Matrix menyelamatkan manajer dari 'Urgency Trap' dengan mendelegasikan tugas mendesak berdampak kecil (Kuadran 3) dan melindungi waktu strategis Kuadran 2 yang menghasilkan 80% dampak (Pareto)."
+            },
+            {
+                q: "3. Divisi Anda menambah 2 staf baru pada tahap awal pengumpulan data agar proyek berjalan lebih cepat, namun proyek tetap selalu terlambat diserahkan ke klien karena berkas menumpuk menunggu persetujuan satu manajer senior yang sangat sibuk. Berdasarkan Theory of Constraints (Bottleneck Theory), langkah yang benar adalah...",
+                options: [
+                    "Menambah 3 staf lagi di tahap awal pengumpulan data agar tumpukan berkas semakin banyak",
+                    "Melebarkan titik penyempitan (Bottleneck) pada tahap persetujuan, misalnya dengan mendelegasikan wewenang persetujuan standar menggunakan batas kriteria yang jelas",
+                    "Memotong anggaran pelatihan seluruh anggota tim",
+                    "Mengganti seluruh perangkat lunak presentasi tim"
+                ],
+                answer: 1,
+                explain: "Theory of Constraints menegaskan bahwa kecepatan seluruh sistem ditentukan oleh titik tersempitnya (Bottleneck). Menambah kapasitas di luar titik bottleneck hanya memperbesar antrean pekerjaan."
+            },
+            {
+                q: "4. Laporan laba-rugi divisi menunjukkan keuntungan bersih Rp 1,2 miliar kuartal ini, tetapi perusahaan mengalami kesulitan membayar tagihan operasional bulanan karena sebagian besar penjualan dilakukan dengan termin pembayaran kredit 120 hari. Pelajaran inti Finance for Non-Financial Managers dari kasus ini adalah...",
+                options: [
+                    "Profit (laba akuntansi) tidak sama dengan Cash Flow (arus kas riil); perusahaan tetap bisa mengalami krisis likuiditas jika perputaran piutang terlalu lambat",
+                    "Selama laporan laba-rugi positif, kondisi kas di rekening bank pasti selalu aman",
+                    "Perusahaan harus menghentikan seluruh penjualan tunai dan memperpanjang kredit menjadi 180 hari",
+                    "Arus kas hanya perlu dipantau oleh staf akuntansi setahun sekali"
+                ],
+                answer: 0,
+                explain: "Dalam keuangan manajerial, 'Profit is an opinion, Cash is a fact'. Pengelolaan modal kerja (mempercepat penagihan piutang dan menjaga arus kas operasional) sama pentingnya dengan mencetak laba."
+            },
+            {
+                q: "5. Pada proyek kolaborasi antara Tim Produk, Tim Pemasaran, dan Tim Legal, peluncuran produk sering tertunda karena setiap tim merasa keputusan akhir berada di tangan tim lain sehingga tidak ada yang berani mengetok palu. Alat pengorganisasian (Organizing) apa yang paling tepat diterapkan?",
+                options: [
+                    "RACI Chart dengan menetapkan tepat satu pemegang peran Accountable (A) sebagai pengambil keputusan akhir pada setiap tahapan proyek",
+                    "Menjadikan seluruh kepala divisi sebagai Accountable (A) secara bersamaan pada semua tugas",
+                    "Membubarkan rapat koordinasi lintas divisi",
+                    "Menunggu arahan langsung dari pemegang saham untuk setiap revisi brosur"
+                ],
+                answer: 0,
+                explain: "RACI Chart menghilangkan kebingungan lintas divisi dengan memastikan setiap aktivitas memiliki tepat satu pemilik keputusan akhir (Accountable) dan kejelasan siapa pelaksana (Responsible)."
+            },
+            {
+                q: "6. Anda akan memperkenalkan alur kerja digital baru yang menggantikan pencatatan manual lama, namun sebagian anggota tim senior merasa nyaman dengan cara lama dan enggan menggunakannya. Berdasarkan Kotter's 8-Step Change Management, langkah paling efektif setelah menjelaskan urgensi dan visi adalah...",
+                options: [
+                    "Mengancam akan memecat siapa pun yang masih menggunakan cara lama dalam 24 jam tanpa pelatihan",
+                    "Membentuk koalisi penggerak dan menciptakan 'Quick Wins' (kemenangan cepat dalam beberapa minggu) yang membuktikan sistem baru memangkas lembur dan mempermudah pekerjaan mereka",
+                    "Menghentikan proyek perubahan dan kembali ke cara manual selamanya",
+                    "Mengirimkan buku panduan setebal 300 halaman tanpa sesi pendampingan praktik"
+                ],
+                answer: 1,
+                explain: "Kotter menekankan pentingnya koalisi penggerak dan Quick Wins (bukti keberhasilan nyata jangka pendek) untuk meruntuhkan skeptisisme dan membangun momentum adopsi perubahan di tim."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. STATE APLIKASI & SISTEM PELACAKAN AKTIVITAS (LOCALSTORAGE)
+         * ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'mba_praktis_activity_log';
+        let activityLog = [];
+        let compareColumnCount = 3;
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let analyticsChartInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadActivityLog();
+            renderCatalog12Grid();
+            initCompareDropdowns();
+            applyComparePreset('leader_manager_coach', false);
+            runManagerSimulator(false);
+            renderQuiz();
+            refreshAllBadgesAndAnalytics();
+        });
+
+        function loadActivityLog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) activityLog = parsed;
+                }
+            } catch (e) {
+                activityLog = [];
+            }
+        }
+
+        function saveActivityLog() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+            } catch (e) {
+                console.warn('Gagal menyimpan log:', e);
+            }
+        }
+
+        function trackActivity(itemName, categoryName, pulseBadgeId = null) {
+            const nowStr = new Date().toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            let entry = activityLog.find(item => item.name === itemName);
+            if (entry) {
+                entry.count += 1;
+                entry.lastTime = nowStr;
+            } else {
+                entry = {
+                    name: itemName,
+                    category: categoryName,
+                    count: 1,
+                    lastTime: nowStr
+                };
+                activityLog.push(entry);
+            }
+
+            saveActivityLog();
+            refreshAllBadgesAndAnalytics();
+            showToast(`Tercatat: ${itemName} (+1)`);
+
+            if (pulseBadgeId) {
+                const badgeEl = document.getElementById(pulseBadgeId);
+                if (badgeEl) {
+                    badgeEl.classList.remove('counter-pulse');
+                    void badgeEl.offsetWidth;
+                    badgeEl.classList.add('counter-pulse');
+                }
+            }
+        }
+
+        function getCount(itemName) {
+            const found = activityLog.find(i => i.name === itemName);
+            return found ? found.count : 0;
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PEMBARUAN BADGE REAL-TIME & MODAL ANALITIK
+         * ------------------------------------------------------------------- */
+        function refreshAllBadgesAndAnalytics() {
+            // 1. Update Nav Tab Counters (Desktop & Mobile)
+            const navMap = [
+                { key: 'Tab 1: Beranda', desk: 'nav-count-beranda', mob: 'mob-count-beranda' },
+                { key: 'Tab 2: 12 Kerangka MBA', desk: 'nav-count-katalog', mob: 'mob-count-katalog' },
+                { key: 'Tab 3: Komparasi', desk: 'nav-count-komparasi', mob: 'mob-count-komparasi' },
+                { key: 'Tab 4: Simulator Manajer', desk: 'nav-count-simulator', mob: 'mob-count-simulator' },
+                { key: 'Tab 5: Kuis Kasus', desk: 'nav-count-kuis', mob: 'mob-count-kuis' }
+            ];
+            navMap.forEach(n => {
+                const c = getCount(n.key);
+                const dEl = document.getElementById(n.desk);
+                const mEl = document.getElementById(n.mob);
+                if (dEl) dEl.innerText = c;
+                if (mEl) mEl.innerText = c;
+            });
+
+            // 2. Update POAC & 4 Pilar MBA Badges
+            Object.values(POAC_DETAILS).forEach(p => {
+                const el = document.getElementById(p.badgeId);
+                if (el) el.innerText = `👁️ ${getCount(p.trackName)}x dipelajari`;
+            });
+
+            [1, 2, 3, 4].forEach(num => {
+                const pilarNames = {
+                    1: 'Pilar MBA 1: Strategy & Competitive Advantage',
+                    2: 'Pilar MBA 2: People & Organizational Behavior',
+                    3: 'Pilar MBA 3: Operations & Process Excellence',
+                    4: 'Pilar MBA 4: Finance for Non-Financial Managers'
+                };
+                const el = document.getElementById(`badge-mbapilar-${num}`);
+                if (el) el.innerText = `👁️ ${getCount(pilarNames[num])}x dipelajari`;
+            });
+
+            // 3. Update 12 Kerangka MBA Badges
+            CATALOG_12_DATA.forEach(item => {
+                const el = document.getElementById(`badge-cat-${item.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Kerangka MBA: ${item.title}`)}x dipelajari`;
+            });
+
+            // 4. Update Komparasi, Simulator & Kuis Badges
+            const compBadge = document.getElementById('badge-compare-view');
+            if (compBadge) compBadge.innerText = `👁️ ${getCount('Komparasi: Bandingkan Konsep')}x komparasi dianalisis`;
+
+            const simBadge = document.getElementById('badge-sim-run');
+            if (simBadge) simBadge.innerText = `👁️ ${getCount('Simulator: Geser Kebijakan Manajer')}x simulasi dijalankan`;
+
+            const quizBadge = document.getElementById('badge-quiz-count');
+            if (quizBadge) quizBadge.innerText = `👁️ ${getCount('Kuis: Jawab Studi Kasus')}x soal dijawab`;
+
+            // 5. Total Klik Global
+            const totalAll = activityLog.reduce((sum, item) => sum + item.count, 0);
+            document.getElementById('header-total-clicks').innerText = `${totalAll} Klik`;
+            document.getElementById('fab-total-clicks').innerText = `${totalAll} Interaksi`;
+            document.getElementById('modal-total-clicks').innerText = totalAll;
+
+            // 6. Kategori Teraktif
+            const catTotals = {};
+            activityLog.forEach(item => {
+                catTotals[item.category] = (catTotals[item.category] || 0) + item.count;
+            });
+            let topCat = '-';
+            let maxVal = 0;
+            Object.entries(catTotals).forEach(([cat, val]) => {
+                if (val > maxVal) {
+                    maxVal = val;
+                    topCat = cat;
+                }
+            });
+            document.getElementById('modal-top-category').innerText = topCat;
+
+            // 7. Persentase Cakupan Materi (12 Kerangka MBA)
+            const targetKeys = new Set(CATALOG_12_DATA.map(m => `Kerangka MBA: ${m.title}`));
+            const exploredCount = activityLog.filter(item => targetKeys.has(item.name)).length;
+            const totalModules = targetKeys.size; // 12
+            const pct = Math.min(100, Math.round((exploredCount / totalModules) * 100));
+
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('modal-progress-percent').innerText = `${pct}%`;
+            document.getElementById('modal-coverage-detail').innerText = `${exploredCount} dari ${totalModules} kerangka MBA dipelajari`;
+
+            // 8. Top 5 Materi Terpopuler
+            const top5 = [...activityLog].sort((a, b) => b.count - a.count).slice(0, 5);
+            const top5El = document.getElementById('top-5-list');
+            if (top5.length === 0) {
+                top5El.innerHTML = `<p class="text-slate-400 italic py-4 text-center">Belum ada interaksi tercatat. Klik kartu POAC atau salah satu dari 12 Kerangka MBA untuk mulai belajar!</p>`;
+            } else {
+                top5El.innerHTML = top5.map((item, idx) => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="truncate pr-2 font-semibold text-slate-700">
+                            <span class="inline-block w-5 text-stratEmerald-700 font-extrabold">#${idx + 1}</span> ${item.name}
+                        </span>
+                        <span class="bg-leadGold-100 text-leadGold-700 px-2 py-0.5 rounded-md font-mono font-extrabold shrink-0">${item.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 9. Tabel Log Interaksi
+            const tbody = document.getElementById('analytics-log-tbody');
+            if (activityLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 italic">Belum ada data aktivitas belajar.</td></tr>`;
+            } else {
+                const reversed = [...activityLog].reverse();
+                tbody.innerHTML = reversed.map(item => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="p-2.5 text-slate-500">${item.category}</td>
+                        <td class="p-2.5 text-center font-extrabold text-stratEmerald-700 font-mono">${item.count}</td>
+                        <td class="p-2.5 text-right text-slate-400 text-[11px] font-mono">${item.lastTime}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 10. Chart.js Doughnut
+            renderDoughnutChart(catTotals);
+        }
+
+        function renderDoughnutChart(catTotals) {
+            const canvas = document.getElementById('analyticsChart');
+            const emptyMsg = document.getElementById('chart-empty-msg');
+            if (!canvas) return;
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+                analyticsChartInstance = null;
+            }
+
+            if (labels.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            analyticsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#059669', // Emerald Strategis
+                            '#0f172a', // Deep Slate Navy
+                            '#f59e0b', // Gold Kepemimpinan
+                            '#0284c7', // Sky Blue
+                            '#10b981', // Bright Emerald
+                            '#d97706', // Amber 600
+                            '#334155'  // Slate 700
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.parsed} klik`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            while (container.children.length >= 3) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = "bg-execNavy-950/95 text-white border border-leadGold-500/70 text-xs px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2.5 transition-all duration-300 transform translate-x-4 opacity-0";
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-stratEmerald-600 text-white flex items-center justify-center text-[10px] shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="truncate font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVIGASI ANTAR TAB
+         * ------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`sec-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-stratEmerald-600', 'text-white', 'shadow', 'border', 'border-stratEmerald-500/60');
+                btn.classList.add('text-slate-300');
+            });
+            const activeDesk = document.getElementById(`nav-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-stratEmerald-600', 'text-white', 'shadow', 'border', 'border-stratEmerald-500/60');
+                activeDesk.classList.remove('text-slate-300');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-stratEmerald-600', 'text-white');
+                btn.classList.add('bg-white/10', 'text-slate-300');
+            });
+            const activeMob = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-stratEmerald-600', 'text-white');
+                activeMob.classList.remove('bg-white/10', 'text-slate-300');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. MODAL DETAIL POAC (TAB 1)
+         * ------------------------------------------------------------------- */
+        function openPoacModal(poacKey) {
+            const data = POAC_DETAILS[poacKey];
+            if (!data) return;
+
+            trackActivity(data.trackName, 'Beranda', data.badgeId);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-leadGold-500/20 text-leadGold-400 border border-leadGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Siklus Manajemen POAC
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${data.title}</h3>
+                <p class="text-xs text-slate-300 mt-1">${data.subtitle}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-leadGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(data.trackName)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-execNavy-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-graduation-cap text-stratEmerald-600"></i>
+                        <span>Konsep Akademik Ringkas</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed">${data.academicConcept}</p>
+                </div>
+
+                <div class="bg-stratEmerald-50 p-4 rounded-2xl border border-stratEmerald-200 space-y-1.5">
+                    <h4 class="font-extrabold text-stratEmerald-900 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-toolbox text-stratEmerald-700"></i>
+                        <span>Alat Praktis di Meja Kerja Manajer</span>
+                    </h4>
+                    <p class="text-stratEmerald-950 leading-relaxed whitespace-pre-line">${data.practicalTools}</p>
+                </div>
+
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation text-leadGold-600"></i>
+                        <span>Kesalahan Umum Manajer Baru</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed">${data.commonMistake}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. TAB 2: KATALOG 12 KERANGKA KERJA INTI MBA & PRAKTIK HARIAN
+         * ------------------------------------------------------------------- */
+        function renderCatalog12Grid() {
+            const container = document.getElementById('catalog-12-grid');
+            if (!container) return;
+
+            const catFilter = document.getElementById('catalog-cat-filter').value;
+            const query = (document.getElementById('catalog-search').value || '').toLowerCase();
+
+            const filtered = CATALOG_12_DATA.filter(item => {
+                const matchCat = catFilter === 'all' || item.category === catFilter;
+                const matchQuery = item.title.toLowerCase().includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.academicConcept.toLowerCase().includes(query) ||
+                    item.realWorldCase.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <i class="fa-solid fa-layer-group text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-600">Tidak ada kerangka kerja MBA yang cocok dengan kata kunci pencarian Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map((item, index) => {
+                const count = getCount(`Kerangka MBA: ${item.title}`);
+                return `
+                    <div onclick="openCatalogDetailModal('${item.id}')" class="bg-white rounded-2xl border-2 border-slate-200/90 hover:border-stratEmerald-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between p-5 space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.category}
+                                </span>
+                                <span id="badge-cat-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x dipelajari
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-stratEmerald-700 transition leading-snug">${item.title}</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed mt-1.5">${item.summary}</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-stratEmerald-700 group-hover:underline">
+                            <span>Langkah Praktis & Studi Kasus</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCatalogDetailModal(itemId) {
+            const item = CATALOG_12_DATA.find(m => m.id === itemId);
+            if (!item) return;
+
+            trackActivity(`Kerangka MBA: ${item.title}`, '12 Kerangka MBA', `badge-cat-${item.id}`);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-leadGold-500/20 text-leadGold-400 border border-leadGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${item.category}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${item.title}</h3>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-leadGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(`Kerangka MBA: ${item.title}`)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <!-- 1. Konsep Akademik Ringkas -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-execNavy-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-graduation-cap text-stratEmerald-600"></i>
+                        <span>1. Konsep Akademik Ringkas</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed">${item.academicConcept}</p>
+                </div>
+
+                <!-- 2. Cara Pakai Praktis Langkah-demi-Langkah -->
+                <div class="bg-stratEmerald-50 p-4 rounded-2xl border border-stratEmerald-200 space-y-1.5">
+                    <h4 class="font-extrabold text-stratEmerald-900 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-list-check text-stratEmerald-700"></i>
+                        <span>2. Cara Pakai Praktis Langkah-demi-Langkah</span>
+                    </h4>
+                    <p class="text-stratEmerald-950 leading-relaxed whitespace-pre-line">${item.practicalSteps}</p>
+                </div>
+
+                <!-- 3. Contoh Kasus Nyata di Dunia Kerja -->
+                <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200 space-y-1.5">
+                    <h4 class="font-extrabold text-sky-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-building text-sky-700"></i>
+                        <span>3. Contoh Kasus Nyata di Dunia Kerja</span>
+                    </h4>
+                    <p class="text-sky-950 leading-relaxed">${item.realWorldCase}</p>
+                </div>
+
+                <!-- 4. Jebakan / Kesalahan Umum -->
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation text-leadGold-600"></i>
+                        <span>4. Jebakan / Kesalahan Umum yang Wajib Dihindari</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed">${item.commonTrap}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. TAB 3: MATRIKS KOMPARASI KONSEP & GAYA MANAJERIAL
+         * ------------------------------------------------------------------- */
+        function initCompareDropdowns() {
+            const allItems = Object.values(COMPARE_CONCEPTS);
+            [1, 2, 3].forEach(col => {
+                const sel = document.getElementById(`comp-dim-${col}`);
+                if (!sel) return;
+                sel.innerHTML = allItems.map(d => `<option value="${d.id}">${d.title}</option>`).join('');
+            });
+        }
+
+        function applyComparePreset(presetKey, shouldTrack = true) {
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.className = "preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-stratEmerald-600 transition";
+            });
+            const activeBtn = document.getElementById(`preset-btn-${presetKey}`);
+            if (activeBtn) {
+                activeBtn.className = "preset-btn px-3.5 py-2 rounded-xl bg-execNavy-900 text-leadGold-400 shadow transition";
+            }
+
+            setCompareColumnCount(3, false);
+
+            if (presetKey === 'leader_manager_coach') {
+                document.getElementById('comp-dim-1').value = 'leader';
+                document.getElementById('comp-dim-2').value = 'manager';
+                document.getElementById('comp-dim-3').value = 'coach';
+            } else if (presetKey === 'okr_kpi_bsc') {
+                document.getElementById('comp-dim-1').value = 'okr';
+                document.getElementById('comp-dim-2').value = 'kpi';
+                document.getElementById('comp-dim-3').value = 'bsc';
+            } else if (presetKey === 'micro_empower_deleg') {
+                document.getElementById('comp-dim-1').value = 'micromanagement';
+                document.getElementById('comp-dim-2').value = 'empowerment';
+                document.getElementById('comp-dim-3').value = 'delegation';
+            }
+
+            if (shouldTrack) {
+                trackActivity('Komparasi: Bandingkan Konsep', 'Komparasi', 'badge-compare-view');
+                trackActivity(`Preset Komparasi: ${presetKey.replace(/_/g, ' ')}`, 'Komparasi');
+            }
+
+            renderCompareTable();
+        }
+
+        function setCompareColumnCount(count, shouldTrack = true) {
+            compareColumnCount = count;
+            const btn2 = document.getElementById('btn-col-2');
+            const btn3 = document.getElementById('btn-col-3');
+            const box3 = document.getElementById('comp-dim-box-3');
+            const grid = document.getElementById('compare-dropdowns-grid');
+
+            if (count === 2) {
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-stratEmerald-600 text-white transition";
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+            } else {
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-stratEmerald-600 text-white transition";
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-3 gap-4";
+            }
+
+            if (shouldTrack) {
+                trackActivity(`Mode Komparasi ${count} Kolom`, 'Komparasi');
+            }
+            renderCompareTable();
+        }
+
+        function handleCompareDropdownChange(colNum) {
+            const sel = document.getElementById(`comp-dim-${colNum}`);
+            const chosen = COMPARE_CONCEPTS[sel.value];
+            trackActivity('Komparasi: Bandingkan Konsep', 'Komparasi', 'badge-compare-view');
+            if (chosen) {
+                trackActivity(`Pilih Konsep: ${chosen.title}`, 'Komparasi');
+            }
+            renderCompareTable();
+        }
+
+        function renderCompareTable() {
+            const table = document.getElementById('compare-matrix-table');
+            if (!table) return;
+
+            const d1 = COMPARE_CONCEPTS[document.getElementById('comp-dim-1').value] || COMPARE_CONCEPTS.leader;
+            const d2 = COMPARE_CONCEPTS[document.getElementById('comp-dim-2').value] || COMPARE_CONCEPTS.manager;
+            const d3 = compareColumnCount === 3 ? (COMPARE_CONCEPTS[document.getElementById('comp-dim-3').value] || COMPARE_CONCEPTS.coach) : null;
+
+            const selected = d3 ? [d1, d2, d3] : [d1, d2];
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-execNavy-950 text-white">
+                        <th class="p-4 font-extrabold w-44">5 Parameter Kunci</th>
+                        ${selected.map(dim => `
+                            <th class="p-4 font-extrabold ${dim.headerBg}">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider text-leadGold-300 mb-0.5">${dim.badge}</span>
+                                <span class="text-sm">${dim.title}</span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    ${d1.params.map((paramLabel, rowIdx) => `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-4 font-bold text-slate-800 bg-slate-50">${rowIdx + 1}. ${paramLabel}</td>
+                            ${selected.map((dim, colIdx) => `
+                                <td class="p-4 text-slate-700 leading-relaxed ${colIdx === 1 ? 'bg-stratEmerald-50/25' : (colIdx === 2 ? 'bg-leadGold-50/25' : '')}">
+                                    ${dim.values[rowIdx] || '-'}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. TAB 4: SIMULATOR KEPUTUSAN MANAJER (EXECUTIVE DECISION LAB)
+         * ------------------------------------------------------------------- */
+        function runManagerSimulator(shouldTrack = true) {
+            if (shouldTrack) {
+                trackActivity('Simulator: Geser Kebijakan Manajer', 'Simulator Manajer', 'badge-sim-run');
+            }
+
+            const s1 = parseInt(document.getElementById('slider-1').value, 10); // Strategi & Coaching
+            const s2 = parseInt(document.getElementById('slider-2').value, 10); // Delegasi & Otonomi
+            const s3 = parseInt(document.getElementById('slider-3').value, 10); // Ketegasan Prioritas Pareto
+            const s4 = parseInt(document.getElementById('slider-4').value, 10); // Feedback & 1-on-1
+            const s5 = parseInt(document.getElementById('slider-5').value, 10); // Disiplin Anggaran ROI
+
+            document.getElementById('val-s1').innerText = `${s1}%`;
+            document.getElementById('val-s2').innerText = `${s2}%`;
+            document.getElementById('val-s3').innerText = `${s3}%`;
+            document.getElementById('val-s4').innerText = `${s4}%`;
+            document.getElementById('val-s5').innerText = `${s5}%`;
+
+            // 1. Indeks Efektivitas Manajerial (0-100)
+            // Penalti jika delegasi 100% tapi feedback/coaching sangat rendah (Abdication)
+            const abdicationPenalty = (s2 > 85 && s4 < 35) ? 12 : 0;
+            const effScore = Math.min(98, Math.max(25, Math.round(
+                (s1 * 0.24) + (s2 * 0.22) + (s3 * 0.24) + (s4 * 0.16) + (s5 * 0.14) - abdicationPenalty
+            )));
+
+            // 2. Risiko Burnout Tim & Manajer (%)
+            // Rendahnya delegasi (micromanagement) + rendahnya prioritas (terima semua tugas dadakan) memicu burnout tinggi
+            const burnoutRaw = 100 - Math.round((s2 * 0.42) + (s3 * 0.38) + (s1 * 0.20));
+            const burnoutPct = Math.min(92, Math.max(12, burnoutRaw));
+
+            // 3. Proyeksi Pertumbuhan Kinerja Tim (% QoQ)
+            const growthPct = ((effScore - 42) * 0.52).toFixed(1);
+
+            // 4. Status Gaya Kepemimpinan
+            let styleLabel = 'Balanced Executive';
+            if (s2 < 35 && s1 < 40) styleLabel = 'Micromanager / Individual Contributor';
+            else if (s2 > 80 && s4 < 35) styleLabel = 'Hands-Off / Abdicator';
+            else if (s1 >= 65 && s2 >= 65 && s4 >= 65) styleLabel = 'Empowering Coach';
+            else if (s3 >= 75 && s5 >= 75) styleLabel = 'Strategic Operator';
+
+            // Update UI Metrik
+            document.getElementById('out-style-badge').innerText = styleLabel;
+            document.getElementById('out-eff-score').innerText = `${effScore} / 100`;
+
+            const effLabel = document.getElementById('out-eff-label');
+            if (effScore >= 75) {
+                effLabel.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+                effLabel.innerText = "Sangat Efektif";
+            } else if (effScore >= 55) {
+                effLabel.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40";
+                effLabel.innerText = "Moderat";
+            } else {
+                effLabel.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40";
+                effLabel.innerText = "Kritis / Bottleneck";
+            }
+
+            document.getElementById('out-burnout-score').innerText = `${burnoutPct}%`;
+            const burnBadge = document.getElementById('out-burnout-badge');
+            if (burnoutPct <= 35) {
+                burnBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+                burnBadge.innerText = "Risiko Rendah";
+            } else if (burnoutPct <= 60) {
+                burnBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40";
+                burnBadge.innerText = "Waspada Kelelahan";
+            } else {
+                burnBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40";
+                burnBadge.innerText = "Burnout Tinggi!";
+            }
+
+            const sign = parseFloat(growthPct) >= 0 ? '+' : '';
+            document.getElementById('out-growth-score').innerText = `${sign}${growthPct}%`;
+
+            // Diagnosis & Saran Mentor MBA
+            let advice = '';
+            if (s2 < 35) {
+                advice = 'Perhatian: Tingkat delegasi terlalu rendah! Anda masih berperan sebagai "Super-Staf" yang mengerjakan semuanya sendiri. Gunakan RACI Chart dan delegasikan keputusan rutin agar Anda tidak menjadi bottleneck utama divisi.';
+            } else if (s2 > 80 && s4 < 35) {
+                advice = 'Waspada Abdication: Anda memberi otonomi sangat tinggi, tetapi jarang melakukan 1-on-1 check-in dan feedback. Dalam Situational Leadership, delegasi tanpa titik kontrol berisiko membuat arah proyek melenceng.';
+            } else if (s3 < 40) {
+                advice = 'Divisi Anda terjebak kesibukan semu karena menerima terlalu banyak permintaan mendadak. Terapkan Eisenhower Matrix & Pareto 80/20 untuk berani berkata "tidak" pada tugas Kuadran 3/4.';
+            } else if (s5 < 40) {
+                advice = 'Kinerja tim terlihat aktif, namun disiplin anggaran berbasis ROI masih lemah. Terapkan evaluasi Unit Economics sebelum menyetujui pengeluaran operasional baru.';
+            } else {
+                advice = 'Kombinasi eksekutif yang sangat sehat! Anda memadukan delegasi terukur, disiplin prioritas Pareto, sesi 1-on-1 berkesinambungan, serta efisiensi anggaran berbasis ROI sehingga tim bertumbuh tanpa risiko burnout.';
+            }
+
+            document.getElementById('out-mentor-advice').innerText = advice;
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. TAB 5: KUIS STUDI KASUS MANAJERIAL (6 SOAL SCENARIO-BASED)
+         * ------------------------------------------------------------------- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 border-b border-slate-200 pb-3">
+                        <span class="bg-execNavy-900 text-leadGold-400 px-3 py-1 rounded-full">Kasus Manajerial ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+                        <span>Benar: <strong class="text-stratEmerald-700 font-mono text-sm">${quizScore} / ${QUIZ_QUESTIONS.length}</strong></span>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed">${q.q}</h4>
+
+                    <div class="space-y-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-left bg-white hover:bg-stratEmerald-50 border border-slate-200 hover:border-stratEmerald-600 p-4 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center justify-between group">
+                                <span class="pr-3"><strong class="text-stratEmerald-700 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-300 group-hover:text-stratEmerald-600 transition shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            trackActivity('Kuis: Jawab Studi Kasus', 'Kuis Kasus', 'badge-quiz-count');
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore += 1;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-xs font-extrabold flex items-center space-x-2.5">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-xl"></i>
+                        <span>${isCorrect ? 'Keputusan Tepat! Jawaban Anda Benar!' : `Kurang Tepat. Keputusan terbaik adalah ${String.fromCharCode(65 + q.answer)}`}</span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
+                        <strong class="text-execNavy-950 block">Analisis Kerangka Manajemen MBA:</strong>
+                        <p>${q.explain}</p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="advanceQuiz()" class="bg-stratEmerald-600 hover:bg-stratEmerald-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            ${currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Kasus Berikutnya →' : 'Lihat Hasil Akhir Evaluasi'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                const container = document.getElementById('quiz-container');
+                const finalPercent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                let predicate = 'Terus Asah Insting Manajerial Anda!';
+                if (quizScore === QUIZ_QUESTIONS.length) predicate = 'Executive Leader! Skor Sempurna (Cum Laude)';
+                else if (quizScore >= 4) predicate = 'Sangat Baik! Siap Memimpin Divisi secara Strategis';
+                else if (quizScore >= 3) predicate = 'Cukup Baik! Pelajari Kembali 12 Kerangka MBA';
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-br from-execNavy-950 via-execNavy-900 to-[#062c22] text-white p-8 rounded-3xl text-center space-y-4 shadow-xl border border-leadGold-500/50">
+                        <div class="w-16 h-16 rounded-2xl bg-leadGold-500/20 text-leadGold-400 border border-leadGold-500/40 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-leadGold-400 block">${predicate}</span>
+                        <h4 class="font-extrabold text-2xl">Simulasi Studi Kasus Selesai!</h4>
+                        <div class="py-2">
+                            <span class="text-xs text-slate-300 block">Skor Akhir Anda (${quizScore} dari ${QUIZ_QUESTIONS.length} Studi Kasus Benar):</span>
+                            <strong class="text-4xl font-mono font-extrabold text-leadGold-400">${finalPercent} / 100</strong>
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-stratEmerald-600 hover:bg-stratEmerald-500 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs transition shadow-lg">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Studi Kasus
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            trackActivity('Kuis: Ulangi Studi Kasus', 'Kuis Kasus');
+            renderQuiz();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. MODAL ANALITIK, RESET INLINE & EKSPOR JSON
+         * ------------------------------------------------------------------- */
+        function openAnalyticsModal() {
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            document.getElementById('modal-analytics').classList.remove('hidden');
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('modal-analytics').classList.add('hidden');
+        }
+
+        function toggleResetConfirm(show) {
+            const box = document.getElementById('reset-confirm-box');
+            if (!box) return;
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function executeClearAnalytics() {
+            activityLog = [];
+            localStorage.removeItem(STORAGE_KEY);
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            showToast('Seluruh riwayat aktivitas belajar telah dihapus.');
+        }
+
+        function exportAnalyticsJSON() {
+            const payload = {
+                aplikasi: 'MBAPraktis - Kurikulum Inti Manajemen & Kepemimpinan Praktis (Tanpa Gelar S2)',
+                waktuEkspor: new Date().toISOString(),
+                totalInteraksi: activityLog.reduce((s, i) => s + i.count, 0),
+                riwayatAktivitas: activityLog
+            };
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `Analitik_MBAPraktis_${Date.now()}.json`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Data analitik berhasil diekspor ke JSON.');
+        }
+    </script>
+</body>
+</html>
