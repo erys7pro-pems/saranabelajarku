@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHubMastery - Panduan Interaktif Git & GitHub untuk Kolaborasi Modern</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ghDark: {
+                            950: '#0d1117',
+                            900: '#161b22',
+                            800: '#21262d',
+                            700: '#30363d',
+                        },
+                        gitGreen: {
+                            500: '#2ea043',
+                            600: '#238636',
+                            700: '#196c2e',
+                            900: '#0f3d1d',
+                        },
+                        ghAccent: {
+                            violet: '#8957e5',
+                            violetSoft: '#a371f7',
+                            sky: '#38bdf8',
+                            skyDeep: '#0284c7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark-scrollbar::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+        .dark-scrollbar::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+        /* Animasi denyut pada counter badge */
+        .counter-badge {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .counter-pulse {
+            animation: badgePulse 0.45s ease-out;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.22); background-color: #8957e5; color: #ffffff; }
+            100% { transform: scale(1); }
+        }
+        /* Sembunyikan scrollbar horizontal pada menu mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Highlight node arsitektur Git */
+        .arch-stage-card {
+            transition: all 0.3s ease;
+        }
+        .arch-stage-active {
+            border-color: #2ea043 !important;
+            box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.28), 0 12px 24px -8px rgba(13, 17, 23, 0.25);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-ghAccent-violet selection:text-white">
+
+    <!-- ================= 1. HEADER STICKY & NAVIGASI 5 TAB + LIVE COUNTER BADGES ================= -->
+    <header class="bg-gradient-to-r from-ghDark-950 via-ghDark-900 to-ghDark-950 text-white sticky top-0 z-40 shadow-xl border-b border-ghDark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand GitHubMastery -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="trackActivity('Logo Beranda GitHubMastery', 'Navigasi Utama'); switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gitGreen-600 via-ghAccent-violet to-ghAccent-sky text-white flex items-center justify-center font-extrabold text-xl shadow-lg border border-white/15 group-hover:scale-105 transition">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="font-extrabold text-lg leading-tight tracking-tight text-white">GitHubMastery</h1>
+                            <span class="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-wider bg-ghDark-800 text-ghAccent-sky border border-ghDark-700 px-2 py-0.5 rounded-full">Git CLI • Actions</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-medium">Panduan Interaktif Git & GitHub untuk Kolaborasi Modern</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop (5 Tab Utama) -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="trackActivity('Tab 1: Beranda & Arsitektur', 'Navigasi Menu'); switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 bg-gitGreen-600 text-white shadow border border-gitGreen-500/60">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <span>Beranda & Arsitektur</span>
+                        <span id="nav-count-beranda" class="text-[10px] bg-ghDark-950 text-ghAccent-sky px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 2: Katalog Perintah & Fitur', 'Navigasi Menu'); switchTab('katalog')" id="nav-katalog" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-ghDark-800 hover:text-white">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Katalog Perintah & Fitur</span>
+                        <span id="nav-count-katalog" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 3: Matriks Komparasi', 'Navigasi Menu'); switchTab('komparasi')" id="nav-komparasi" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-ghDark-800 hover:text-white">
+                        <i class="fa-solid fa-code-compare"></i>
+                        <span>Matriks Komparasi</span>
+                        <span id="nav-count-komparasi" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 4: Simulator Terminal & Branch', 'Navigasi Menu'); switchTab('simulator')" id="nav-simulator" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-ghDark-800 hover:text-white">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <span>Simulator Terminal & Branch</span>
+                        <span id="nav-count-simulator" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 5: Kuis Evaluasi', 'Navigasi Menu'); switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-ghDark-800 hover:text-white">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Kuis Evaluasi</span>
+                        <span id="nav-count-kuis" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                </nav>
+
+                <!-- Tombol Statistik Belajar -->
+                <button onclick="openAnalyticsModal()" class="flex items-center space-x-2 bg-gradient-to-r from-ghAccent-violet to-ghAccent-skyDeep hover:opacity-95 text-white px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-lg transition transform active:scale-95 border border-white/15">
+                    <i class="fa-solid fa-chart-pie text-sm"></i>
+                    <span class="hidden sm:inline">Statistik Belajar:</span>
+                    <span id="header-total-clicks" class="bg-ghDark-950 text-ghAccent-sky px-2 py-0.5 rounded-md font-mono text-xs">0 Klik</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile & Tablet -->
+            <div class="lg:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2.5 border-t border-ghDark-700 text-xs font-semibold">
+                <button onclick="trackActivity('Tab 1: Beranda & Arsitektur', 'Navigasi Menu'); switchTab('beranda')" id="mob-nav-beranda" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-gitGreen-600 text-white">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Beranda & Arsitektur</span>
+                    <span id="mob-count-beranda" class="text-[10px] bg-ghDark-950 text-ghAccent-sky px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 2: Katalog Perintah & Fitur', 'Navigasi Menu'); switchTab('katalog')" id="mob-nav-katalog" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-ghDark-800 text-slate-300">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span>Katalog Perintah & Fitur</span>
+                    <span id="mob-count-katalog" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 3: Matriks Komparasi', 'Navigasi Menu'); switchTab('komparasi')" id="mob-nav-komparasi" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-ghDark-800 text-slate-300">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>Matriks Komparasi</span>
+                    <span id="mob-count-komparasi" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 4: Simulator Terminal & Branch', 'Navigasi Menu'); switchTab('simulator')" id="mob-nav-simulator" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-ghDark-800 text-slate-300">
+                    <i class="fa-solid fa-code-branch"></i>
+                    <span>Simulator Terminal & Branch</span>
+                    <span id="mob-count-simulator" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 5: Kuis Evaluasi', 'Navigasi Menu'); switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-ghDark-800 text-slate-300">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Kuis Evaluasi</span>
+                    <span id="mob-count-kuis" class="text-[10px] bg-ghAccent-violet text-white px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- =====================================================================
+             TAB 1: BERANDA & ARSITEKTUR GIT + 3 PILAR KOLABORASI GITHUB
+             ===================================================================== -->
+        <section id="sec-beranda" class="tab-content space-y-8">
+            <!-- Hero Banner GitHub Dark Slate -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ghDark-950 via-ghDark-900 to-[#131d2e] text-white p-6 sm:p-10 shadow-2xl border border-ghDark-700">
+                <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-brands fa-git-alt text-[16rem] text-ghAccent-sky"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-gitGreen-600/25 text-emerald-300 border border-gitGreen-500/40 px-3 py-1 rounded-full text-xs font-mono font-bold">
+                            Distributed Version Control (Git) + Cloud Collaboration (GitHub)
+                        </span>
+                        <span class="bg-ghAccent-violet/20 text-purple-200 border border-ghAccent-violet/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            Interaktif • Praktis • Real-Time
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Kuasai Alur Kerja Git & Kolaborasi GitHub dari Nol hingga CI/CD Modern
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        <strong>Git</strong> adalah sistem kontrol versi terdistribusi (<em>Distributed Version Control System</em>) yang mencatat setiap riwayat perubahan kode di komputer lokal Anda, sedangkan <strong>GitHub</strong> adalah platform kolaborasi berbasis cloud untuk menghosting repositori Git, meninjau kode melalui <em>Pull Request</em>, mengelola tugas tim, dan mengotomatiskan pengujian/rilis lewat <em>GitHub Actions</em>.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="trackActivity('CTA Hero: Buka Simulator Terminal', 'Beranda & Arsitektur'); switchTab('simulator')" class="bg-gitGreen-600 hover:bg-gitGreen-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>Coba Simulator Git CLI & Branch</span>
+                        </button>
+                        <button onclick="trackActivity('CTA Hero: Jelajahi Katalog 12 Perintah', 'Beranda & Arsitektur'); switchTab('katalog')" class="bg-ghDark-800 hover:bg-ghDark-700 text-slate-200 border border-ghDark-700 font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2">
+                            <i class="fa-solid fa-book-open text-ghAccent-sky"></i>
+                            <span>Pelajari 12 Perintah & Fitur Esensial</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISUALISASI INTERAKTIF 4 AREA KERJA GIT -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-gitGreen-600">Arsitektur Aliran Data Kode</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Visualisasi 4 Area Kerja Git & Simulasi Alur Perintah</h3>
+                        <p class="text-xs text-slate-500 mt-1">Klik tombol perintah di bawah untuk melihat bagaimana file berpindah melintasi 4 zona utama Git hingga tersimpan di GitHub.</p>
+                    </div>
+                    <span id="badge-arch-sim" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200 self-start md:self-auto">
+                        👁️ 0x simulasi alur dijalankan
+                    </span>
+                </div>
+
+                <!-- Tombol Simulasi Alur Perintah Langsung -->
+                <div class="bg-ghDark-950 p-4 rounded-2xl border border-ghDark-700 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-2 text-xs font-mono">
+                        <button onclick="simulateArchStep('edit')" class="px-3.5 py-2 rounded-xl bg-ghDark-800 hover:bg-ghDark-700 text-amber-300 border border-amber-400/30 font-bold transition">
+                            1. Edit File (Working Dir)
+                        </button>
+                        <button onclick="simulateArchStep('add')" class="px-3.5 py-2 rounded-xl bg-ghDark-800 hover:bg-ghDark-700 text-ghAccent-sky border border-ghAccent-sky/30 font-bold transition">
+                            2. git add .
+                        </button>
+                        <button onclick="simulateArchStep('commit')" class="px-3.5 py-2 rounded-xl bg-gitGreen-600 hover:bg-gitGreen-500 text-white font-bold transition shadow">
+                            3. git commit -m "feat"
+                        </button>
+                        <button onclick="simulateArchStep('push')" class="px-3.5 py-2 rounded-xl bg-ghAccent-violet hover:opacity-90 text-white font-bold transition shadow">
+                            4. git push origin main
+                        </button>
+                        <button onclick="simulateArchStep('pull')" class="px-3.5 py-2 rounded-xl bg-ghDark-800 hover:bg-ghDark-700 text-emerald-300 border border-emerald-400/30 font-bold transition">
+                            5. git pull / git fetch
+                        </button>
+                    </div>
+                    <span class="text-[11px] text-slate-400 font-mono hidden xl:inline">Klik langkah 1 → 5 secara berurutan</span>
+                </div>
+
+                <!-- 4 Zona Arsitektur Git -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Zona 1: Working Directory -->
+                    <div id="arch-box-working" class="arch-stage-card arch-stage-active bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Zona 1 • Lokal</span>
+                                <i class="fa-solid fa-folder-open text-amber-600 text-lg"></i>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base">Working Directory</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Folder proyek nyata di komputer Anda tempat Anda menulis, mengedit, atau menghapus kode sumber secara langsung.</p>
+                        </div>
+                        <div id="arch-status-working" class="bg-white p-2.5 rounded-xl border border-slate-200 font-mono text-[11px] text-amber-700 font-bold">
+                            Status: index.html (Modified)
+                        </div>
+                    </div>
+
+                    <!-- Zona 2: Staging Area -->
+                    <div id="arch-box-staging" class="arch-stage-card bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900">Zona 2 • Index</span>
+                                <i class="fa-solid fa-list-check text-ghAccent-skyDeep text-lg"></i>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base">Staging Area (Index)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Area persiapan sementara sebelum rekaman permanen. Anda memilih file mana saja yang siap dikemas dalam satu snapshot.</p>
+                        </div>
+                        <div id="arch-status-staging" class="bg-white p-2.5 rounded-xl border border-slate-200 font-mono text-[11px] text-slate-500">
+                            Status: Menunggu git add
+                        </div>
+                    </div>
+
+                    <!-- Zona 3: Local Repository -->
+                    <div id="arch-box-local" class="arch-stage-card bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">Zona 3 • .git/</span>
+                                <i class="fa-solid fa-database text-gitGreen-600 text-lg"></i>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base">Local Repository</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Basis data tersembunyi (<code class="font-mono text-gitGreen-700">.git</code>) di laptop Anda yang menyimpan riwayat seluruh <em>commit</em> (hash SHA-1) secara aman dan luring.</p>
+                        </div>
+                        <div id="arch-status-local" class="bg-white p-2.5 rounded-xl border border-slate-200 font-mono text-[11px] text-slate-500">
+                            HEAD: c1a2b3d (Initial)
+                        </div>
+                    </div>
+
+                    <!-- Zona 4: Remote Repository (GitHub) -->
+                    <div id="arch-box-remote" class="arch-stage-card bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 flex flex-col justify-between space-y-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-900">Zona 4 • Cloud</span>
+                                <i class="fa-brands fa-github text-ghAccent-violet text-lg"></i>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base">Remote GitHub (origin)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Server awan GitHub tempat tim menyinkronkan kode, membuka Pull Request, meninjau perubahan, dan menjalankan CI/CD.</p>
+                        </div>
+                        <div id="arch-status-remote" class="bg-white p-2.5 rounded-xl border border-slate-200 font-mono text-[11px] text-slate-500">
+                            origin/main: c1a2b3d
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Penjelasan Langkah Aktif -->
+                <div id="arch-narration-box" class="bg-ghDark-900 text-white p-4 rounded-2xl border border-ghDark-700 flex items-start space-x-3 text-xs">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <strong id="arch-narration-title" class="text-amber-300 font-mono block">Langkah 1: Modifikasi di Working Directory</strong>
+                        <p id="arch-narration-desc" class="text-slate-300 leading-relaxed">Anda mengedit file <code>index.html</code> di editor kode. Git mendeteksi perubahan tersebut sebagai status <strong>Modified (unstaged)</strong>. Jalankan <code>git status</code> untuk memverifikasi dan <code>git add .</code> untuk memindahkannya ke Staging Area.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 PILAR KOLABORASI GITHUB -->
+            <div class="space-y-4">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-wider text-ghAccent-violet">Ekosistem Kolaborasi Tim</span>
+                    <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">3 Pilar Kolaborasi Modern di GitHub</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Pilar 1: Pull Request & Code Review -->
+                    <div onclick="trackActivity('Pilar 1: Pull Request & Code Review', 'Beranda & Arsitektur', 'badge-pilar-1')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-gitGreen-600 shadow-sm hover:shadow-lg transition cursor-pointer flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-gitGreen-600/15 text-gitGreen-600 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-code-pull-request"></i>
+                                </div>
+                                <span id="badge-pilar-1" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">1. Pull Request & Code Review</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Mekanisme pengajuan penggabungan kode dari cabang fitur (<em>feature branch</em>) ke cabang utama (<code class="font-mono">main</code>). Rekan tim dapat meninjau baris demi baris (<em>inline comments</em>), menyarankan perbaikan, dan menyetujui (<em>Approve</em>) sebelum kode di-merge.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 font-mono text-[11px] text-gitGreen-700">
+                            feat/login ──▶ Pull Request ──▶ main
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2: GitHub Actions CI/CD -->
+                    <div onclick="trackActivity('Pilar 2: GitHub Actions CI/CD', 'Beranda & Arsitektur', 'badge-pilar-2')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-ghAccent-violet shadow-sm hover:shadow-lg transition cursor-pointer flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-ghAccent-violet/15 text-ghAccent-violet flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-gears"></i>
+                                </div>
+                                <span id="badge-pilar-2" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">2. GitHub Actions (CI/CD)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Otomatisasi alur kerja langsung di repositori melalui berkas YAML (<code class="font-mono">.github/workflows/ci.yml</code>). Setiap kali ada <em>push</em> atau <em>Pull Request</em>, GitHub otomatis menjalankan linter, unit test, build Docker, hingga deployment ke server produksi.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 font-mono text-[11px] text-ghAccent-violet">
+                            on: [push, pull_request] ▶ test & deploy
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3: GitHub Issues & Projects -->
+                    <div onclick="trackActivity('Pilar 3: GitHub Issues & Projects', 'Beranda & Arsitektur', 'badge-pilar-3')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-ghAccent-skyDeep shadow-sm hover:shadow-lg transition cursor-pointer flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-ghAccent-sky/15 text-ghAccent-skyDeep flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-table-columns"></i>
+                                </div>
+                                <span id="badge-pilar-3" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">3. GitHub Issues & Projects</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Sistem pelacakan bug, permintaan fitur, dan papan Kanban terintegrasi. Dengan menulis kata kunci seperti <code class="font-mono">Closes #42</code> pada deskripsi Pull Request, GitHub otomatis menutup Issue #42 saat PR berhasil digabungkan.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 font-mono text-[11px] text-ghAccent-skyDeep">
+                            Issue #42 ──▶ Linked PR ──▶ Auto-Closed
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: KATALOG 12 PERINTAH GIT & FITUR ESENSIAL GITHUB
+             ===================================================================== -->
+        <section id="sec-katalog" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-gitGreen-600">Referensi Inti Developer</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Katalog 12 Perintah Git & Fitur Esensial GitHub</h3>
+                        <p class="text-xs text-slate-500 mt-1">Klik setiap kartu untuk mempelajari sintaks lengkap, analogi sederhana, contoh output terminal, dan peringatan/best practice.</p>
+                    </div>
+                    <!-- Filter Kategori & Pencarian Real-Time -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <select id="catalog-cat-filter" onchange="trackActivity('Filter Katalog: ' + this.value, 'Katalog Perintah & Fitur'); renderCatalog12Grid()" class="bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-gitGreen-600">
+                            <option value="all">Semua Kategori (12 Modul)</option>
+                            <option value="Dasar & Snapshot">Dasar & Snapshot</option>
+                            <option value="Branching & Merge">Branching & Merge</option>
+                            <option value="Sinkronisasi Remote">Sinkronisasi Remote</option>
+                            <option value="Fitur GitHub & CI/CD">Fitur GitHub & CI/CD</option>
+                        </select>
+                        <div class="relative sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="catalog-search" oninput="renderCatalog12Grid()" placeholder="Cari commit, branch, rebase, PR, Actions..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gitGreen-600 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 12 Kartu Katalog -->
+            <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: MATRIKS KOMPARASI KONSEP & ALUR KERJA GIT & GITHUB
+             ===================================================================== -->
+        <section id="sec-komparasi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-ghAccent-violet">Analisis Keputusan Teknis</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Matriks Komparasi Konsep & Alur Kerja Git & GitHub</h3>
+                        <p class="text-xs text-slate-500 mt-1">Pilih skenario komparasi di bawah ini untuk membandingkan mekanisme, dampak riwayat commit, kelebihan, dan kapan waktu terbaik menggunakannya.</p>
+                    </div>
+                    <span id="badge-compare-view" class="counter-badge bg-purple-100 text-ghAccent-violet text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-purple-200 self-start md:self-auto">
+                        👁️ 0x topik dibandingkan
+                    </span>
+                </div>
+
+                <!-- Pilihan Topik Komparasi (4 Skenario Utama) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <button onclick="selectCompareTopic('merge_vs_rebase')" id="comp-btn-merge_vs_rebase" class="comp-topic-btn p-4 rounded-2xl border-2 border-gitGreen-600 bg-gitGreen-600/10 text-left transition space-y-1">
+                        <span class="text-[10px] font-mono font-extrabold uppercase text-gitGreen-700 block">Strategi Integrasi (3 Opsi)</span>
+                        <strong class="text-xs sm:text-sm font-extrabold text-slate-900 block">git merge vs git rebase vs Squash Merge</strong>
+                    </button>
+
+                    <button onclick="selectCompareTopic('fetch_vs_pull')" id="comp-btn-fetch_vs_pull" class="comp-topic-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-ghAccent-violet text-left transition space-y-1">
+                        <span class="text-[10px] font-mono font-extrabold uppercase text-ghAccent-violet block">Sinkronisasi Remote (2 Opsi)</span>
+                        <strong class="text-xs sm:text-sm font-extrabold text-slate-900 block">git fetch vs git pull</strong>
+                    </button>
+
+                    <button onclick="selectCompareTopic('fork_vs_branch')" id="comp-btn-fork_vs_branch" class="comp-topic-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-ghAccent-violet text-left transition space-y-1">
+                        <span class="text-[10px] font-mono font-extrabold uppercase text-ghAccent-skyDeep block">Model Kolaborasi PR (2 Opsi)</span>
+                        <strong class="text-xs sm:text-sm font-extrabold text-slate-900 block">Fork & PR vs Branch & PR</strong>
+                    </button>
+
+                    <button onclick="selectCompareTopic('https_vs_ssh')" id="comp-btn-https_vs_ssh" class="comp-topic-btn p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-ghAccent-violet text-left transition space-y-1">
+                        <span class="text-[10px] font-mono font-extrabold uppercase text-slate-600 block">Autentikasi Remote (2 Opsi)</span>
+                        <strong class="text-xs sm:text-sm font-extrabold text-slate-900 block">HTTPS (PAT) vs SSH Key</strong>
+                    </button>
+                </div>
+
+                <!-- Tabel Matriks Komparasi Dinamis -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compare-matrix-table" class="w-full text-left text-xs border-collapse">
+                        <!-- Di-render dinamis oleh JS -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: SIMULATOR TERMINAL GIT CLI & VISUALISASI GRAF BRANCH/COMMIT
+             ===================================================================== -->
+        <section id="sec-simulator" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-gitGreen-600">Laboratorium Praktik Langsung</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Simulator Terminal Git CLI & Graf Commit/Branch</h3>
+                        <p class="text-xs text-slate-500 mt-1">Ketik perintah Git langsung pada terminal atau klik tombol perintah cepat di bawah untuk melihat perubahan status file, cabang aktif, dan graf riwayat commit secara real-time.</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span id="badge-cli-sim" class="counter-badge bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-emerald-200">
+                            👁️ 0x perintah dijalankan
+                        </span>
+                        <button onclick="resetGitSimulator()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-xl text-xs transition border border-slate-300">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Repo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 2 Kolom: Terminal Git CLI (Kiri) + Graf Commit & Status File (Kanan) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- KOLOM KIRI (7 Cols): Terminal Interaktif & Tombol Perintah Cepat -->
+                <div class="lg:col-span-7 bg-ghDark-950 text-white rounded-3xl border border-ghDark-700 shadow-2xl overflow-hidden flex flex-col">
+                    <!-- Title Bar Terminal ala macOS/GitHub -->
+                    <div class="bg-ghDark-900 px-4 py-3 border-b border-ghDark-700 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="ml-2 font-mono text-xs text-slate-400">developer@github-mastery:~/proyek-web</span>
+                        </div>
+                        <span id="sim-head-badge" class="font-mono text-[11px] bg-gitGreen-600/25 text-emerald-300 border border-gitGreen-500/40 px-2.5 py-0.5 rounded-full">
+                            HEAD -> main
+                        </span>
+                    </div>
+
+                    <!-- Tombol Perintah Cepat -->
+                    <div class="bg-ghDark-900/70 p-3.5 border-b border-ghDark-700 space-y-2">
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">Klik Perintah Cepat atau Ketik Manual di Bawah:</span>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                            <button onclick="runGitCommand('git init')" class="px-2.5 py-1.5 rounded-lg bg-ghDark-800 hover:bg-ghDark-700 text-slate-200 border border-ghDark-700 transition">git init</button>
+                            <button onclick="simulateModifyFile()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-bold transition">+ Ubah File</button>
+                            <button onclick="runGitCommand('git status')" class="px-2.5 py-1.5 rounded-lg bg-ghDark-800 hover:bg-ghDark-700 text-ghAccent-sky border border-ghDark-700 transition">git status</button>
+                            <button onclick="runGitCommand('git add .')" class="px-2.5 py-1.5 rounded-lg bg-ghDark-800 hover:bg-ghDark-700 text-ghAccent-sky border border-ghDark-700 transition">git add .</button>
+                            <button onclick="runGitCommand('git commit -m &quot;feat: tambah fitur baru&quot;')" class="px-2.5 py-1.5 rounded-lg bg-gitGreen-600 hover:bg-gitGreen-500 text-white font-bold transition">git commit -m "..."</button>
+                            <button onclick="runGitCommand('git branch fitur-login')" class="px-2.5 py-1.5 rounded-lg bg-ghDark-800 hover:bg-ghDark-700 text-purple-300 border border-ghDark-700 transition">git branch fitur-login</button>
+                            <button onclick="runGitCommand('git checkout fitur-login')" class="px-2.5 py-1.5 rounded-lg bg-ghDark-800 hover:bg-ghDark-700 text-purple-300 border border-ghDark-700 transition">git checkout fitur-login</button>
+                            <button onclick="runGitCommand('git checkout main')" class="px-2.5 py-1.5 rounded-lg bg-ghDark-800 hover:bg-ghDark-700 text-emerald-300 border border-ghDark-700 transition">git checkout main</button>
+                            <button onclick="runGitCommand('git merge fitur-login')" class="px-2.5 py-1.5 rounded-lg bg-ghAccent-violet hover:opacity-90 text-white font-bold transition">git merge fitur-login</button>
+                            <button onclick="runGitCommand('git push origin main')" class="px-2.5 py-1.5 rounded-lg bg-ghAccent-skyDeep hover:opacity-90 text-white font-bold transition">git push origin main</button>
+                            <button onclick="createSimulatedPR()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 font-bold transition">
+                                <i class="fa-solid fa-code-pull-request mr-1"></i>Buat Pull Request
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output Log Terminal -->
+                    <div id="terminal-output" class="p-4 font-mono text-xs space-y-2.5 h-80 overflow-y-auto dark-scrollbar bg-ghDark-950">
+                        <!-- Di-render dinamis oleh JS -->
+                    </div>
+
+                    <!-- Input Command Line -->
+                    <form onsubmit="handleTerminalSubmit(event)" class="bg-ghDark-900 p-3 border-t border-ghDark-700 flex items-center space-x-2 font-mono text-xs">
+                        <span class="text-gitGreen-500 font-bold shrink-0">$</span>
+                        <input type="text" id="terminal-input" autocomplete="off" placeholder="Ketik perintah git (misal: git status, git branch, git log, help)..." class="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none">
+                        <button type="submit" class="bg-gitGreen-600 hover:bg-gitGreen-500 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs transition shrink-0">
+                            Jalankan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- KOLOM KANAN (5 Cols): Visualisasi Graf Commit, Status File, & Simulasi PR -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Card 1: Status File Real-Time (Working Dir vs Staging) -->
+                    <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-file-code text-ghAccent-skyDeep"></i>
+                                <span>Status Berkas Lokal Saat Ini</span>
+                            </h4>
+                            <span id="sim-remote-sync-badge" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                origin/main: Sinkron
+                            </span>
+                        </div>
+                        <div id="sim-files-list" class="space-y-2 text-xs font-mono">
+                            <!-- Di-render dinamis -->
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Visualisasi Graf Cabang & Commit -->
+                    <div class="bg-ghDark-900 text-white p-5 rounded-3xl border border-ghDark-700 shadow-xl space-y-3">
+                        <div class="flex items-center justify-between border-b border-ghDark-700 pb-2.5">
+                            <h4 class="font-extrabold text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-code-branch text-ghAccent-violet"></i>
+                                <span>Graf Riwayat Commit & Cabang</span>
+                            </h4>
+                            <span id="sim-branches-badge" class="text-[10px] font-mono text-slate-400">Branches: main</span>
+                        </div>
+                        <div id="sim-commit-graph" class="space-y-2.5 max-h-72 overflow-y-auto dark-scrollbar pr-1">
+                            <!-- Di-render dinamis -->
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Panel Pull Request GitHub Simulasi -->
+                    <div id="sim-pr-panel" class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-code-pull-request text-gitGreen-600"></i>
+                                <span>GitHub Pull Request Board</span>
+                            </h4>
+                            <span id="sim-pr-count" class="text-[10px] font-mono font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">0 PR</span>
+                        </div>
+                        <div id="sim-pr-list" class="text-xs text-slate-500">
+                            Belum ada Pull Request. Buat cabang <code class="font-mono text-ghAccent-violet">fitur-login</code>, lakukan commit, lalu klik <strong>Buat Pull Request</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: KUIS EVALUASI STUDI KASUS GIT & GITHUB (6 SOAL)
+             ===================================================================== -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-gitGreen-600 text-white flex items-center justify-center font-bold text-xl shadow">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-xl">Kuis Evaluasi 6 Studi Kasus Git & GitHub</h3>
+                            <p class="text-xs text-slate-500">Uji pemahaman Anda seputar merge conflict, fetch vs pull, .gitignore, Pull Request, git revert vs reset, dan GitHub Actions.</p>
+                        </div>
+                    </div>
+                    <span id="badge-quiz-count" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200 self-start sm:self-auto">
+                        👁️ 0x soal dijawab
+                    </span>
+                </div>
+
+                <!-- Kontainer Kuis -->
+                <div id="quiz-container" class="max-w-3xl mx-auto">
+                    <!-- Di-render dinamis oleh JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-ghDark-950 text-slate-400 text-xs py-8 border-t border-ghDark-700 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-gitGreen-600 text-white flex items-center justify-center font-bold text-sm">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <span class="font-bold text-slate-200">GitHubMastery • Panduan Interaktif Git & GitHub untuk Kolaborasi Modern</span>
+            </div>
+            <p class="text-center sm:text-right text-slate-500">
+                Modul Pembelajaran Version Control & Kolaborasi Tim dengan Pelacak Progres Real-Time.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING ACTION BUTTON (FAB) ANALITIK ================= -->
+    <button onclick="openAnalyticsModal(); trackActivity('Tombol Melayang Statistik Belajar', 'Navigasi Analitik')" class="fixed bottom-6 right-6 bg-gradient-to-r from-ghDark-950 via-ghDark-900 to-ghDark-950 text-white p-3.5 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition z-40 flex items-center space-x-3 border-2 border-ghAccent-violet">
+        <div class="relative">
+            <i class="fa-solid fa-chart-pie text-xl text-ghAccent-sky"></i>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-gitGreen-500 rounded-full animate-ping"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-[10px] uppercase font-bold tracking-wider text-ghAccent-sky">Statistik Belajar</span>
+            <span id="fab-total-clicks" class="font-extrabold text-sm font-mono leading-none text-white">0 Interaksi</span>
+        </div>
+    </button>
+
+    <!-- ================= MODAL 1: PANEL ANALITIK AKTIVITAS BELAJAR ================= -->
+    <div id="modal-analytics" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 bg-ghDark-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-ghDark-950 via-ghDark-900 to-ghDark-950 text-white p-5 flex items-center justify-between border-b border-ghDark-700">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-ghAccent-violet text-white flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Panel Analitik Aktivitas Belajar</h3>
+                        <p class="text-xs text-slate-400">Rekapitulasi interaksi & cakupan penguasaan 12 modul perintah/fitur Git & GitHub</p>
+                    </div>
+                </div>
+                <button onclick="closeAnalyticsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
+                <!-- 3 Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Total Interaksi</span>
+                        <strong id="modal-total-clicks" class="text-2xl text-gitGreen-600 font-extrabold font-mono">0</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Tersimpan di browser Anda</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Kategori Teraktif</span>
+                        <strong id="modal-top-category" class="text-sm text-slate-800 font-extrabold block truncate mt-1">-</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Topik paling sering diklik</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Persentase Cakupan Materi</span>
+                        <div class="flex items-center space-x-2 mt-1.5">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div id="modal-progress-bar" class="bg-gitGreen-600 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <span id="modal-progress-percent" class="text-xs font-extrabold text-gitGreen-600 font-mono">0%</span>
+                        </div>
+                        <span id="modal-coverage-detail" class="text-[11px] text-slate-400 block mt-1">0 dari 12 modul katalog dipelajari</span>
+                    </div>
+                </div>
+
+                <!-- Chart & Top 5 Popular -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Doughnut Chart -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center items-center">
+                        <h4 class="text-xs font-extrabold text-slate-700 mb-3 uppercase tracking-wider">Distribusi Interaksi Per Kategori</h4>
+                        <div class="w-48 h-48 relative flex items-center justify-center">
+                            <canvas id="analyticsChart"></canvas>
+                            <p id="chart-empty-msg" class="text-xs text-slate-400 italic text-center hidden">Belum ada data klik untuk grafik.</p>
+                        </div>
+                    </div>
+
+                    <!-- Top 5 Materi Terpopuler -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Top 5 Materi Terpopuler</h4>
+                        <div id="top-5-list" class="space-y-2 text-xs">
+                            <!-- Di-render dinamis -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konfirmasi Reset Inline (Tanpa native alert/confirm) -->
+                <div id="reset-confirm-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 text-amber-950 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base"></i>
+                        <span><strong>Konfirmasi Reset:</strong> Hapus seluruh riwayat aktivitas belajar GitHubMastery?</span>
+                    </div>
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="executeClearAnalytics()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Ya, Hapus Semua</button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Batal</button>
+                    </div>
+                </div>
+
+                <!-- Tabel Log Interaksi Lengkap -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tabel Log Interaksi Lengkap</h4>
+                        <button onclick="toggleResetConfirm(true)" class="text-rose-600 hover:text-rose-700 text-xs font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-100 text-slate-800 sticky top-0 font-bold">
+                                <tr>
+                                    <th class="p-2.5">Sub-Materi / Komponen</th>
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5 text-center">Jumlah Klik</th>
+                                    <th class="p-2.5 text-right">Waktu Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-log-tbody" class="divide-y divide-slate-100 bg-white">
+                                <!-- Di-render dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-slate-100 p-4 flex items-center justify-between border-t border-slate-200">
+                <button onclick="exportAnalyticsJSON()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-export text-gitGreen-600"></i>
+                    <span>Ekspor JSON</span>
+                </button>
+                <button onclick="closeAnalyticsModal()" class="bg-ghDark-900 hover:bg-ghDark-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: DETAIL PERINTAH GIT / FITUR GITHUB ================= -->
+    <div id="modal-detail" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-ghDark-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div id="detail-modal-header" class="p-6 text-white relative bg-gradient-to-r from-ghDark-950 via-ghDark-900 to-ghDark-950">
+                <!-- Di-render dinamis -->
+            </div>
+            <div id="detail-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 custom-scrollbar flex-grow">
+                <!-- Di-render dinamis -->
+            </div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="bg-ghDark-900 hover:bg-ghDark-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 space-y-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. DATASET LENGKAP GITHUBMASTERY:
+         *    - 12 Perintah Git & Fitur Esensial GitHub (4 Kategori)
+         *    - 4 Skenario Matriks Komparasi
+         *    - 6 Studi Kasus Kuis Evaluasi
+         * ------------------------------------------------------------------- */
+
+        const CATALOG_12_DATA = [
+            // KATEGORI 1: Dasar & Snapshot (3 Modul)
+            {
+                id: 'git_init_clone',
+                title: 'git init & git clone',
+                category: 'Dasar & Snapshot',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                syntax: 'git init\ngit clone https://github.com/username/nama-repo.git',
+                summary: 'Memulai repositori Git baru dari nol di folder lokal atau mengunduh salinan lengkap repositori dari GitHub.',
+                analogy: 'Ibarat menyiapkan buku catatan proyek baru di meja kerja Anda (git init) atau memfotokopi seluruh buku catatan tim beserta seluruh riwayat halaman sebelumnya dari arsip pusat (git clone).',
+                terminalExample: `$ git clone https://github.com/torvalds/linux.git\nCloning into 'linux'...\nremote: Enumerating objects: 1024, done.\nReceiving objects: 100% (1024/1024), 4.20 MiB | 8.10 MiB/s, done.`,
+                bestPractice: 'Jangan pernah menjalankan git init di dalam folder yang sudah menjadi repositori Git (nested repository), karena akan membingungkan pelacakan sub-folder.'
+            },
+            {
+                id: 'git_status_add',
+                title: 'git status & git add',
+                category: 'Dasar & Snapshot',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                syntax: 'git status\ngit add nama-file.js\ngit add .',
+                summary: 'Memeriksa kondisi berkas yang berubah dan memilih berkas ke Staging Area sebelum direkam.',
+                analogy: 'git status adalah daftar belanjaan yang berubah di keranjang, sedangkan git add adalah meletakkan barang terpilih ke meja kasir sebelum struk dicetak.',
+                terminalExample: `$ git status\nOn branch main\nChanges not staged for commit:\n  modified:   src/app.js\n\n$ git add src/app.js\n$ git status -s\nM  src/app.js`,
+                bestPractice: 'Hindari asal mengetik "git add ." tanpa mengecek git status terlebih dahulu agar file rahasia (.env) atau file sampah sementara tidak ikut masuk ke Staging Area.'
+            },
+            {
+                id: 'git_commit_log',
+                title: 'git commit & git log',
+                category: 'Dasar & Snapshot',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                syntax: 'git commit -m "feat(auth): tambah validasi login"\ngit log --oneline --graph',
+                summary: 'Menyimpan snapshot permanen ke repositori lokal dengan pesan deskriptif dan memeriksa riwayat commit.',
+                analogy: 'Setiap commit adalah "Save Point" dalam gim video lengkap dengan stempel waktu, nama pembuat, dan kode unik SHA-1 sehingga Anda bisa kembali kapan saja.',
+                terminalExample: `$ git commit -m "feat(ui): perbaiki responsivitas navbar"\n[main 8f41c2a] feat(ui): perbaiki responsivitas navbar\n 1 file changed, 24 insertions(+), 5 deletions(-)\n\n$ git log --oneline -n 2\n8f41c2a (HEAD -> main) feat(ui): perbaiki responsivitas navbar\nc1a2b3d Initial commit`,
+                bestPractice: 'Gunakan standar Conventional Commits (seperti feat:, fix:, docs:, refactor:) dengan pesan singkat, jelas, dan bermakna daripada sekadar menulis "update" atau "fix bug".'
+            },
+
+            // KATEGORI 2: Branching & Merge (3 Modul)
+            {
+                id: 'git_branch_switch',
+                title: 'git branch & git switch / checkout',
+                category: 'Branching & Merge',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                syntax: 'git branch fitur-pembayaran\ngit switch -c fitur-pembayaran   # atau git checkout -b fitur-pembayaran',
+                summary: 'Membuat cabang pengembangan terisolasi agar eksperimen fitur baru tidak merusak kode stabil di cabang main.',
+                analogy: 'Branch adalah alam semesta paralel: Anda bebas bereksperimen membangun fitur baru tanpa mengganggu jalur utama yang sedang dipakai pengguna.',
+                terminalExample: `$ git switch -c fitur-pembayaran\nSwitched to a new branch 'fitur-pembayaran'\n\n$ git branch\n* fitur-pembayaran\n  main`,
+                bestPractice: 'Selalu buat cabang baru dari cabang main yang sudah diperbarui (git pull) sebelum mulai mengerjakan tiket fitur atau perbaikan bug baru.'
+            },
+            {
+                id: 'git_merge_conflict',
+                title: 'git merge & Resolusi Conflict',
+                category: 'Branching & Merge',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                syntax: 'git switch main\ngit merge fitur-pembayaran',
+                summary: 'Menggabungkan riwayat perubahan dari cabang fitur kembali ke cabang target serta menangani bentrokan baris kode.',
+                analogy: 'Seperti menggabungkan dua draf dokumen dari dua penulis. Jika keduanya mengedit paragraf yang sama persis, Git meminta manusia memutuskan kalimat mana yang dipakai.',
+                terminalExample: `$ git merge fitur-pembayaran\nAuto-merging index.html\nCONFLICT (content): Merge conflict in index.html\nAutomatic merge failed; fix conflicts and then commit the result.\n# Edit tanda <<<<<<< HEAD ... ======= ... >>>>>>>, lalu git add & git commit`,
+                bestPractice: 'Jangan panik saat terjadi Merge Conflict! Buka file yang bertanda <<<<<<< HEAD, pilih atau gabungkan kode yang benar, hapus penanda konflik, lalu jalankan git add dan git commit.'
+            },
+            {
+                id: 'git_stash_revert',
+                title: 'git stash & git revert',
+                category: 'Branching & Merge',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                syntax: 'git stash push -m "wip: keranjang belanja"\ngit stash pop\ngit revert 8f41c2a',
+                summary: 'Menyimpan sementara pekerjaan setengah jadi ke laci darurat (stash) atau membatalkan commit lama secara aman (revert).',
+                analogy: 'git stash adalah menyapu berkas di meja ke dalam laci sementara karena harus menerima tamu penting; git revert adalah membuat catatan pembatalan resmi tanpa merobek halaman buku lama.',
+                terminalExample: `$ git stash push -m "wip: form profil"\nSaved working directory and index state On fitur-profil: wip: form profil\n\n$ git revert 8f41c2a\n[main 9d02e11] Revert "feat(ui): perbaiki responsivitas navbar"`,
+                bestPractice: 'Gunakan git revert (bukan git reset --hard) untuk membatalkan commit yang sudah terlanjur di-push ke cabang bersama di GitHub agar riwayat rekan tim tidak rusak.'
+            },
+
+            // KATEGORI 3: Sinkronisasi Remote (3 Modul)
+            {
+                id: 'git_remote_push',
+                title: 'git remote & git push',
+                category: 'Sinkronisasi Remote',
+                badgeColor: 'bg-sky-100 text-sky-900',
+                syntax: 'git remote add origin https://github.com/user/repo.git\ngit push -u origin main',
+                summary: 'Menghubungkan repositori lokal ke server GitHub dan mengunggah rangkaian commit lokal ke awan.',
+                analogy: 'Menyinkronkan dokumen yang selesai Anda ketik di laptop ke folder Google Drive / GitHub agar dapat diakses dan ditinjau seluruh anggota tim.',
+                terminalExample: `$ git push -u origin fitur-login\nEnumerating objects: 5, done.\nWriting objects: 100% (3/3), 412 bytes | 412.00 KiB/s, done.\nremote: Create a pull request for 'fitur-login' on GitHub:\nremote:      https://github.com/tim-dev/app/pull/new/fitur-login`,
+                bestPractice: 'Gunakan flag -u (--set-upstream) pada push pertama kali untuk cabang baru sehingga berikutnya Anda cukup mengetik "git push" saja.'
+            },
+            {
+                id: 'git_fetch_pull',
+                title: 'git fetch & git pull',
+                category: 'Sinkronisasi Remote',
+                badgeColor: 'bg-sky-100 text-sky-900',
+                syntax: 'git fetch origin\ngit pull origin main',
+                summary: 'Mengunduh informasi perubahan terbaru dari GitHub tanpa langsung mengubah kode lokal (fetch) atau langsung menggabungkannya (pull).',
+                analogy: 'git fetch ibarat mengecek kotak masuk surat untuk melihat apa saja yang baru datang, sedangkan git pull adalah langsung membuka dan menempelkan surat itu ke meja kerja Anda.',
+                terminalExample: `$ git fetch origin\nremote: Enumerating objects: 4, done.\nFrom https://github.com/tim-dev/app\n   c1a2b3d..7a9b1c2  main -> origin/main\n\n$ git pull origin main\nUpdating c1a2b3d..7a9b1c2\nFast-forward`,
+                bestPractice: 'Biasakan menjalankan git pull origin main setiap pagi sebelum mulai bekerja agar cabang lokal Anda selalu selaras dengan pembaruan rekan tim.'
+            },
+            {
+                id: 'gitignore_file',
+                title: 'Konfigurasi .gitignore & Keamanan',
+                category: 'Sinkronisasi Remote',
+                badgeColor: 'bg-sky-100 text-sky-900',
+                syntax: '# Contoh isi file .gitignore\nnode_modules/\n.env\n*.log\n.DS_Store',
+                summary: 'Daftar pola berkas dan direktori yang wajib diabaikan oleh Git agar tidak ikut terunggah ke GitHub.',
+                analogy: 'Daftar aturan penyaring di pintu keluar yang mencegah kunci rumah (.env) dan tumpukan kardus dependensi raksasa (node_modules) ikut dikirim ke publik.',
+                terminalExample: `$ echo ".env" >> .gitignore\n$ echo "node_modules/" >> .gitignore\n$ git status\nOn branch main\nUntracked files:\n  .gitignore`,
+                bestPractice: 'Jangan pernah mengunggah API Key, password database, atau file .env ke GitHub (bahkan di repositori privat). Jika terlanjur ter-push, segera rotasi/ganti kredensial tersebut!'
+            },
+
+            // KATEGORI 4: Fitur GitHub & CI/CD (3 Modul)
+            {
+                id: 'github_pr_review',
+                title: 'Pull Request (PR) & Code Review',
+                category: 'Fitur GitHub & CI/CD',
+                badgeColor: 'bg-amber-100 text-amber-900',
+                syntax: '# Alur Standar PR GitHub:\n1. Push branch fitur -> 2. Buka Pull Request\n3. Diskusi & Review -> 4. Merge & Delete Branch',
+                summary: 'Gerbang kendali mutu kolaborasi di GitHub sebelum kode dari cabang fitur digabungkan ke cabang utama produksi.',
+                analogy: 'Proses editorial sebelum artikel diterbitkan ke halaman depan surat kabar: editor meninjau akurasi, memberi catatan revisi, lalu menyetujui publikasi.',
+                terminalExample: `# Menggunakan GitHub CLI (gh) untuk membuat PR langsung dari terminal:\n$ gh pr create --title "feat: integrasi payment gateway" --body "Closes #18"\nhttps://github.com/tim-dev/app/pull/19`,
+                bestPractice: 'Buatlah Pull Request yang berukuran kecil dan fokus pada satu fitur/perbaikan agar rekan tim dapat melakukan Code Review dengan cepat dan teliti.'
+            },
+            {
+                id: 'github_actions_cicd',
+                title: 'GitHub Actions (Workflow CI/CD)',
+                category: 'Fitur GitHub & CI/CD',
+                badgeColor: 'bg-amber-100 text-amber-900',
+                syntax: '# .github/workflows/ci.yml\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test',
+                summary: 'Mesin otomatisasi bawaan GitHub untuk menjalankan pengujian otomatis (CI) dan pengiriman aplikasi (CD) berbasis event.',
+                analogy: 'Asisten robot 24 jam di repositori Anda yang langsung memeriksa kualitas kode dan menjalankan seluruh tes setiap kali seseorang mengirim kode baru.',
+                terminalExample: `✓ Set up job (2s)\n✓ Run actions/checkout@v4 (1s)\n✓ Install dependencies (8s)\n✓ Run unit tests (4s) — All 42 tests passed!`,
+                bestPractice: 'Aktifkan aturan Branch Protection pada cabang main agar Pull Request tidak bisa di-merge sebelum status pemeriksaan GitHub Actions berwarna hijau (lulus tes).'
+            },
+            {
+                id: 'github_fork_issues',
+                title: 'Forking, Issues & GitHub Pages',
+                category: 'Fitur GitHub & CI/CD',
+                badgeColor: 'bg-amber-100 text-amber-900',
+                syntax: '# Menautkan commit/PR dengan Issue:\nCloses #12, Fixes #15\n\n# Hosting statis gratis:\nSettings -> Pages -> Deploy from branch main',
+                summary: 'Berkontribusi ke proyek open-source via Fork, mengelola backlog via Issues, dan menerbitkan situs statis via GitHub Pages.',
+                analogy: 'Fork adalah menyalin resep koki lain ke dapur pribadi Anda untuk dimodifikasi lalu mengirimkan saran perbaikan resep kembali ke pemilik aslinya.',
+                terminalExample: `$ git remote add upstream https://github.com/org-asal/proyek-oss.git\n$ git fetch upstream\n$ git merge upstream/main`,
+                bestPractice: 'Saat berkontribusi pada proyek open-source menggunakan Fork, selalu tambahkan remote "upstream" agar salinan Fork Anda mudah disinkronkan dengan repositori induk.'
+            }
+        ];
+
+        // 4 Skenario Matriks Komparasi (Tab 3)
+        const COMPARE_SCENARIOS = {
+            merge_vs_rebase: {
+                columns: [
+                    { title: 'git merge (Merge Commit)', badge: 'Non-Destructive • Riwayat Utuh', headerBg: 'bg-gitGreen-700' },
+                    { title: 'git rebase', badge: 'Riwayat Linear & Bersih', headerBg: 'bg-ghAccent-violet' },
+                    { title: 'Squash and Merge (GitHub PR)', badge: '1 Commit Rapi per Fitur', headerBg: 'bg-ghAccent-skyDeep' }
+                ],
+                rows: [
+                    {
+                        param: 'Cara Kerja Utama',
+                        vals: [
+                            'Menggabungkan dua cabang dengan menciptakan satu commit penggabung baru (Merge Commit) yang memiliki dua induk.',
+                            'Memindahkan pangkal cabang fitur ke ujung terbaru cabang main dengan menulis ulang (replay) setiap commit secara berurutan.',
+                            'Merangkum seluruh commit kecil (misal: "wip", "typo", "fix") di dalam Pull Request menjadi satu commit tunggal di cabang main.'
+                        ]
+                    },
+                    {
+                        param: 'Bentuk Graf Riwayat',
+                        vals: [
+                            'Bercabang-cabang (percabangan dan titik temu terlihat jelas secara kronologis).',
+                            'Garis lurus sempurna (linear) tanpa percabangan berlapis.',
+                            'Garis lurus rapi dengan satu titik commit per Pull Request.'
+                        ]
+                    },
+                    {
+                        param: 'Dampak Hash Commit',
+                        vals: [
+                            'Tidak mengubah hash SHA-1 commit yang sudah ada (aman untuk cabang publik).',
+                            'Mengubah hash SHA-1 setiap commit yang di-rebase (berbahaya jika dilakukan pada cabang bersama!).',
+                            'Membuat satu hash commit baru di cabang main; cabang fitur dapat dihapus setelah merge.'
+                        ]
+                    },
+                    {
+                        param: 'Kapan Sebaiknya Dipakai?',
+                        vals: [
+                            'Saat ingin mempertahankan jejak historis kapan cabang fitur dibuat dan digabungkan secara autentik.',
+                            'Saat memperbarui cabang fitur pribadi Anda sendiri terhadap pembaruan terbaru di main sebelum membuka PR.',
+                            'Sangat ideal untuk tim yang ingin riwayat cabang main tetap ringkas, terbaca, dan mudah di-revert per fitur.'
+                        ]
+                    }
+                ]
+            },
+            fetch_vs_pull: {
+                columns: [
+                    { title: 'git fetch', badge: 'Aman • Hanya Mengunduh Metadata', headerBg: 'bg-ghAccent-skyDeep' },
+                    { title: 'git pull', badge: 'Unduh + Langsung Gabung (Merge)', headerBg: 'bg-gitGreen-700' }
+                ],
+                rows: [
+                    {
+                        param: 'Definisi Teknis',
+                        vals: [
+                            'Mengunduh semua commit, cabang, dan tag terbaru dari repositori remote (origin) ke referensi tracking lokal (origin/main), TANPA menyentuh Working Directory Anda.',
+                            'Merupakan kombinasi otomatis dari dua perintah sekaligus: menjalankan "git fetch" diikuti langsung dengan "git merge" ke cabang aktif Anda.'
+                        ]
+                    },
+                    {
+                        param: 'Risiko Terhadap Kode Lokal',
+                        vals: [
+                            'Sangat aman (0 risiko konflik mendadak). Anda bisa meninjau dulu perbedaan dengan "git diff main origin/main".',
+                            'Dapat langsung memicu Merge Conflict di editor jika ada baris kode lokal yang bertabrakan dengan pembaruan dari remote.'
+                        ]
+                    },
+                    {
+                        param: 'Kapan Sebaiknya Dipakai?',
+                        vals: [
+                            'Saat Anda sedang mengerjakan perubahan sensitif dan ingin memeriksa apa saja yang diubah rekan tim sebelum menggabungkannya.',
+                            'Saat Anda ingin segera menyinkronkan cabang lokal agar selaras dengan versi terbaru di GitHub.'
+                        ]
+                    }
+                ]
+            },
+            fork_vs_branch: {
+                columns: [
+                    { title: 'Fork & Pull Request', badge: 'Kontribusi Eksternal / Open-Source', headerBg: 'bg-ghAccent-violet' },
+                    { title: 'Branch & Pull Request', badge: 'Kolaborasi Internal Tim', headerBg: 'bg-gitGreen-700' }
+                ],
+                rows: [
+                    {
+                        param: 'Hak Akses Repositori Induk',
+                        vals: [
+                            'Kontributor tidak memiliki izin tulis (write access) langsung ke repositori asli milik organisasi/pemilik lain.',
+                            'Seluruh anggota tim memiliki akses tulis ke satu repositori bersama milik organisasi/perusahaan.'
+                        ]
+                    },
+                    {
+                        param: 'Mekanisme Kerja',
+                        vals: [
+                            'Menyalin penuh repositori ke akun GitHub pribadi (Fork), membuat cabang di sana, lalu mengajukan PR lintas-repositori ke repo asal.',
+                            'Membuat cabang fitur langsung di repositori bersama (misal: feat/profil), melakukan push, lalu membuka PR di repo yang sama.'
+                        ]
+                    },
+                    {
+                        param: 'Contoh Penggunaan Nyata',
+                        vals: [
+                            'Berkontribusi memperbaiki bug pada library open-source seperti React, Linux, atau proyek komunitas publik.',
+                            'Pengembangan aplikasi internal perusahaan atau proyek tugas kelompok tim yang sudah tergabung sebagai kolaborator.'
+                        ]
+                    }
+                ]
+            },
+            https_vs_ssh: {
+                columns: [
+                    { title: 'Protokol HTTPS + PAT', badge: 'Mudah • Ramah Firewall', headerBg: 'bg-ghDark-800' },
+                    { title: 'Protokol SSH (Public/Private Key)', badge: 'Praktis • Tanpa Input Ulang Token', headerBg: 'bg-gitGreen-700' }
+                ],
+                rows: [
+                    {
+                        param: 'Format URL Remote',
+                        vals: [
+                            'https://github.com/username/repositori.git',
+                            'git@github.com:username/repositori.git'
+                        ]
+                    },
+                    {
+                        param: 'Cara Autentikasi',
+                        vals: [
+                            'Menggunakan Personal Access Token (PAT) atau Git Credential Manager (login browser OAuth). Kata sandi akun biasa sudah tidak didukung untuk Git CLI.',
+                            'Menggunakan pasangan kunci kriptografi Ed25519/RSA (kunci privat disimpan di ~/.ssh laptop, kunci publik didaftarkan ke pengaturan akun GitHub).'
+                        ]
+                    },
+                    {
+                        param: 'Kelebihan Utama',
+                        vals: [
+                            'Berjalan melalui port standar 443 sehingga jarang diblokir oleh jaringan Wi-Fi kampus, kantor, atau firewall ketat.',
+                            'Sangat cepat dan nyaman untuk aktivitas push/pull harian tanpa perlu mengetik ulang kredensial atau mengelola masa kedaluwarsa token.'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // 6 Soal Kuis Studi Kasus (Tab 5)
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. Anda sedang mengerjakan fitur baru di cabang lokal, lalu ingin mengetahui apakah rekan tim sudah mengunggah commit baru ke GitHub TANPA langsung mengubah atau menggabungkan kode di folder kerja Anda. Perintah manakah yang paling tepat?",
+                options: [
+                    "git pull origin main",
+                    "git fetch origin",
+                    "git push --force origin main",
+                    "git reset --hard origin/main"
+                ],
+                answer: 1,
+                explain: "git fetch origin hanya mengunduh informasi commit terbaru dari server remote ke referensi lokal (origin/main) tanpa langsung menggabungkannya ke cabang kerja Anda, sehingga aman untuk ditinjau terlebih dahulu."
+            },
+            {
+                q: "2. Saat menjalankan 'git merge fitur-pembayaran', terminal menampilkan pesan 'CONFLICT (content): Merge conflict in app.js' dan muncul tanda <<<<<<< HEAD di dalam file tersebut. Langkah penyelesaian yang benar adalah...",
+                options: [
+                    "Menghapus seluruh file app.js lalu melakukan git push",
+                    "Menjalankan git init ulang agar konflik hilang",
+                    "Membuka app.js, memilih/menggabungkan kode yang benar, menghapus penanda <<<<<<<, =======, >>>>>>>, lalu menjalankan git add app.js dan git commit",
+                    "Mengabaikan penanda konflik tersebut dan langsung menjalankan git push"
+                ],
+                answer: 2,
+                explain: "Merge conflict terjadi karena dua cabang mengubah baris kode yang sama. Kita wajib menyunting kode secara manual, menghapus seluruh penanda konflik, lalu menandai resolusi selesai dengan git add dan git commit."
+            },
+            {
+                q: "3. Seorang developer pemula tidak sengaja melakukan commit dan push berkas '.env' yang berisi kunci API rahasia dan folder 'node_modules' berukuran 300 MB ke repositori GitHub. Fitur/berkas standar apa yang seharusnya dikonfigurasi sejak awal untuk mencegah hal ini?",
+                options: [
+                    "Berkas .gitignore yang mencantumkan baris .env dan node_modules/",
+                    "Berkas README.md",
+                    "Perintah git branch -d .env",
+                    "Fitur GitHub Pages"
+                ],
+                answer: 0,
+                explain: "Berkas .gitignore memberi tahu Git pola file atau folder mana yang harus diabaikan dari pelacakan. Selain menambahkannya ke .gitignore, kunci API yang terlanjur ter-push wajib segera diganti/dirotasi."
+            },
+            {
+                q: "4. Anda menemukan sebuah bug pada aplikasi produksi yang ternyata disebabkan oleh sebuah commit 3 hari lalu yang sudah di-push ke cabang bersama 'main'. Anda ingin membatalkan dampak commit tersebut secara aman tanpa menghapus riwayat historis rekan tim. Perintah apa yang paling tepat?",
+                options: [
+                    "git reset --hard HEAD~3 diikuti git push --force",
+                    "git revert <hash-commit-bermasalah>",
+                    "git stash drop",
+                    "git branch -D main"
+                ],
+                answer: 1,
+                explain: "git revert membuat sebuah commit baru yang membalikkan perubahan dari commit bermasalah tanpa menulis ulang atau menghapus riwayat commit yang sudah dibagi ke tim (non-destructive)."
+            },
+            {
+                q: "5. Dalam alur kerja kolaborasi tim di GitHub, apa fungsi utama dari Pull Request (PR) sebelum kode digabungkan ke cabang utama (main)?",
+                options: [
+                    "Menghapus seluruh riwayat commit sebelumnya agar repositori kosong",
+                    "Memungkinkan rekan tim meninjau perubahan kode (Code Review), berdiskusi per baris kode, dan menjalankan pemeriksaan otomatis CI sebelum merge",
+                    "Mengubah repositori privat menjadi publik secara otomatis",
+                    "Mengunduh aplikasi Git ke sistem operasi Windows/Linux"
+                ],
+                answer: 1,
+                explain: "Pull Request adalah forum kolaborasi dan kontrol kualitas di GitHub tempat tim meninjau diff kode, memberikan masukan, serta memastikan tes otomatis lulus sebelum kode digabungkan ke cabang utama."
+            },
+            {
+                q: "6. Tim Anda ingin memastikan bahwa setiap kali seseorang membuka Pull Request ke cabang 'main', sistem secara otomatis menjalankan pengujian unit (unit test) dan pemeriksaan gaya kode (linter) di server awan GitHub. Fitur GitHub manakah yang digunakan?",
+                options: [
+                    "GitHub Gist",
+                    "GitHub Actions (berkas workflow YAML di .github/workflows/)",
+                    "GitHub Desktop",
+                    "git tag -a v1.0"
+                ],
+                answer: 1,
+                explain: "GitHub Actions adalah platform CI/CD terintegrasi di GitHub yang mengeksekusi pipeline otomatisasi (seperti build, test, dan deploy) berdasarkan event seperti push atau pull_request."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. STATE APLIKASI & SISTEM PELACAKAN AKTIVITAS (LOCALSTORAGE)
+         * ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'github_mastery_activity_log';
+        let activityLog = [];
+        let activeCompareTopic = 'merge_vs_rebase';
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let analyticsChartInstance = null;
+
+        // State Simulator Git CLI & Branch (Tab 4)
+        let gitSimState = {
+            initialized: true,
+            currentBranch: 'main',
+            branches: {
+                main: 'c1a2b3d'
+            },
+            remoteMainHead: 'c1a2b3d',
+            files: [
+                { name: 'index.html', status: 'clean' },
+                { name: 'app.js', status: 'clean' },
+                { name: 'README.md', status: 'clean' }
+            ],
+            commits: [
+                { hash: 'c1a2b3d', message: 'chore: initial commit struktur proyek', branch: 'main', parent: null, time: '10:00' }
+            ],
+            pullRequests: []
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadActivityLog();
+            renderCatalog12Grid();
+            renderCompareTable();
+            initTerminalWelcome();
+            renderGitSimVisuals();
+            renderQuiz();
+            refreshAllBadgesAndAnalytics();
+        });
+
+        function loadActivityLog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) activityLog = parsed;
+                }
+            } catch (e) {
+                activityLog = [];
+            }
+        }
+
+        function saveActivityLog() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+            } catch (e) {
+                console.warn('Gagal menyimpan log:', e);
+            }
+        }
+
+        function trackActivity(itemName, categoryName, pulseBadgeId = null) {
+            const nowStr = new Date().toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            let entry = activityLog.find(item => item.name === itemName);
+            if (entry) {
+                entry.count += 1;
+                entry.lastTime = nowStr;
+            } else {
+                entry = {
+                    name: itemName,
+                    category: categoryName,
+                    count: 1,
+                    lastTime: nowStr
+                };
+                activityLog.push(entry);
+            }
+
+            saveActivityLog();
+            refreshAllBadgesAndAnalytics();
+            showToast(`Tercatat: ${itemName} (+1)`);
+
+            if (pulseBadgeId) {
+                const badgeEl = document.getElementById(pulseBadgeId);
+                if (badgeEl) {
+                    badgeEl.classList.remove('counter-pulse');
+                    void badgeEl.offsetWidth;
+                    badgeEl.classList.add('counter-pulse');
+                }
+            }
+        }
+
+        function getCount(itemName) {
+            const found = activityLog.find(i => i.name === itemName);
+            return found ? found.count : 0;
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PEMBARUAN BADGE REAL-TIME & MODAL ANALITIK
+         * ------------------------------------------------------------------- */
+        function refreshAllBadgesAndAnalytics() {
+            // 1. Update Nav Tab Counters
+            const navMap = [
+                { key: 'Tab 1: Beranda & Arsitektur', desk: 'nav-count-beranda', mob: 'mob-count-beranda' },
+                { key: 'Tab 2: Katalog Perintah & Fitur', desk: 'nav-count-katalog', mob: 'mob-count-katalog' },
+                { key: 'Tab 3: Matriks Komparasi', desk: 'nav-count-komparasi', mob: 'mob-count-komparasi' },
+                { key: 'Tab 4: Simulator Terminal & Branch', desk: 'nav-count-simulator', mob: 'mob-count-simulator' },
+                { key: 'Tab 5: Kuis Evaluasi', desk: 'nav-count-kuis', mob: 'mob-count-kuis' }
+            ];
+            navMap.forEach(n => {
+                const c = getCount(n.key);
+                const dEl = document.getElementById(n.desk);
+                const mEl = document.getElementById(n.mob);
+                if (dEl) dEl.innerText = c;
+                if (mEl) mEl.innerText = c;
+            });
+
+            // 2. Update Arsitektur & 3 Pilar Badges
+            const archCount = getCount('Simulasi Alur Arsitektur Git');
+            const archBadge = document.getElementById('badge-arch-sim');
+            if (archBadge) archBadge.innerText = `👁️ ${archCount}x simulasi alur dijalankan`;
+
+            [1, 2, 3].forEach(num => {
+                const pilarNames = {
+                    1: 'Pilar 1: Pull Request & Code Review',
+                    2: 'Pilar 2: GitHub Actions CI/CD',
+                    3: 'Pilar 3: GitHub Issues & Projects'
+                };
+                const el = document.getElementById(`badge-pilar-${num}`);
+                if (el) el.innerText = `👁️ ${getCount(pilarNames[num])}x dipelajari`;
+            });
+
+            // 3. Update 12 Katalog Perintah & Fitur Badges
+            CATALOG_12_DATA.forEach(item => {
+                const el = document.getElementById(`badge-cat-${item.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Modul: ${item.title}`)}x dipelajari`;
+            });
+
+            // 4. Update Komparasi Badge
+            const compCount = getCount('Matriks Komparasi: Lihat Topik');
+            const compBadge = document.getElementById('badge-compare-view');
+            if (compBadge) compBadge.innerText = `👁️ ${compCount}x topik dibandingkan`;
+
+            // 5. Update Simulator CLI Badge
+            const cliCount = getCount('Simulator Git CLI: Eksekusi Perintah');
+            const cliBadge = document.getElementById('badge-cli-sim');
+            if (cliBadge) cliBadge.innerText = `👁️ ${cliCount}x perintah dijalankan`;
+
+            // 6. Update Kuis Badge
+            const quizCount = getCount('Kuis: Jawab Soal');
+            const quizBadge = document.getElementById('badge-quiz-count');
+            if (quizBadge) quizBadge.innerText = `👁️ ${quizCount}x soal dijawab`;
+
+            // 7. Total Klik Global
+            const totalAll = activityLog.reduce((sum, item) => sum + item.count, 0);
+            document.getElementById('header-total-clicks').innerText = `${totalAll} Klik`;
+            document.getElementById('fab-total-clicks').innerText = `${totalAll} Interaksi`;
+            document.getElementById('modal-total-clicks').innerText = totalAll;
+
+            // 8. Kategori Teraktif
+            const catTotals = {};
+            activityLog.forEach(item => {
+                catTotals[item.category] = (catTotals[item.category] || 0) + item.count;
+            });
+            let topCat = '-';
+            let maxVal = 0;
+            Object.entries(catTotals).forEach(([cat, val]) => {
+                if (val > maxVal) {
+                    maxVal = val;
+                    topCat = cat;
+                }
+            });
+            document.getElementById('modal-top-category').innerText = topCat;
+
+            // 9. Cakupan Materi (12 Modul Katalog)
+            const catalogKeys = new Set(CATALOG_12_DATA.map(m => `Modul: ${m.title}`));
+            const exploredCount = activityLog.filter(item => catalogKeys.has(item.name)).length;
+            const totalModules = catalogKeys.size; // 12
+            const pct = Math.min(100, Math.round((exploredCount / totalModules) * 100));
+
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('modal-progress-percent').innerText = `${pct}%`;
+            document.getElementById('modal-coverage-detail').innerText = `${exploredCount} dari ${totalModules} modul katalog dipelajari`;
+
+            // 10. Top 5 Materi Terpopuler
+            const top5 = [...activityLog].sort((a, b) => b.count - a.count).slice(0, 5);
+            const top5El = document.getElementById('top-5-list');
+            if (top5.length === 0) {
+                top5El.innerHTML = `<p class="text-slate-400 italic py-4 text-center">Belum ada interaksi tercatat. Mulai jelajahi alur Git atau buka katalog perintah!</p>`;
+            } else {
+                top5El.innerHTML = top5.map((item, idx) => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="truncate pr-2 font-semibold text-slate-700">
+                            <span class="inline-block w-5 text-gitGreen-600 font-extrabold">#${idx + 1}</span> ${item.name}
+                        </span>
+                        <span class="bg-purple-100 text-ghAccent-violet px-2 py-0.5 rounded-md font-mono font-extrabold shrink-0">${item.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 11. Tabel Log Interaksi
+            const tbody = document.getElementById('analytics-log-tbody');
+            if (activityLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 italic">Belum ada data aktivitas belajar.</td></tr>`;
+            } else {
+                const reversed = [...activityLog].reverse();
+                tbody.innerHTML = reversed.map(item => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="p-2.5 text-slate-500">${item.category}</td>
+                        <td class="p-2.5 text-center font-extrabold text-gitGreen-600 font-mono">${item.count}</td>
+                        <td class="p-2.5 text-right text-slate-400 text-[11px] font-mono">${item.lastTime}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 12. Chart.js Doughnut
+            renderDoughnutChart(catTotals);
+        }
+
+        function renderDoughnutChart(catTotals) {
+            const canvas = document.getElementById('analyticsChart');
+            const emptyMsg = document.getElementById('chart-empty-msg');
+            if (!canvas) return;
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+                analyticsChartInstance = null;
+            }
+
+            if (labels.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            analyticsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#238636', // Emerald Git Green
+                            '#8957e5', // GitHub Violet
+                            '#38bdf8', // Sky Accent
+                            '#0d1117', // GitHub Dark Slate
+                            '#2ea043', // Bright Green
+                            '#0284c7', // Deep Sky
+                            '#f59e0b'  // Amber
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.parsed} klik`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            while (container.children.length >= 3) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = "bg-ghDark-950/95 text-white border border-ghAccent-violet/70 text-xs px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2.5 transition-all duration-300 transform translate-x-4 opacity-0";
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-gitGreen-600 text-white flex items-center justify-center text-[10px] shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="truncate font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVIGASI ANTAR TAB
+         * ------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`sec-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-gitGreen-600', 'text-white', 'shadow', 'border', 'border-gitGreen-500/60');
+                btn.classList.add('text-slate-300');
+            });
+            const activeDesk = document.getElementById(`nav-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-gitGreen-600', 'text-white', 'shadow', 'border', 'border-gitGreen-500/60');
+                activeDesk.classList.remove('text-slate-300');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-gitGreen-600', 'text-white');
+                btn.classList.add('bg-ghDark-800', 'text-slate-300');
+            });
+            const activeMob = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-gitGreen-600', 'text-white');
+                activeMob.classList.remove('bg-ghDark-800', 'text-slate-300');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. TAB 1: SIMULASI VISUALISASI 4 AREA KERJA GIT
+         * ------------------------------------------------------------------- */
+        function simulateArchStep(step) {
+            trackActivity('Simulasi Alur Arsitektur Git', 'Beranda & Arsitektur', 'badge-arch-sim');
+            trackActivity(`Alur Arsitektur: ${step}`, 'Beranda & Arsitektur');
+
+            // Reset highlight cards
+            ['working', 'staging', 'local', 'remote'].forEach(zone => {
+                const el = document.getElementById(`arch-box-${zone}`);
+                if (el) el.classList.remove('arch-stage-active');
+            });
+
+            const wStatus = document.getElementById('arch-status-working');
+            const sStatus = document.getElementById('arch-status-staging');
+            const lStatus = document.getElementById('arch-status-local');
+            const rStatus = document.getElementById('arch-status-remote');
+            const nTitle = document.getElementById('arch-narration-title');
+            const nDesc = document.getElementById('arch-narration-desc');
+
+            if (step === 'edit') {
+                document.getElementById('arch-box-working').classList.add('arch-stage-active');
+                wStatus.innerHTML = `<span class="text-amber-700 font-bold">Status: index.html (Modified)</span>`;
+                sStatus.innerHTML = `<span class="text-slate-500">Status: Kosong (Belum di-stage)</span>`;
+                nTitle.innerText = 'Langkah 1: Edit File di Working Directory';
+                nDesc.innerHTML = 'Perubahan terjadi di folder lokal Anda. Git menandai berkas sebagai <strong>Modified</strong> namun belum masuk ke daftar rekaman berikutnya.';
+            } else if (step === 'add') {
+                document.getElementById('arch-box-staging').classList.add('arch-stage-active');
+                wStatus.innerHTML = `<span class="text-slate-600">Status: Perubahan siap direkam</span>`;
+                sStatus.innerHTML = `<span class="text-ghAccent-skyDeep font-bold">Staged: index.html (Siap Commit)</span>`;
+                nTitle.innerText = 'Langkah 2: git add . → Masuk ke Staging Area';
+                nDesc.innerHTML = 'Perintah <code>git add .</code> memindahkan snapshot perubahan ke <strong>Staging Area (Index)</strong>. Anda memiliki kendali penuh memilih file mana saja yang akan masuk ke commit berikutnya.';
+            } else if (step === 'commit') {
+                document.getElementById('arch-box-local').classList.add('arch-stage-active');
+                sStatus.innerHTML = `<span class="text-slate-500">Status: Bersih setelah commit</span>`;
+                lStatus.innerHTML = `<span class="text-gitGreen-700 font-bold">HEAD: 9f8e7d6 (feat: update UI)</span>`;
+                rStatus.innerHTML = `<span class="text-amber-700 font-bold">origin/main: c1a2b3d (1 commit tertinggal)</span>`;
+                nTitle.innerText = 'Langkah 3: git commit -m "feat" → Tersimpan di Local Repository';
+                nDesc.innerHTML = 'Git menciptakan rekaman permanen baru dengan hash <code>9f8e7d6</code> di folder tersembunyi <code>.git</code> lokal Anda. Cabang lokal kini unggul 1 commit di depan <code>origin/main</code>.';
+            } else if (step === 'push') {
+                document.getElementById('arch-box-remote').classList.add('arch-stage-active');
+                lStatus.innerHTML = `<span class="text-gitGreen-700 font-bold">HEAD: 9f8e7d6</span>`;
+                rStatus.innerHTML = `<span class="text-ghAccent-violet font-bold">origin/main: 9f8e7d6 (Tersinkron!)</span>`;
+                nTitle.innerText = 'Langkah 4: git push origin main → Terunggah ke GitHub';
+                nDesc.innerHTML = 'Commit lokal <code>9f8e7d6</code> berhasil dikirim ke repositori awan GitHub (<code>origin/main</code>). Rekan tim kini dapat melihat pembaruan Anda atau meninjau Pull Request.';
+            } else if (step === 'pull') {
+                document.getElementById('arch-box-working').classList.add('arch-stage-active');
+                document.getElementById('arch-box-remote').classList.add('arch-stage-active');
+                wStatus.innerHTML = `<span class="text-emerald-700 font-bold">Working Dir: Up-to-date dengan tim</span>`;
+                lStatus.innerHTML = `<span class="text-gitGreen-700 font-bold">HEAD: 4b5c6d7 (Merged origin/main)</span>`;
+                rStatus.innerHTML = `<span class="text-ghAccent-violet font-bold">origin/main: 4b5c6d7</span>`;
+                nTitle.innerText = 'Langkah 5: git pull / git fetch → Sinkronisasi Pembaruan Tim';
+                nDesc.innerHTML = '<code>git fetch</code> memeriksa commit baru dari rekan tim di GitHub tanpa mengubah kode lokal, sedangkan <code>git pull</code> mengunduh sekaligus menggabungkannya langsung ke folder kerja Anda.';
+            }
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. TAB 2: KATALOG 12 PERINTAH GIT & FITUR ESENSIAL GITHUB
+         * ------------------------------------------------------------------- */
+        function renderCatalog12Grid() {
+            const container = document.getElementById('catalog-12-grid');
+            if (!container) return;
+
+            const catFilter = document.getElementById('catalog-cat-filter').value;
+            const query = (document.getElementById('catalog-search').value || '').toLowerCase();
+
+            const filtered = CATALOG_12_DATA.filter(item => {
+                const matchCat = catFilter === 'all' || item.category === catFilter;
+                const matchQuery = item.title.toLowerCase().includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.syntax.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <i class="fa-solid fa-terminal text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-600">Tidak ada perintah atau fitur yang cocok dengan kata kunci pencarian Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const count = getCount(`Modul: ${item.title}`);
+                return `
+                    <div onclick="openCatalogDetailModal('${item.id}')" class="bg-white rounded-2xl border-2 border-slate-200/90 hover:border-gitGreen-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between p-5 space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.category}
+                                </span>
+                                <span id="badge-cat-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x dipelajari
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-mono font-extrabold text-slate-900 text-base group-hover:text-gitGreen-600 transition">${item.title}</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed mt-1.5">${item.summary}</p>
+                            </div>
+
+                            <pre class="bg-ghDark-950 text-emerald-300 font-mono text-[11px] p-3 rounded-xl overflow-x-auto border border-ghDark-700"><code>${item.syntax}</code></pre>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-gitGreen-700 group-hover:underline">
+                            <span>Analogi, Output & Best Practice</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCatalogDetailModal(itemId) {
+            const item = CATALOG_12_DATA.find(m => m.id === itemId);
+            if (!item) return;
+
+            trackActivity(`Modul: ${item.title}`, 'Katalog Perintah & Fitur', `badge-cat-${item.id}`);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-gitGreen-600/30 text-emerald-300 border border-gitGreen-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${item.category}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-mono font-extrabold mt-1.5 text-white">${item.title}</h3>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-ghAccent-sky">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(`Modul: ${item.title}`)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <!-- 1. Sintaks Lengkap -->
+                <div class="space-y-1.5">
+                    <h4 class="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-code text-gitGreen-600"></i>
+                        <span>Sintaks Lengkap</span>
+                    </h4>
+                    <pre class="bg-ghDark-950 text-ghAccent-sky font-mono text-xs p-3.5 rounded-2xl overflow-x-auto border border-ghDark-700"><code>${item.syntax}</code></pre>
+                </div>
+
+                <!-- 2. Analogi Sederhana -->
+                <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200 space-y-1.5">
+                    <h4 class="font-extrabold text-purple-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-lightbulb text-ghAccent-violet"></i>
+                        <span>Analogi Sederhana</span>
+                    </h4>
+                    <p class="text-purple-950 leading-relaxed">${item.analogy}</p>
+                </div>
+
+                <!-- 3. Contoh Penggunaan Terminal -->
+                <div class="space-y-1.5">
+                    <h4 class="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-terminal text-slate-700"></i>
+                        <span>Contoh Penggunaan & Output Terminal</span>
+                    </h4>
+                    <pre class="bg-ghDark-900 text-emerald-300 font-mono text-[11px] p-3.5 rounded-2xl overflow-x-auto border border-ghDark-700 leading-relaxed"><code>${item.terminalExample}</code></pre>
+                </div>
+
+                <!-- 4. Peringatan / Best Practice -->
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-halved text-amber-600"></i>
+                        <span>Peringatan & Best Practice Tim</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed">${item.bestPractice}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. TAB 3: MATRIKS KOMPARASI KONSEP & ALUR KERJA
+         * ------------------------------------------------------------------- */
+        function selectCompareTopic(topicKey) {
+            activeCompareTopic = topicKey;
+
+            document.querySelectorAll('.comp-topic-btn').forEach(btn => {
+                btn.classList.remove('border-gitGreen-600', 'bg-gitGreen-600/10');
+                btn.classList.add('border-slate-200', 'bg-slate-50');
+            });
+            const activeBtn = document.getElementById(`comp-btn-${topicKey}`);
+            if (activeBtn) {
+                activeBtn.classList.add('border-gitGreen-600', 'bg-gitGreen-600/10');
+                activeBtn.classList.remove('border-slate-200', 'bg-slate-50');
+            }
+
+            trackActivity('Matriks Komparasi: Lihat Topik', 'Matriks Komparasi', 'badge-compare-view');
+            trackActivity(`Bandingkan: ${topicKey.replace(/_/g, ' ')}`, 'Matriks Komparasi');
+            renderCompareTable();
+        }
+
+        function renderCompareTable() {
+            const table = document.getElementById('compare-matrix-table');
+            if (!table) return;
+
+            const scenario = COMPARE_SCENARIOS[activeCompareTopic] || COMPARE_SCENARIOS.merge_vs_rebase;
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-ghDark-950 text-white">
+                        <th class="p-4 font-extrabold w-48">Aspek Perbandingan</th>
+                        ${scenario.columns.map(col => `
+                            <th class="p-4 font-extrabold ${col.headerBg}">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider opacity-85 mb-0.5">${col.badge}</span>
+                                <span class="text-sm font-mono">${col.title}</span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    ${scenario.rows.map(row => `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-4 font-bold text-slate-800 bg-slate-50">${row.param}</td>
+                            ${row.vals.map((val, idx) => `
+                                <td class="p-4 text-slate-700 leading-relaxed ${idx % 2 === 1 ? 'bg-slate-50/40' : ''}">${val}</td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. TAB 4: SIMULATOR TERMINAL GIT CLI & VISUALISASI GRAF BRANCH
+         * ------------------------------------------------------------------- */
+        function generateShortHash() {
+            return Math.random().toString(16).substring(2, 9);
+        }
+
+        function initTerminalWelcome() {
+            const out = document.getElementById('terminal-output');
+            if (!out) return;
+            out.innerHTML = `
+                <div class="text-ghAccent-sky">Selamat datang di <strong>GitHubMastery Interactive Git CLI</strong>!</div>
+                <div class="text-slate-400">Ketik <span class="text-emerald-300">help</span> untuk daftar perintah, atau klik tombol perintah cepat di atas.</div>
+                <div class="text-slate-400">Alur yang disarankan: <span class="text-amber-300">+ Ubah File</span> → <span class="text-ghAccent-sky">git add .</span> → <span class="text-emerald-300">git commit -m "..."</span> → <span class="text-purple-300">git branch fitur-login</span> → <span class="text-purple-300">git checkout fitur-login</span></div>
+            `;
+        }
+
+        function appendTerminalLine(cmd, responseHtml) {
+            const out = document.getElementById('terminal-output');
+            if (!out) return;
+            const block = document.createElement('div');
+            block.className = "space-y-1 border-t border-ghDark-800 pt-2";
+            block.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <span class="text-gitGreen-500 font-bold">$</span>
+                    <span class="text-white font-bold">${escapeHtml(cmd)}</span>
+                </div>
+                <div class="text-slate-300 pl-4 leading-relaxed whitespace-pre-line">${responseHtml}</div>
+            `;
+            out.appendChild(block);
+            out.scrollTop = out.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function handleTerminalSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('terminal-input');
+            const rawCmd = (input.value || '').trim();
+            if (!rawCmd) return;
+            input.value = '';
+            runGitCommand(rawCmd);
+        }
+
+        function simulateModifyFile() {
+            trackActivity('Simulator Git CLI: Eksekusi Perintah', 'Simulator Terminal & Branch', 'badge-cli-sim');
+            trackActivity('CLI: Modifikasi File Lokal', 'Simulator Terminal & Branch');
+
+            const candidates = ['index.html', 'app.js', 'style.css', 'auth.js'];
+            const targetName = candidates[Math.floor(Math.random() * candidates.length)];
+            let existing = gitSimState.files.find(f => f.name === targetName);
+            if (existing) {
+                existing.status = 'modified';
+            } else {
+                gitSimState.files.push({ name: targetName, status: 'untracked' });
+            }
+
+            appendTerminalLine(`# Mengedit berkas ${targetName} di editor...`, `<span class="text-amber-300">Berkas <strong>${targetName}</strong> dimodifikasi di Working Directory. Jalankan <code>git status</code> atau <code>git add .</code></span>`);
+            renderGitSimVisuals();
+        }
+
+        function createSimulatedPR() {
+            trackActivity('Simulator Git CLI: Eksekusi Perintah', 'Simulator Terminal & Branch', 'badge-cli-sim');
+            trackActivity('CLI: Buat Pull Request GitHub', 'Simulator Terminal & Branch');
+
+            const activeBr = gitSimState.currentBranch;
+            if (activeBr === 'main') {
+                appendTerminalLine('gh pr create', `<span class="text-amber-300">Peringatan: Anda sedang berada di cabang <strong>main</strong>. Buat cabang fitur dulu (misal: <code>git checkout -b fitur-login</code>) dan lakukan commit sebelum membuka Pull Request!</span>`);
+                return;
+            }
+
+            const branchHead = gitSimState.branches[activeBr];
+            const mainHead = gitSimState.branches['main'];
+            if (branchHead === mainHead) {
+                appendTerminalLine(`gh pr create --head ${activeBr}`, `<span class="text-amber-300">Belum ada commit baru pada cabang <strong>${activeBr}</strong> dibanding <strong>main</strong>. Ubah file, <code>git add .</code>, lalu <code>git commit</code> terlebih dahulu.</span>`);
+                return;
+            }
+
+            const prNum = gitSimState.pullRequests.length + 1;
+            gitSimState.pullRequests.push({
+                number: prNum,
+                title: `feat: gabungkan perubahan dari ${activeBr}`,
+                branch: activeBr,
+                status: 'Open'
+            });
+
+            appendTerminalLine(`gh pr create --base main --head ${activeBr}`, `<span class="text-emerald-300">✔ Pull Request #${prNum} berhasil dibuka di GitHub: <strong>${activeBr} → main</strong></span>`);
+            renderGitSimVisuals();
+        }
+
+        function mergePRFromBoard(prNumber) {
+            const pr = gitSimState.pullRequests.find(p => p.number === prNumber);
+            if (!pr || pr.status === 'Merged') return;
+
+            gitSimState.currentBranch = 'main';
+            runGitCommand(`git merge ${pr.branch}`);
+            pr.status = 'Merged';
+            renderGitSimVisuals();
+        }
+
+        function runGitCommand(cmd) {
+            trackActivity('Simulator Git CLI: Eksekusi Perintah', 'Simulator Terminal & Branch', 'badge-cli-sim');
+            const normalized = cmd.trim();
+            const parts = normalized.split(/\s+/);
+
+            if (normalized === 'help') {
+                appendTerminalLine(cmd, `<span class="text-ghAccent-sky">Perintah yang didukung:</span>\n• git init\n• git status\n• git add .\n• git commit -m "pesan"\n• git branch [nama-cabang]\n• git checkout [nama-cabang] / git checkout -b [nama-cabang]\n• git merge [nama-cabang]\n• git push origin [nama-cabang]\n• git log`);
+                return;
+            }
+
+            if (normalized === 'git init') {
+                gitSimState.initialized = true;
+                appendTerminalLine(cmd, `<span class="text-emerald-300">Reinitialized existing Git repository in /home/developer/proyek-web/.git/</span>`);
+                renderGitSimVisuals();
+                return;
+            }
+
+            if (normalized === 'git status') {
+                const staged = gitSimState.files.filter(f => f.status === 'staged');
+                const unstaged = gitSimState.files.filter(f => f.status === 'modified' || f.status === 'untracked');
+                let msg = `On branch <strong class="text-emerald-300">${gitSimState.currentBranch}</strong>\n`;
+                if (staged.length === 0 && unstaged.length === 0) {
+                    msg += `<span class="text-slate-400">nothing to commit, working tree clean</span>`;
+                } else {
+                    if (staged.length > 0) {
+                        msg += `<span class="text-emerald-300">Changes to be committed:\n  ${staged.map(f => `new/modified: ${f.name}`).join('\n  ')}</span>\n`;
+                    }
+                    if (unstaged.length > 0) {
+                        msg += `<span class="text-amber-300">Changes not staged for commit:\n  ${unstaged.map(f => `${f.status}: ${f.name}`).join('\n  ')}</span>`;
+                    }
+                }
+                appendTerminalLine(cmd, msg);
+                return;
+            }
+
+            if (normalized.startsWith('git add')) {
+                let changedCount = 0;
+                gitSimState.files.forEach(f => {
+                    if (f.status === 'modified' || f.status === 'untracked') {
+                        f.status = 'staged';
+                        changedCount++;
+                    }
+                });
+                if (changedCount === 0) {
+                    appendTerminalLine(cmd, `<span class="text-slate-400">Tidak ada perubahan baru di Working Directory. Klik tombol "+ Ubah File" terlebih dahulu.</span>`);
+                } else {
+                    appendTerminalLine(cmd, `<span class="text-ghAccent-sky">${changedCount} berkas dipindahkan ke Staging Area (siap di-commit).</span>`);
+                }
+                renderGitSimVisuals();
+                return;
+            }
+
+            if (normalized.startsWith('git commit')) {
+                const staged = gitSimState.files.filter(f => f.status === 'staged');
+                if (staged.length === 0) {
+                    appendTerminalLine(cmd, `<span class="text-amber-300">nothing added to commit (gunakan "+ Ubah File" lalu "git add ." terlebih dahulu)</span>`);
+                    return;
+                }
+                const msgMatch = normalized.match(/-m\s+["'](.+)["']/);
+                const commitMsg = msgMatch ? msgMatch[1] : 'feat: pembaruan kode';
+                const newHash = generateShortHash();
+                const parentHash = gitSimState.branches[gitSimState.currentBranch];
+
+                gitSimState.commits.unshift({
+                    hash: newHash,
+                    message: commitMsg,
+                    branch: gitSimState.currentBranch,
+                    parent: parentHash,
+                    time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+                });
+                gitSimState.branches[gitSimState.currentBranch] = newHash;
+                staged.forEach(f => f.status = 'clean');
+
+                appendTerminalLine(cmd, `<span class="text-emerald-300">[${gitSimState.currentBranch} ${newHash}] ${escapeHtml(commitMsg)}\n ${staged.length} file(s) changed.</span>`);
+                renderGitSimVisuals();
+                return;
+            }
+
+            if (normalized === 'git branch') {
+                const list = Object.keys(gitSimState.branches).map(b => b === gitSimState.currentBranch ? `<span class="text-emerald-300 font-bold">* ${b}</span>` : `  ${b}`).join('\n');
+                appendTerminalLine(cmd, list);
+                return;
+            }
+
+            if (parts[0] === 'git' && parts[1] === 'branch' && parts[2]) {
+                const newBranch = parts[2];
+                if (gitSimState.branches[newBranch]) {
+                    appendTerminalLine(cmd, `<span class="text-rose-400">fatal: A branch named '${escapeHtml(newBranch)}' already exists.</span>`);
+                    return;
+                }
+                gitSimState.branches[newBranch] = gitSimState.branches[gitSimState.currentBranch];
+                appendTerminalLine(cmd, `<span class="text-purple-300">Cabang baru '${escapeHtml(newBranch)}' dibuat pada commit ${gitSimState.branches[newBranch]}.</span>`);
+                renderGitSimVisuals();
+                return;
+            }
+
+            if (parts[0] === 'git' && (parts[1] === 'checkout' || parts[1] === 'switch')) {
+                const isCreate = parts[2] === '-b' || parts[2] === '-c';
+                const targetBranch = isCreate ? parts[3] : parts[2];
+                if (!targetBranch) {
+                    appendTerminalLine(cmd, `<span class="text-rose-400">error: sebutkan nama cabang tujuan.</span>`);
+                    return;
+                }
+                if (isCreate && !gitSimState.branches[targetBranch]) {
+                    gitSimState.branches[targetBranch] = gitSimState.branches[gitSimState.currentBranch];
+                }
+                if (!gitSimState.branches[targetBranch]) {
+                    appendTerminalLine(cmd, `<span class="text-rose-400">error: pathspec '${escapeHtml(targetBranch)}' did not match any branch. Jalankan 'git branch ${escapeHtml(targetBranch)}' dulu.</span>`);
+                    return;
+                }
+                gitSimState.currentBranch = targetBranch;
+                appendTerminalLine(cmd, `<span class="text-emerald-300">Switched to branch '${escapeHtml(targetBranch)}'</span>`);
+                renderGitSimVisuals();
+                return;
+            }
+
+            if (parts[0] === 'git' && parts[1] === 'merge' && parts[2]) {
+                const sourceBranch = parts[2];
+                if (!gitSimState.branches[sourceBranch]) {
+                    appendTerminalLine(cmd, `<span class="text-rose-400">merge: ${escapeHtml(sourceBranch)} - not something we can merge</span>`);
+                    return;
+                }
+                if (sourceBranch === gitSimState.currentBranch) {
+                    appendTerminalLine(cmd, `<span class="text-slate-400">Already up to date.</span>`);
+                    return;
+                }
+                const sourceHash = gitSimState.branches[sourceBranch];
+                const targetHash = gitSimState.branches[gitSimState.currentBranch];
+                if (sourceHash === targetHash) {
+                    appendTerminalLine(cmd, `<span class="text-slate-400">Already up to date.</span>`);
+                    return;
+                }
+
+                const mergeHash = generateShortHash();
+                gitSimState.commits.unshift({
+                    hash: mergeHash,
+                    message: `Merge branch '${sourceBranch}' into ${gitSimState.currentBranch}`,
+                    branch: gitSimState.currentBranch,
+                    parent: `${targetHash} + ${sourceHash}`,
+                    time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+                });
+                gitSimState.branches[gitSimState.currentBranch] = mergeHash;
+
+                // Tandai PR terkait sebagai Merged jika ada
+                gitSimState.pullRequests.forEach(pr => {
+                    if (pr.branch === sourceBranch && pr.status === 'Open') pr.status = 'Merged';
+                });
+
+                appendTerminalLine(cmd, `<span class="text-purple-300">Merge made by the 'ort' strategy.\nCabang <strong>${escapeHtml(sourceBranch)}</strong> berhasil digabungkan ke <strong>${gitSimState.currentBranch}</strong> (${mergeHash}).</span>`);
+                renderGitSimVisuals();
+                return;
+            }
+
+            if (parts[0] === 'git' && parts[1] === 'push') {
+                const targetPushBranch = parts[3] || gitSimState.currentBranch;
+                if (targetPushBranch === 'main') {
+                    gitSimState.remoteMainHead = gitSimState.branches['main'];
+                }
+                appendTerminalLine(cmd, `<span class="text-ghAccent-sky">To https://github.com/developer/proyek-web.git\n   ${gitSimState.branches[gitSimState.currentBranch]}  ${gitSimState.currentBranch} -> ${escapeHtml(targetPushBranch)}</span>`);
+                renderGitSimVisuals();
+                return;
+            }
+
+            if (normalized.startsWith('git log')) {
+                const logStr = gitSimState.commits.map(c => `<span class="text-amber-300">${c.hash}</span> (${c.branch}) ${escapeHtml(c.message)}`).join('\n');
+                appendTerminalLine(cmd, logStr);
+                return;
+            }
+
+            appendTerminalLine(cmd, `<span class="text-rose-400">Perintah tidak dikenali: '${escapeHtml(normalized)}'. Ketik <strong>help</strong> untuk melihat daftar perintah.</span>`);
+        }
+
+        function renderGitSimVisuals() {
+            // Update HEAD badge & branches list
+            const headBadge = document.getElementById('sim-head-badge');
+            if (headBadge) headBadge.innerText = `HEAD -> ${gitSimState.currentBranch}`;
+
+            const branchesBadge = document.getElementById('sim-branches-badge');
+            if (branchesBadge) branchesBadge.innerText = `Branches: ${Object.keys(gitSimState.branches).join(', ')}`;
+
+            // Update Remote Sync Badge
+            const syncBadge = document.getElementById('sim-remote-sync-badge');
+            if (syncBadge) {
+                const isSynced = gitSimState.remoteMainHead === gitSimState.branches['main'];
+                syncBadge.className = isSynced
+                    ? 'text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+                    : 'text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900';
+                syncBadge.innerText = isSynced ? 'origin/main: Sinkron' : 'origin/main: Ahead (Belum di-push)';
+            }
+
+            // Render Files List
+            const filesEl = document.getElementById('sim-files-list');
+            if (filesEl) {
+                filesEl.innerHTML = gitSimState.files.map(f => {
+                    let badge = `<span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-[10px]">Clean</span>`;
+                    if (f.status === 'modified') badge = `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded text-[10px] font-bold">Modified (Unstaged)</span>`;
+                    if (f.status === 'untracked') badge = `<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded text-[10px] font-bold">Untracked</span>`;
+                    if (f.status === 'staged') badge = `<span class="bg-sky-100 text-sky-900 px-2 py-0.5 rounded text-[10px] font-bold">Staged (Index)</span>`;
+                    return `
+                        <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80">
+                            <span class="text-slate-800 font-semibold"><i class="fa-regular fa-file-code text-slate-400 mr-1.5"></i>${f.name}</span>
+                            ${badge}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Commit Graph
+            const graphEl = document.getElementById('sim-commit-graph');
+            if (graphEl) {
+                graphEl.innerHTML = gitSimState.commits.map((c, idx) => {
+                    const isMain = c.branch === 'main';
+                    const dotColor = isMain ? 'bg-gitGreen-500 ring-gitGreen-500/30' : 'bg-ghAccent-violet ring-ghAccent-violet/30';
+                    const tagColor = isMain ? 'bg-gitGreen-600/30 text-emerald-300 border-gitGreen-500/40' : 'bg-ghAccent-violet/30 text-purple-200 border-ghAccent-violet/40';
+                    const isHead = gitSimState.branches[gitSimState.currentBranch] === c.hash;
+
+                    return `
+                        <div class="relative pl-6 pb-2 border-l-2 ${isMain ? 'border-gitGreen-600' : 'border-ghAccent-violet'} ml-2">
+                            <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ${dotColor} ring-4"></span>
+                            <div class="bg-ghDark-950 p-3 rounded-xl border border-ghDark-700 space-y-1">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <div class="flex items-center space-x-1.5">
+                                        <span class="font-mono text-[11px] font-bold text-amber-300">${c.hash}</span>
+                                        <span class="text-[10px] font-mono px-2 py-0.5 rounded-full border ${tagColor}">${c.branch}</span>
+                                        ${isHead ? `<span class="text-[9px] font-mono bg-ghAccent-sky/20 text-ghAccent-sky px-1.5 py-0.5 rounded font-bold">HEAD</span>` : ''}
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-500">${c.time}</span>
+                                </div>
+                                <p class="text-xs text-slate-200 font-medium">${escapeHtml(c.message)}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Pull Request Board
+            const prCountEl = document.getElementById('sim-pr-count');
+            const prListEl = document.getElementById('sim-pr-list');
+            if (prCountEl) prCountEl.innerText = `${gitSimState.pullRequests.length} PR`;
+            if (prListEl) {
+                if (gitSimState.pullRequests.length === 0) {
+                    prListEl.innerHTML = `Belum ada Pull Request. Buat cabang <code class="font-mono text-ghAccent-violet">fitur-login</code>, lakukan commit, lalu klik <strong>Buat Pull Request</strong>.`;
+                } else {
+                    prListEl.innerHTML = `<div class="space-y-2">` + gitSimState.pullRequests.map(pr => `
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono font-bold text-slate-800 block">#${pr.number} ${escapeHtml(pr.title)}</span>
+                                <span class="text-[10px] font-mono text-slate-500">${pr.branch} → main</span>
+                            </div>
+                            ${pr.status === 'Open'
+                                ? `<button onclick="mergePRFromBoard(${pr.number})" class="bg-gitGreen-600 hover:bg-gitGreen-500 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] shrink-0 transition">Merge PR</button>`
+                                : `<span class="bg-purple-100 text-ghAccent-violet font-extrabold px-2.5 py-1 rounded-lg text-[10px] shrink-0"><i class="fa-solid fa-code-merge mr-1"></i>Merged</span>`
+                            }
+                        </div>
+                    `).join('') + `</div>`;
+                }
+            }
+        }
+
+        function resetGitSimulator() {
+            trackActivity('Simulator Git CLI: Reset Repositori', 'Simulator Terminal & Branch');
+            gitSimState = {
+                initialized: true,
+                currentBranch: 'main',
+                branches: { main: 'c1a2b3d' },
+                remoteMainHead: 'c1a2b3d',
+                files: [
+                    { name: 'index.html', status: 'clean' },
+                    { name: 'app.js', status: 'clean' },
+                    { name: 'README.md', status: 'clean' }
+                ],
+                commits: [
+                    { hash: 'c1a2b3d', message: 'chore: initial commit struktur proyek', branch: 'main', parent: null, time: '10:00' }
+                ],
+                pullRequests: []
+            };
+            initTerminalWelcome();
+            renderGitSimVisuals();
+            showToast('Repositori simulator berhasil direset ke kondisi awal.');
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. TAB 5: KUIS EVALUASI 6 STUDI KASUS
+         * ------------------------------------------------------------------- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 border-b border-slate-200 pb-3">
+                        <span class="bg-gitGreen-600 text-white px-3 py-1 rounded-full font-mono">Studi Kasus ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+                        <span>Skor Sementara: <strong class="text-gitGreen-700 font-mono text-sm">${quizScore} / ${QUIZ_QUESTIONS.length}</strong></span>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed">${q.q}</h4>
+
+                    <div class="space-y-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-left bg-white hover:bg-emerald-50 border border-slate-200 hover:border-gitGreen-600 p-4 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center justify-between group">
+                                <span class="pr-3"><strong class="font-mono text-gitGreen-700 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-300 group-hover:text-gitGreen-600 transition shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            trackActivity('Kuis: Jawab Soal', 'Kuis Evaluasi', 'badge-quiz-count');
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore += 1;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-xs font-extrabold flex items-center space-x-2.5">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-xl"></i>
+                        <span>${isCorrect ? 'Tepat Sekali! Jawaban Anda Benar!' : `Kurang Tepat. Jawaban benar adalah ${String.fromCharCode(65 + q.answer)}`}</span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
+                        <strong class="text-slate-900 block">Pembahasan Teknis Git & GitHub:</strong>
+                        <p>${q.explain}</p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="advanceQuiz()" class="bg-gitGreen-600 hover:bg-gitGreen-500 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            ${currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Pertanyaan Berikutnya →' : 'Lihat Hasil Akhir Kuis'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                const container = document.getElementById('quiz-container');
+                const finalPercent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                let predicate = 'Terus Latih Alur Git CLI Anda!';
+                if (quizScore === QUIZ_QUESTIONS.length) predicate = 'Git & GitHub Maintainer! Skor Sempurna';
+                else if (quizScore >= 4) predicate = 'Kolaborator Handal! Pemahaman Git Sangat Kuat';
+                else if (quizScore >= 3) predicate = 'Cukup Baik! Pelajari Kembali Katalog & Komparasi';
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-br from-ghDark-950 via-ghDark-900 to-[#131d2e] text-white p-8 rounded-3xl text-center space-y-4 shadow-xl border border-ghAccent-violet/60">
+                        <div class="w-16 h-16 rounded-2xl bg-gitGreen-600/20 text-emerald-400 border border-gitGreen-500/40 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-wider text-ghAccent-sky block">${predicate}</span>
+                        <h4 class="font-extrabold text-2xl">Kuis Evaluasi Selesai!</h4>
+                        <div class="py-2">
+                            <span class="text-xs text-slate-400 block">Skor Akhir Anda (${quizScore} dari ${QUIZ_QUESTIONS.length} Studi Kasus Benar):</span>
+                            <strong class="text-4xl font-mono font-extrabold text-emerald-400">${finalPercent} / 100</strong>
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-gitGreen-600 hover:bg-gitGreen-500 text-white font-extrabold px-6 py-2.5 rounded-xl text-xs transition shadow-lg">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Kuis Evaluasi
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            trackActivity('Kuis: Ulangi Kuis', 'Kuis Evaluasi');
+            renderQuiz();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. MODAL ANALITIK, RESET INLINE & EKSPOR JSON
+         * ------------------------------------------------------------------- */
+        function openAnalyticsModal() {
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            document.getElementById('modal-analytics').classList.remove('hidden');
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('modal-analytics').classList.add('hidden');
+        }
+
+        function toggleResetConfirm(show) {
+            const box = document.getElementById('reset-confirm-box');
+            if (!box) return;
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function executeClearAnalytics() {
+            activityLog = [];
+            localStorage.removeItem(STORAGE_KEY);
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            showToast('Seluruh riwayat aktivitas belajar telah dihapus.');
+        }
+
+        function exportAnalyticsJSON() {
+            const payload = {
+                aplikasi: 'GitHubMastery - Panduan Interaktif Git & GitHub untuk Kolaborasi Modern',
+                waktuEkspor: new Date().toISOString(),
+                totalInteraksi: activityLog.reduce((s, i) => s + i.count, 0),
+                riwayatAktivitas: activityLog
+            };
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `Analitik_GitHubMastery_${Date.now()}.json`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Data analitik berhasil diekspor ke JSON.');
+        }
+    </script>
+</body>
+</html>
