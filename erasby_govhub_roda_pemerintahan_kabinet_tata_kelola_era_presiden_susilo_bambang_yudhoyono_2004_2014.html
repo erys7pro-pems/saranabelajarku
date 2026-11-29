@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EraSBY GovHub - Roda Pemerintahan, Kabinet, & Tata Kelola Era Presiden Susilo Bambang Yudhoyono (2004–2014)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sbyBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#3b82f6',
+                            600: '#0284c7',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                        stateNavy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        nusantaraGold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Animasi denyut pada counter badge */
+        .counter-badge {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .counter-pulse {
+            animation: badgePulse 0.45s ease-out;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.22); background-color: #fbbf24; color: #020617; }
+            100% { transform: scale(1); }
+        }
+        /* Sembunyikan scrollbar horizontal pada menu mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Styling Range Slider Kenegaraan */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            border: 3px solid #fbbf24;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-sbyBlue-900 selection:text-white">
+
+    <!-- ================= 1. HEADER STICKY & NAVIGASI 5 TAB + LIVE COUNTER BADGES ================= -->
+    <header class="bg-gradient-to-r from-stateNavy-950 via-sbyBlue-950 to-sbyBlue-900 text-white sticky top-0 z-40 shadow-xl border-b border-nusantaraGold-400/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand EraSBY GovHub -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="trackActivity('Logo Beranda EraSBY GovHub', 'Navigasi Utama'); switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sbyBlue-700 via-sbyBlue-600 to-nusantaraGold-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg border border-nusantaraGold-400/60 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-landmark-dome"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="font-extrabold text-lg leading-tight tracking-tight text-white">EraSBY GovHub</h1>
+                            <span class="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-wider bg-stateNavy-950/80 text-nusantaraGold-400 border border-nusantaraGold-400/40 px-2 py-0.5 rounded-full">2004–2014</span>
+                        </div>
+                        <p class="text-[11px] text-sbyBlue-100 font-medium">Roda Pemerintahan, Kabinet, & Tata Kelola Era SBY</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop (5 Tab Utama) -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="trackActivity('Tab 1: Beranda & Arsitektur', 'Navigasi Menu'); switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 bg-sbyBlue-700 text-white shadow border border-nusantaraGold-400/50">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span>Beranda & Pilar</span>
+                        <span id="nav-count-beranda" class="text-[10px] bg-stateNavy-950 text-nusantaraGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 2: Katalog 12 Kementerian', 'Navigasi Menu'); switchTab('katalog')" id="nav-katalog" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-sbyBlue-100 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span>12 Kementerian & Lembaga</span>
+                        <span id="nav-count-katalog" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 3: Matriks Komparasi', 'Navigasi Menu'); switchTab('komparasi')" id="nav-komparasi" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-sbyBlue-100 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Matriks Komparasi</span>
+                        <span id="nav-count-komparasi" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 4: Simulator Kabinet & APBN', 'Navigasi Menu'); switchTab('simulator')" id="nav-simulator" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-sbyBlue-100 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Simulator Kabinet & APBN</span>
+                        <span id="nav-count-simulator" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-sbyBlue-100 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Kuis Studi Kasus</span>
+                        <span id="nav-count-kuis" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                </nav>
+
+                <!-- Tombol Statistik Belajar -->
+                <button onclick="openAnalyticsModal()" class="flex items-center space-x-2 bg-gradient-to-r from-nusantaraGold-400 to-nusantaraGold-500 hover:from-nusantaraGold-300 hover:to-nusantaraGold-400 text-stateNavy-950 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-lg transition transform active:scale-95">
+                    <i class="fa-solid fa-chart-pie text-sm"></i>
+                    <span class="hidden sm:inline">Statistik Belajar:</span>
+                    <span id="header-total-clicks" class="bg-stateNavy-950 text-nusantaraGold-400 px-2 py-0.5 rounded-md font-mono text-xs">0 Klik</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile & Tablet -->
+            <div class="lg:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2.5 border-t border-white/15 text-xs font-semibold">
+                <button onclick="trackActivity('Tab 1: Beranda & Arsitektur', 'Navigasi Menu'); switchTab('beranda')" id="mob-nav-beranda" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-sbyBlue-700 text-white">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>Beranda & Pilar</span>
+                    <span id="mob-count-beranda" class="text-[10px] bg-stateNavy-950 text-nusantaraGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 2: Katalog 12 Kementerian', 'Navigasi Menu'); switchTab('katalog')" id="mob-nav-katalog" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-sbyBlue-100">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>12 Kementerian & Lembaga</span>
+                    <span id="mob-count-katalog" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 3: Matriks Komparasi', 'Navigasi Menu'); switchTab('komparasi')" id="mob-nav-komparasi" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-sbyBlue-100">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Matriks Komparasi</span>
+                    <span id="mob-count-komparasi" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 4: Simulator Kabinet & APBN', 'Navigasi Menu'); switchTab('simulator')" id="mob-nav-simulator" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-sbyBlue-100">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Simulator Kabinet & APBN</span>
+                    <span id="mob-count-simulator" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-sbyBlue-100">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Kuis Studi Kasus</span>
+                    <span id="mob-count-kuis" class="text-[10px] bg-nusantaraGold-400 text-stateNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- =====================================================================
+             TAB 1: BERANDA & ARSITEKTUR PEMERINTAHAN ERA SBY (2004–2014)
+             ===================================================================== -->
+        <section id="sec-beranda" class="tab-content space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-stateNavy-950 via-sbyBlue-950 to-sbyBlue-800 text-white p-6 sm:p-10 shadow-2xl border border-nusantaraGold-400/40">
+                <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-landmark-flag text-[16rem] text-nusantaraGold-400"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-nusantaraGold-400/20 text-nusantaraGold-300 border border-nusantaraGold-400/40 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                            Presiden Pertama Pilihan Rakyat Langsung (Pilpres 2004 & 2009)
+                        </span>
+                        <span class="bg-sbyBlue-600/35 text-sbyBlue-100 border border-sbyBlue-400/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            KIB I (2004–2009) & KIB II (2009–2014)
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Satu Dekade Stabilitas, Reformasi Birokrasi, & Dinamika Koalisi (2004–2014)
+                    </h2>
+                    <p class="text-sbyBlue-100/95 text-xs sm:text-sm leading-relaxed">
+                        Pemerintahan Presiden <strong>Susilo Bambang Yudhoyono (SBY)</strong> menandai konsolidasi demokrasi Indonesia selama dua periode penuh: didampingi Wapres <strong>Jusuf Kalla</strong> pada <em>Kabinet Indonesia Bersatu I (2004–2009)</em> dan Wapres <strong>Boediono</strong> pada <em>Kabinet Indonesia Bersatu II (2009–2014)</em>. Era ini melahirkan <strong>UU No. 39 Tahun 2008 tentang Kementerian Negara</strong>, melembagakan Sekretariat Gabungan (Setgab) koalisi, mendirikan unit kendali kinerja <strong>UKP4</strong>, melunasi utang IMF lebih cepat, dan meluncurkan jaring pengaman sosial modern.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="trackActivity('CTA Hero: Jelajahi 12 Kementerian', 'Beranda & Pilar'); switchTab('katalog')" class="bg-gradient-to-r from-nusantaraGold-400 to-nusantaraGold-500 hover:from-nusantaraGold-300 hover:to-nusantaraGold-400 text-stateNavy-950 font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>Bedah 12 Dinamika Kementerian & Lembaga</span>
+                        </button>
+                        <button onclick="trackActivity('CTA Hero: Simulator Sidang Kabinet', 'Beranda & Pilar'); switchTab('simulator')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2">
+                            <i class="fa-solid fa-sliders text-nusantaraGold-400"></i>
+                            <span>Simulasi Kebijakan & APBN Era SBY</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERBANDINGAN RINGKAS KIB I (2004–2009) VS KIB II (2009–2014) & DAMPAK UU NO. 39/2008 -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sbyBlue-700">Evolusi Struktur Kabinet & Dasar Hukum</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Kabinet Indonesia Bersatu I vs II & Dampak UU No. 39 Tahun 2008</h3>
+                    </div>
+                    <button onclick="openPillarModal('uu39')" class="bg-sbyBlue-50 hover:bg-sbyBlue-100 text-sbyBlue-900 border border-sbyBlue-200 font-extrabold px-3.5 py-2 rounded-xl text-xs transition self-start md:self-auto">
+                        <i class="fa-solid fa-scale-balanced text-nusantaraGold-600 mr-1.5"></i>Bedah UU No. 39/2008
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Kartu KIB I (2004–2009) -->
+                    <div onclick="trackActivity('Kartu Ringkas: Kabinet Indonesia Bersatu I', 'Beranda & Pilar', 'badge-kib-1')" class="bg-gradient-to-br from-slate-50 to-sbyBlue-50/60 p-6 rounded-2xl border-2 border-slate-200 hover:border-sbyBlue-700 transition cursor-pointer space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-sbyBlue-900 text-white text-[11px] font-extrabold px-3 py-1 rounded-full">Periode I • 2004–2009</span>
+                            <span id="badge-kib-1" class="counter-badge bg-white text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-lg">Kabinet Indonesia Bersatu I (SBY – Jusuf Kalla)</h4>
+                        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                            <li class="flex items-start space-x-2"><i class="fa-solid fa-check-circle text-sbyBlue-700 mt-0.5"></i><span><strong>Nomenklatur Lama (2004–2009):</strong> Masih memakai istilah terpisah antara <em>"Departemen"</em> (untuk urusan teknis seperti Depdagri, Depkeu, Depdiknas) dan <em>"Kementerian Negara"</em> (untuk fungsi koordinasi/tugas khusus seperti Menneg BUMN, Menneg LH, Menneg PPN/Bappenas).</span></li>
+                            <li class="flex items-start space-x-2"><i class="fa-solid fa-check-circle text-sbyBlue-700 mt-0.5"></i><span><strong>Penghidupan Kembali Pos:</strong> Menghidupkan kembali <em>Kementerian Negara Pemuda dan Olahraga (Kemenpora)</em> serta <em>Kementerian Negara Perumahan Rakyat (Kemenpera)</em> yang sempat ditiadakan pada era sebelumnya.</span></li>
+                            <li class="flex items-start space-x-2"><i class="fa-solid fa-check-circle text-sbyBlue-700 mt-0.5"></i><span><strong>Dinamika Eksekusi:</strong> Duet SBY–JK ditandai pembagian peran yang kuat: SBY fokus pada arsitektur kebijakan makro, tata kelola, dan diplomasi luar negeri; Wapres JK menggerakkan eksekusi cepat pemulihan Tsunami Aceh, perdamaian Helsinki (GAM), konversi minyak tanah ke LPG, dan percepatan infrastruktur.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Kartu KIB II (2009–2014) -->
+                    <div onclick="trackActivity('Kartu Ringkas: Kabinet Indonesia Bersatu II', 'Beranda & Pilar', 'badge-kib-2')" class="bg-gradient-to-br from-slate-50 to-nusantaraGold-50/60 p-6 rounded-2xl border-2 border-slate-200 hover:border-nusantaraGold-500 transition cursor-pointer space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="bg-nusantaraGold-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full">Periode II • 2009–2014</span>
+                            <span id="badge-kib-2" class="counter-badge bg-white text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-lg">Kabinet Indonesia Bersatu II (SBY – Boediono)</h4>
+                        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                            <li class="flex items-start space-x-2"><i class="fa-solid fa-check-circle text-nusantaraGold-600 mt-0.5"></i><span><strong>Penyeragaman Nomenklatur (UU No. 39/2008):</strong> Seluruh "Departemen" dan "Kementerian Negara" diseragamkan sebutannya menjadi <strong>"Kementerian"</strong> (misal: Departemen Keuangan menjadi Kementerian Keuangan) dengan batas maksimal <strong>34 kementerian</strong>.</span></li>
+                            <li class="flex items-start space-x-2"><i class="fa-solid fa-check-circle text-nusantaraGold-600 mt-0.5"></i><span><strong>Lahirnya Wakil Menteri & UKP4:</strong> Untuk pertama kalinya di era Reformasi, diangkat <strong>Wakil Menteri (Wamen)</strong> di sejumlah kementerian strategis serta dibentuk <strong>UKP4</strong> (dipimpin Kuntoro Mangkusubroto) sebagai <em>delivery unit</em> pemantau rapor kementerian.</span></li>
+                            <li class="flex items-start space-x-2"><i class="fa-solid fa-check-circle text-nusantaraGold-600 mt-0.5"></i><span><strong>Reshuffle 2011 & Fokus Ekonomi Kreatif:</strong> Menggabungkan urusan Kebudayaan ke Kemendikbud dan membentuk <strong>Kementerian Pariwisata dan Ekonomi Kreatif (Kemenparekraf)</strong> serta meluncurkan masterplan <strong>MP3EI</strong>.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 PILAR RODA PEMERINTAHAN ERA SBY (KLIK UNTUK DETAIL MENDALAM) -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sbyBlue-700">Anatomi Tata Kelola 2004–2014</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">4 Pilar Utama Roda Pemerintahan Era SBY</h3>
+                    </div>
+                    <p class="text-xs text-slate-500">Klik setiap kartu pilar untuk membedah mekanisme internal & eksternalnya</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Pilar 1 -->
+                    <div onclick="openPillarModal('pilar1')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-sbyBlue-800 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-sbyBlue-900 text-nusantaraGold-400 flex items-center justify-center text-lg shadow">
+                                    <i class="fa-solid fa-sitemap"></i>
+                                </div>
+                                <span id="badge-pilar-1" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base group-hover:text-sbyBlue-800 transition">1. Restrukturisasi Kementerian & UU 39/2008</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Penyeragaman nomenklatur Departemen menjadi Kementerian, batas maksimal 34 pos, kelahiran Wakil Menteri, serta penghidupan kembali Kemenpora & Kemenpera.</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-sbyBlue-800 group-hover:underline">Bedah Struktur Kabinet →</span>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div onclick="openPillarModal('pilar2')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-sbyBlue-800 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-sbyBlue-700 text-white flex items-center justify-center text-lg shadow">
+                                    <i class="fa-solid fa-handshake"></i>
+                                </div>
+                                <span id="badge-pilar-2" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base group-hover:text-sbyBlue-800 transition">2. Gaya Kepemimpinan Konsensus & Deliberatif</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Mengelola koalisi pelangi melalui Sekretariat Gabungan (Setgab), kehati-hatian prosedural (<em>prudential</em>), serta doktrin diplomasi <em>"Thousand Friends, Zero Enemies"</em>.</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-sbyBlue-800 group-hover:underline">Bedah Gaya Kepemimpinan →</span>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div onclick="openPillarModal('pilar3')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-sbyBlue-800 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-nusantaraGold-500 text-stateNavy-950 flex items-center justify-center text-lg shadow">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <span id="badge-pilar-3" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base group-hover:text-sbyBlue-800 transition">3. Komunikasi Pemerintahan Internal & Publik</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Internal: Sidang Kabinet terstruktur, Raker Istana Cipanas/Bogor, & evaluasi UKP4. Publik: pidato terukur, konferensi pers Cikeas/Istana, serta pelopor akun @SBYudhoyono.</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-sbyBlue-800 group-hover:underline">Bedah Komunikasi Politik →</span>
+                    </div>
+
+                    <!-- Pilar 4 -->
+                    <div onclick="openPillarModal('pilar4')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-sbyBlue-800 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-xl bg-stateNavy-900 text-nusantaraGold-400 flex items-center justify-center text-lg shadow">
+                                    <i class="fa-solid fa-coins"></i>
+                                </div>
+                                <span id="badge-pilar-4" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-1 rounded-full border">👁️ 0x dipelajari</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base group-hover:text-sbyBlue-800 transition">4. Pengelolaan Anggaran & Disiplin Fiskal</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Pelunasan utang IMF 2006 (4 tahun lebih cepat), rasio utang/PDB turun dari ~56% ke ~24%, defisit APBN terjaga &lt;3%, serta skema BLT, BOS, PNPM Mandiri, & BPJS.</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-sbyBlue-800 group-hover:underline">Bedah Kebijakan APBN →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: KATALOG 12 DINAMIKA KEMENTERIAN & INSTITUSI KUNCI ERA SBY
+             ===================================================================== -->
+        <section id="sec-katalog" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sbyBlue-700">Arsitektur Kelembagaan Kabinet Indonesia Bersatu I & II</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Katalog 12 Dinamika Kementerian, Perubahan Nomenklatur, & Lembaga Baru</h3>
+                        <p class="text-xs text-slate-500 mt-1">Klik setiap kartu untuk melihat perbandingan KIB I vs KIB II, dasar hukum, kementerian yang dihidupkan/digabung, serta dampak tata kelolanya.</p>
+                    </div>
+                    <!-- Filter Kategori & Live Search -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <select id="catalog-cat-filter" onchange="trackActivity('Filter Katalog: ' + this.value, '12 Kementerian & Lembaga'); renderCatalog12Grid()" class="bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sbyBlue-800">
+                            <option value="all">Semua Kategori (12 Entitas)</option>
+                            <option value="Nomenklatur & Perubahan">Nomenklatur & Perubahan</option>
+                            <option value="Lembaga/Posisi Baru">Lembaga/Posisi Baru</option>
+                            <option value="Penggabungan & Penghapusan">Penggabungan & Penghapusan</option>
+                            <option value="Unit Kerja & Badan Khusus">Unit Kerja & Badan Khusus</option>
+                        </select>
+                        <div class="relative sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="catalog-search" oninput="renderCatalog12Grid()" placeholder="Cari Wamen, UKP4, Kemenparekraf, BNPB..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sbyBlue-800 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 12 Kartu Katalog -->
+            <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: MATRIKS KOMPARASI TATA KELOLA ERA SBY
+             ===================================================================== -->
+        <section id="sec-komparasi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sbyBlue-700">Analisis Komparatif Pemerintahan</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Matriks Komparasi Tata Kelola, Komunikasi, & Kebijakan Fiskal Era SBY</h3>
+                        <p class="text-xs text-slate-500 mt-1">Pilih preset komparasi atau atur dropdown kolom di bawah untuk membandingkan 2 atau 3 dimensi tata kelola pada 6 parameter analisis.</p>
+                    </div>
+                    <span id="badge-compare-view" class="counter-badge bg-sbyBlue-100 text-sbyBlue-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-sbyBlue-200 self-start md:self-auto">
+                        👁️ 0x komparasi dianalisis
+                    </span>
+                </div>
+
+                <!-- Preset Perbandingan Cepat + Toggle 2/3 Kolom -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap gap-2 text-xs font-bold">
+                        <button onclick="applyComparePreset('kabinet')" id="preset-btn-kabinet" class="preset-btn px-3.5 py-2 rounded-xl bg-sbyBlue-900 text-white shadow transition">
+                            1. Perbandingan Kabinet KIB I vs KIB II vs Reformasi Awal
+                        </button>
+                        <button onclick="applyComparePreset('komunikasi')" id="preset-btn-komunikasi" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-sbyBlue-700 transition">
+                            2. Gaya Komunikasi Internal vs Publik
+                        </button>
+                        <button onclick="applyComparePreset('fiskal')" id="preset-btn-fiskal" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-sbyBlue-700 transition">
+                            3. Kebijakan Fiskal: Subsidi BBM vs Bantuan Langsung (BLT/BOS)
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start lg:self-auto">
+                        <button onclick="setCompareColumnCount(2)" id="btn-col-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">2 Kolom</button>
+                        <button onclick="setCompareColumnCount(3)" id="btn-col-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sbyBlue-800 text-white transition">3 Kolom</button>
+                    </div>
+                </div>
+
+                <!-- Dropdown Pemilih Dimensi Perbandingan -->
+                <div id="compare-dropdowns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-sbyBlue-900 block">Dimensi Pembanding 1</label>
+                        <select id="comp-dim-1" onchange="handleCompareDropdownChange(1)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sbyBlue-800"></select>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-sbyBlue-700 block">Dimensi Pembanding 2</label>
+                        <select id="comp-dim-2" onchange="handleCompareDropdownChange(2)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sbyBlue-800"></select>
+                    </div>
+                    <div id="comp-dim-box-3" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-nusantaraGold-700 block">Dimensi Pembanding 3</label>
+                        <select id="comp-dim-3" onchange="handleCompareDropdownChange(3)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sbyBlue-800"></select>
+                    </div>
+                </div>
+
+                <!-- Tabel Matriks 6 Parameter -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compare-matrix-table" class="w-full text-left text-xs border-collapse">
+                        <!-- Di-render dinamis oleh JS -->
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: SIMULATOR PENGAMBILAN KEPUTUSAN & APBN ERA SBY
+             ===================================================================== -->
+        <section id="sec-simulator" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sbyBlue-700">Simulasi Sidang Kabinet Paripurna Istana Negara</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Simulator Pengambilan Keputusan & APBN Era SBY</h3>
+                        <p class="text-xs text-slate-500 mt-1">Atur 5 tuas kebijakan fiskal, koalisi politik, dan komunikasi publik untuk melihat dampaknya terhadap stabilitas ekonomi, rasio utang/PDB, serta dukungan publik & parlemen.</p>
+                    </div>
+                    <span id="badge-sim-run" class="counter-badge bg-sbyBlue-100 text-sbyBlue-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-sbyBlue-200 self-start sm:self-auto">
+                        👁️ 0x simulasi dijalankan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- 5 Slider Kebijakan (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Slider 1 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">1. Realokasi Subsidi BBM ke Kompensasi Sosial (BLT, BOS, Jamkesmas)</span>
+                                <span id="val-s1" class="bg-sbyBlue-900 text-nusantaraGold-400 font-mono px-2.5 py-0.5 rounded-md">65%</span>
+                            </div>
+                            <input type="range" id="slider-1" min="10" max="100" value="65" oninput="runCabinetSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>10% (Pertahankan Subsidi BBM Tinggi)</span>
+                                <span>100% (Pangkas Subsidi + BLT/BOS Maksimal)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">2. Porsi Belanja Infrastruktur (MP3EI) & Pendidikan (Mandat 20% APBN)</span>
+                                <span id="val-s2" class="bg-sbyBlue-900 text-nusantaraGold-400 font-mono px-2.5 py-0.5 rounded-md">75%</span>
+                            </div>
+                            <input type="range" id="slider-2" min="20" max="100" value="75" oninput="runCabinetSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>20% (Belanja Modal Minimal)</span>
+                                <span>100% (Akselerasi MP3EI & 20% Pendidikan)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">3. Disiplin Defisit Fiskal (&lt;3% PDB) & Pelunasan Utang Luar Negeri</span>
+                                <span id="val-s3" class="bg-sbyBlue-900 text-nusantaraGold-400 font-mono px-2.5 py-0.5 rounded-md">85%</span>
+                            </div>
+                            <input type="range" id="slider-3" min="20" max="100" value="85" oninput="runCabinetSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>20% (Defisit Longgar)</span>
+                                <span>100% (Ketat ala Boediono–Sri Mulyani)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 4 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">4. Konsolidasi Koalisi Politik (Setgab) & Akuntabilitas Rapor UKP4</span>
+                                <span id="val-s4" class="bg-sbyBlue-900 text-nusantaraGold-400 font-mono px-2.5 py-0.5 rounded-md">70%</span>
+                            </div>
+                            <input type="range" id="slider-4" min="15" max="100" value="70" oninput="runCabinetSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>15% (Koalisi Cair Tanpa Pengawasan)</span>
+                                <span>100% (Setgab Solid + Rapor Merah/Hijau UKP4)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 5 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/90 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">5. Intensitas Komunikasi Publik, Pidato Kenegaraan & Klarifikasi Istana</span>
+                                <span id="val-s5" class="bg-sbyBlue-900 text-nusantaraGold-400 font-mono px-2.5 py-0.5 rounded-md">72%</span>
+                            </div>
+                            <input type="range" id="slider-5" min="15" max="100" value="72" oninput="runCabinetSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>15% (Minim Penjelasan Publik)</span>
+                                <span>100% (Komunikasi Terstruktur & Responsif)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Output Proyeksi Real-Time (5 Cols) -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-stateNavy-950 via-sbyBlue-950 to-sbyBlue-900 text-white rounded-3xl p-6 flex flex-col justify-between space-y-5 shadow-2xl border border-nusantaraGold-400/50 sticky top-20">
+                        <div class="space-y-1 border-b border-white/10 pb-3">
+                            <span class="text-[11px] font-mono text-nusantaraGold-400 uppercase tracking-widest font-bold">Proyeksi Indikator Nasional</span>
+                            <h4 class="text-xl font-extrabold">Evaluasi Kinerja Pemerintahan</h4>
+                        </div>
+
+                        <!-- 3 Kartu Metrik Proyeksi -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-sbyBlue-100 block">Stabilitas Ekonomi & Fiskal</span>
+                                    <strong id="out-econ-score" class="text-2xl font-mono font-extrabold text-nusantaraGold-400">82 / 100</strong>
+                                </div>
+                                <span id="out-econ-badge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Investment Grade</span>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-sbyBlue-100 block">Proyeksi Rasio Utang / PDB</span>
+                                    <strong id="out-debt-ratio" class="text-2xl font-mono font-extrabold text-sky-300">24.8%</strong>
+                                </div>
+                                <span class="text-[10px] font-mono text-slate-300 text-right">Baseline 2004:<br><strong>56.6% PDB</strong></span>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-sbyBlue-100 block">Kepuasan Publik & Parlemen</span>
+                                    <strong id="out-approval-score" class="text-2xl font-mono font-extrabold text-emerald-300">74%</strong>
+                                </div>
+                                <span id="out-coalition-status" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-nusantaraGold-400/20 text-nusantaraGold-300 border border-nusantaraGold-400/40">Koalisi Terkendali</span>
+                            </div>
+                        </div>
+
+                        <!-- Analisis Dinamika Kabinet -->
+                        <div class="bg-stateNavy-950/75 border border-nusantaraGold-400/35 p-4 rounded-2xl space-y-1.5 text-xs">
+                            <h5 class="font-bold text-nusantaraGold-400 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-file-signature"></i>
+                                <span>Analisis Dinamika Kabinet & Rekomendasi Istana:</span>
+                            </h5>
+                            <p id="out-cabinet-analysis" class="text-sbyBlue-100 leading-relaxed">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: KUIS EVALUASI STUDI KASUS (6 SOAL)
+             ===================================================================== -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-sbyBlue-900 text-nusantaraGold-400 flex items-center justify-center font-bold text-xl shadow">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-xl">Kuis Evaluasi 6 Studi Kasus Pemerintahan Era SBY</h3>
+                            <p class="text-xs text-slate-500">Uji pemahaman Anda mengenai UU Kementerian Negara 2008, nomenklatur Kemenparekraf & Kemendikbud, fungsi UKP4, Setgab koalisi, pelunasan utang IMF, dan strategi komunikasi kepresidenan.</p>
+                        </div>
+                    </div>
+                    <span id="badge-quiz-count" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200 self-start sm:self-auto">
+                        👁️ 0x soal dijawab
+                    </span>
+                </div>
+
+                <!-- Kontainer Kuis -->
+                <div id="quiz-container" class="max-w-3xl mx-auto">
+                    <!-- Di-render dinamis oleh JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-stateNavy-950 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-sbyBlue-800 text-nusantaraGold-400 border border-nusantaraGold-400/40 flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-landmark-dome"></i>
+                </div>
+                <span class="font-bold text-slate-200">EraSBY GovHub • Roda Pemerintahan, Kabinet, & Tata Kelola Era SBY (2004–2014)</span>
+            </div>
+            <p class="text-center sm:text-right text-slate-500">
+                Modul Sejarah Tata Kelola & Kebijakan Publik Indonesia dengan Pelacak Progres Belajar Real-Time.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING ACTION BUTTON (FAB) ANALITIK ================= -->
+    <button onclick="openAnalyticsModal(); trackActivity('Tombol Melayang Statistik Belajar', 'Navigasi Analitik')" class="fixed bottom-6 right-6 bg-gradient-to-r from-stateNavy-950 via-sbyBlue-950 to-sbyBlue-900 text-white p-3.5 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition z-40 flex items-center space-x-3 border-2 border-nusantaraGold-400/80">
+        <div class="relative">
+            <i class="fa-solid fa-chart-pie text-xl text-nusantaraGold-400"></i>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-nusantaraGold-400 rounded-full animate-ping"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-[10px] uppercase font-bold tracking-wider text-nusantaraGold-400">Statistik Belajar</span>
+            <span id="fab-total-clicks" class="font-extrabold text-sm font-mono leading-none text-white">0 Interaksi</span>
+        </div>
+    </button>
+
+    <!-- ================= MODAL 1: PANEL ANALITIK AKTIVITAS BELAJAR ================= -->
+    <div id="modal-analytics" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 bg-stateNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-stateNavy-950 via-sbyBlue-950 to-sbyBlue-900 text-white p-5 flex items-center justify-between border-b border-nusantaraGold-400/40">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-nusantaraGold-400 text-stateNavy-950 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Panel Analitik Aktivitas Belajar</h3>
+                        <p class="text-xs text-sbyBlue-100">Rekapitulasi interaksi & cakupan penguasaan 12 modul kementerian/kelembagaan era SBY</p>
+                    </div>
+                </div>
+                <button onclick="closeAnalyticsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
+                <!-- 3 Metric Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Total Klik / Interaksi</span>
+                        <strong id="modal-total-clicks" class="text-2xl text-sbyBlue-900 font-extrabold font-mono">0</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Tersimpan di browser Anda</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Kategori Teraktif</span>
+                        <strong id="modal-top-category" class="text-sm text-slate-800 font-extrabold block truncate mt-1">-</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Topik paling sering diklik</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Persentase Cakupan Materi</span>
+                        <div class="flex items-center space-x-2 mt-1.5">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div id="modal-progress-bar" class="bg-sbyBlue-800 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <span id="modal-progress-percent" class="text-xs font-extrabold text-sbyBlue-900 font-mono">0%</span>
+                        </div>
+                        <span id="modal-coverage-detail" class="text-[11px] text-slate-400 block mt-1">0 dari 12 modul kementerian dipelajari</span>
+                    </div>
+                </div>
+
+                <!-- Chart & Top 5 Popular -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Doughnut Chart -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center items-center">
+                        <h4 class="text-xs font-extrabold text-slate-700 mb-3 uppercase tracking-wider">Distribusi Klik Per Kategori</h4>
+                        <div class="w-48 h-48 relative flex items-center justify-center">
+                            <canvas id="analyticsChart"></canvas>
+                            <p id="chart-empty-msg" class="text-xs text-slate-400 italic text-center hidden">Belum ada data klik untuk grafik.</p>
+                        </div>
+                    </div>
+
+                    <!-- Top 5 Sub-Materi Terpopuler -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Top 5 Sub-Materi Terpopuler</h4>
+                        <div id="top-5-list" class="space-y-2 text-xs">
+                            <!-- Di-render dinamis -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konfirmasi Reset Inline (Tanpa native alert/confirm) -->
+                <div id="reset-confirm-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 text-amber-950 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation text-nusantaraGold-600 text-base"></i>
+                        <span><strong>Konfirmasi Reset:</strong> Yakin ingin menghapus seluruh riwayat aktivitas belajar EraSBY GovHub?</span>
+                    </div>
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="executeClearAnalytics()" class="bg-sbyBlue-900 hover:bg-sbyBlue-800 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Ya, Hapus Semua</button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Batal</button>
+                    </div>
+                </div>
+
+                <!-- Tabel Log Interaksi Lengkap -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tabel Log Interaksi Lengkap</h4>
+                        <button onclick="toggleResetConfirm(true)" class="text-rose-700 hover:text-rose-800 text-xs font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-100 text-slate-800 sticky top-0 font-bold">
+                                <tr>
+                                    <th class="p-2.5">Sub-Materi / Komponen</th>
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5 text-center">Jumlah Klik</th>
+                                    <th class="p-2.5 text-right">Waktu Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-log-tbody" class="divide-y divide-slate-100 bg-white">
+                                <!-- Di-render dinamis -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-slate-100 p-4 flex items-center justify-between border-t border-slate-200">
+                <button onclick="exportAnalyticsJSON()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-export text-sbyBlue-800"></i>
+                    <span>Ekspor JSON</span>
+                </button>
+                <button onclick="closeAnalyticsModal()" class="bg-stateNavy-900 hover:bg-stateNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: DETAIL KEMENTERIAN / PILAR TATA KELOLA ================= -->
+    <div id="modal-detail" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-stateNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div id="detail-modal-header" class="p-6 text-white relative bg-gradient-to-r from-stateNavy-950 via-sbyBlue-950 to-sbyBlue-900">
+                <!-- Di-render dinamis -->
+            </div>
+            <div id="detail-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 custom-scrollbar flex-grow">
+                <!-- Di-render dinamis -->
+            </div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="bg-stateNavy-900 hover:bg-stateNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 space-y-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. DATASET LENGKAP ERASBY GOVHUB (2004–2014):
+         *    - Detail 4 Pilar Roda Pemerintahan + Bedah UU No. 39/2008
+         *    - Katalog 12 Dinamika Kementerian, Perubahan Nomenklatur, & Lembaga Baru
+         *    - Matriks Komparasi (6 Parameter Analisis)
+         *    - 6 Soal Kuis Studi Kasus
+         * ------------------------------------------------------------------- */
+
+        const PILLAR_DETAILS = {
+            uu39: {
+                trackName: 'Modal Bedah UU No. 39/2008',
+                category: 'Beranda & Pilar',
+                badge: 'Landasan Hukum Kabinet Modern',
+                title: 'UU No. 39 Tahun 2008 tentang Kementerian Negara',
+                subtitle: 'Tonggak konstitusional yang menata ulang nomenklatur, jumlah maksimal, dan prosedur pengubahan kementerian.',
+                sections: [
+                    {
+                        heading: '1. Latar Belakang Konstitusional (Pasal 17 UUD 1945)',
+                        text: 'Sebelum tahun 2008, belum ada undang-undang khusus yang mengatur secara rinci batas jumlah kementerian dan perbedaan istilah antara "Departemen" dan "Kementerian Negara". UU No. 39/2008 hadir melaksanakan amanat Pasal 17 ayat (4) UUD 1945.'
+                    },
+                    {
+                        heading: '2. Penyeragaman Nomenklatur & Batas Maksimal 34 Kementerian',
+                        text: 'UU ini menghapus dikotomi "Departemen" dan "Kementerian Negara", menyeragamkan semuanya menjadi "Kementerian" (berlaku penuh saat pembentukan Kabinet Indonesia Bersatu II pada Oktober 2009), serta menetapkan jumlah maksimal seluruh kementerian adalah 34 kementerian.'
+                    },
+                    {
+                        heading: '3. Klasifikasi 3 Kelompok Urusan Pemerintahan & Wakil Menteri',
+                        text: 'Membagi kementerian menjadi: (a) Urusan yang disebut eksplisit dalam UUD 1945 (Dalam Negeri, Luar Negeri, Pertahanan — tidak boleh dibubarkan Presiden); (b) Urusan yang ruang lingkupnya disebutkan dalam UUD 1945; dan (c) Urusan penajaman/koordinasi program pemerintah. Pasal 10 UU ini juga menjadi dasar hukum pengangkatan Wakil Menteri (Wamen).'
+                    }
+                ]
+            },
+            pilar1: {
+                trackName: 'Pilar 1: Restrukturisasi Kementerian & UU 39/2008',
+                category: 'Beranda & Pilar',
+                badge: 'Pilar Kelembagaan Kabinet',
+                title: 'Restrukturisasi Kementerian & Nomenklatur (2004–2014)',
+                subtitle: 'Bagaimana susunan kabinet berevolusi dari KIB I (2004) ke KIB II (2009) hingga Reshuffle 2011.',
+                sections: [
+                    {
+                        heading: '1. Menghidupkan Pos yang Sempat Dihapus/Digabung Sebelumnya',
+                        text: 'Pada awal KIB I (2004), Presiden SBY menghidupkan kembali Kementerian Negara Pemuda dan Olahraga (Kemenpora) dan Kementerian Negara Perumahan Rakyat (Kemenpera) yang sempat dihapus/dilebur pada era Presiden Abdurrahman Wahid dan Megawati, serta meningkatkan status Percepatan Pembangunan Daerah Tertinggal (PDT).'
+                    },
+                    {
+                        heading: '2. Penggabungan & Lahirnya Nomenklatur Baru pada Reshuffle Oktober 2011',
+                        text: 'Pada perombakan KIB II tahun 2011, bidang Kebudayaan dipindahkan dari Kementerian Kebudayaan dan Pariwisata ke Kementerian Pendidikan Nasional sehingga menjadi Kementerian Pendidikan dan Kebudayaan (Kemendikbud). Sementara itu, pos Pariwisata ditransformasikan menjadi Kementerian Pariwisata dan Ekonomi Kreatif (Kemenparekraf) untuk menangkap potensi industri kreatif nasional.'
+                    },
+                    {
+                        heading: '3. Pelembagaan Wakil Menteri (Wamen)',
+                        text: 'Sejak akhir 2009 hingga 2011, SBY mengangkat sejumlah Wakil Menteri karier/teknokrat (seperti Wamenkeu, Wamenlu, Wamenhan, Wamendikbud, Wamenkes, Wamenperin, Wamendag, Wamenhub, dan Wamen PAN-RB) guna memperkuat kapasitas eksekusi teknis kementerian berbeban kerja tinggi.'
+                    }
+                ]
+            },
+            pilar2: {
+                trackName: 'Pilar 2: Gaya Kepemimpinan Konsensus & Deliberatif',
+                category: 'Beranda & Pilar',
+                badge: 'Pilar Kepemimpinan Politik',
+                title: 'Gaya Kepemimpinan Konsensus, Deliberatif, & Kehati-hatian',
+                subtitle: 'Menjaga stabilitas politik di tengah sistem presidensial dengan koalisi multipartai.',
+                sections: [
+                    {
+                        heading: '1. Sekretariat Gabungan (Setgab) Koalisi Partai Pendukung',
+                        text: 'Untuk menjembatani dinamika parlemen multipartai pada periode kedua (2010), SBY membentuk Sekretariat Gabungan (Setgab) Koalisi yang beranggotakan Partai Demokrat, Golkar, PKS, PAN, PPP, dan PKB sebagai forum musyawarah menyelaraskan kebijakan strategis pemerintah dengan fraksi di DPR.'
+                    },
+                    {
+                        heading: '2. Pengambilan Keputusan Deliberatif & Kehati-hatian Prosedural',
+                        text: 'SBY dikenal mengutamakan landasan hukum yang kuat, kajian teknokratis berlapis, dan pertimbangan stabilitas sosial sebelum mengetok kebijakan sensitif (seperti penyesuaian harga BBM bersubsidi). Pada KIB I, gaya deliberatif SBY berpadu saling melengkapi dengan gaya eksekusi cepat Wapres Jusuf Kalla.'
+                    },
+                    {
+                        heading: '3. Diplomasi "Thousand Friends, Zero Enemies" & Navigating Turbulent Ocean',
+                        text: 'Di kancah global, Indonesia aktif memimpin ASEAN, menjadi satu-satunya perwakilan Asia Tenggara di forum G20 (sejak 2008), memprakarsai Bali Democracy Forum, dan memainkan peran konstruktif dalam perdamaian kawasan.'
+                    }
+                ]
+            },
+            pilar3: {
+                trackName: 'Pilar 3: Komunikasi Pemerintahan Internal & Publik',
+                category: 'Beranda & Pilar',
+                badge: 'Pilar Komunikasi Kenegaraan',
+                title: 'Gaya Komunikasi Pemerintahan: Internal Kabinet & Publik',
+                subtitle: 'Tata kelola rapat kenegaraan yang terstruktur serta komunikasi publik yang terukur.',
+                sections: [
+                    {
+                        heading: '1. Komunikasi Internal Kabinet (Sidang Kabinet, Cipanas, & UKP4)',
+                        text: 'Komunikasi internal dijalankan sangat terstruktur melalui Sidang Kabinet Paripurna, Rapat Kabinet Terbatas (Ratas) per klaster Menko, serta Rapat Kerja Pemerintah di Istana Cipanas/Bogor yang mengundang gubernur seluruh Indonesia. Pengawasan tindak lanjut instruksi presiden dikawal secara kuantitatif oleh UKP4 melalui evaluasi rapor berkala (merah, kuning, hijau).'
+                    },
+                    {
+                        heading: '2. Komunikasi Eksternal / Publik (Pidato Terstruktur & Klarifikasi Istana)',
+                        text: 'Kepada publik, SBY mengedepankan retorika kenegaraan yang formal, tenang, terstruktur, dan kerap disertai paparan poin-poin klarifikasi langsung dari Istana Negara maupun kediaman Cikeas saat menghadapi isu politik, ekonomi, atau bencana nasional.'
+                    },
+                    {
+                        heading: '3. Adaptasi Era Digital & Media Sosial Kepresidenan',
+                        text: 'Pada periode kedua, Istana mulai mengadopsi kanal komunikasi digital modern melalui situs resmi kepresidenan, layanan SMS pengaduan masyarakat (9949), serta peluncuran akun Twitter resmi @SBYudhoyono pada April 2013 yang menjangkau jutaan warga secara langsung.'
+                    }
+                ]
+            },
+            pilar4: {
+                trackName: 'Pilar 4: Pengelolaan Anggaran & Disiplin Fiskal',
+                category: 'Beranda & Pilar',
+                badge: 'Pilar Fiskal & Kesejahteraan',
+                title: 'Pengelolaan Anggaran, Pelunasan Utang IMF, & Jaring Pengaman Sosial',
+                subtitle: 'Menjaga kredibilitas APBN sekaligus melindungi daya beli masyarakat rentan.',
+                sections: [
+                    {
+                        heading: '1. Pelunasan Utang IMF Lebih Cepat (2006) & Penurunan Rasio Utang',
+                        text: 'Pada Oktober 2006, pemerintah melunasi seluruh sisa utang kepada International Monetary Fund (IMF) sebesar USD 3,2 miliar—empat tahun lebih cepat dari jadwal—yang menandai kemandirian kebijakan ekonomi Indonesia. Rasio utang pemerintah terhadap PDB berhasil ditekan drastis dari sekitar 56,6% (2004) menjadi sekitar 24,7% (2014).'
+                    },
+                    {
+                        heading: '2. Disiplin Defisit APBN (<3%) & Mandat 20% Anggaran Pendidikan',
+                        text: 'Di bawah arsitektur tim ekonomi (Boediono, Sri Mulyani Indrawati, Agus Martowardojo, Chatib Basri), defisit APBN dijaga ketat di bawah batas 3% PDB (berkisar 0,1%–2,3%) bahkan saat krisis keuangan global 2008. Mulai APBN 2009, pemerintah memenuhi mandat konstitusi alokasi 20% anggaran pendidikan secara penuh.'
+                    },
+                    {
+                        heading: '3. Realokasi Subsidi BBM ke Program Pro-Rakyat (BLT, BOS, PNPM, BPJS)',
+                        text: 'Saat harga minyak dunia melonjak tajam (2005, 2008, dan 2013), pemerintah mengurangi beban subsidi BBM dan mengalihkannya menjadi kompensasi terarah: Bantuan Langsung Tunai (BLT / BLSM), Bantuan Operasional Sekolah (BOS), PNPM Mandiri, Kredit Usaha Rakyat (KUR), serta peletakan fondasi Sistem Jaminan Sosial Nasional (BPJS Kesehatan & Ketenagakerjaan mulai 1 Januari 2014).'
+                    }
+                ]
+            }
+        };
+
+        // Katalog 12 Dinamika Kementerian, Perubahan Nomenklatur, & Lembaga Baru
+        const CATALOG_12_DATA = [
+            {
+                id: 'nomenklatur_uu39',
+                title: 'Penyeragaman "Departemen" menjadi "Kementerian"',
+                category: 'Nomenklatur & Perubahan',
+                badgeColor: 'bg-sbyBlue-100 text-sbyBlue-900',
+                kib1Status: 'Terbagi atas "Departemen" & "Kementerian Negara"',
+                kib2Status: 'Seragam menjadi "Kementerian" (Maks. 34)',
+                summary: 'Perubahan besar tata bahasa dan struktur birokrasi berdasarkan UU No. 39 Tahun 2008 yang menghapus istilah Departemen dan Menteri Negara.',
+                legalBasis: 'UU No. 39 Tahun 2008 tentang Kementerian Negara & Perpres No. 47 Tahun 2009 tentang Pembentukan dan Organisasi Kementerian Negara.',
+                mainTasks: 'Menyeragamkan kedudukan seluruh kementerian teknis dan non-departemen ke dalam satu payung "Kementerian", membagi urusan pemerintahan dalam 3 klaster konstitusional, serta mengunci batas maksimal 34 kementerian agar kabinet tidak membengkak.',
+                governanceImpact: 'Menghilangkan kesan dikotomi kasta antara menteri yang memimpin "Departemen" (beranggaran besar & berinstansi vertikal) dengan "Menteri Negara" (non-departemen), serta memperjelas tata hubungan kerja antar-kementerian.'
+            },
+            {
+                id: 'posisi_wamen',
+                title: 'Lahirnya Posisi Wakil Menteri (Wamen)',
+                category: 'Lembaga/Posisi Baru',
+                badgeColor: 'bg-nusantaraGold-100 text-amber-950',
+                kib1Status: 'Tidak Ada Posisi Wakil Menteri',
+                kib2Status: 'Diangkat di ±18–20 Kementerian Strategis',
+                summary: 'Inovasi kelembagaan pada KIB II berupa pengangkatan Wakil Menteri karier/teknokrat untuk membantu menteri pada kementerian berbeban kerja tinggi.',
+                legalBasis: 'Pasal 10 UU No. 39 Tahun 2008 tentang Kementerian Negara (dan dikukuhkan batasannya melalui Putusan Mahkamah Konstitusi No. 79/PUU-IX/2011).',
+                mainTasks: 'Membantu Menteri dalam memimpin pelaksanaan tugas kementerian, mengoordinasikan sekretariat jenderal/inspektorat jenderal/direktorat jenderal tertentu, dan mengawal program lintas unit eselon I.',
+                governanceImpact: 'Memperkuat kapasitas teknokratis dan kesinambungan birokrasi (terutama saat Menteri berasal dari latar belakang partai politik), meski sempat memicu perdebatan mengenai efisiensi struktur birokrasi.'
+            },
+            {
+                id: 'tiga_menko',
+                title: 'Transformasi 3 Kementerian Koordinator (Polhukam, Perekonomian, Kesra)',
+                category: 'Nomenklatur & Perubahan',
+                badgeColor: 'bg-sbyBlue-100 text-sbyBlue-900',
+                kib1Status: 'Menko Polhukam, Menko Perekonomian, Menko Kesra',
+                kib2Status: 'Kemenko Polhukam, Kemenko Perekonomian, Kemenko Kesra',
+                summary: 'Penambahan unsur "Hukum" pada Menko Polkam (menjadi Polhukam) sejak 2004 serta penguatan fungsi sinkronisasi klaster kabinet.',
+                legalBasis: 'Keppres No. 187/M Tahun 2004 dan UU No. 39 Tahun 2008 tentang Kementerian Koordinator.',
+                mainTasks: 'Mengoordinasikan dan menyinkronkan perumusan, penetapan, dan pelaksanaan kebijakan kementerian yang berada di bawah koordinasinya melalui Rapat Koordinasi Tingkat Menteri (Rakor).',
+                governanceImpact: 'Menjadi simpul utama manajemen rapat internal pemerintahan SBY sebelum isu dibawa ke Sidang Kabinet Terbatas atau Paripurna bersama Presiden.'
+            },
+            {
+                id: 'kemendikbud_2011',
+                title: 'Kementerian Pendidikan dan Kebudayaan (Penggabungan 2011)',
+                category: 'Penggabungan & Penghapusan',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                kib1Status: 'Departemen Pendidikan Nasional (Depdiknas)',
+                kib2Status: 'Kemendiknas (2009) → Kemendikbud (Reshuffle 2011)',
+                summary: 'Penggabungan kembali urusan Kebudayaan (yang sebelumnya berada di Kementerian Kebudayaan dan Pariwisata) ke dalam Kementerian Pendidikan Nasional.',
+                legalBasis: 'Perpres No. 91 Tahun 2011 tentang Perubahan Ketiga atas Perpres No. 47 Tahun 2009.',
+                mainTasks: 'Menyelenggarakan urusan pendidikan dasar, menengah, tinggi, serta pelestarian cagar budaya, seni, dan nilai tradisi sebagai satu kesatuan pembangunan karakter bangsa.',
+                governanceImpact: 'Mengintegrasikan pendidikan karakter dengan warisan kebudayaan nasional, sekaligus mengawal implementasi anggaran pendidikan 20% APBN dan program Bantuan Operasional Sekolah (BOS).'
+            },
+            {
+                id: 'kemenparekraf_2011',
+                title: 'Kementerian Pariwisata dan Ekonomi Kreatif (Kemenparekraf)',
+                category: 'Nomenklatur & Perubahan',
+                badgeColor: 'bg-sbyBlue-100 text-sbyBlue-900',
+                kib1Status: 'Kementerian Negara Kebudayaan dan Pariwisata',
+                kib2Status: 'Kemenbudpar (2009) → Kemenparekraf (Reshuffle 2011)',
+                summary: 'Lahirnya nomenklatur baru "Ekonomi Kreatif" untuk pertama kalinya dalam struktur kabinet Indonesia pada Oktober 2011.',
+                legalBasis: 'Inpres No. 6 Tahun 2009 tentang Pengembangan Ekonomi Kreatif & Perpres No. 92 Tahun 2011.',
+                mainTasks: 'Mengembangkan destinasi pariwisata nasional sekaligus mendorong 14–15 subsektor ekonomi kreatif berbasis kekayaan intelektual (kuliner, fesyen, kriya, film, musik, aplikasi/gim, arsitektur, dan desain).',
+                governanceImpact: 'Menempatkan kreativitas, budaya, dan inovasi generasi muda sebagai mesin pertumbuhan ekonomi baru di luar sektor ekstraktif komoditas mentah.'
+            },
+            {
+                id: 'kemenpora_revived',
+                title: 'Kementerian Pemuda dan Olahraga (Dihidupkan Kembali)',
+                category: 'Penggabungan & Penghapusan',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                kib1Status: 'Kementerian Negara Pemuda dan Olahraga (Dihidupkan 2004)',
+                kib2Status: 'Kementerian Pemuda dan Olahraga (Kemenpora)',
+                summary: 'Pos kementerian yang sempat dihapus pada era Presiden Abdurrahman Wahid dan Megawati ini dihidupkan kembali secara mandiri oleh SBY pada 2004.',
+                legalBasis: 'Keppres No. 187/M Tahun 2004 dan UU No. 3 Tahun 2005 tentang Sistem Keolahragaan Nasional.',
+                mainTasks: 'Merumuskan kebijakan pemberdayaan kepemudaan, kewirausahaan pemuda, pembinaan olahraga prestasi, serta penyelenggaraan ajang olahraga regional dan internasional (seperti SEA Games 2011).',
+                governanceImpact: 'Memberikan payung kelembagaan tersendiri bagi pembinaan generasi muda dan ekosistem olahraga nasional pasca-kekosongan portofolio kementerian pada 2000–2004.'
+            },
+            {
+                id: 'kemenpera_revived',
+                title: 'Kementerian Perumahan Rakyat (Kemenpera 2004–2014)',
+                category: 'Penggabungan & Penghapusan',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                kib1Status: 'Kementerian Negara Perumahan Rakyat (Dihidupkan 2004)',
+                kib2Status: 'Kementerian Perumahan Rakyat (hingga Oktober 2014)',
+                summary: 'Kementerian mandiri yang dihidupkan kembali selama satu dekade era SBY untuk menangani backlog hunian rakyat sebelum akhirnya digabung menjadi PUPR pada akhir 2014.',
+                legalBasis: 'Keppres No. 187/M Tahun 2004 dan UU No. 1 Tahun 2011 tentang Perumahan dan Kawasan Permukiman.',
+                mainTasks: 'Menjalankan program pembangunan Rumah Susun Sederhana Sewa (Rusunawa), Rumah Susun Sederhana Milik (Rusunami), serta skema Fasilitas Likuiditas Pembiayaan Perumahan (FLPP) bagi masyarakat berpenghasilan rendah.',
+                governanceImpact: 'Mempercepat pembiayaan perumahan bersubsidi melalui skema FLPP yang menjadi rujukan utama KPR bersubsidi hingga era pemerintahan berikutnya.'
+            },
+            {
+                id: 'kemen_pdt',
+                title: 'Kementerian Pembangunan Daerah Tertinggal (KPDT)',
+                category: 'Nomenklatur & Perubahan',
+                badgeColor: 'bg-sbyBlue-100 text-sbyBlue-900',
+                kib1Status: 'Kementerian Negara Percepatan Pembangunan Daerah Tertinggal',
+                kib2Status: 'Kementerian Pembangunan Daerah Tertinggal (KPDT)',
+                summary: 'Transformasi dari Badan Pengembangan Kawasan Timur Indonesia menjadi kementerian khusus yang menangani ketimpangan wilayah perbatasan, pulau terluar, dan daerah tertinggal.',
+                legalBasis: 'Perpres No. 9 Tahun 2005 dan Perpres No. 47 Tahun 2009.',
+                mainTasks: 'Mengoordinasikan percepatan pembangunan infrastruktur dasar, konektivitas transportasi, kesehatan, dan ekonomi lokal di 183 kabupaten daerah tertinggal serta kawasan perbatasan negara.',
+                governanceImpact: 'Mengarahkan afirmasi anggaran lintas kementerian menuju wilayah luar Jawa dan kawasan perbatasan sebagai beranda depan NKRI.'
+            },
+            {
+                id: 'kemenpan_rb',
+                title: 'Kementerian PAN & Reformasi Birokrasi (KemenPAN-RB)',
+                category: 'Nomenklatur & Perubahan',
+                badgeColor: 'bg-sbyBlue-100 text-sbyBlue-900',
+                kib1Status: 'Kementerian Negara Pendayagunaan Aparatur Negara',
+                kib2Status: 'Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi',
+                summary: 'Penambahan frasa "Reformasi Birokrasi" pada nomenklatur kementerian tahun 2009 menandai pelembagaan agenda reformasi birokrasi secara nasional.',
+                legalBasis: 'Perpres No. 81 Tahun 2010 tentang Grand Design Reformasi Birokrasi 2010–2025 & UU No. 5 Tahun 2014 tentang Aparatur Sipil Negara (ASN).',
+                mainTasks: 'Menjalankan Grand Design Reformasi Birokrasi, sistem remunerasi berbasis kinerja, pembangunan Zona Integritas (WBK/WBBM), seleksi CPNS berbasis Computer Assisted Test (CAT), serta penyusunan UU ASN.',
+                governanceImpact: 'Mengubah paradigma kepegawaian negara dari sistem berbasis senioritas menjadi sistem merit melalui pengesahan UU ASN 2014 dan tes CPNS berbasis komputer (CAT) yang transparan.'
+            },
+            {
+                id: 'ukp4_delivery_unit',
+                title: 'UKP4 (Unit Kerja Presiden Bidang Pengawasan & Pengendalian Pembangunan)',
+                category: 'Unit Kerja & Badan Khusus',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                kib1Status: 'UKP3R (2006–2009)',
+                kib2Status: 'UKP4 (2009–2014, dipimpin Kuntoro Mangkusubroto)',
+                summary: 'Delivery unit khusus di bawah Presiden yang berfungsi mengawal debottlenecking proyek strategis dan menilai rapor kinerja seluruh kementerian/lembaga.',
+                legalBasis: 'Perpres No. 54 Tahun 2009 tentang Unit Kerja Presiden Bidang Pengawasan dan Pengendalian Pembangunan.',
+                mainTasks: 'Memantau pencapaian target Rencana Pembangunan Jangka Menengah Nasional (RPJMN) dan Instruksi Presiden secara real-time melalui sistem rapor warna (Merah, Kuning, Hijau), mengelola layanan LAPOR!, serta inisiatif Satu Peta (One Map Policy).',
+                governanceImpact: 'Menciptakan tekanan akuntabilitas internal yang kuat di dalam kabinet karena setiap menteri dievaluasi secara objektif di hadapan Presiden dalam Sidang Kabinet.'
+            },
+            {
+                id: 'bnpb_2008',
+                title: 'Badan Nasional Penanggulangan Bencana (BNPB)',
+                category: 'Lembaga/Posisi Baru',
+                badgeColor: 'bg-nusantaraGold-100 text-amber-950',
+                kib1Status: 'Bakornas PB (Ad-hoc) → BNPB Permanen (2008)',
+                kib2Status: 'BNPB (Lembaga Pemerintah Nonkementerian Setingkat Menteri)',
+                summary: 'Lembaga permanen penanggulangan bencana nasional yang lahir dari pembelajaran penanganan Tsunami Aceh 2004 dan Gempa Yogyakarta 2006.',
+                legalBasis: 'UU No. 24 Tahun 2007 tentang Penanggulangan Bencana & Perpres No. 8 Tahun 2008 tentang BNPB.',
+                mainTasks: 'Mengoordinasikan penanggulangan bencana secara terencana, terpadu, dan menyeluruh pada fase prabencana, tanggap darurat (dengan akses dana siap pakai dan komando lintas TNI/Polri/Kementerian), hingga rehabilitasi dan rekonstruksi.',
+                governanceImpact: 'Mengubah paradigma penanggulangan bencana Indonesia dari sekadar respons darurat ad-hoc menjadi sistem manajemen risiko bencana modern hingga ke tingkat BPBD daerah.'
+            },
+            {
+                id: 'mp3ei_bekraf_seed',
+                title: 'KP3EI / MP3EI & Cikal Bakal Badan Ekonomi Kreatif',
+                category: 'Unit Kerja & Badan Khusus',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                kib1Status: 'KTT Infrastruktur & Percepatan Investasi',
+                kib2Status: 'MP3EI (2011–2025) & Ekosistem Ekonomi Kreatif Nasional',
+                summary: 'Komite Percepatan dan Perluasan Pembangunan Ekonomi Indonesia (KP3EI) yang memetakan 6 koridor ekonomi nusantara serta fondasi kelembagaan ekonomi kreatif.',
+                legalBasis: 'Perpres No. 32 Tahun 2011 tentang Masterplan Percepatan dan Perluasan Pembangunan Ekonomi Indonesia (MP3EI).',
+                mainTasks: 'Mengintegrasikan pembangunan infrastruktur konektivitas lintas 6 koridor ekonomi (Sumatra, Jawa, Kalimantan, Sulawesi, Bali–Nusa Tenggara, Papua–Kepulauan Maluku) serta menyiapkan peta jalan industri kreatif yang kelak menjadi dasar pembentukan Bekraf.',
+                governanceImpact: 'Memperkenalkan perencanaan pembangunan spasial berbasis koridor ekonomi regional dan konektivitas antar-pulau.'
+            }
+        ];
+
+        // Data Dimensi Komparasi (Tab 3) — 6 Parameter Analisis
+        const COMPARE_DIMENSIONS = {
+            kib1: {
+                id: 'kib1',
+                title: 'Kabinet Indonesia Bersatu I (2004–2009)',
+                badge: 'SBY – Jusuf Kalla • Konsolidasi Awal',
+                headerBg: 'bg-sbyBlue-900',
+                params: [
+                    'Struktur & Nomenklatur Kabinet',
+                    'Gaya Kepemimpinan & Dinamika Internal',
+                    'Pola Komunikasi Internal & Publik',
+                    'Pengelolaan Anggaran & Utang Negara',
+                    'Program Unggulan Kesejahteraan Sosial',
+                    'Tantangan Utama & Solusi Kelembagaan'
+                ],
+                values: [
+                    'Terdiri dari 36 anggota kabinet dengan istilah terpisah antara "Departemen" (20) dan "Kementerian Negara" (10) + 3 Menko + pejabat setingkat menteri. Menghidupkan kembali Kemenpora & Kemenpera.',
+                    'Kombinasi komplementer: Presiden SBY menjaga arsitektur kebijakan makro, tata kelola, dan diplomasi; Wapres Jusuf Kalla menggerakkan eksekusi cepat di lapangan (perdamaian Aceh, rekonstruksi BRR, konversi minyak tanah ke LPG).',
+                    'Sidang Kabinet Paripurna rutin, Rapat Kerja Istana Cipanas, serta konferensi pers formal dan terukur untuk menenangkan publik di tengah lonjakan harga minyak dunia.',
+                    'Melunasi seluruh utang IMF lebih cepat pada Oktober 2006 (USD 3,2 miliar); menjaga defisit APBN di bawah 2% PDB; menurunkan rasio utang/PDB dari 56,6% (2004) ke ~30% (2009).',
+                    'Meluncurkan Bantuan Langsung Tunai (BLT) sebagai kompensasi kenaikan BBM 2005 & 2008, Bantuan Operasional Sekolah (BOS), PNPM Mandiri, serta Kredit Usaha Rakyat (KUR).',
+                    'Menghadapi bencana Tsunami Aceh 2004 & krisis keuangan global 2008; diatasi dengan membentuk BRR Aceh-Nias, melahirkan UU Penanggulangan Bencana (BNPB), dan stimulus fiskal cepat.'
+                ]
+            },
+            kib2: {
+                id: 'kib2',
+                title: 'Kabinet Indonesia Bersatu II (2009–2014)',
+                badge: 'SBY – Boediono • Reformasi Birokrasi',
+                headerBg: 'bg-sbyBlue-700',
+                params: [
+                    'Struktur & Nomenklatur Kabinet',
+                    'Gaya Kepemimpinan & Dinamika Internal',
+                    'Pola Komunikasi Internal & Publik',
+                    'Pengelolaan Anggaran & Utang Negara',
+                    'Program Unggulan Kesejahteraan Sosial',
+                    'Tantangan Utama & Solusi Kelembagaan'
+                ],
+                values: [
+                    'Menerapkan penuh UU No. 39/2008: seluruh pos diseragamkan menjadi "Kementerian" (maksimal 34), mengangkat Wakil Menteri (Wamen), serta pada Reshuffle 2011 membentuk Kemendikbud dan Kemenparekraf.',
+                    'Kepemimpinan konsensus-deliberatif dengan mitra koalisi besar melalui Sekretariat Gabungan (Setgab), dipadukan dengan Wapres Boediono yang fokus pada disiplin teknokratis dan reformasi birokrasi.',
+                    'Internal dikawal ketat oleh rapor kinerja UKP4 (Merah-Kuning-Hijau); eksternal memadukan pidato kenegaraan sistematis dengan awal diplomasi media sosial (@SBYudhoyono, 2013) dan layanan LAPOR!.',
+                    'Memenuhi mandat konstitusi 20% APBN untuk pendidikan sejak 2009; rasio utang/PDB turun hingga ~24,7% (2014); Indonesia meraih kembali peringkat layak investasi (Investment Grade).',
+                    'Memperluas Jamkesmas, Beasiswa Bidikmisi, BLSM (2013), Masterplan MP3EI, serta meluncurkan Badan Penyelenggara Jaminan Sosial (BPJS Kesehatan & Ketenagakerjaan) per 1 Januari 2014.',
+                    'Dinamika friksi internal koalisi di parlemen (kasus Bank Century & voting kenaikan BBM); diatasi melalui mekanisme Setgab koalisi dan evaluasi kinerja UKP4.'
+                ]
+            },
+            reformasi_awal: {
+                id: 'reformasi_awal',
+                title: 'Era Transisi Reformasi Awal (1999–2004)',
+                badge: 'Kabinet Persatuan Nasional & Gotong Royong',
+                headerBg: 'bg-stateNavy-900',
+                params: [
+                    'Struktur & Nomenklatur Kabinet',
+                    'Gaya Kepemimpinan & Dinamika Internal',
+                    'Pola Komunikasi Internal & Publik',
+                    'Pengelolaan Anggaran & Utang Negara',
+                    'Program Unggulan Kesejahteraan Sosial',
+                    'Tantangan Utama & Solusi Kelembagaan'
+                ],
+                values: [
+                    'Belum ada UU Kementerian Negara; sempat terjadi pembubaran Departemen Penerangan & Departemen Sosial (1999) sebelum dihidupkan kembali pada 2001, sementara pos Pemuda & Olahraga serta Perumahan Rakyat dihapus.',
+                    'Masa transisi amandemen UUD 1945 (1999–2002) di mana Presiden masih dipilih oleh MPR hingga Pemilu langsung pertama diselenggarakan pada 2004.',
+                    'Keterbukaan pers baru saja lahir pasca-1998; komunikasi pemerintah masih beradaptasi dari pola sentralistik menuju transparansi demokrasi multipartai.',
+                    'Fokus pada pemulihan perbankan pasca-krisis moneter 1998 (BPPN), restrukturisasi utang melalui Paris Club & program Letter of Intent (LoI) IMF, dengan rasio utang/PDB masih tinggi (>60–80%).',
+                    'Jaring Pengaman Sosial (JPS) darurat pasca-krisis moneter serta peletakan dasar UU No. 40 Tahun 2004 tentang Sistem Jaminan Sosial Nasional (SJSN).',
+                    'Ketidakstabilan politik transisi, konflik horizontal di beberapa daerah, dan ancaman separatisme yang kemudian dikonsolidasikan pada periode 2004–2014.'
+                ]
+            },
+            kom_internal: {
+                id: 'kom_internal',
+                title: 'Komunikasi Internal Kabinet & Birokrasi',
+                badge: 'Sidang Kabinet • Raker Cipanas • Rapor UKP4',
+                headerBg: 'bg-sbyBlue-900',
+                params: [
+                    'Forum & Instrumen Utama',
+                    'Audiens Sasaran',
+                    'Gaya Bahasa & Pendekatan',
+                    'Mekanisme Umpan Balik & Kontrol',
+                    'Peran Aktor Kunci',
+                    'Dampak Terhadap Roda Pemerintahan'
+                ],
+                values: [
+                    'Sidang Kabinet Paripurna, Rapat Kabinet Terbatas (Ratas), Rakor Menko, Rapat Kerja Pemerintah di Istana Cipanas/Bogor, dan dashboard evaluasi UKP4.',
+                    'Menteri, Wakil Menteri, Kepala LPNK, Panglima TNI, Kapolri, Jaksa Agung, serta seluruh Gubernur se-Indonesia.',
+                    'Sistematis, berbasis kerangka acuan tertulis, direktif bernomor dari Presiden, dan penekanan pada kepatuhan prosedur hukum.',
+                    'Evaluasi rapor kinerja berkala oleh UKP4 (indikator Merah, Kuning, Hijau) yang dipresentasikan langsung di depan seluruh anggota kabinet.',
+                    'Presiden SBY (pemberi arahan strategis), Wapres JK/Boediono (pengawal koordinasi), Mensesneg & Seskab (administrasi kabinet), serta Kepala UKP4 (pengawas eksekusi).',
+                    'Menciptakan disiplin administrasi dan koordinasi pusat-daerah yang rapi, meskipun proses pengambilan keputusan terkadang memerlukan waktu deliberasi lebih panjang.'
+                ]
+            },
+            kom_publik: {
+                id: 'kom_publik',
+                title: 'Komunikasi Eksternal / Publik Kepresidenan',
+                badge: 'Pidato Kenegaraan • Klarifikasi Istana • Digital',
+                headerBg: 'bg-nusantaraGold-600',
+                params: [
+                    'Forum & Instrumen Utama',
+                    'Audiens Sasaran',
+                    'Gaya Bahasa & Pendekatan',
+                    'Mekanisme Umpan Balik & Kontrol',
+                    'Peran Aktor Kunci',
+                    'Dampak Terhadap Roda Pemerintahan'
+                ],
+                values: [
+                    'Pidato Kenegaraan, konferensi pers resmi di Istana Negara/Cikeas, siaran pers Juru Bicara Presiden, SMS 9949, dan akun media sosial @SBYudhoyono.',
+                    'Masyarakat luas, pelaku pasar/investor, media massa nasional-internasional, DPR, dan komunitas diplomatik.',
+                    'Formal, santun, terstruktur dalam poin-poin argumentasi, tenang, dan berhati-hati memilih diksi agar tidak memicu gejolak pasar atau sosial.',
+                    'Pemantauan opini media, survei kepuasan publik, serta kanal aspirasi masyarakat secara langsung melalui SMS 9949 dan sistem LAPOR!.',
+                    'Presiden SBY (komunikator utama), Juru Bicara Kepresidenan (Dino Patti Djalal, Andi Mallarangeng, Julian Aldrin Pasha), dan Staf Khusus Bidang Komunikasi.',
+                    'Menjaga iklim investasi dan ketenangan publik selama 10 tahun, walau pengamat politik kadang menilai gaya klarifikasi yang rinci terkesan defensif saat menghadapi kritik politik.'
+                ]
+            },
+            fiskal_subsidi: {
+                id: 'fiskal_subsidi',
+                title: 'Skema Subsidi BBM Universal (Pra-Realokasi)',
+                badge: 'Kebijakan Harga Energi Tetap',
+                headerBg: 'bg-stateNavy-800',
+                params: [
+                    'Mekanisme Penyaluran Anggaran',
+                    'Dampak Terhadap Defisit APBN',
+                    'Ketepatan Sasaran Penerima',
+                    'Reaksi Politik & Publik Jangka Pendek',
+                    'Ruang Fiskal Untuk Infrastruktur & Pendidikan',
+                    'Evaluasi Kebijakan Era SBY'
+                ],
+                values: [
+                    'Pemerintah menanggung selisih harga keekonomian minyak dunia dengan harga eceran BBM di SPBU untuk seluruh konsumen tanpa memandang tingkat pendapatan.',
+                    'Sangat membebani APBN ketika harga minyak mentah dunia menembus USD 100–140/barel (2005, 2008, 2013), mengancam batas defisit 3% PDB.',
+                    'Kurang tepat sasaran karena lebih dari 70% penikmat BBM bersubsidi adalah pemilik kendaraan pribadi dari kelompok menengah-atas.',
+                    'Populer dalam jangka pendek karena harga BBM tidak naik, namun menyisakan bom waktu fiskal apabila harga minyak global bertahan tinggi.',
+                    'Menyempitkan ruang belanja produktif untuk infrastruktur, pendidikan, dan kesehatan karena anggaran tersedot belanja subsidi energi.',
+                    'Pemerintah SBY secara bertahap memangkas porsi subsidi BBM pada 2005, 2008, dan 2013 agar APBN tetap sehat dan kredibel.'
+                ]
+            },
+            fiskal_blt: {
+                id: 'fiskal_blt',
+                title: 'Realokasi ke Bantuan Langsung (BLT, BOS, Jamkesmas)',
+                badge: 'Bantalan Sosial Terarah Era SBY',
+                headerBg: 'bg-sbyBlue-800',
+                params: [
+                    'Mekanisme Penyaluran Anggaran',
+                    'Dampak Terhadap Defisit APBN',
+                    'Ketepatan Sasaran Penerima',
+                    'Reaksi Politik & Publik Jangka Pendek',
+                    'Ruang Fiskal Untuk Infrastruktur & Pendidikan',
+                    'Evaluasi Kebijakan Era SBY'
+                ],
+                values: [
+                    'Penghematan subsidi BBM dialihkan menjadi transfer tunai langsung (BLT/BLSM via PT Pos), dana BOS ke sekolah, Raskin, dan jaminan kesehatan Jamkesmas.',
+                    'Menyelamatkan postur APBN sehingga defisit tetap terkendali di bawah 3% PDB dan menjaga kepercayaan lembaga pemeringkat kredit internasional.',
+                    'Jauh lebih progresif karena menyasar langsung ~15,5 hingga 19,2 juta rumah tangga miskin dan rentan berdasarkan pendataan BPS.',
+                    'Sempat memicu demonstrasi penolakan kenaikan harga BBM di awal pengumuman, namun mereda setelah dana BLT dan BOS cair dan dirasakan daya beli masyarakat.',
+                    'Membuka ruang fiskal besar untuk memenuhi mandat 20% anggaran pendidikan, program PNPM Mandiri di ribuan kecamatan, serta proyek konektivitas MP3EI.',
+                    'Terbukti mampu menahan lonjakan angka kemiskinan akibat inflasi kenaikan harga energi sekaligus membangun basis data perlindungan sosial nasional.'
+                ]
+            }
+        };
+
+        // 6 Soal Kuis Studi Kasus (Tab 5)
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. Apa perubahan paling mendasar pada struktur dan penamaan kementerian antara Kabinet Indonesia Bersatu I (2004–2009) dan Kabinet Indonesia Bersatu II (2009–2014) setelah berlakunya UU No. 39 Tahun 2008?",
+                options: [
+                    "Seluruh kementerian dihapus dan digantikan oleh lembaga non-departemen",
+                    "Penyeragaman nomenklatur dari 'Departemen' dan 'Kementerian Negara' menjadi seragam 'Kementerian', batas maksimal 34 kementerian, serta dasar hukum pengangkatan Wakil Menteri",
+                    "Jumlah kementerian diperbolehkan mencapai 50 pos tanpa batas undang-undang",
+                    "Kementerian Koordinator ditiadakan dan seluruh menteri melapor langsung ke DPR"
+                ],
+                answer: 1,
+                explain: "UU No. 39 Tahun 2008 tentang Kementerian Negara menghapus dikotomi 'Departemen' dan 'Kementerian Negara', menyeragamkannya menjadi 'Kementerian' (maksimal 34 pos), serta membuka ruang pengangkatan Wakil Menteri (Pasal 10)."
+            },
+            {
+                q: "2. Pada perombakan (reshuffle) Kabinet Indonesia Bersatu II pada Oktober 2011, perubahan nomenklatur dan penggabungan urusan pemerintahan manakah yang dilakukan oleh Presiden SBY?",
+                options: [
+                    "Menggabungkan urusan Kebudayaan ke Kemendiknas (menjadi Kemendikbud) dan membentuk Kementerian Pariwisata dan Ekonomi Kreatif (Kemenparekraf)",
+                    "Membubarkan Kementerian Keuangan dan menggabungkannya dengan Bank Indonesia",
+                    "Menghapus Kementerian Pemuda dan Olahraga serta Kementerian Perumahan Rakyat",
+                    "Mengubah Kementerian Luar Negeri menjadi Departemen Penerangan"
+                ],
+                answer: 0,
+                explain: "Pada reshuffle Oktober 2011, bidang Kebudayaan dipindahkan dari Kemenbudpar ke Kemendiknas sehingga lahir Kementerian Pendidikan dan Kebudayaan (Kemendikbud), sedangkan pos Pariwisata bertransformasi menjadi Kementerian Pariwisata dan Ekonomi Kreatif (Kemenparekraf)."
+            },
+            {
+                q: "3. Apa fungsi utama UKP4 (Unit Kerja Presiden Bidang Pengawasan dan Pengendalian Pembangunan) yang dipimpin oleh Kuntoro Mangkusubroto pada periode kedua pemerintahan SBY?",
+                options: [
+                    "Menggantikan fungsi DPR dalam mengesahkan Undang-Undang APBN",
+                    "Berperan sebagai delivery unit yang memantau capaian program prioritas kementerian, melakukan debottlenecking, dan menyajikan rapor kinerja (Merah, Kuning, Hijau) langsung kepada Presiden",
+                    "Menjadi partai politik peserta Pemilu 2014",
+                    "Mengatur kebijakan suku bunga acuan perbankan menggantikan Bank Indonesia"
+                ],
+                answer: 1,
+                explain: "UKP4 adalah unit kerja khusus di bawah Presiden yang berfungsi mengawal eksekusi program strategis, mengatasi hambatan lintas kementerian (debottlenecking), dan menyusun rapor evaluasi kinerja berkala setiap kementerian."
+            },
+            {
+                q: "4. Untuk menjaga stabilitas politik dan menyelaraskan kebijakan pemerintah dengan partai-partai koalisi di parlemen pada periode 2009–2014, mekanisme kepemimpinan apa yang dibentuk oleh Presiden SBY?",
+                options: [
+                    "Membubarkan seluruh fraksi partai politik di DPR",
+                    "Membentuk Sekretariat Gabungan (Setgab) Koalisi sebagai forum musyawarah konsensus antar-pimpinan partai pendukung pemerintah",
+                    "Menyerahkan seluruh penyusunan APBN kepada Mahkamah Konstitusi",
+                    "Menerapkan sistem pemerintahan parlementer penuh"
+                ],
+                answer: 1,
+                explain: "Presiden SBY menerapkan gaya kepemimpinan konsensus-deliberatif dengan membentuk Sekretariat Gabungan (Setgab) Koalisi pada 2010 untuk mengelola komunikasi dan kesepakatan politik dengan partai-partai mitra koalisi di DPR."
+            },
+            {
+                q: "5. Dalam pengelolaan anggaran dan fiskal era SBY, langkah bersejarah apa yang diambil pada Oktober 2006 dan bagaimana skema kompensasi yang diterapkan saat pemerintah memangkas subsidi BBM?",
+                options: [
+                    "Menambah utang baru ke IMF dan membiarkan defisit APBN mencapai 10% PDB",
+                    "Melunasi seluruh sisa utang IMF sebesar USD 3,2 miliar empat tahun lebih cepat dari jadwal, menjaga defisit APBN <3% PDB, serta mengalihkan subsidi BBM ke BLT, BOS, PNPM Mandiri, dan Jamkesmas/BPJS",
+                    "Menghapus seluruh anggaran pendidikan dan kesehatan dari APBN",
+                    "Membekukan seluruh dana transfer ke pemerintah daerah"
+                ],
+                answer: 1,
+                explain: "Pada Oktober 2006 Indonesia melunasi sisa utang IMF lebih cepat (USD 3,2 miliar), menekan rasio utang/PDB dari ~56,6% ke ~24,7%, menjaga defisit APBN di bawah 3%, serta meluncurkan jaring pengaman sosial terarah (BLT, BOS, PNPM, Jamkesmas/BPJS)."
+            },
+            {
+                q: "6. Manakah pernyataan yang paling akurat menggambarkan gaya komunikasi pemerintahan Presiden SBY baik secara internal maupun kepada publik?",
+                options: [
+                    "Tidak pernah mengadakan sidang kabinet dan menolak seluruh media massa",
+                    "Internal mengandalkan Sidang Kabinet terstruktur, Raker Istana Cipanas/Bogor, & rapor UKP4; eksternal mengedepankan pidato kenegaraan sistematis, konferensi pers klarifikasi Istana/Cikeas, serta pelopor kanal digital @SBYudhoyono",
+                    "Seluruh kebijakan pemerintah hanya diumumkan melalui selebaran tanpa pidato resmi",
+                    "Menteri diperbolehkan mengabaikan arahan Sidang Kabinet tanpa evaluasi"
+                ],
+                answer: 1,
+                explain: "Komunikasi internal era SBY sangat terstruktur melalui Sidang Kabinet Paripurna/Terbatas, Raker Cipanas/Bogor, dan rapor UKP4, sementara komunikasi publik mengedepankan pidato kenegaraan yang terukur, konferensi pers klarifikasi, SMS 9949, dan akun @SBYudhoyono."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. STATE APLIKASI & SISTEM PELACAKAN AKTIVITAS (LOCALSTORAGE)
+         * ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'era_sby_activity_log';
+        let activityLog = [];
+        let compareColumnCount = 3;
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let analyticsChartInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadActivityLog();
+            renderCatalog12Grid();
+            initCompareDropdowns();
+            applyComparePreset('kabinet', false);
+            runCabinetSimulator(false);
+            renderQuiz();
+            refreshAllBadgesAndAnalytics();
+        });
+
+        function loadActivityLog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) activityLog = parsed;
+                }
+            } catch (e) {
+                activityLog = [];
+            }
+        }
+
+        function saveActivityLog() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+            } catch (e) {
+                console.warn('Gagal menyimpan log:', e);
+            }
+        }
+
+        function trackActivity(itemName, categoryName, pulseBadgeId = null) {
+            const nowStr = new Date().toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            let entry = activityLog.find(item => item.name === itemName);
+            if (entry) {
+                entry.count += 1;
+                entry.lastTime = nowStr;
+            } else {
+                entry = {
+                    name: itemName,
+                    category: categoryName,
+                    count: 1,
+                    lastTime: nowStr
+                };
+                activityLog.push(entry);
+            }
+
+            saveActivityLog();
+            refreshAllBadgesAndAnalytics();
+            showToast(`Tercatat: ${itemName} (+1)`);
+
+            if (pulseBadgeId) {
+                const badgeEl = document.getElementById(pulseBadgeId);
+                if (badgeEl) {
+                    badgeEl.classList.remove('counter-pulse');
+                    void badgeEl.offsetWidth;
+                    badgeEl.classList.add('counter-pulse');
+                }
+            }
+        }
+
+        function getCount(itemName) {
+            const found = activityLog.find(i => i.name === itemName);
+            return found ? found.count : 0;
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PEMBARUAN BADGE REAL-TIME & MODAL ANALITIK
+         * ------------------------------------------------------------------- */
+        function refreshAllBadgesAndAnalytics() {
+            // 1. Update Nav Tab Counters (Desktop & Mobile)
+            const navMap = [
+                { key: 'Tab 1: Beranda & Arsitektur', desk: 'nav-count-beranda', mob: 'mob-count-beranda' },
+                { key: 'Tab 2: Katalog 12 Kementerian', desk: 'nav-count-katalog', mob: 'mob-count-katalog' },
+                { key: 'Tab 3: Matriks Komparasi', desk: 'nav-count-komparasi', mob: 'mob-count-komparasi' },
+                { key: 'Tab 4: Simulator Kabinet & APBN', desk: 'nav-count-simulator', mob: 'mob-count-simulator' },
+                { key: 'Tab 5: Kuis Studi Kasus', desk: 'nav-count-kuis', mob: 'mob-count-kuis' }
+            ];
+            navMap.forEach(n => {
+                const c = getCount(n.key);
+                const dEl = document.getElementById(n.desk);
+                const mEl = document.getElementById(n.mob);
+                if (dEl) dEl.innerText = c;
+                if (mEl) mEl.innerText = c;
+            });
+
+            // 2. Update KIB I, KIB II & 4 Pilar Badges
+            const kib1El = document.getElementById('badge-kib-1');
+            if (kib1El) kib1El.innerText = `👁️ ${getCount('Kartu Ringkas: Kabinet Indonesia Bersatu I')}x dipelajari`;
+
+            const kib2El = document.getElementById('badge-kib-2');
+            if (kib2El) kib2El.innerText = `👁️ ${getCount('Kartu Ringkas: Kabinet Indonesia Bersatu II')}x dipelajari`;
+
+            [1, 2, 3, 4].forEach(num => {
+                const p = PILLAR_DETAILS[`pilar${num}`];
+                const el = document.getElementById(`badge-pilar-${num}`);
+                if (el && p) el.innerText = `👁️ ${getCount(p.trackName)}x dipelajari`;
+            });
+
+            // 3. Update 12 Katalog Kementerian & Lembaga Badges
+            CATALOG_12_DATA.forEach(item => {
+                const el = document.getElementById(`badge-cat-${item.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Kementerian/Lembaga: ${item.title}`)}x dipelajari`;
+            });
+
+            // 4. Update Komparasi, Simulator & Kuis Badges
+            const compBadge = document.getElementById('badge-compare-view');
+            if (compBadge) compBadge.innerText = `👁️ ${getCount('Matriks Komparasi: Analisis Dimensi')}x komparasi dianalisis`;
+
+            const simBadge = document.getElementById('badge-sim-run');
+            if (simBadge) simBadge.innerText = `👁️ ${getCount('Simulator: Geser Kebijakan APBN')}x simulasi dijalankan`;
+
+            const quizBadge = document.getElementById('badge-quiz-count');
+            if (quizBadge) quizBadge.innerText = `👁️ ${getCount('Kuis: Jawab Soal')}x soal dijawab`;
+
+            // 5. Total Klik Global
+            const totalAll = activityLog.reduce((sum, item) => sum + item.count, 0);
+            document.getElementById('header-total-clicks').innerText = `${totalAll} Klik`;
+            document.getElementById('fab-total-clicks').innerText = `${totalAll} Interaksi`;
+            document.getElementById('modal-total-clicks').innerText = totalAll;
+
+            // 6. Kategori Teraktif
+            const catTotals = {};
+            activityLog.forEach(item => {
+                catTotals[item.category] = (catTotals[item.category] || 0) + item.count;
+            });
+            let topCat = '-';
+            let maxVal = 0;
+            Object.entries(catTotals).forEach(([cat, val]) => {
+                if (val > maxVal) {
+                    maxVal = val;
+                    topCat = cat;
+                }
+            });
+            document.getElementById('modal-top-category').innerText = topCat;
+
+            // 7. Persentase Cakupan Materi (12 Modul Kementerian & Lembaga)
+            const targetKeys = new Set(CATALOG_12_DATA.map(m => `Kementerian/Lembaga: ${m.title}`));
+            const exploredCount = activityLog.filter(item => targetKeys.has(item.name)).length;
+            const totalModules = targetKeys.size; // 12
+            const pct = Math.min(100, Math.round((exploredCount / totalModules) * 100));
+
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('modal-progress-percent').innerText = `${pct}%`;
+            document.getElementById('modal-coverage-detail').innerText = `${exploredCount} dari ${totalModules} modul kementerian dipelajari`;
+
+            // 8. Top 5 Sub-Materi Terpopuler
+            const top5 = [...activityLog].sort((a, b) => b.count - a.count).slice(0, 5);
+            const top5El = document.getElementById('top-5-list');
+            if (top5.length === 0) {
+                top5El.innerHTML = `<p class="text-slate-400 italic py-4 text-center">Belum ada interaksi tercatat. Klik salah satu pilar kabinet atau kartu kementerian untuk mulai belajar!</p>`;
+            } else {
+                top5El.innerHTML = top5.map((item, idx) => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="truncate pr-2 font-semibold text-slate-700">
+                            <span class="inline-block w-5 text-sbyBlue-800 font-extrabold">#${idx + 1}</span> ${item.name}
+                        </span>
+                        <span class="bg-nusantaraGold-100 text-nusantaraGold-700 px-2 py-0.5 rounded-md font-mono font-extrabold shrink-0">${item.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 9. Tabel Log Interaksi
+            const tbody = document.getElementById('analytics-log-tbody');
+            if (activityLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 italic">Belum ada data aktivitas belajar.</td></tr>`;
+            } else {
+                const reversed = [...activityLog].reverse();
+                tbody.innerHTML = reversed.map(item => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="p-2.5 text-slate-500">${item.category}</td>
+                        <td class="p-2.5 text-center font-extrabold text-sbyBlue-900 font-mono">${item.count}</td>
+                        <td class="p-2.5 text-right text-slate-400 text-[11px] font-mono">${item.lastTime}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 10. Chart.js Doughnut
+            renderDoughnutChart(catTotals);
+        }
+
+        function renderDoughnutChart(catTotals) {
+            const canvas = document.getElementById('analyticsChart');
+            const emptyMsg = document.getElementById('chart-empty-msg');
+            if (!canvas) return;
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+                analyticsChartInstance = null;
+            }
+
+            if (labels.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            analyticsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#1e3a8a', // Royal Blue
+                            '#f59e0b', // Nusantara Gold
+                            '#0284c7', // Sky Blue
+                            '#0f172a', // State Navy
+                            '#1d4ed8', // Blue 700
+                            '#d97706', // Gold 600
+                            '#334155'  // Slate 700
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.parsed} klik`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            while (container.children.length >= 3) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = "bg-stateNavy-950/95 text-white border border-nusantaraGold-400/70 text-xs px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2.5 transition-all duration-300 transform translate-x-4 opacity-0";
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-sbyBlue-700 text-nusantaraGold-400 flex items-center justify-center text-[10px] shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="truncate font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVIGASI ANTAR TAB
+         * ------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`sec-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sbyBlue-700', 'text-white', 'shadow', 'border', 'border-nusantaraGold-400/50');
+                btn.classList.add('text-sbyBlue-100');
+            });
+            const activeDesk = document.getElementById(`nav-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-sbyBlue-700', 'text-white', 'shadow', 'border', 'border-nusantaraGold-400/50');
+                activeDesk.classList.remove('text-sbyBlue-100');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sbyBlue-700', 'text-white');
+                btn.classList.add('bg-white/10', 'text-sbyBlue-100');
+            });
+            const activeMob = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-sbyBlue-700', 'text-white');
+                activeMob.classList.remove('bg-white/10', 'text-sbyBlue-100');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. MODAL DETAIL PILAR & UU NO. 39/2008 (TAB 1)
+         * ------------------------------------------------------------------- */
+        function openPillarModal(key) {
+            const data = PILLAR_DETAILS[key];
+            if (!data) return;
+
+            const badgeId = key.startsWith('pilar') ? `badge-pilar-${key.replace('pilar', '')}` : null;
+            trackActivity(data.trackName, data.category, badgeId);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-nusantaraGold-400/20 text-nusantaraGold-300 border border-nusantaraGold-400/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${data.badge}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${data.title}</h3>
+                <p class="text-xs text-sbyBlue-100 mt-1">${data.subtitle}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-nusantaraGold-300">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(data.trackName)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = data.sections.map((sec, idx) => `
+                <div class="${idx === 1 ? 'bg-sbyBlue-50 border-sbyBlue-200' : 'bg-slate-50 border-slate-200'} p-4 rounded-2xl border space-y-1.5">
+                    <h4 class="font-extrabold text-sbyBlue-950 text-sm">${sec.heading}</h4>
+                    <p class="text-slate-700 leading-relaxed">${sec.text}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. TAB 2: KATALOG 12 DINAMIKA KEMENTERIAN & LEMBAGA KUNCI
+         * ------------------------------------------------------------------- */
+        function renderCatalog12Grid() {
+            const container = document.getElementById('catalog-12-grid');
+            if (!container) return;
+
+            const catFilter = document.getElementById('catalog-cat-filter').value;
+            const query = (document.getElementById('catalog-search').value || '').toLowerCase();
+
+            const filtered = CATALOG_12_DATA.filter(item => {
+                const matchCat = catFilter === 'all' || item.category === catFilter;
+                const matchQuery = item.title.toLowerCase().includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.kib1Status.toLowerCase().includes(query) ||
+                    item.kib2Status.toLowerCase().includes(query) ||
+                    item.mainTasks.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <i class="fa-solid fa-building-columns text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-600">Tidak ada kementerian atau lembaga yang cocok dengan pencarian Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const count = getCount(`Kementerian/Lembaga: ${item.title}`);
+                return `
+                    <div onclick="openCatalogDetailModal('${item.id}')" class="bg-white rounded-2xl border-2 border-slate-200/90 hover:border-sbyBlue-800 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between p-5 space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.category}
+                                </span>
+                                <span id="badge-cat-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x dipelajari
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-sbyBlue-800 transition leading-snug">${item.title}</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed mt-1.5">${item.summary}</p>
+                            </div>
+
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-1 text-[11px]">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-slate-400 font-bold shrink-0">KIB I:</span>
+                                    <span class="text-slate-700 font-semibold text-right">${item.kib1Status}</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2 border-t border-slate-200/70 pt-1">
+                                    <span class="text-sbyBlue-800 font-bold shrink-0">KIB II:</span>
+                                    <span class="text-sbyBlue-950 font-bold text-right">${item.kib2Status}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-sbyBlue-800 group-hover:underline">
+                            <span>Dasar Hukum & Dampak Tata Kelola</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCatalogDetailModal(itemId) {
+            const item = CATALOG_12_DATA.find(m => m.id === itemId);
+            if (!item) return;
+
+            trackActivity(`Kementerian/Lembaga: ${item.title}`, '12 Kementerian & Lembaga', `badge-cat-${item.id}`);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-nusantaraGold-400/20 text-nusantaraGold-300 border border-nusantaraGold-400/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${item.category}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${item.title}</h3>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-nusantaraGold-300">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(`Kementerian/Lembaga: ${item.title}`)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <!-- 1. Status Perubahan (KIB I vs KIB II) -->
+                <div class="bg-sbyBlue-50 p-4 rounded-2xl border border-sbyBlue-200 space-y-2">
+                    <h4 class="font-extrabold text-sbyBlue-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-code-compare text-sbyBlue-800"></i>
+                        <span>1. Status Perubahan (KIB I 2004–2009 vs KIB II 2009–2014)</span>
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-sbyBlue-100">
+                            <span class="text-[10px] font-extrabold uppercase text-slate-400 block">Periode KIB I (2004–2009)</span>
+                            <strong class="text-slate-800">${item.kib1Status}</strong>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-sbyBlue-100">
+                            <span class="text-[10px] font-extrabold uppercase text-sbyBlue-700 block">Periode KIB II (2009–2014)</span>
+                            <strong class="text-sbyBlue-950">${item.kib2Status}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Dasar Hukum / Latar Belakang -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-scale-balanced text-nusantaraGold-600"></i>
+                        <span>2. Dasar Hukum & Latar Belakang</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed">${item.legalBasis}</p>
+                </div>
+
+                <!-- 3. Tugas & Kebijakan Utama -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-briefcase text-sbyBlue-800"></i>
+                        <span>3. Tugas Pokok & Kebijakan Utama</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed">${item.mainTasks}</p>
+                </div>
+
+                <!-- 4. Dampak Tata Kelola -->
+                <div class="bg-nusantaraGold-50 p-4 rounded-2xl border border-nusantaraGold-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-landmark text-nusantaraGold-700"></i>
+                        <span>4. Dampak Terhadap Tata Kelola Pemerintahan</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed">${item.governanceImpact}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. TAB 3: MATRIKS KOMPARASI TATA KELOLA (6 PARAMETER ANALISIS)
+         * ------------------------------------------------------------------- */
+        function initCompareDropdowns() {
+            const allDims = Object.values(COMPARE_DIMENSIONS);
+            [1, 2, 3].forEach(col => {
+                const sel = document.getElementById(`comp-dim-${col}`);
+                if (!sel) return;
+                sel.innerHTML = allDims.map(d => `<option value="${d.id}">${d.title}</option>`).join('');
+            });
+        }
+
+        function applyComparePreset(presetKey, shouldTrack = true) {
+            // Update preset buttons styling
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.className = "preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-sbyBlue-700 transition";
+            });
+            const activeBtn = document.getElementById(`preset-btn-${presetKey}`);
+            if (activeBtn) {
+                activeBtn.className = "preset-btn px-3.5 py-2 rounded-xl bg-sbyBlue-900 text-white shadow transition";
+            }
+
+            if (presetKey === 'kabinet') {
+                setCompareColumnCount(3, false);
+                document.getElementById('comp-dim-1').value = 'kib1';
+                document.getElementById('comp-dim-2').value = 'kib2';
+                document.getElementById('comp-dim-3').value = 'reformasi_awal';
+            } else if (presetKey === 'komunikasi') {
+                setCompareColumnCount(2, false);
+                document.getElementById('comp-dim-1').value = 'kom_internal';
+                document.getElementById('comp-dim-2').value = 'kom_publik';
+            } else if (presetKey === 'fiskal') {
+                setCompareColumnCount(2, false);
+                document.getElementById('comp-dim-1').value = 'fiskal_subsidi';
+                document.getElementById('comp-dim-2').value = 'fiskal_blt';
+            }
+
+            if (shouldTrack) {
+                trackActivity('Matriks Komparasi: Analisis Dimensi', 'Matriks Komparasi', 'badge-compare-view');
+                trackActivity(`Preset Komparasi: ${presetKey.toUpperCase()}`, 'Matriks Komparasi');
+            }
+
+            renderCompareTable();
+        }
+
+        function setCompareColumnCount(count, shouldTrack = true) {
+            compareColumnCount = count;
+            const btn2 = document.getElementById('btn-col-2');
+            const btn3 = document.getElementById('btn-col-3');
+            const box3 = document.getElementById('comp-dim-box-3');
+            const grid = document.getElementById('compare-dropdowns-grid');
+
+            if (count === 2) {
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sbyBlue-800 text-white transition";
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+            } else {
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-sbyBlue-800 text-white transition";
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-3 gap-4";
+            }
+
+            if (shouldTrack) {
+                trackActivity(`Mode Komparasi ${count} Kolom`, 'Matriks Komparasi');
+            }
+            renderCompareTable();
+        }
+
+        function handleCompareDropdownChange(colNum) {
+            const sel = document.getElementById(`comp-dim-${colNum}`);
+            const chosen = COMPARE_DIMENSIONS[sel.value];
+            trackActivity('Matriks Komparasi: Analisis Dimensi', 'Matriks Komparasi', 'badge-compare-view');
+            if (chosen) {
+                trackActivity(`Bandingkan Dimensi: ${chosen.title}`, 'Matriks Komparasi');
+            }
+            renderCompareTable();
+        }
+
+        function renderCompareTable() {
+            const table = document.getElementById('compare-matrix-table');
+            if (!table) return;
+
+            const d1 = COMPARE_DIMENSIONS[document.getElementById('comp-dim-1').value] || COMPARE_DIMENSIONS.kib1;
+            const d2 = COMPARE_DIMENSIONS[document.getElementById('comp-dim-2').value] || COMPARE_DIMENSIONS.kib2;
+            const d3 = compareColumnCount === 3 ? (COMPARE_DIMENSIONS[document.getElementById('comp-dim-3').value] || COMPARE_DIMENSIONS.reformasi_awal) : null;
+
+            const selectedDims = d3 ? [d1, d2, d3] : [d1, d2];
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-stateNavy-950 text-white">
+                        <th class="p-4 font-extrabold w-48">6 Parameter Analisis</th>
+                        ${selectedDims.map(dim => `
+                            <th class="p-4 font-extrabold ${dim.headerBg}">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider text-nusantaraGold-300 mb-0.5">${dim.badge}</span>
+                                <span class="text-sm">${dim.title}</span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    ${d1.params.map((paramLabel, rowIdx) => `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-4 font-bold text-slate-800 bg-slate-50">${rowIdx + 1}. ${paramLabel}</td>
+                            ${selectedDims.map((dim, colIdx) => `
+                                <td class="p-4 text-slate-700 leading-relaxed ${colIdx === 1 ? 'bg-sbyBlue-50/25' : (colIdx === 2 ? 'bg-nusantaraGold-50/25' : '')}">
+                                    ${dim.values[rowIdx] || '-'}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. TAB 4: SIMULATOR PENGAMBILAN KEPUTUSAN & APBN ERA SBY
+         * ------------------------------------------------------------------- */
+        function runCabinetSimulator(shouldTrack = true) {
+            if (shouldTrack) {
+                trackActivity('Simulator: Geser Kebijakan APBN', 'Simulator Kabinet & APBN', 'badge-sim-run');
+            }
+
+            const s1 = parseInt(document.getElementById('slider-1').value, 10); // Realokasi Subsidi -> BLT/BOS
+            const s2 = parseInt(document.getElementById('slider-2').value, 10); // Infrastruktur MP3EI & Pendidikan 20%
+            const s3 = parseInt(document.getElementById('slider-3').value, 10); // Disiplin Defisit & Utang
+            const s4 = parseInt(document.getElementById('slider-4').value, 10); // Konsolidasi Setgab & UKP4
+            const s5 = parseInt(document.getElementById('slider-5').value, 10); // Komunikasi Publik
+
+            document.getElementById('val-s1').innerText = `${s1}%`;
+            document.getElementById('val-s2').innerText = `${s2}%`;
+            document.getElementById('val-s3').innerText = `${s3}%`;
+            document.getElementById('val-s4').innerText = `${s4}%`;
+            document.getElementById('val-s5').innerText = `${s5}%`;
+
+            // Kalkulasi Skor Stabilitas Ekonomi & Fiskal (0–100)
+            const econScore = Math.min(98, Math.max(35, Math.round(
+                (s3 * 0.40) + (s1 * 0.28) + (s2 * 0.22) + (s4 * 0.10)
+            )));
+
+            // Kalkulasi Proyeksi Rasio Utang/PDB (Baseline 56.6% pada 2004; disiplin tinggi menurunkan ke ~23–26%)
+            const debtRatio = (52 - (s3 * 0.22) - (s1 * 0.08)).toFixed(1);
+
+            // Kalkulasi Kepuasan Publik & Parlemen (%)
+            const approvalScore = Math.min(95, Math.max(32, Math.round(
+                (s1 * 0.22) + (s2 * 0.25) + (s4 * 0.25) + (s5 * 0.28)
+            )));
+
+            // Update UI Metrik
+            document.getElementById('out-econ-score').innerText = `${econScore} / 100`;
+            const econBadge = document.getElementById('out-econ-badge');
+            if (econScore >= 75) {
+                econBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+                econBadge.innerText = "Investment Grade";
+            } else if (econScore >= 55) {
+                econBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40";
+                econBadge.innerText = "Fiskal Moderat";
+            } else {
+                econBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40";
+                econBadge.innerText = "Tekanan Defisit APBN";
+            }
+
+            document.getElementById('out-debt-ratio').innerText = `${debtRatio}%`;
+            document.getElementById('out-approval-score').innerText = `${approvalScore}%`;
+
+            const coalBadge = document.getElementById('out-coalition-status');
+            if (s4 >= 65 && s5 >= 60) {
+                coalBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-nusantaraGold-400/20 text-nusantaraGold-300 border border-nusantaraGold-400/40";
+                coalBadge.innerText = "Koalisi Terkendali";
+            } else {
+                coalBadge.className = "text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40";
+                coalBadge.innerText = "Friksi Parlemen";
+            }
+
+            // Analisis Dinamika Kabinet
+            let analysis = '';
+            if (s1 >= 60 && s3 >= 70 && s5 >= 65) {
+                analysis = 'Kombinasi kebijakan sangat mencerminkan arsitektur ekonomi-politik era SBY: realokasi subsidi BBM ke BLT/BOS menjaga defisit APBN tetap sehat (<3%), sementara komunikasi publik yang terstruktur dan konsolidasi Setgab meredam gejolak sosial-politik.';
+            } else if (s1 < 40) {
+                analysis = 'Porsi subsidi BBM universal masih terlalu tinggi. Apabila harga minyak mentah dunia melonjak di atas USD 100/barel, ruang fiskal untuk belanja infrastruktur MP3EI dan mandat 20% pendidikan akan tergerus.';
+            } else if (s5 < 45) {
+                analysis = 'Meskipun kebijakan teknokratis APBN sudah baik, rendahnya intensitas komunikasi publik dan klarifikasi Istana berisiko memicu kesalahpahaman publik dan menurunkan tingkat kepercayaan masyarakat.';
+            } else if (s4 < 45) {
+                analysis = 'Lemahnya konsolidasi koalisi Setgab dan pengawasan rapor UKP4 membuat usulan RUU APBN-P di DPR rentan mengalami kebuntuan (deadlock) serta memperlambat serapan anggaran kementerian.';
+            } else {
+                analysis = 'Postur kebijakan cukup berimbang. Memperkuat evaluasi rapor kinerja kementerian melalui UKP4 serta memastikan penyaluran BLT/BOS tepat sasaran akan semakin meningkatkan kredibilitas pemerintahan.';
+            }
+
+            document.getElementById('out-cabinet-analysis').innerText = analysis;
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. TAB 5: KUIS EVALUASI 6 STUDI KASUS
+         * ------------------------------------------------------------------- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 border-b border-slate-200 pb-3">
+                        <span class="bg-sbyBlue-900 text-nusantaraGold-400 px-3 py-1 rounded-full">Studi Kasus ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+                        <span>Benar: <strong class="text-sbyBlue-900 font-mono text-sm">${quizScore} / ${QUIZ_QUESTIONS.length}</strong></span>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed">${q.q}</h4>
+
+                    <div class="space-y-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-left bg-white hover:bg-sbyBlue-50 border border-slate-200 hover:border-sbyBlue-800 p-4 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center justify-between group">
+                                <span class="pr-3"><strong class="text-sbyBlue-900 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-300 group-hover:text-sbyBlue-800 transition shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            trackActivity('Kuis: Jawab Soal', 'Kuis Studi Kasus', 'badge-quiz-count');
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore += 1;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-xs font-extrabold flex items-center space-x-2.5">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-xl"></i>
+                        <span>${isCorrect ? 'Tepat Sekali! Jawaban Anda Benar!' : `Kurang Tepat. Jawaban benar adalah ${String.fromCharCode(65 + q.answer)}`}</span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
+                        <strong class="text-sbyBlue-950 block">Pembahasan Tata Kelola & Sejarah Pemerintahan:</strong>
+                        <p>${q.explain}</p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="advanceQuiz()" class="bg-sbyBlue-900 hover:bg-sbyBlue-800 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            ${currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Pertanyaan Berikutnya →' : 'Lihat Hasil Akhir Kuis'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                const container = document.getElementById('quiz-container');
+                const finalPercent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                let predicate = 'Terus Pelajari Dinamika Kabinet Era SBY!';
+                if (quizScore === QUIZ_QUESTIONS.length) predicate = 'Pengamat Tata Kelola Ahli! Skor Sempurna';
+                else if (quizScore >= 4) predicate = 'Sangat Baik! Pemahaman Kabinet & Fiskal Era SBY Kuat';
+                else if (quizScore >= 3) predicate = 'Cukup Baik! Perdalam Katalog 12 Kementerian & Lembaga';
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-br from-stateNavy-950 via-sbyBlue-950 to-sbyBlue-900 text-white p-8 rounded-3xl text-center space-y-4 shadow-xl border border-nusantaraGold-400/50">
+                        <div class="w-16 h-16 rounded-2xl bg-nusantaraGold-400/20 text-nusantaraGold-400 border border-nusantaraGold-400/40 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-nusantaraGold-300 block">${predicate}</span>
+                        <h4 class="font-extrabold text-2xl">Kuis Evaluasi Selesai!</h4>
+                        <div class="py-2">
+                            <span class="text-xs text-sbyBlue-100 block">Skor Akhir Anda (${quizScore} dari ${QUIZ_QUESTIONS.length} Studi Kasus Benar):</span>
+                            <strong class="text-4xl font-mono font-extrabold text-nusantaraGold-400">${finalPercent} / 100</strong>
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-gradient-to-r from-nusantaraGold-400 to-nusantaraGold-500 hover:from-nusantaraGold-300 hover:to-nusantaraGold-400 text-stateNavy-950 font-extrabold px-6 py-2.5 rounded-xl text-xs transition shadow-lg">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Kuis Evaluasi
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            trackActivity('Kuis: Ulangi Kuis', 'Kuis Studi Kasus');
+            renderQuiz();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. MODAL ANALITIK, RESET INLINE & EKSPOR JSON
+         * ------------------------------------------------------------------- */
+        function openAnalyticsModal() {
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            document.getElementById('modal-analytics').classList.remove('hidden');
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('modal-analytics').classList.add('hidden');
+        }
+
+        function toggleResetConfirm(show) {
+            const box = document.getElementById('reset-confirm-box');
+            if (!box) return;
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function executeClearAnalytics() {
+            activityLog = [];
+            localStorage.removeItem(STORAGE_KEY);
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            showToast('Seluruh riwayat aktivitas belajar telah direset.');
+        }
+
+        function exportAnalyticsJSON() {
+            const payload = {
+                aplikasi: 'EraSBY GovHub - Roda Pemerintahan, Kabinet, & Tata Kelola Era Presiden Susilo Bambang Yudhoyono (2004–2014)',
+                waktuEkspor: new Date().toISOString(),
+                totalInteraksi: activityLog.reduce((s, i) => s + i.count, 0),
+                riwayatAktivitas: activityLog
+            };
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `Analitik_EraSBY_GovHub_${Date.now()}.json`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Data analitik berhasil diekspor ke JSON.');
+        }
+    </script>
+</body>
+</html>
