@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaScholar - Panduan Interaktif Tes Bahasa untuk Beasiswa Dalam & Luar Negeri</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkSlate: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        royalIndigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        scholarTeal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#10b981',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                        scholarGold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .counter-badge {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .counter-pulse {
+            animation: badgePulse 0.45s ease-out;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.22); background-color: #f59e0b; color: #0f172a; }
+            100% { transform: scale(1); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            border: 3px solid #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-royalIndigo-600 selection:text-white">
+
+    <!-- ================= 1. HEADER STICKY & NAVIGASI 5 TAB + LIVE COUNTER BADGES ================= -->
+    <header class="bg-gradient-to-r from-darkSlate-950 via-royalIndigo-900 to-darkSlate-900 text-white sticky top-0 z-40 shadow-xl border-b border-scholarGold-500/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand LinguaScholar -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="trackActivity('Logo Beranda LinguaScholar', 'Navigasi Utama'); switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-royalIndigo-600 via-scholarTeal-600 to-scholarGold-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg border border-scholarGold-400/60 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="font-extrabold text-lg leading-tight tracking-tight text-white">LinguaScholar</h1>
+                            <span class="hidden sm:inline-block text-[10px] font-mono font-bold uppercase tracking-wider bg-darkSlate-950 text-scholarGold-400 border border-scholarGold-500/40 px-2 py-0.5 rounded-full">Scholarship Lab</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 font-medium">Panduan Interaktif Tes Bahasa Beasiswa Dalam & Luar Negeri</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop (5 Tab Utama) -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="trackActivity('Tab 1: Beranda & Peta CEFR', 'Navigasi Menu'); switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 bg-royalIndigo-600 text-white shadow border border-scholarGold-400/50">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Beranda & CEFR</span>
+                        <span id="nav-count-beranda" class="text-[10px] bg-darkSlate-950 text-scholarGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 2: 12 Tes Bahasa Beasiswa', 'Navigasi Menu'); switchTab('katalog')" id="nav-katalog" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-language"></i>
+                        <span>12 Tes Bahasa</span>
+                        <span id="nav-count-katalog" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 3: Matriks Komparasi Tes', 'Navigasi Menu'); switchTab('komparasi')" id="nav-komparasi" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Komparasi Tes</span>
+                        <span id="nav-count-komparasi" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 4: Simulator Target Beasiswa', 'Navigasi Menu'); switchTab('simulator')" id="nav-simulator" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Simulator Target</span>
+                        <span id="nav-count-simulator" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Kuis Kasus</span>
+                        <span id="nav-count-kuis" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                </nav>
+
+                <!-- Tombol Statistik Belajar -->
+                <button onclick="openAnalyticsModal()" class="flex items-center space-x-2 bg-gradient-to-r from-scholarGold-500 to-scholarGold-600 hover:from-scholarGold-400 hover:to-scholarGold-500 text-darkSlate-950 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-lg transition transform active:scale-95">
+                    <i class="fa-solid fa-chart-pie text-sm"></i>
+                    <span class="hidden sm:inline">Statistik Belajar:</span>
+                    <span id="header-total-clicks" class="bg-darkSlate-950 text-scholarGold-400 px-2 py-0.5 rounded-md font-mono text-xs">0 Klik</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile & Tablet -->
+            <div class="lg:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2.5 border-t border-white/15 text-xs font-semibold">
+                <button onclick="trackActivity('Tab 1: Beranda & Peta CEFR', 'Navigasi Menu'); switchTab('beranda')" id="mob-nav-beranda" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-royalIndigo-600 text-white">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Beranda & CEFR</span>
+                    <span id="mob-count-beranda" class="text-[10px] bg-darkSlate-950 text-scholarGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 2: 12 Tes Bahasa Beasiswa', 'Navigasi Menu'); switchTab('katalog')" id="mob-nav-katalog" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-language"></i>
+                    <span>12 Tes Bahasa</span>
+                    <span id="mob-count-katalog" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 3: Matriks Komparasi Tes', 'Navigasi Menu'); switchTab('komparasi')" id="mob-nav-komparasi" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Komparasi Tes</span>
+                    <span id="mob-count-komparasi" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 4: Simulator Target Beasiswa', 'Navigasi Menu'); switchTab('simulator')" id="mob-nav-simulator" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>Simulator Target</span>
+                    <span id="mob-count-simulator" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Kuis Kasus</span>
+                    <span id="mob-count-kuis" class="text-[10px] bg-scholarGold-500 text-darkSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- =====================================================================
+             TAB 1: BERANDA & PETA SERTIFIKASI BAHASA BEASISWA
+             ===================================================================== -->
+        <section id="sec-beranda" class="tab-content space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-darkSlate-950 via-royalIndigo-900 to-scholarTeal-900 text-white p-6 sm:p-10 shadow-2xl border border-scholarGold-500/35">
+                <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-earth-americas text-[16rem] text-scholarGold-400"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-scholarTeal-600/30 text-teal-200 border border-teal-400/40 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                            LPDP • Chevening • Fulbright • AAS • MEXT • GKS • DAAD
+                        </span>
+                        <span class="bg-scholarGold-500/20 text-scholarGold-400 border border-scholarGold-500/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            Standar CEFR & 12 Sertifikasi Resmi
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Kuasai Standar Bahasa, Buka Pintu Beasiswa Dunia & Nusantara
+                    </h2>
+                    <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+                        Sertifikat bahasa sering menjadi syarat administratif pertama yang menggugurkan pelamar beasiswa—bukan karena kurang pintar, melainkan karena salah memilih jenis tes (misalnya menyerahkan TOEFL Prediction/ITP untuk universitas luar negeri atau melewatkan syarat skor minimum per band). Pelajari peta lengkap tes bahasa Inggris, Asia, Eropa, dan Nusantara secara interaktif.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="trackActivity('CTA Hero: Eksplorasi 12 Tes Bahasa', 'Beranda & CEFR'); switchTab('katalog')" class="bg-scholarGold-500 hover:bg-scholarGold-400 text-darkSlate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-language"></i>
+                            <span>Pelajari 12 Tes Bahasa Beasiswa</span>
+                        </button>
+                        <button onclick="trackActivity('CTA Hero: Buka Simulator Target', 'Beranda & CEFR'); switchTab('simulator')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2">
+                            <i class="fa-solid fa-calculator text-scholarGold-400"></i>
+                            <span>Hitung Target Skor di Simulator</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 PILAR STRATEGIS TES BAHASA BEASISWA -->
+            <div class="space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-royalIndigo-700">Fondasi Perencanaan Studi Lanjut</span>
+                    <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">4 Pilar Strategis Tes Bahasa Beasiswa</h3>
+                    <p class="text-xs text-slate-500">Klik setiap kartu pilar untuk membedah aturan main penyedia beasiswa dan kampus tujuan</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pilar 1 -->
+                    <div onclick="openPilarModal('cefr')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-royalIndigo-600 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-royalIndigo-800 text-scholarGold-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-royalIndigo-700 transition">1. Standar CEFR (A1–C2) & Konversi Skor Global</h4>
+                                <span id="badge-pilar-cefr" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                <em>Common European Framework of Reference for Languages</em> (CEFR) menjadi tolok ukur universal kampus dunia: tingkat <strong>B1</strong> umumnya untuk sarjana/persiapan, <strong>B2</strong> untuk mayoritas program Magister (S2), dan <strong>C1</strong> untuk Doktoral (S3) atau jurusan hukum/sastra/kedokteran.
+                            </p>
+                            <div class="text-[11px] font-mono text-royalIndigo-700 font-semibold">
+                                Klik untuk panduan syarat skor per jenjang S1 / S2 / S3 →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div onclick="openPilarModal('resmi_vs_lokal')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-scholarTeal-600 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-scholarTeal-700 text-white flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-scholarTeal-700 transition">2. Tes Akademik Resmi vs Tes Institusional/Lokal</h4>
+                                <span id="badge-pilar-resmi_vs_lokal" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Jangan tertukar antara <strong>TOEFL iBT / IELTS Academic</strong> (menguji 4 keterampilan: Listening, Reading, Writing, Speaking; wajib untuk kampus luar negeri) dengan <strong>TOEFL ITP</strong> (3 keterampilan tanpa Speaking/Writing; diterima LPDP Dalam Negeri & BPI, tetapi ditolak mayoritas kampus luar negeri) dan <strong>TOEFL Prediction</strong> (tidak berlaku untuk beasiswa resmi).
+                            </p>
+                            <div class="text-[11px] font-mono text-scholarTeal-700 font-semibold">
+                                Klik untuk rincian validitas sertifikat & jebakan Prediction →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div onclick="openPilarModal('syarat_beasiswa')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-scholarGold-500 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-scholarGold-500 text-darkSlate-950 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-passport"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-scholarGold-700 transition">3. Persyaratan Bahasa Beasiswa Populer Dunia</h4>
+                                <span id="badge-pilar-syarat_beasiswa" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Memetakan ambang batas minimal pada <strong>LPDP Reguler/Afirmasi (DN & LN)</strong>, <strong>Beasiswa Pendidikan Indonesia (BPI)</strong>, <strong>Australia Awards (AAS)</strong>, <strong>Manaaki New Zealand</strong>, <strong>Fulbright</strong>, <strong>Chevening</strong>, <strong>Erasmus Mundus</strong>, serta jalur bahasa lokal <strong>MEXT (Jepang)</strong>, <strong>GKS (Korea)</strong>, dan <strong>DAAD (Jerman)</strong>.
+                            </p>
+                            <div class="text-[11px] font-mono text-scholarGold-700 font-semibold">
+                                Klik untuk tabel ringkas batas skor tiap beasiswa →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 4 -->
+                    <div onclick="openPilarModal('strategi_biaya')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-darkSlate-800 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-darkSlate-900 text-scholarGold-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-darkSlate-900 transition">4. Strategi Persiapan, Masa Berlaku, & Manajemen Biaya</h4>
+                                <span id="badge-pilar-strategi_biaya" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Mengingat biaya tes internasional berkisar Rp 2,9 juta – Rp 3,6 juta dengan masa berlaku tepat <strong>2 tahun</strong>, pelamar cerdas memulai persiapan 3–6 bulan sebelumnya, mengambil <em>mock test</em> terkalibrasi, dan memanfaatkan fitur <strong>IELTS One Skill Retake</strong> atau <strong>TOEFL MyBest Scores</strong> jika satu sub-skor kurang 0,5 poin.
+                            </p>
+                            <div class="text-[11px] font-mono text-darkSlate-800 font-semibold">
+                                Klik untuk jadwal mundur (backward timeline) 6 bulan →
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABEL RINGKAS KONVERSI SKOR CEFR INTERAKTIF -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-scholarTeal-700">Tabel Referensi Silang Internasional</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Tabel Konversi Skor CEFR: IELTS • TOEFL iBT • TOEFL ITP • PTE • Duolingo</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Klik baris tingkat CEFR mana saja untuk mencatat interaksi dan melihat konteks penerimaan akademiknya.</p>
+                    </div>
+                    <span id="badge-cefr-table" class="counter-badge bg-royalIndigo-100 text-royalIndigo-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-royalIndigo-200 self-start sm:self-auto">
+                        👁️ 0x baris CEFR diklik
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-darkSlate-950 text-white">
+                                <th class="p-3.5 font-extrabold">Level CEFR</th>
+                                <th class="p-3.5 font-extrabold bg-royalIndigo-800">IELTS Academic (0–9.0)</th>
+                                <th class="p-3.5 font-extrabold bg-scholarTeal-700">TOEFL iBT (0–120)</th>
+                                <th class="p-3.5 font-extrabold bg-darkSlate-800">TOEFL ITP (310–677)</th>
+                                <th class="p-3.5 font-extrabold bg-royalIndigo-900">PTE Academic (10–90)</th>
+                                <th class="p-3.5 font-extrabold bg-scholarGold-600">Duolingo / DET (10–160)</th>
+                                <th class="p-3.5 font-extrabold">Kesiapan Akademik</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr onclick="trackActivity('Tabel CEFR: Level C2 (Mastery)', 'Beranda & CEFR', 'badge-cefr-table')" class="hover:bg-royalIndigo-50/60 cursor-pointer transition">
+                                <td class="p-3.5 font-extrabold text-royalIndigo-900">C2 (Mastery)</td>
+                                <td class="p-3.5 font-mono font-bold">8.5 – 9.0</td>
+                                <td class="p-3.5 font-mono font-bold">115 – 120</td>
+                                <td class="p-3.5 font-mono text-slate-500">Tidak Terukur (>660)</td>
+                                <td class="p-3.5 font-mono font-bold">85 – 90</td>
+                                <td class="p-3.5 font-mono font-bold">155 – 160</td>
+                                <td class="p-3.5 text-slate-700">Setara penutur asli terdidik; riset doktoral & pengajaran tinggi</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel CEFR: Level C1 (Effective Operational)', 'Beranda & CEFR', 'badge-cefr-table')" class="hover:bg-royalIndigo-50/60 cursor-pointer transition bg-scholarTeal-50/30">
+                                <td class="p-3.5 font-extrabold text-scholarTeal-800">C1 (Advanced)</td>
+                                <td class="p-3.5 font-mono font-bold text-scholarTeal-800">7.0 – 8.0</td>
+                                <td class="p-3.5 font-mono font-bold text-scholarTeal-800">95 – 114</td>
+                                <td class="p-3.5 font-mono font-bold">627 – 677</td>
+                                <td class="p-3.5 font-mono font-bold">76 – 84</td>
+                                <td class="p-3.5 font-mono font-bold">130 – 150</td>
+                                <td class="p-3.5 text-slate-800 font-semibold">Standar S3 Luar Negeri, Oxford/Cambridge, & jurusan Hukum/Humaniora</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel CEFR: Level B2+ (Upper-Intermediate Tinggi)', 'Beranda & CEFR', 'badge-cefr-table')" class="hover:bg-royalIndigo-50/60 cursor-pointer transition">
+                                <td class="p-3.5 font-extrabold text-royalIndigo-700">B2+ (Strong B2)</td>
+                                <td class="p-3.5 font-mono font-bold text-royalIndigo-700">6.5</td>
+                                <td class="p-3.5 font-mono font-bold text-royalIndigo-700">79 – 94</td>
+                                <td class="p-3.5 font-mono font-bold">550 – 626</td>
+                                <td class="p-3.5 font-mono font-bold">59 – 75</td>
+                                <td class="p-3.5 font-mono font-bold">115 – 125</td>
+                                <td class="p-3.5 text-slate-800 font-semibold">Standar emas S2 Luar Negeri (LPDP LN, Chevening, AAS, Erasmus)</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel CEFR: Level B2 (Upper-Intermediate)', 'Beranda & CEFR', 'badge-cefr-table')" class="hover:bg-royalIndigo-50/60 cursor-pointer transition">
+                                <td class="p-3.5 font-extrabold text-slate-800">B2 (Vantage)</td>
+                                <td class="p-3.5 font-mono font-bold">5.5 – 6.0</td>
+                                <td class="p-3.5 font-mono font-bold">61 – 78</td>
+                                <td class="p-3.5 font-mono font-bold">500 – 549</td>
+                                <td class="p-3.5 font-mono font-bold">43 – 58</td>
+                                <td class="p-3.5 font-mono font-bold">95 – 110</td>
+                                <td class="p-3.5 text-slate-700">Standar S2 Dalam Negeri (LPDP DN: ITP 500 / IELTS 6.0) & S1 LN</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel CEFR: Level B1 (Intermediate)', 'Beranda & CEFR', 'badge-cefr-table')" class="hover:bg-royalIndigo-50/60 cursor-pointer transition">
+                                <td class="p-3.5 font-extrabold text-slate-600">B1 (Threshold)</td>
+                                <td class="p-3.5 font-mono">4.5 – 5.0</td>
+                                <td class="p-3.5 font-mono">42 – 60</td>
+                                <td class="p-3.5 font-mono">450 – 499</td>
+                                <td class="p-3.5 font-mono">30 – 42</td>
+                                <td class="p-3.5 font-mono">75 – 90</td>
+                                <td class="p-3.5 text-slate-600">Beasiswa Afirmasi / Prasejahtera (dengan program pengayaan bahasa)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: KATALOG 12 TES BAHASA BEASISWA (DALAM & LUAR NEGERI)
+             ===================================================================== -->
+        <section id="sec-katalog" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-royalIndigo-700">Direktori Sertifikasi Bahasa Akademik</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">12 Tes Bahasa untuk Beasiswa Dalam & Luar Negeri</h3>
+                        <p class="text-xs text-slate-500 mt-1">Filter berdasarkan kelompok bahasa atau ketik nama tes/negara tujuan, lalu klik kartu untuk membedah struktur tes, biaya estimasi, masa berlaku, dan tips lulus skor tinggi.</p>
+                    </div>
+                    <!-- Filter Kategori & Pencarian Real-Time -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <select id="test-cat-filter" onchange="trackActivity('Filter Kategori Tes: ' + this.value, '12 Tes Bahasa'); renderCatalog12Grid()" class="bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-royalIndigo-600">
+                            <option value="all">Semua Kategori (12 Tes)</option>
+                            <option value="Bahasa Inggris Global">Bahasa Inggris Global (IELTS, iBT, PTE)</option>
+                            <option value="Bahasa Inggris Regional/Alternatif">Bahasa Inggris Regional/Alternatif (ITP, DET, TOEIC)</option>
+                            <option value="Bahasa Asia & Eropa">Bahasa Asia & Eropa (JLPT, TOPIK, HSK, TestDaF, DELF)</option>
+                            <option value="Tes Bahasa Dalam Negeri & BIPA">Tes Bahasa Dalam Negeri & BIPA (UKBI & TOAFL)</option>
+                        </select>
+                        <div class="relative sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="test-search" oninput="renderCatalog12Grid()" placeholder="Cari IELTS, LPDP, JLPT, TOPIK, UKBI..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-royalIndigo-600 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 12 Kartu Tes Bahasa -->
+            <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: MATRIKS KOMPARASI TES & KONVERSI SKOR (7 PARAMETER)
+             ===================================================================== -->
+        <section id="sec-komparasi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-scholarTeal-700">Perbandingan Head-to-Head</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Matriks Komparasi Tes Bahasa Beasiswa (7 Parameter Kunci)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Gunakan 3 tombol preset cepat di bawah atau pilih sendiri 2 hingga 3 jenis tes untuk membandingkan penyelenggara, komponen, skala skor, biaya, masa berlaku, dan kecepatan hasil.</p>
+                    </div>
+                    <span id="badge-compare-view" class="counter-badge bg-royalIndigo-100 text-royalIndigo-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-royalIndigo-200 self-start md:self-auto">
+                        👁️ 0x komparasi dianalisis
+                    </span>
+                </div>
+
+                <!-- 3 Tombol Preset Cepat + Toggle 2/3 Kolom -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap gap-2 text-xs font-bold">
+                        <button onclick="applyComparePreset('ielts_ibt_pte')" id="preset-btn-ielts_ibt_pte" class="preset-btn px-3.5 py-2 rounded-xl bg-darkSlate-900 text-scholarGold-400 shadow transition">
+                            Preset 1: IELTS Academic vs TOEFL iBT vs PTE Academic
+                        </button>
+                        <button onclick="applyComparePreset('ibt_itp_det')" id="preset-btn-ibt_itp_det" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-royalIndigo-600 transition">
+                            Preset 2: TOEFL iBT vs TOEFL ITP vs Duolingo (DET)
+                        </button>
+                        <button onclick="applyComparePreset('jlpt_topik_hsk')" id="preset-btn-jlpt_topik_hsk" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-royalIndigo-600 transition">
+                            Preset 3: JLPT vs TOPIK vs HSK (Asia)
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start lg:self-auto">
+                        <button onclick="setCompareColumnCount(2)" id="btn-col-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">2 Kolom</button>
+                        <button onclick="setCompareColumnCount(3)" id="btn-col-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-royalIndigo-600 text-white transition">3 Kolom</button>
+                    </div>
+                </div>
+
+                <!-- Dropdown Pemilih Tes -->
+                <div id="compare-dropdowns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-royalIndigo-800 block">Tes Pembanding 1</label>
+                        <select id="comp-dim-1" onchange="handleCompareDropdownChange(1)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-royalIndigo-600"></select>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-scholarTeal-700 block">Tes Pembanding 2</label>
+                        <select id="comp-dim-2" onchange="handleCompareDropdownChange(2)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-royalIndigo-600"></select>
+                    </div>
+                    <div id="comp-dim-box-3" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-scholarGold-700 block">Tes Pembanding 3</label>
+                        <select id="comp-dim-3" onchange="handleCompareDropdownChange(3)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-royalIndigo-600"></select>
+                    </div>
+                </div>
+
+                <!-- Tabel Matriks 7 Parameter -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compare-matrix-table" class="w-full text-left text-xs border-collapse"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: SIMULATOR KESIAPAN & KALKULATOR TARGET BEASISWA
+             ===================================================================== -->
+        <section id="sec-simulator" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-scholarGold-700">Scholarship Readiness Calculator</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Simulator Kesiapan & Kalkulator Target Skor Beasiswa</h3>
+                        <p class="text-xs text-slate-500 mt-1">Pilih skema beasiswa sasaran Anda dan geser 5 parameter kesiapan di bawah untuk menghitung kelayakan skor, proyeksi kenaikan band, rekomendasi tes paling hemat/efisien, dan jadwal belajar mingguan.</p>
+                    </div>
+                    <span id="badge-sim-run" class="counter-badge bg-amber-100 text-amber-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-amber-200 self-start sm:self-auto">
+                        👁️ 0x simulasi dijalankan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Control Panel (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Pilihan Target Beasiswa -->
+                        <div class="bg-royalIndigo-50/70 p-4 rounded-2xl border border-royalIndigo-200 space-y-1.5">
+                            <label class="text-xs font-extrabold text-royalIndigo-950 block">Pilih Skema Beasiswa Sasaran:</label>
+                            <select id="sim-scholarship" onchange="handleScholarshipPresetChange()" class="w-full bg-white border border-royalIndigo-300 rounded-xl p-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-royalIndigo-600">
+                                <option value="lpdp_dn">LPDP Dalam Negeri / BPI DN (Min. IELTS 6.0 / TOEFL ITP 500)</option>
+                                <option value="lpdp_ln">LPDP Luar Negeri Reguler (Min. IELTS 6.5 / TOEFL iBT 80 / PTE 58)</option>
+                                <option value="aas_nz">Australia Awards (AAS) & Manaaki NZ (Min. IELTS 6.5, No Band &lt; 6.0)</option>
+                                <option value="chevening_erasmus">Chevening / Erasmus Mundus / Top UK-EU (Min. IELTS 6.5 – 7.0)</option>
+                                <option value="asia_eu_non_en">MEXT Jepang / GKS Korea / DAAD Jerman (Jalur Bahasa Lokal / Inggris)</option>
+                            </select>
+                        </div>
+
+                        <!-- Slider 1: Skor Simulasi Saat Ini -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">1. Skor Simulasi / Kemampuan Saat Ini (Setara IELTS)</span>
+                                <span id="val-s1" class="bg-darkSlate-900 text-scholarGold-400 font-mono px-2.5 py-0.5 rounded-md">5.5 (ITP ~490)</span>
+                            </div>
+                            <input type="range" id="slider-1" min="4.0" max="8.5" step="0.5" value="5.5" oninput="runReadinessSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>4.0 (Dasar / A2)</span>
+                                <span>6.0 (Menengah / B2)</span>
+                                <span>8.5 (Mahir / C2)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2: Target Skor Beasiswa -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">2. Target Skor Beasiswa Tujuan (Setara IELTS)</span>
+                                <span id="val-s2" class="bg-royalIndigo-700 text-white font-mono px-2.5 py-0.5 rounded-md">6.5 (iBT ~80 / ITP ~550)</span>
+                            </div>
+                            <input type="range" id="slider-2" min="5.0" max="8.0" step="0.5" value="6.5" oninput="runReadinessSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>5.0 (Afirmasi / B1+)</span>
+                                <span>6.5 (Standar S2 LN)</span>
+                                <span>8.0 (Doktoral / Top 10)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3: Waktu Persiapan Tersedia -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">3. Waktu Persiapan Tersedia Sebelum Deadline</span>
+                                <span id="val-s3" class="bg-darkSlate-900 text-scholarGold-400 font-mono px-2.5 py-0.5 rounded-md">4 Bulan</span>
+                            </div>
+                            <input type="range" id="slider-3" min="1" max="12" step="1" value="4" oninput="runReadinessSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>1 Bulan (Mendesak)</span>
+                                <span>6 Bulan (Ideal)</span>
+                                <span>12 Bulan (Jangka Panjang)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 4: Jam Belajar Intensif per Minggu -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">4. Jam Belajar Intensif per Minggu</span>
+                                <span id="val-s4" class="bg-darkSlate-900 text-scholarGold-400 font-mono px-2.5 py-0.5 rounded-md">10 Jam / Minggu</span>
+                            </div>
+                            <input type="range" id="slider-4" min="2" max="25" step="1" value="10" oninput="runReadinessSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>2 Jam (Santai)</span>
+                                <span>12 Jam (Konsisten)</span>
+                                <span>25 Jam (Bootcamp Penuh)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 5: Anggaran Tes & Persiapan -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">5. Anggaran Tes & Materi Persiapan (Juta Rupiah)</span>
+                                <span id="val-s5" class="bg-scholarTeal-700 text-white font-mono px-2.5 py-0.5 rounded-md">Rp 4,0 Juta</span>
+                            </div>
+                            <input type="range" id="slider-5" min="0.5" max="10.0" step="0.5" value="4.0" oninput="runReadinessSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>Rp 500rb (ITP / Belajar Mandiri)</span>
+                                <span>Rp 4,5 Jt (1x IELTS/iBT + Buku)</span>
+                                <span>Rp 10 Jt (Kursus + Retake)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Proyeksi Real-Time (5 Cols) -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-darkSlate-950 via-royalIndigo-900 to-scholarTeal-900 text-white rounded-3xl p-6 flex flex-col justify-between space-y-5 shadow-2xl border border-scholarGold-500/40 sticky top-20">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <span class="text-[11px] font-mono text-scholarGold-400 uppercase tracking-widest font-bold">Analisis Kesiapan Beasiswa</span>
+                                <h4 class="text-xl font-extrabold">Proyeksi Skor & Strategi</h4>
+                            </div>
+                            <span id="out-status-badge" class="text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                                Sangat Realistis
+                            </span>
+                        </div>
+
+                        <!-- 3 Metrik Proyeksi -->
+                        <div class="space-y-3">
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Proyeksi Skor Akhir Setelah Belajar</span>
+                                    <strong id="out-proj-score" class="text-2xl font-mono font-extrabold text-scholarGold-400">IELTS 6.5</strong>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-slate-300 block">Kenaikan Band:</span>
+                                    <strong id="out-band-gain" class="text-sm font-mono font-extrabold text-emerald-300">+1.0 Band</strong>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 space-y-1">
+                                <span class="text-[11px] text-slate-300 block">Rekomendasi Tes Paling Efisien:</span>
+                                <strong id="out-rec-test" class="text-sm text-white block">IELTS Academic (Computer-Delivered) / PTE Academic</strong>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 space-y-1">
+                                <span class="text-[11px] text-slate-300 block">Beasiswa yang Paling Sesuai Profil:</span>
+                                <strong id="out-rec-scholarship" class="text-xs text-teal-200 block leading-relaxed">LPDP Luar Negeri Reguler, Australia Awards (AAS), & Kampus Eropa/Australia</strong>
+                            </div>
+                        </div>
+
+                        <!-- Rencana Belajar Mingguan -->
+                        <div class="bg-darkSlate-950/85 border border-scholarGold-500/35 p-4 rounded-2xl space-y-1.5 text-xs">
+                            <h5 class="font-bold text-scholarGold-400 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>Rencana Belajar Mingguan & Saran Mentor:</span>
+                            </h5>
+                            <p id="out-study-plan" class="text-slate-200 leading-relaxed">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: KUIS STUDI KASUS BEASISWA (6 SOAL SCENARIO-BASED)
+             ===================================================================== -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-royalIndigo-800 text-scholarGold-400 flex items-center justify-center font-bold text-xl shadow">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-xl">Kuis Studi Kasus Tes Bahasa Beasiswa (6 Skenario Nyata)</h3>
+                            <p class="text-xs text-slate-500">Uji pemahaman Anda seputar perbedaan LPDP Dalam vs Luar Negeri, validitas TOEFL ITP vs iBT, aturan masa berlaku 2 tahun, batas minimal per band (No Band Less Than), dan tes bahasa non-Inggris.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 self-start sm:self-auto">
+                        <span id="badge-quiz-count" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200">
+                            👁️ 0x soal dijawab
+                        </span>
+                        <button onclick="openAnalyticsModal()" class="bg-darkSlate-900 hover:bg-darkSlate-800 text-scholarGold-400 text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+                            Grafik Analitik
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kontainer Kuis -->
+                <div id="quiz-container" class="max-w-3xl mx-auto"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-darkSlate-950 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-royalIndigo-600 text-scholarGold-400 flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="font-bold text-slate-200">LinguaScholar • Panduan Interaktif Tes Bahasa untuk Beasiswa Dalam & Luar Negeri</span>
+            </div>
+            <p class="text-center sm:text-right text-slate-500">
+                Referensi: Standar CEFR Eropa, ETS (TOEFL/TOEIC), British Council/IDP (IELTS), Pearson (PTE), JF (JLPT), NIIED (TOPIK), & Kemendikbudristek (UKBI).
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING ACTION BUTTON (FAB) ANALITIK ================= -->
+    <button onclick="openAnalyticsModal(); trackActivity('Tombol Melayang Statistik Belajar', 'Navigasi Analitik')" class="fixed bottom-6 right-6 bg-gradient-to-r from-darkSlate-950 via-royalIndigo-900 to-darkSlate-900 text-white p-3.5 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition z-40 flex items-center space-x-3 border-2 border-scholarGold-500/80">
+        <div class="relative">
+            <i class="fa-solid fa-chart-pie text-xl text-scholarGold-400"></i>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-scholarTeal-500 rounded-full animate-ping"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-[10px] uppercase font-bold tracking-wider text-scholarGold-400">Statistik Belajar</span>
+            <span id="fab-total-clicks" class="font-extrabold text-sm font-mono leading-none text-white">0 Interaksi</span>
+        </div>
+    </button>
+
+    <!-- ================= MODAL 1: PANEL ANALITIK AKTIVITAS BELAJAR ================= -->
+    <div id="modal-analytics" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 bg-darkSlate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-gradient-to-r from-darkSlate-950 via-royalIndigo-900 to-darkSlate-900 text-white p-5 flex items-center justify-between border-b border-scholarGold-500/40">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-scholarGold-500 text-darkSlate-950 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Panel Analitik Aktivitas Belajar LinguaScholar</h3>
+                        <p class="text-xs text-slate-300">Rekapitulasi interaksi & persentase penguasaan 12 tes bahasa beasiswa</p>
+                    </div>
+                </div>
+                <button onclick="closeAnalyticsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Total Klik Belajar</span>
+                        <strong id="modal-total-clicks" class="text-2xl text-royalIndigo-700 font-extrabold font-mono">0</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Tersimpan di browser Anda</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Kategori Teraktif</span>
+                        <strong id="modal-top-category" class="text-sm text-slate-800 font-extrabold block truncate mt-1">-</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Topik paling sering diklik</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Cakupan 12 Tes Bahasa</span>
+                        <div class="flex items-center space-x-2 mt-1.5">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div id="modal-progress-bar" class="bg-royalIndigo-600 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <span id="modal-progress-percent" class="text-xs font-extrabold text-royalIndigo-700 font-mono">0%</span>
+                        </div>
+                        <span id="modal-coverage-detail" class="text-[11px] text-slate-400 block mt-1">0 dari 12 tes bahasa dipelajari</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center items-center">
+                        <h4 class="text-xs font-extrabold text-slate-700 mb-3 uppercase tracking-wider">Distribusi Klik Per Kategori</h4>
+                        <div class="w-48 h-48 relative flex items-center justify-center">
+                            <canvas id="analyticsChart"></canvas>
+                            <p id="chart-empty-msg" class="text-xs text-slate-400 italic text-center hidden">Belum ada data klik untuk grafik.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Top 5 Materi Terpopuler</h4>
+                        <div id="top-5-list" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Konfirmasi Reset Inline (Tanpa alert/confirm) -->
+                <div id="reset-confirm-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 text-amber-950 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation text-scholarGold-600 text-base"></i>
+                        <span><strong>Konfirmasi Reset:</strong> Yakin ingin menghapus seluruh riwayat aktivitas belajar LinguaScholar?</span>
+                    </div>
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="executeClearAnalytics()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Ya, Hapus Semua</button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Batal</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tabel Log Riwayat Interaksi</h4>
+                        <button onclick="toggleResetConfirm(true)" class="text-rose-600 hover:text-rose-700 text-xs font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-100 text-slate-800 sticky top-0 font-bold">
+                                <tr>
+                                    <th class="p-2.5">Sub-Materi / Komponen</th>
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5 text-center">Jumlah Klik</th>
+                                    <th class="p-2.5 text-right">Waktu Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-log-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 flex items-center justify-between border-t border-slate-200">
+                <button onclick="exportAnalyticsJSON()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-export text-royalIndigo-700"></i>
+                    <span>Ekspor JSON</span>
+                </button>
+                <button onclick="closeAnalyticsModal()" class="bg-darkSlate-900 hover:bg-darkSlate-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: DETAIL PILAR / SERTIFIKASI TES BAHASA ================= -->
+    <div id="modal-detail" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-darkSlate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div id="detail-modal-header" class="p-6 text-white relative bg-gradient-to-r from-darkSlate-950 via-royalIndigo-900 to-scholarTeal-900"></div>
+            <div id="detail-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 custom-scrollbar flex-grow"></div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="bg-darkSlate-900 hover:bg-darkSlate-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 space-y-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. DATASET LENGKAP LINGUASCHOLAR:
+         *    - 4 Pilar Strategis Tes Bahasa Beasiswa
+         *    - 12 Tes Bahasa Beasiswa (Dalam & Luar Negeri)
+         *    - Matriks Komparasi (7 Parameter + 3 Preset Cepat)
+         *    - Simulator Kesiapan & Kalkulator Target Beasiswa
+         *    - 6 Soal Kuis Studi Kasus Beasiswa
+         * ------------------------------------------------------------------- */
+
+        const PILAR_DETAILS = {
+            cefr: {
+                trackName: 'Pilar 1: Standar CEFR (A1–C2) & Konversi Skor',
+                badgeId: 'badge-pilar-cefr',
+                title: '1. Standar CEFR (A1–C2) & Konversi Skor Global',
+                subtitle: 'Memahami peta kemampuan bahasa dari tingkat dasar hingga akademis doktoral.',
+                section1Title: 'Pembagian 6 Tingkat CEFR',
+                section1Body: '• A1 & A2 (Basic User): Percakapan dasar sehari-hari. Belum memenuhi syarat perkuliahan akademik.\n• B1 (Independent Threshold): Syarat minimal program beasiswa afirmasi/prasejahtera (sebelum masuk kelas pengayaan bahasa) atau program pertukaran jangka pendek.\n• B2 (Independent Vantage — IELTS 5.5–6.5 / TOEFL iBT 72–94): Standar emas bagi mayoritas program Magister (S2) baik di dalam maupun luar negeri.\n• C1 (Proficient Effective — IELTS 7.0–8.0 / TOEFL iBT 95–114): Diwajibkan untuk program Doktoral (S3), universitas top dunia (Ivy League, Oxbridge), serta jurusan Hukum, Kebijakan Publik, dan Sastra.',
+                section2Title: 'Aturan Penting "Minimum Band / Sub-Score"',
+                section2Body: 'Banyak universitas dan pemberi beasiswa (seperti Australia Awards dan universitas Inggris/Australia) tidak hanya melihat skor total (Overall), melainkan menerapkan syarat "No Band Less Than" — misalnya IELTS Overall 6.5 dengan ketentuan tidak ada komponen (Listening, Reading, Writing, Speaking) yang di bawah 6.0.'
+            },
+            resmi_vs_lokal: {
+                trackName: 'Pilar 2: Tes Akademik Resmi vs Tes Institusional/Lokal',
+                badgeId: 'badge-pilar-resmi_vs_lokal',
+                title: '2. Tes Akademik Resmi vs Tes Institusional/Lokal',
+                subtitle: 'Menghindari kesalahan fatal pemilihan sertifikat yang berujung gugur administrasi.',
+                section1Title: 'Kategori Tes yang Diakui Beasiswa',
+                section1Body: '1. Tes Internasional Resmi 4 Keterampilan (IELTS Academic, TOEFL iBT, PTE Academic, Duolingo English Test): Menguji Listening, Reading, Writing, dan Speaking secara komprehensif. Diterima untuk pendaftaran kampus dan beasiswa Luar Negeri maupun Dalam Negeri.\n2. Tes Institusional Resmi (TOEFL ITP dari ETS): Menguji 3 keterampilan (Listening, Structure & Written Expression, Reading) tanpa Speaking dan Writing. Sah digunakan untuk mendaftar Beasiswa LPDP Dalam Negeri, BPI Dalam Negeri, dan syarat kelulusan kampus Indonesia, namun TIDAK diterima untuk pendaftaran S2/S3 di universitas luar negeri.',
+                section2Title: 'Waspada Sertifikat "TOEFL Prediction" atau "Like-TOEFL"',
+                section2Body: 'Sertifikat yang diterbitkan lembaga kursus lokal (Prediction Test) hanya berguna untuk mengukur latihan pribadi (try out). Lembaga beasiswa seperti LPDP, BPI, Kemendikbudristek, maupun kampus luar negeri menolak keras sertifikat prediksi karena tidak memiliki verifikasi resmi dari ETS/British Council/IDP.'
+            },
+            syarat_beasiswa: {
+                trackName: 'Pilar 3: Persyaratan Bahasa Beasiswa Populer',
+                badgeId: 'badge-pilar-syarat_beasiswa',
+                title: '3. Ambang Batas Skor Bahasa Beasiswa Populer',
+                subtitle: 'Referensi cepat syarat bahasa untuk jalur Dalam Negeri dan Luar Negeri.',
+                section1Title: 'Beasiswa Pemerintah Indonesia (LPDP & BPI)',
+                section1Body: '• LPDP S2 Dalam Negeri: TOEFL ITP 500 / TOEFL iBT 61 / PTE Academic 50 / IELTS 6.0.\n• LPDP S3 Dalam Negeri: TOEFL ITP 530 / TOEFL iBT 70 / PTE Academic 50 / IELTS 6.0.\n• LPDP S2 Luar Negeri: TOEFL iBT 80 / PTE Academic 58 / IELTS 6.5.\n• LPDP S3 Luar Negeri: TOEFL iBT 94 / PTE Academic 65 / IELTS 7.0.\n• LPDP Afirmasi / Daerah Tertinggal / Prasejahtera: Syarat skor awal lebih ringan (misal ITP 400–450 atau IELTS 4.5–5.0) disertai program Pengayaan Bahasa sebelum berangkat.',
+                section2Title: 'Beasiswa Internasional Populer',
+                section2Body: '• Australia Awards (AAS): Min. IELTS 6.5 (no band < 6.0) atau TOEFL iBT 84 atau PTE 58.\n• Manaaki New Zealand: Min. IELTS 6.5 (no band < 6.0) atau TOEFL iBT 90.\n• Fulbright (AMINEF - AS): Min. TOEFL ITP 550 (untuk seleksi awal wawancara di Indonesia) lalu wajib TOEFL iBT 80+ / IELTS 6.5+ untuk penempatan kampus AS.\n• Chevening (Inggris): Mengikuti syarat LoA Unconditional kampus tujuan (umumnya IELTS 6.5 – 7.0).\n• MEXT (Jepang) & GKS (Korea): Dapat mendaftar melalui jalur bahasa Inggris (IELTS/TOEFL iBT) atau jalur bahasa lokal (JLPT N2/N1 atau TOPIK Level 3–5) dengan masa sekolah bahasa 1 tahun sebelum kuliah.'
+            },
+            strategi_biaya: {
+                trackName: 'Pilar 4: Strategi Persiapan & Manajemen Biaya Tes',
+                badgeId: 'badge-pilar-strategi_biaya',
+                title: '4. Strategi Persiapan, Masa Berlaku, & Manajemen Biaya',
+                subtitle: 'Mengoptimalkan investasi Rp 3 jutaan agar cukup 1 kali tes langsung tembus target.',
+                section1Title: 'Aturan Masa Berlaku 2 Tahun',
+                section1Body: 'Hampir seluruh sertifikat bahasa internasional (IELTS, TOEFL iBT, TOEFL ITP, PTE, Duolingo, TOPIK) hanya berlaku selama tepat 2 (dua) tahun sejak tanggal ujian hingga tanggal penutupan pendaftaran beasiswa atau pendaftaran kampus (LoA). Jangan mengambil tes resmi terlalu dini jika rencana mendaftar masih 2,5 tahun lagi.',
+                section2Title: 'Timeline Mundur (Backward Planning) 6 Bulan & Fitur Retake',
+                section2Body: '• Bulan 1: Diagnostic Test untuk memetakan kelemahan (misal: Writing masih 5.5).\n• Bulan 2–4: Latihan terfokus pada materi akademik (membaca jurnal, menulis esai terstruktur, latihan berbicara dengan rekaman).\n• Bulan 5: Simulasi penuh berwaktu (full mock test) minimal 3 kali.\n• Bulan 6: Ujian resmi (minimal 6 minggu sebelum deadline beasiswa agar hasil keluar tepat waktu).\n• Fitur Hemat Biaya: IELTS kini menyediakan "One Skill Retake" (mengulang 1 modul saja tanpa mengulang seluruh tes), dan TOEFL iBT memiliki "MyBest Scores" (menggabungkan skor terbaik tiap bagian dari beberapa tanggal tes).'
+            }
+        };
+
+        // 12 Tes Bahasa Beasiswa (Dalam & Luar Negeri)
+        const CATALOG_12_TESTS = [
+            {
+                id: 'ielts_academic',
+                title: 'IELTS Academic',
+                category: 'Bahasa Inggris Global',
+                badgeColor: 'bg-royalIndigo-100 text-royalIndigo-900',
+                organizer: 'British Council, IDP Education, & Cambridge Assessment English',
+                scoreRange: 'Band 1.0 – 9.0 (kenaikan 0.5)',
+                costValidity: '± Rp 3.300.000 – Rp 3.600.000 • Berlaku 2 Tahun',
+                summary: 'Tes bahasa Inggris akademik paling luas diterima oleh universitas di Inggris, Australia, Selandia Baru, Eropa, Kanada, dan beasiswa LPDP.',
+                structure: 'Total durasi ± 2 jam 45 menit:\n1. Listening (30 menit, 40 soal).\n2. Reading (60 menit, 40 soal dari jurnal/buku akademik).\n3. Writing (60 menit: Task 1 mendeskripsikan grafik/diagram min. 150 kata; Task 2 esai argumentatif min. 250 kata).\n4. Speaking (11–14 menit wawancara tatap muka langsung atau video call dengan penguji manusia tersertifikasi). Tersedia format Paper-Based dan Computer-Delivered (hasil keluar dalam 1–5 hari).',
+                scholarships: 'LPDP (DN & LN), Chevening (Inggris), Australia Awards (AAS), Manaaki New Zealand, Erasmus Mundus, DAAD, MEXT, GKS, dan BPI.',
+                tips: '• Latih manajemen waktu Writing: habiskan maksimal 20 menit untuk Task 1 dan 40 menit untuk Task 2 (bobot nilai Task 2 dua kali lipat Task 1).\n• Gunakan kosakata akademik bervariasi (paraphrasing) pada Reading dan Writing.\n• Manfaatkan fitur IELTS One Skill Retake jika hanya 1 komponen yang kurang 0,5 band dari syarat kampus.'
+            },
+            {
+                id: 'toefl_ibt',
+                title: 'TOEFL iBT (Internet-Based Test)',
+                category: 'Bahasa Inggris Global',
+                badgeColor: 'bg-royalIndigo-100 text-royalIndigo-900',
+                organizer: 'ETS (Educational Testing Service — Amerika Serikat)',
+                scoreRange: '0 – 120 (masing-masing 4 bagian bernilai 0 – 30)',
+                costValidity: '± USD 205 (± Rp 3.250.000) • Berlaku 2 Tahun',
+                summary: 'Standar emas tes bahasa Inggris berbasis komputer untuk universitas di Amerika Serikat, Kanada, dan diterima penuh di seluruh dunia.',
+                structure: 'Format terbaru (sejak Juli 2023) berdurasi ringkas ± 1 jam 56 menit:\n1. Reading (35 menit, 2 bacaan akademik, 20 soal).\n2. Listening (36 menit, rekaman kuliah & diskusi kampus, 28 soal).\n3. Speaking (16 menit, 4 tugas berbicara ke mikrofon — 1 Independent & 3 Integrated).\n4. Writing (29 menit, 2 tugas — Integrated Writing 20 menit & Writing for an Academic Discussion 10 menit).',
+                scholarships: 'Fulbright (AMINEF), LPDP (DN & LN), BPI, Erasmus Mundus, Australia Awards, MEXT, GKS, dan universitas Ivy League AS.',
+                tips: '• Kuasai keterampilan "Integrated Tasks" (membaca teks singkat, mendengar kuliah, lalu merangkum keduanya secara lisan atau tertulis).\n• Gunakan template catatan cepat (note-taking) saat Listening dan Integrated Speaking.\n• Manfaatkan fitur MyBest Scores dari ETS apabila kampus tujuan menerimanya.'
+            },
+            {
+                id: 'toefl_itp',
+                title: 'TOEFL ITP (Institutional Testing Program)',
+                category: 'Bahasa Inggris Regional/Alternatif',
+                badgeColor: 'bg-scholarTeal-100 text-scholarTeal-900',
+                organizer: 'ETS (melalui lembaga mitra resmi di Indonesia seperti IIEF)',
+                scoreRange: '310 – 677 (Level 1)',
+                costValidity: '± Rp 550.000 – Rp 700.000 • Berlaku 2 Tahun',
+                summary: 'Tes kemampuan pasif bahasa Inggris berbiaya terjangkau yang menjadi syarat utama Beasiswa LPDP Dalam Negeri, BPI DN, dan seleksi awal Fulbright.',
+                structure: 'Total durasi ± 115 menit (berbasis kertas maupun digital jarak jauh dengan pengawas):\n1. Listening Comprehension (35 menit, 50 soal percakapan & kuliah singkat).\n2. Structure and Written Expression (25 menit, 40 soal tata bahasa/grammar & deteksi kesalahan kalimat).\n3. Reading Comprehension (55 menit, 50 soal pemahaman 5 bacaan akademik).\nCatatan: Tidak menguji Speaking dan Writing.',
+                scholarships: 'LPDP Dalam Negeri (S2 min. 500, S3 min. 530), LPDP Afirmasi, Beasiswa Pendidikan Indonesia (BPI) DN, seleksi awal Fulbright Indonesia, dan beasiswa unggulan dalam negeri.',
+                tips: '• Bagian Structure & Written Expression adalah lumbung poin tercepat: kuasai pola Subject-Verb Agreement, Clauses, Parallelism, dan Inverted Sentences.\n• Jangan pernah menggunakan sertifikat TOEFL Prediction lembaga kursus untuk mendaftar LPDP; pastikan sertifikat memiliki logo ETS resmi.'
+            },
+            {
+                id: 'pte_academic',
+                title: 'PTE Academic (Pearson Test of English)',
+                category: 'Bahasa Inggris Global',
+                badgeColor: 'bg-royalIndigo-100 text-royalIndigo-900',
+                organizer: 'Pearson PLC (Inggris)',
+                scoreRange: '10 – 90',
+                costValidity: '± USD 205 (± Rp 3.250.000) • Berlaku 2 Tahun',
+                summary: 'Tes berbasis komputer penuh dengan penilaian AI terkalibrasi dan hasil super cepat (sering keluar dalam 24–48 jam).',
+                structure: 'Total durasi ± 2 jam dalam 1 sesi komputer di pusat tes:\n1. Speaking & Writing (54–67 menit: Read Aloud, Repeat Sentence, Describe Image, Essay).\n2. Reading (29–30 menit: Fill in the Blanks, Re-order Paragraphs).\n3. Listening (30–43 menit: Summarize Spoken Text, Write from Dictation).',
+                scholarships: 'LPDP Luar Negeri (S2 min. 58, S3 min. 65), Australia Awards (min. 58), Manaaki New Zealand, dan visa pelajar/kampus di Australia, Inggris, dan Selandia Baru.',
+                tips: '• Karena Speaking dinilai oleh algoritma komputer, bicaralah dengan intonasi jelas, ritme stabil, tanpa jeda terlalu lama (lebih dari 3 detik mikrofon otomatis tertutup).\n• Latih soal "Write from Dictation" dan "Repeat Sentence" karena keduanya menyumbang bobot poin lintas keterampilan sangat besar.'
+            },
+            {
+                id: 'duolingo_det',
+                title: 'Duolingo English Test (DET)',
+                category: 'Bahasa Inggris Regional/Alternatif',
+                badgeColor: 'bg-scholarTeal-100 text-scholarTeal-900',
+                organizer: 'Duolingo Inc. (Amerika Serikat)',
+                scoreRange: '10 – 160 (kenaikan 5 poin)',
+                costValidity: 'USD 65 (± Rp 1.050.000) • Berlaku 2 Tahun',
+                summary: 'Tes adaptif daring yang dapat dikerjakan dari rumah kapan saja dengan biaya sepertiga dari IELTS/TOEFL iBT dan hasil dalam 48 jam.',
+                structure: 'Durasi ± 1 jam di ruang tertutup menggunakan komputer berkamera & mikrofon dengan pengawasan AI + proktor manusia:\n• Bagian Adaptif (45 menit): tingkat kesulitan soal menyesuaikan jawaban sebelumnya secara real-time (melengkapi kata, dikte, membaca nyaring, mendeskripsikan gambar).\n• Writing & Speaking Sample (10 menit): sampel esai dan rekaman bicara yang turut dikirimkan ke universitas.',
+                scholarships: 'Diterima lebih dari 5.000 universitas di AS, Kanada, Inggris, dan Eropa untuk penerimaan kampus (LoA). Catatan penting: LPDP belum menerima DET untuk syarat administratif pendaftaran beasiswa, tetapi DET sangat berguna untuk mengejar LoA Unconditional kampus luar negeri dengan cepat.',
+                tips: '• Pastikan pencahayaan ruangan terang, wajah terlihat jelas tanpa earphone/headset, dan pandangan mata tidak melirik keluar layar agar tes tidak dibatalkan sistem keamanan proktor.'
+            },
+            {
+                id: 'toeic',
+                title: 'TOEIC (Test of English for International Communication)',
+                category: 'Bahasa Inggris Regional/Alternatif',
+                badgeColor: 'bg-scholarTeal-100 text-scholarTeal-900',
+                organizer: 'ETS (di Indonesia melalui ITC)',
+                scoreRange: '10 – 990 (Listening & Reading)',
+                costValidity: '± Rp 850.000 – Rp 1.100.000 • Berlaku 2 Tahun',
+                summary: 'Sertifikasi bahasa Inggris dunia kerja dan vokasi yang banyak dipakai untuk beasiswa pertukaran mahasiswa, politeknik, dan program magang/studi di Jepang & Korea.',
+                structure: 'Format utama Listening & Reading berdurasi 2 jam (200 soal pilihan ganda):\n1. Listening (45 menit, 100 soal: foto, tanya-jawab, percakapan bisnis, pengumuman).\n2. Reading (75 menit, 100 soal: melengkapi kalimat, memo/email kantor, dan bacaan ganda). Tersedia pula modul terpisah Speaking & Writing.',
+                scholarships: 'Beasiswa Vokasi / IISMA Vokasi, program pertukaran mahasiswa/magang Jepang & Korea Selatan, serta beberapa universitas teknik di Taiwan dan Asia Timur.',
+                tips: '• Latih kecepatan membaca dokumen bisnis (email, jadwal perjalanan, faktur) karena 100 soal Reading harus diselesaikan dalam 75 menit (45 detik per soal).'
+            },
+            {
+                id: 'jlpt',
+                title: 'JLPT (Japanese-Language Proficiency Test)',
+                category: 'Bahasa Asia & Eropa',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                organizer: 'The Japan Foundation & Japan Educational Exchanges and Services (JEES)',
+                scoreRange: '5 Level: N5 (Dasar) hingga N1 (Mahir)',
+                costValidity: '± Rp 150.000 – Rp 250.000 • Berlaku Seumur Hidup (Namun kampus sering meminta tes 2 tahun terakhir)',
+                summary: 'Sertifikasi resmi kemampuan bahasa Jepang paling prestisius untuk Beasiswa Pemerintah Jepang (MEXT / Monbukagakusho) dan Mitsui-Bussan.',
+                structure: 'Diadakan 2 kali setahun (Juli dan Desember) di kota-kota besar Indonesia:\n1. Language Knowledge (Kosakata & Kanji).\n2. Grammar & Reading Comprehension.\n3. Listening Comprehension.\nCatatan: Tidak ada ujian Speaking maupun Writing esai (seluruh soal pilihan ganda).',
+                scholarships: 'MEXT / Monbukagakusho (G-to-G & U-to-U), Beasiswa Mitsui-Bussan, JASSO, dan LPDP tujuan universitas Jepang program bahasa Jepang (N2 untuk S1/S2, N1 untuk jurusan sastra/hukum).',
+                tips: '• Kuasai Kanji sesuai target level (N3: ±650 Kanji; N2: ±1.000 Kanji; N1: ±2.000 Kanji).\n• Waspadai syarat skor minimal per bagian (sectional pass mark): peserta tetap dinyatakan tidak lulus meski skor total tinggi jika salah satu bagian di bawah batas minimal.'
+            },
+            {
+                id: 'topik',
+                title: 'TOPIK (Test of Proficiency in Korean)',
+                category: 'Bahasa Asia & Eropa',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                organizer: 'NIIED (National Institute for International Education — Korea Selatan)',
+                scoreRange: 'TOPIK I (Level 1–2, maks 200) & TOPIK II (Level 3–6, maks 300)',
+                costValidity: '± Rp 300.000 – Rp 500.000 • Berlaku 2 Tahun',
+                summary: 'Sertifikasi resmi bahasa Korea yang menjadi kunci utama Beasiswa Pemerintah Korea Selatan (GKS / KGSP) dan universitas SKY (SNU, Korea Univ, Yonsei).',
+                structure: 'Untuk keperluan beasiswa S1/S2/S3 digunakan TOPIK II (total 180 menit):\n1. Listening (60 menit, 50 soal).\n2. Writing (50 menit, 4 soal isian singkat & esai 200–300 karakter serta esai argumentatif 600–700 karakter).\n3. Reading (70 menit, 50 soal).',
+                scholarships: 'Global Korea Scholarship (GKS / KGSP — memberi poin tambahan signifikan bagi pelamar dengan TOPIK 3+ dan syarat wajib lulus TOPIK 3 sebelum masuk kuliah inti), POSCO, dan KAIST.',
+                tips: '• Bagian Writing (menulis esai Hangul pada kertas kotak Wongoji) merupakan penentu utama kelulusan Level 4–6. Latih struktur kalimat formal (-는다/ㄴ다) dan tata bahasa penghubung.'
+            },
+            {
+                id: 'hsk',
+                title: 'HSK (Hanyu Shuiping Kaoshi)',
+                category: 'Bahasa Asia & Eropa',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                organizer: 'Chinese Testing International (CTI) / Hanban',
+                scoreRange: 'HSK Level 1 – 6 (serta HSK 7–9 untuk tingkat lanjut/doktoral)',
+                costValidity: '± Rp 300.000 – Rp 850.000 • Berlaku 2 Tahun',
+                summary: 'Sertifikasi standar kemahiran bahasa Mandarin untuk mendaftar Beasiswa Pemerintah Tiongkok (CSC), Confucius Institute, dan universitas di Tiongkok/Taiwan.',
+                structure: 'Pada HSK 4–6 (syarat umum kuliah S1–S3):\n1. Listening (30–35 menit).\n2. Reading (40–50 menit).\n3. Writing (25–45 menit: menyusun kalimat, mendeskripsikan gambar, hingga menulis ringkasan bacaan 1.000 karakter dalam 400 karakter pada HSK 6).\nCatatan: HSK 3 ke atas wajib disertai ujian lisan HSKK.',
+                scholarships: 'Chinese Government Scholarship (CSC — umumnya HSK 4 untuk S1 Sains/Teknik dan HSK 5 untuk S2/S3 Sosial/Humaniora), Beasiswa Pemerintah Kota Beijing/Shanghai, dan LPDP tujuan Tiongkok.',
+                tips: '• Biasakan mengikuti HSK berbasis komputer (IBT) agar mengetik Hanzi menggunakan Pinyin jauh lebih cepat dan minim kesalahan goresan dibanding menulis tangan.'
+            },
+            {
+                id: 'testdaf_goethe',
+                title: 'TestDaF & Goethe-Zertifikat',
+                category: 'Bahasa Asia & Eropa',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                organizer: 'TestDaF-Institut & Goethe-Institut (Jerman)',
+                scoreRange: 'TestDaF TDN 3 – 5 • Goethe A1 – C2',
+                costValidity: '± Rp 2.500.000 – Rp 3.400.000 • TestDaF berlaku untuk admisi tanpa batas waktu baku (Goethe tidak kedaluwarsa, namun kampus minta <2 tahun)',
+                summary: 'Sertifikasi resmi bahasa Jerman untuk masuk ke universitas negeri gratis biaya kuliah di Jerman dan Beasiswa DAAD.',
+                structure: 'Menguji 4 keterampilan akademik secara seimbang:\n1. Leseverstehen (Reading — 60 menit).\n2. Hörverstehen (Listening — 40 menit).\n3. Schriftlicher Ausdruck (Writing esai grafik & argumentasi — 60 menit).\n4. Mündlicher Ausdruck (Speaking berbasis rekaman/dialog — 35 menit).',
+                scholarships: 'DAAD (Deutscher Akademischer Austauschdienst), Heinrich-Böll-Stiftung, Konrad-Adenauer-Stiftung, dan LPDP tujuan universitas di Jerman/Austria/Swiss.',
+                tips: '• Targetkan minimal TestDaF TDN 4 di keempat bagian (setara CEFR B2/C1) atau Goethe-Zertifikat C1 agar langsung diterima kuliah tanpa harus mengikuti kelas penyetaraan Studienkolleg.'
+            },
+            {
+                id: 'delf_dalf',
+                title: 'DELF / DALF (Bahasa Prancis)',
+                category: 'Bahasa Asia & Eropa',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                organizer: 'France Éducation International / Institut Français d’Indonésie (IFI)',
+                scoreRange: 'DELF A1–B2 • DALF C1–C2 (Skor 0–100, lulus min. 50/100)',
+                costValidity: '± Rp 1.200.000 – Rp 2.100.000 • Berlaku Seumur Hidup (Ijazah resmi Kementerian Pendidikan Prancis)',
+                summary: 'Sertifikasi resmi bahasa Prancis yang diakui seumur hidup untuk kuliah di Prancis, Kanada (Quebec), Swiss, dan Beasiswa Eiffel / IFI.',
+                structure: 'Menguji 4 kompetensi utama (Compréhension de l’oral, Compréhension des écrits, Production écrite, Production orale). Untuk masuk universitas Prancis jenjang S1/S2 berbahasa Prancis diwajibkan minimal DELF B2 atau DALF C1.',
+                scholarships: 'Beasiswa Eiffel Excellence, Beasiswa Pemerintah Prancis (IFI / France Excellence), dan LPDP tujuan universitas di Prancis.',
+                tips: '• Keunggulan DELF/DALF adalah ijazahnya berlaku seumur hidup sehingga dapat diambil lebih awal selama masa kuliah S1.'
+            },
+            {
+                id: 'ukbi_toafl',
+                title: 'UKBI Adaptif & TOAFL (Bahasa Indonesia & Arab)',
+                category: 'Tes Bahasa Dalam Negeri & BIPA',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                organizer: 'Badan Pengembangan dan Pembinaan Bahasa Kemendikbudristek (UKBI) & Pusat Bahasa PTKIN (TOAFL)',
+                scoreRange: 'UKBI: 251–900 (Terbatas hingga Istimewa) • TOAFL: 310–677',
+                costValidity: 'UKBI: Gratis (Pelajar) / Rp 300rb (Umum) • TOAFL: ± Rp 250rb–Rp 450rb • Berlaku 2 Tahun',
+                summary: 'UKBI mengukur kemahiran berbahasa Indonesia standar akademik (wajib bagi penerima Beasiswa Unggulan Kemendikbudristek & BIPA), sedangkan TOAFL mengukur bahasa Arab untuk studi Timur Tengah & UIN.',
+                structure: '• UKBI Adaptif Merdeka: Menguji Seksi I (Mendengarkan), Seksi II (Merespons Kaidah / EYD V), Seksi III (Membaca), serta opsi Menulis & Berbicara berbasis komputer adaptif.\n• TOAFL (Test of Arabic as a Foreign Language): Menguji Fahmul Masmu’ (Listening), At-Tarakib (Tata Bahasa Nahwu-Sharaf), dan Fahmul Maqru’ (Reading).',
+                scholarships: 'Beasiswa Unggulan Kemendikbudristek (wajib UKBI predikat Madya/Unggul), Beasiswa Kemitraan Negara Berkembang (KNB), Beasiswa Timur Tengah (Al-Azhar Mesir, Madinah, Maroko), serta Pascasarjana UIN/PTKIN.',
+                tips: '• Untuk UKBI, pelajari Ejaan Bahasa Indonesia yang Disempurnakan Edisi V (EYD V), kalimat efektif, dan penalaran wacana panjang dalam waktu singkat.'
+            }
+        ];
+
+        // Dataset Matriks Komparasi (Tab 3 — 7 Parameter)
+        const COMPARE_TESTS_DATA = {
+            ielts: {
+                id: 'ielts',
+                title: 'IELTS Academic',
+                badge: 'Inggris • Australia • Global',
+                headerBg: 'bg-royalIndigo-800',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'British Council, IDP, & Cambridge; tersedia Paper-Based dan Computer-Delivered di pusat tes resmi.',
+                    '4 Keterampilan: Listening, Reading, Writing (2 esai), dan Speaking (wawancara tatap muka/video dengan penguji manusia).',
+                    'Band 1.0 – 9.0. Target S2 LN umumnya Band 6.5 (setara CEFR B2+); S3 LN Band 7.0 (CEFR C1).',
+                    '± Rp 3.300.000 – Rp 3.600.000 (tersedia opsi One Skill Retake ± Rp 1,9 juta).',
+                    '2 Tahun sejak tanggal ujian.',
+                    '1 – 5 hari kerja (Computer-Delivered) atau 13 hari (Paper-Based).',
+                    'LPDP (DN & LN), Chevening, Australia Awards, Manaaki NZ, Erasmus Mundus, DAAD, MEXT, GKS, BPI.'
+                ]
+            },
+            toefl_ibt: {
+                id: 'toefl_ibt',
+                title: 'TOEFL iBT',
+                badge: 'Amerika Serikat • Kanada • Global',
+                headerBg: 'bg-scholarTeal-700',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'ETS (Amerika Serikat); berbasis komputer internet di pusat tes resmi maupun Home Edition.',
+                    '4 Keterampilan terintegrasi: Reading, Listening, Speaking (rekaman mikrofon), dan Writing (2 tugas akademik).',
+                    '0 – 120. Target S2 LN umumnya 80 – 90 (setara IELTS 6.5); S3 LN 94 – 100+.',
+                    '± USD 205 (± Rp 3.250.000).',
+                    '2 Tahun sejak tanggal ujian.',
+                    '4 – 8 hari kerja setelah ujian.',
+                    'Fulbright (AS), LPDP (DN & LN), BPI, Erasmus Mundus, Australia Awards, MEXT, GKS.'
+                ]
+            },
+            pte: {
+                id: 'pte',
+                title: 'PTE Academic',
+                badge: 'Penilaian AI • Hasil 48 Jam',
+                headerBg: 'bg-darkSlate-900',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'Pearson PLC; 100% berbasis komputer di pusat tes resmi dengan penilaian AI terkalibrasi.',
+                    '4 Keterampilan terpadu dalam 1 sesi ± 2 jam (Speaking & Writing digabung, Reading, Listening).',
+                    '10 – 90. Target S2 LN umumnya 58 – 64 (setara IELTS 6.5); S3 LN 65+.',
+                    '± USD 205 (± Rp 3.250.000).',
+                    '2 Tahun sejak tanggal ujian.',
+                    'Sangat cepat: rata-rata 24 – 48 jam.',
+                    'LPDP (DN & LN), Australia Awards (AAS), Manaaki New Zealand, dan kampus Inggris/Australia/Kanada.'
+                ]
+            },
+            toefl_itp: {
+                id: 'toefl_itp',
+                title: 'TOEFL ITP',
+                badge: 'Dalam Negeri • Biaya Hemat',
+                headerBg: 'bg-scholarGold-600',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'ETS melalui institusi/universitas mitra resmi di Indonesia; berbasis kertas maupun digital jarak jauh.',
+                    'Hanya 3 Keterampilan pasif: Listening, Structure & Written Expression, dan Reading (Tanpa Speaking & Writing).',
+                    '310 – 677. Syarat LPDP S2 DN min. 500; S3 DN min. 530; seleksi awal Fulbright min. 550.',
+                    '± Rp 550.000 – Rp 700.000.',
+                    '2 Tahun sejak tanggal ujian.',
+                    '1 – 14 hari tergantung penyelenggara resmi.',
+                    'LPDP Dalam Negeri, BPI Dalam Negeri, Beasiswa Unggulan, dan tahap awal Fulbright (tidak berlaku untuk kampus luar negeri).'
+                ]
+            },
+            det: {
+                id: 'det',
+                title: 'Duolingo English Test (DET)',
+                badge: 'Daring di Rumah • Adaptif',
+                headerBg: 'bg-royalIndigo-900',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'Duolingo Inc.; tes adaptif daring dari rumah menggunakan laptop berkamera dengan pengawasan proktor.',
+                    '4 Keterampilan terintegrasi adaptif (Literacy, Comprehension, Conversation, Production) + Video & Writing Sample.',
+                    '10 – 160. Target S2 kampus AS/Eropa umumnya 115 – 125 (setara IELTS 6.5).',
+                    'USD 65 (± Rp 1.050.000) — bisa mengirim hasil ke banyak kampus sekaligus secara gratis.',
+                    '2 Tahun sejak tanggal ujian.',
+                    '48 jam setelah ujian selesai.',
+                    'Diterima >5.000 universitas AS, Kanada, Eropa untuk LoA kampus (Catatan: LPDP belum menerima DET untuk syarat daftar beasiswa).'
+                ]
+            },
+            jlpt: {
+                id: 'jlpt',
+                title: 'JLPT (Jepang)',
+                badge: 'MEXT • Monbukagakusho',
+                headerBg: 'bg-rose-800',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'The Japan Foundation & JEES; ujian berbasis kertas 2 kali setahun (Juli & Desember).',
+                    'Kosakata/Kanji, Tata Bahasa, Membaca (Reading), dan Mendengarkan (Listening). Tanpa Speaking/Writing.',
+                    'Level N5 (paling dasar) hingga N1 (paling mahir). Kuliah berbahasa Jepang umumnya butuh N2 atau N1.',
+                    '± Rp 150.000 – Rp 250.000.',
+                    'Tidak ada masa kedaluwarsa resmi (namun kampus/perusahaan sering meminta sertifikat <2 tahun).',
+                    '± 2 bulan setelah ujian (pengumuman daring).',
+                    'Beasiswa Pemerintah Jepang (MEXT), Mitsui-Bussan, JASSO, dan LPDP tujuan Jepang.'
+                ]
+            },
+            topik: {
+                id: 'topik',
+                title: 'TOPIK (Korea Selatan)',
+                badge: 'GKS / KGSP • SKY Univ',
+                headerBg: 'bg-sky-800',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'NIIED Korea Selatan; diselenggarakan di Jakarta, Bandung, Yogyakarta, Surabaya, dan Bali.',
+                    'TOPIK I (Listening & Reading); TOPIK II (Listening, Writing Esai Hangul, & Reading).',
+                    'Level 1 – 6. Beasiswa GKS mewajibkan lulus minimal TOPIK Level 3 sebelum kuliah jurusan, dan Level 4–5 untuk kampus top.',
+                    '± Rp 300.000 – Rp 500.000.',
+                    '2 Tahun sejak pengumuman hasil.',
+                    '± 5 – 6 minggu setelah tanggal ujian.',
+                    'Global Korea Scholarship (GKS / KGSP), POSCO Asia Fellowship, dan universitas Korea Selatan.'
+                ]
+            },
+            hsk: {
+                id: 'hsk',
+                title: 'HSK (Tiongkok)',
+                badge: 'CSC • Confucius Institute',
+                headerBg: 'bg-amber-700',
+                params: [
+                    '1. Penyelenggara & Format',
+                    '2. Komponen yang Diuji',
+                    '3. Skala Skor & Level S2',
+                    '4. Estimasi Biaya Tes',
+                    '5. Masa Berlaku Sertifikat',
+                    '6. Kecepatan Keluar Hasil',
+                    '7. Penerimaan Beasiswa Utama'
+                ],
+                values: [
+                    'Chinese Testing International (CTI); tersedia format berbasis kertas (PBT) dan komputer (IBT).',
+                    'Listening, Reading, dan Writing (untuk HSK 3 ke atas wajib disertai tes berbicara HSKK).',
+                    'HSK Level 1 – 6 (serta Level 7–9). S1 umumnya butuh HSK 4; S2/S3 membutuhkan HSK 5 (skor min. 180/300).',
+                    '± Rp 300.000 – Rp 850.000 sesuai level.',
+                    '2 Tahun untuk keperluan pendaftaran universitas.',
+                    '± 2 minggu (IBT) atau 1 bulan (PBT).',
+                    'Chinese Government Scholarship (CSC), Confucius Institute Scholarship, dan LPDP tujuan Tiongkok.'
+                ]
+            }
+        };
+
+        // 6 Soal Kuis Studi Kasus Beasiswa (Tab 5)
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. Seorang pelamar ingin mendaftar Beasiswa LPDP Reguler untuk kuliah Magister (S2) di universitas luar negeri (Australia atau Inggris), namun ia baru memiliki sertifikat TOEFL ITP dengan skor 560. Apa keputusan dan tindakan yang paling tepat?",
+                options: [
+                    "Langsung mendaftar LPDP Luar Negeri menggunakan sertifikat TOEFL ITP 560 tersebut karena skornya sudah di atas 550",
+                    "Mengikuti tes TOEFL Prediction di lembaga kursus lokal karena biayanya lebih murah",
+                    "Mengambil tes bahasa Inggris 4 keterampilan yang diakui internasional seperti IELTS Academic (min. 6.5), TOEFL iBT (min. 80), atau PTE Academic (min. 58), karena LPDP Luar Negeri tidak menerima TOEFL ITP",
+                    "Menggunakan sertifikat UKBI Adaptif untuk mendaftar universitas di Inggris"
+                ],
+                answer: 2,
+                explain: "TOEFL ITP hanya diterima untuk Beasiswa LPDP Dalam Negeri (S2 min. 500, S3 min. 530). Untuk jalur LPDP Luar Negeri dan admisi universitas luar negeri, pelamar wajib menggunakan IELTS Academic, TOEFL iBT, atau PTE Academic."
+            },
+            {
+                q: "2. Anda berencana mendaftar Beasiswa Australia Awards (AAS) yang mensyaratkan skor IELTS Academic minimal 6.5 dengan ketentuan 'No Band Less Than 6.0'. Hasil tes Anda menunjukkan: Listening 7.5, Reading 7.0, Speaking 6.5, dan Writing 5.5 (Overall 6.5). Strategi paling hemat waktu dan biaya untuk memenuhi syarat adalah...",
+                options: [
+                    "Tetap mengirimkan sertifikat tersebut karena skor Overall sudah 6.5",
+                    "Memanfaatkan fitur IELTS One Skill Retake untuk mengulang bagian Writing saja agar naik minimal ke 6.0 tanpa mengulang seluruh tes",
+                    "Mengganti sertifikat dengan TOEFL Prediction skor 600",
+                    "Mengulang seluruh tes dari awal sebanyak 4 kali tanpa latihan Writing"
+                ],
+                answer: 1,
+                explain: "Karena terdapat syarat 'No Band Less Than 6.0', skor Writing 5.5 membuat pelamar belum memenuhi syarat meskipun Overall 6.5. Fitur IELTS One Skill Retake memungkinkan peserta mengulang satu modul saja (Writing) dengan biaya jauh lebih hemat."
+            },
+            {
+                q: "3. Rina mengambil tes TOEFL iBT pada tanggal 15 Maret 2024. Ia berencana mendaftar beasiswa dan universitas luar negeri pada gelombang pendaftaran bulan Mei 2026. Mengapa Rina harus mengambil tes ulang sebelum Mei 2026?",
+                options: [
+                    "Karena sertifikat TOEFL iBT hanya berlaku selama 1 tahun",
+                    "Karena sertifikat TOEFL iBT memiliki masa berlaku tepat 2 tahun sejak tanggal ujian (kedaluwarsa pada 15 Maret 2026) sehingga sudah tidak sah pada Mei 2026",
+                    "Karena skor TOEFL iBT hanya berlaku untuk satu kali pendaftaran kampus saja",
+                    "Karena seluruh tes bahasa harus diambil pada bulan Januari setiap tahun"
+                ],
+                answer: 1,
+                explain: "Hampir seluruh sertifikat tes bahasa resmi (IELTS, TOEFL iBT, TOEFL ITP, PTE, DET, TOPIK) berlaku tepat 2 tahun sejak tanggal ujian hingga tanggal penutupan pendaftaran beasiswa/kampus."
+            },
+            {
+                q: "4. Manakah di antara pernyataan berikut yang paling akurat membedakan antara TOEFL iBT, TOEFL ITP, dan Duolingo English Test (DET)?",
+                options: [
+                    "TOEFL ITP menguji Speaking dan Writing, sedangkan TOEFL iBT hanya menguji tata bahasa (grammar)",
+                    "Duolingo English Test (DET) dikerjakan secara daring adaptif di rumah dengan biaya sekitar USD 65 dan diterima ribuan kampus AS/Eropa untuk LoA, namun LPDP belum menerimanya untuk syarat daftar beasiswa",
+                    "Ketiga tes tersebut memiliki skala skor yang sama persis yaitu 0 hingga 120",
+                    "TOEFL ITP dikeluarkan oleh British Council sedangkan IELTS dikeluarkan oleh ETS"
+                ],
+                answer: 1,
+                explain: "DET sangat populer dan hemat biaya (USD 65) untuk mengejar LoA Unconditional di ribuan kampus luar negeri, tetapi pelamar LPDP wajib tetap menyiapkan IELTS Academic, TOEFL iBT, atau PTE Academic untuk syarat pendaftaran beasiswa LPDP."
+            },
+            {
+                q: "5. Budi ingin kuliah S2 di Korea Selatan melalui beasiswa Global Korea Scholarship (GKS) jalur bahasa Korea. Sertifikasi bahasa resmi apa yang perlu ia persiapkan untuk membuktikan kemahiran bahasa Koreanya?",
+                options: [
+                    "JLPT Level N2",
+                    "HSK Level 5",
+                    "TOPIK II (Test of Proficiency in Korean — menargetkan Level 3 hingga Level 5)",
+                    "DELF B2"
+                ],
+                answer: 2,
+                explain: "TOPIK (Test of Proficiency in Korean) yang diselenggarakan NIIED adalah tes resmi bahasa Korea. Untuk beasiswa GKS jalur bahasa Korea, pelamar wajib lulus minimal TOPIK Level 3 sebelum masuk perkuliahan jurusan."
+            },
+            {
+                q: "6. Seorang mahasiswa lulusan S1 di Indonesia mendaftar Beasiswa Unggulan Kemendikbudristek untuk melanjutkan studi S2 di perguruan tinggi negeri dalam negeri. Selain bukti kemampuan bahasa Inggris, sertifikat kemahiran berbahasa Indonesia resmi apa yang menjadi syarat wajib pendaftaran?",
+                options: [
+                    "UKBI (Uji Kemahiran Berbahasa Indonesia) Adaptif Merdeka dari Badan Bahasa Kemendikbudristek",
+                    "TestDaF TDN 4",
+                    "TOEIC Listening & Reading",
+                    "DALF C1"
+                ],
+                answer: 0,
+                explain: "UKBI Adaptif Merdeka yang diselenggarakan Badan Pengembangan dan Pembinaan Bahasa Kemendikbudristek merupakan syarat wajib kemahiran berbahasa Indonesia bagi pelamar Beasiswa Unggulan dalam negeri."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. STATE APLIKASI & SISTEM PELACAKAN AKTIVITAS (LOCALSTORAGE)
+         * ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'linguascholar_activity_log';
+        let activityLog = [];
+        let compareColumnCount = 3;
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let analyticsChartInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadActivityLog();
+            renderCatalog12Grid();
+            initCompareDropdowns();
+            applyComparePreset('ielts_ibt_pte', false);
+            runReadinessSimulator(false);
+            renderQuiz();
+            refreshAllBadgesAndAnalytics();
+        });
+
+        function loadActivityLog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) activityLog = parsed;
+                }
+            } catch (e) {
+                activityLog = [];
+            }
+        }
+
+        function saveActivityLog() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+            } catch (e) {
+                console.warn('Gagal menyimpan log:', e);
+            }
+        }
+
+        function trackActivity(itemName, categoryName, pulseBadgeId = null) {
+            const nowStr = new Date().toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            let entry = activityLog.find(item => item.name === itemName);
+            if (entry) {
+                entry.count += 1;
+                entry.lastTime = nowStr;
+            } else {
+                entry = {
+                    name: itemName,
+                    category: categoryName,
+                    count: 1,
+                    lastTime: nowStr
+                };
+                activityLog.push(entry);
+            }
+
+            saveActivityLog();
+            refreshAllBadgesAndAnalytics();
+            showToast(`Tercatat: ${itemName} (+1)`);
+
+            if (pulseBadgeId) {
+                const badgeEl = document.getElementById(pulseBadgeId);
+                if (badgeEl) {
+                    badgeEl.classList.remove('counter-pulse');
+                    void badgeEl.offsetWidth;
+                    badgeEl.classList.add('counter-pulse');
+                }
+            }
+        }
+
+        function getCount(itemName) {
+            const found = activityLog.find(i => i.name === itemName);
+            return found ? found.count : 0;
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PEMBARUAN BADGE REAL-TIME & MODAL ANALITIK
+         * ------------------------------------------------------------------- */
+        function refreshAllBadgesAndAnalytics() {
+            // 1. Update Nav Tab Counters (Desktop & Mobile)
+            const navMap = [
+                { key: 'Tab 1: Beranda & Peta CEFR', desk: 'nav-count-beranda', mob: 'mob-count-beranda' },
+                { key: 'Tab 2: 12 Tes Bahasa Beasiswa', desk: 'nav-count-katalog', mob: 'mob-count-katalog' },
+                { key: 'Tab 3: Matriks Komparasi Tes', desk: 'nav-count-komparasi', mob: 'mob-count-komparasi' },
+                { key: 'Tab 4: Simulator Target Beasiswa', desk: 'nav-count-simulator', mob: 'mob-count-simulator' },
+                { key: 'Tab 5: Kuis Studi Kasus', desk: 'nav-count-kuis', mob: 'mob-count-kuis' }
+            ];
+            navMap.forEach(n => {
+                const c = getCount(n.key);
+                const dEl = document.getElementById(n.desk);
+                const mEl = document.getElementById(n.mob);
+                if (dEl) dEl.innerText = c;
+                if (mEl) mEl.innerText = c;
+            });
+
+            // 2. Update 4 Pilar & Tabel CEFR Badges
+            Object.values(PILAR_DETAILS).forEach(p => {
+                const el = document.getElementById(p.badgeId);
+                if (el) el.innerText = `👁️ ${getCount(p.trackName)}x dipelajari`;
+            });
+
+            const cefrTotal = activityLog
+                .filter(i => i.name.startsWith('Tabel CEFR:'))
+                .reduce((s, i) => s + i.count, 0);
+            const cefrBadge = document.getElementById('badge-cefr-table');
+            if (cefrBadge) cefrBadge.innerText = `👁️ ${cefrTotal}x baris CEFR diklik`;
+
+            // 3. Update 12 Tes Bahasa Badges
+            CATALOG_12_TESTS.forEach(item => {
+                const el = document.getElementById(`badge-test-${item.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Tes Bahasa: ${item.title}`)}x dipelajari`;
+            });
+
+            // 4. Update Komparasi, Simulator & Kuis Badges
+            const compBadge = document.getElementById('badge-compare-view');
+            if (compBadge) compBadge.innerText = `👁️ ${getCount('Komparasi: Bandingkan Tes Bahasa')}x komparasi dianalisis`;
+
+            const simBadge = document.getElementById('badge-sim-run');
+            if (simBadge) simBadge.innerText = `👁️ ${getCount('Simulator: Hitung Target Beasiswa')}x simulasi dijalankan`;
+
+            const quizBadge = document.getElementById('badge-quiz-count');
+            if (quizBadge) quizBadge.innerText = `👁️ ${getCount('Kuis: Jawab Studi Kasus Beasiswa')}x soal dijawab`;
+
+            // 5. Total Klik Global
+            const totalAll = activityLog.reduce((sum, item) => sum + item.count, 0);
+            document.getElementById('header-total-clicks').innerText = `${totalAll} Klik`;
+            document.getElementById('fab-total-clicks').innerText = `${totalAll} Interaksi`;
+            document.getElementById('modal-total-clicks').innerText = totalAll;
+
+            // 6. Kategori Teraktif
+            const catTotals = {};
+            activityLog.forEach(item => {
+                catTotals[item.category] = (catTotals[item.category] || 0) + item.count;
+            });
+            let topCat = '-';
+            let maxVal = 0;
+            Object.entries(catTotals).forEach(([cat, val]) => {
+                if (val > maxVal) {
+                    maxVal = val;
+                    topCat = cat;
+                }
+            });
+            document.getElementById('modal-top-category').innerText = topCat;
+
+            // 7. Persentase Cakupan Materi (12 Tes Bahasa)
+            const targetKeys = new Set(CATALOG_12_TESTS.map(m => `Tes Bahasa: ${m.title}`));
+            const exploredCount = activityLog.filter(item => targetKeys.has(item.name)).length;
+            const totalModules = targetKeys.size; // 12
+            const pct = Math.min(100, Math.round((exploredCount / totalModules) * 100));
+
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('modal-progress-percent').innerText = `${pct}%`;
+            document.getElementById('modal-coverage-detail').innerText = `${exploredCount} dari ${totalModules} tes bahasa dipelajari`;
+
+            // 8. Top 5 Materi Terpopuler
+            const top5 = [...activityLog].sort((a, b) => b.count - a.count).slice(0, 5);
+            const top5El = document.getElementById('top-5-list');
+            if (top5.length === 0) {
+                top5El.innerHTML = `<p class="text-slate-400 italic py-4 text-center">Belum ada interaksi tercatat. Klik kartu pilar atau salah satu dari 12 Tes Bahasa untuk mulai belajar!</p>`;
+            } else {
+                top5El.innerHTML = top5.map((item, idx) => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="truncate pr-2 font-semibold text-slate-700">
+                            <span class="inline-block w-5 text-royalIndigo-700 font-extrabold">#${idx + 1}</span> ${item.name}
+                        </span>
+                        <span class="bg-scholarGold-100 text-scholarGold-700 px-2 py-0.5 rounded-md font-mono font-extrabold shrink-0">${item.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 9. Tabel Log Interaksi
+            const tbody = document.getElementById('analytics-log-tbody');
+            if (activityLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 italic">Belum ada data aktivitas belajar.</td></tr>`;
+            } else {
+                const reversed = [...activityLog].reverse();
+                tbody.innerHTML = reversed.map(item => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="p-2.5 text-slate-500">${item.category}</td>
+                        <td class="p-2.5 text-center font-extrabold text-royalIndigo-700 font-mono">${item.count}</td>
+                        <td class="p-2.5 text-right text-slate-400 text-[11px] font-mono">${item.lastTime}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 10. Chart.js Doughnut
+            renderDoughnutChart(catTotals);
+        }
+
+        function renderDoughnutChart(catTotals) {
+            const canvas = document.getElementById('analyticsChart');
+            const emptyMsg = document.getElementById('chart-empty-msg');
+            if (!canvas) return;
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+                analyticsChartInstance = null;
+            }
+
+            if (labels.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            analyticsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#4f46e5', // Royal Indigo
+                            '#0d9488', // Scholar Teal
+                            '#f59e0b', // Scholar Gold
+                            '#0f172a', // Dark Slate
+                            '#10b981', // Emerald
+                            '#3730a3', // Deep Indigo
+                            '#d97706'  // Amber 600
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.parsed} klik`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            while (container.children.length >= 3) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = "bg-darkSlate-950/95 text-white border border-scholarGold-500/70 text-xs px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2.5 transition-all duration-300 transform translate-x-4 opacity-0";
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-royalIndigo-600 text-scholarGold-400 flex items-center justify-center text-[10px] shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="truncate font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVIGASI ANTAR TAB
+         * ------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`sec-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-royalIndigo-600', 'text-white', 'shadow', 'border', 'border-scholarGold-400/50');
+                btn.classList.add('text-slate-300');
+            });
+            const activeDesk = document.getElementById(`nav-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-royalIndigo-600', 'text-white', 'shadow', 'border', 'border-scholarGold-400/50');
+                activeDesk.classList.remove('text-slate-300');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-royalIndigo-600', 'text-white');
+                btn.classList.add('bg-white/10', 'text-slate-300');
+            });
+            const activeMob = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-royalIndigo-600', 'text-white');
+                activeMob.classList.remove('bg-white/10', 'text-slate-300');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. MODAL DETAIL PILAR (TAB 1)
+         * ------------------------------------------------------------------- */
+        function openPilarModal(pilarKey) {
+            const data = PILAR_DETAILS[pilarKey];
+            if (!data) return;
+
+            trackActivity(data.trackName, 'Beranda & CEFR', data.badgeId);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-scholarGold-500/20 text-scholarGold-400 border border-scholarGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Pilar Strategis Beasiswa
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${data.title}</h3>
+                <p class="text-xs text-slate-300 mt-1">${data.subtitle}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-scholarGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(data.trackName)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-darkSlate-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-book-open text-royalIndigo-600"></i>
+                        <span>${data.section1Title}</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed whitespace-pre-line">${data.section1Body}</p>
+                </div>
+
+                <div class="bg-royalIndigo-50 p-4 rounded-2xl border border-royalIndigo-200 space-y-1.5">
+                    <h4 class="font-extrabold text-royalIndigo-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-lightbulb text-scholarGold-600"></i>
+                        <span>${data.section2Title}</span>
+                    </h4>
+                    <p class="text-royalIndigo-950 leading-relaxed whitespace-pre-line">${data.section2Body}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. TAB 2: KATALOG 12 TES BAHASA BEASISWA (DALAM & LUAR NEGERI)
+         * ------------------------------------------------------------------- */
+        function renderCatalog12Grid() {
+            const container = document.getElementById('catalog-12-grid');
+            if (!container) return;
+
+            const catFilter = document.getElementById('test-cat-filter').value;
+            const query = (document.getElementById('test-search').value || '').toLowerCase();
+
+            const filtered = CATALOG_12_TESTS.filter(item => {
+                const matchCat = catFilter === 'all' || item.category === catFilter;
+                const matchQuery = item.title.toLowerCase().includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.organizer.toLowerCase().includes(query) ||
+                    item.scholarships.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <i class="fa-solid fa-language text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-600">Tidak ada tes bahasa yang cocok dengan filter atau kata kunci pencarian Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const count = getCount(`Tes Bahasa: ${item.title}`);
+                return `
+                    <div onclick="openTestDetailModal('${item.id}')" class="bg-white rounded-2xl border-2 border-slate-200/90 hover:border-royalIndigo-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between p-5 space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.category}
+                                </span>
+                                <span id="badge-test-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x dipelajari
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-royalIndigo-700 transition leading-snug">${item.title}</h4>
+                                <span class="text-[11px] font-mono text-scholarTeal-700 font-bold block mt-0.5">Skala: ${item.scoreRange}</span>
+                                <p class="text-xs text-slate-600 leading-relaxed mt-2">${item.summary}</p>
+                            </div>
+
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/80 text-[11px] text-slate-700">
+                                <strong>Biaya & Masa Berlaku:</strong> ${item.costValidity}
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-royalIndigo-700 group-hover:underline">
+                            <span>Struktur Tes, Beasiswa & Tips Lulus</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openTestDetailModal(testId) {
+            const item = CATALOG_12_TESTS.find(m => m.id === testId);
+            if (!item) return;
+
+            trackActivity(`Tes Bahasa: ${item.title}`, '12 Tes Bahasa', `badge-test-${item.id}`);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-scholarGold-500/20 text-scholarGold-400 border border-scholarGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${item.category}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${item.title}</h3>
+                <p class="text-xs text-slate-300 mt-0.5">Penyelenggara: <strong>${item.organizer}</strong></p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-scholarGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(`Tes Bahasa: ${item.title}`)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-royalIndigo-50 p-3.5 rounded-2xl border border-royalIndigo-200">
+                        <span class="text-[10px] font-extrabold uppercase text-royalIndigo-700 block">Rentang Skor Resmi</span>
+                        <strong class="text-xs text-slate-900 font-extrabold">${item.scoreRange}</strong>
+                    </div>
+                    <div class="bg-scholarTeal-50 p-3.5 rounded-2xl border border-scholarTeal-200">
+                        <span class="text-[10px] font-extrabold uppercase text-scholarTeal-700 block">Estimasi Biaya & Masa Berlaku</span>
+                        <strong class="text-xs text-slate-900 font-extrabold">${item.costValidity}</strong>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-darkSlate-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-list-ol text-royalIndigo-600"></i>
+                        <span>Struktur & Durasi Ujian</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed whitespace-pre-line">${item.structure}</p>
+                </div>
+
+                <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200 space-y-1.5">
+                    <h4 class="font-extrabold text-sky-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-graduation-cap text-sky-700"></i>
+                        <span>Beasiswa & Negara yang Menerima</span>
+                    </h4>
+                    <p class="text-sky-950 leading-relaxed font-semibold">${item.scholarships}</p>
+                </div>
+
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-bolt text-scholarGold-600"></i>
+                        <span>Strategi & Tips Lulus Skor Tinggi</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed whitespace-pre-line">${item.tips}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. TAB 3: MATRIKS KOMPARASI TES & KONVERSI SKOR (7 PARAMETER)
+         * ------------------------------------------------------------------- */
+        function initCompareDropdowns() {
+            const allItems = Object.values(COMPARE_TESTS_DATA);
+            [1, 2, 3].forEach(col => {
+                const sel = document.getElementById(`comp-dim-${col}`);
+                if (!sel) return;
+                sel.innerHTML = allItems.map(d => `<option value="${d.id}">${d.title}</option>`).join('');
+            });
+        }
+
+        function applyComparePreset(presetKey, shouldTrack = true) {
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.className = "preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-royalIndigo-600 transition";
+            });
+            const activeBtn = document.getElementById(`preset-btn-${presetKey}`);
+            if (activeBtn) {
+                activeBtn.className = "preset-btn px-3.5 py-2 rounded-xl bg-darkSlate-900 text-scholarGold-400 shadow transition";
+            }
+
+            setCompareColumnCount(3, false);
+
+            if (presetKey === 'ielts_ibt_pte') {
+                document.getElementById('comp-dim-1').value = 'ielts';
+                document.getElementById('comp-dim-2').value = 'toefl_ibt';
+                document.getElementById('comp-dim-3').value = 'pte';
+            } else if (presetKey === 'ibt_itp_det') {
+                document.getElementById('comp-dim-1').value = 'toefl_ibt';
+                document.getElementById('comp-dim-2').value = 'toefl_itp';
+                document.getElementById('comp-dim-3').value = 'det';
+            } else if (presetKey === 'jlpt_topik_hsk') {
+                document.getElementById('comp-dim-1').value = 'jlpt';
+                document.getElementById('comp-dim-2').value = 'topik';
+                document.getElementById('comp-dim-3').value = 'hsk';
+            }
+
+            if (shouldTrack) {
+                trackActivity('Komparasi: Bandingkan Tes Bahasa', 'Komparasi Tes', 'badge-compare-view');
+                trackActivity(`Preset Komparasi: ${presetKey.replace(/_/g, ' ').toUpperCase()}`, 'Komparasi Tes');
+            }
+
+            renderCompareTable();
+        }
+
+        function setCompareColumnCount(count, shouldTrack = true) {
+            compareColumnCount = count;
+            const btn2 = document.getElementById('btn-col-2');
+            const btn3 = document.getElementById('btn-col-3');
+            const box3 = document.getElementById('comp-dim-box-3');
+            const grid = document.getElementById('compare-dropdowns-grid');
+
+            if (count === 2) {
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-royalIndigo-600 text-white transition";
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+            } else {
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-royalIndigo-600 text-white transition";
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-3 gap-4";
+            }
+
+            if (shouldTrack) {
+                trackActivity(`Mode Komparasi ${count} Kolom`, 'Komparasi Tes');
+            }
+            renderCompareTable();
+        }
+
+        function handleCompareDropdownChange(colNum) {
+            const sel = document.getElementById(`comp-dim-${colNum}`);
+            const chosen = COMPARE_TESTS_DATA[sel.value];
+            trackActivity('Komparasi: Bandingkan Tes Bahasa', 'Komparasi Tes', 'badge-compare-view');
+            if (chosen) {
+                trackActivity(`Pilih Komparasi Tes: ${chosen.title}`, 'Komparasi Tes');
+            }
+            renderCompareTable();
+        }
+
+        function renderCompareTable() {
+            const table = document.getElementById('compare-matrix-table');
+            if (!table) return;
+
+            const d1 = COMPARE_TESTS_DATA[document.getElementById('comp-dim-1').value] || COMPARE_TESTS_DATA.ielts;
+            const d2 = COMPARE_TESTS_DATA[document.getElementById('comp-dim-2').value] || COMPARE_TESTS_DATA.toefl_ibt;
+            const d3 = compareColumnCount === 3 ? (COMPARE_TESTS_DATA[document.getElementById('comp-dim-3').value] || COMPARE_TESTS_DATA.pte) : null;
+
+            const selected = d3 ? [d1, d2, d3] : [d1, d2];
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-darkSlate-950 text-white">
+                        <th class="p-4 font-extrabold w-44">7 Parameter Kunci</th>
+                        ${selected.map(dim => `
+                            <th class="p-4 font-extrabold ${dim.headerBg}">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider text-scholarGold-300 mb-0.5">${dim.badge}</span>
+                                <span class="text-sm">${dim.title}</span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    ${d1.params.map((paramLabel, rowIdx) => `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-4 font-bold text-slate-800 bg-slate-50">${paramLabel}</td>
+                            ${selected.map((dim, colIdx) => `
+                                <td class="p-4 text-slate-700 leading-relaxed ${colIdx === 1 ? 'bg-scholarTeal-50/25' : (colIdx === 2 ? 'bg-scholarGold-50/25' : '')}">
+                                    ${dim.values[rowIdx] || '-'}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. TAB 4: SIMULATOR KESIAPAN & KALKULATOR TARGET BEASISWA
+         * ------------------------------------------------------------------- */
+        function ieltsConversionLabel(band) {
+            const map = {
+                4.0: '4.0 (ITP ~430 / iBT ~35)',
+                4.5: '4.5 (ITP ~455 / iBT ~45)',
+                5.0: '5.0 (ITP ~475 / iBT ~55)',
+                5.5: '5.5 (ITP ~490 / iBT ~65)',
+                6.0: '6.0 (ITP ~500 / iBT ~72)',
+                6.5: '6.5 (ITP ~550 / iBT ~80)',
+                7.0: '7.0 (ITP ~600 / iBT ~94)',
+                7.5: '7.5 (ITP ~635 / iBT ~105)',
+                8.0: '8.0 (ITP ~660 / iBT ~112)',
+                8.5: '8.5 (C2 / iBT ~116)'
+            };
+            return map[band] || `${band.toFixed(1)}`;
+        }
+
+        function handleScholarshipPresetChange() {
+            const val = document.getElementById('sim-scholarship').value;
+            const targetSlider = document.getElementById('slider-2');
+
+            if (val === 'lpdp_dn') targetSlider.value = 6.0;
+            else if (val === 'lpdp_ln') targetSlider.value = 6.5;
+            else if (val === 'aas_nz') targetSlider.value = 6.5;
+            else if (val === 'chevening_erasmus') targetSlider.value = 7.0;
+            else if (val === 'asia_eu_non_en') targetSlider.value = 6.0;
+
+            runReadinessSimulator(true);
+        }
+
+        function runReadinessSimulator(shouldTrack = true) {
+            if (shouldTrack) {
+                trackActivity('Simulator: Hitung Target Beasiswa', 'Simulator Target', 'badge-sim-run');
+            }
+
+            const schType = document.getElementById('sim-scholarship').value;
+            const currentBand = parseFloat(document.getElementById('slider-1').value);
+            const targetBand = parseFloat(document.getElementById('slider-2').value);
+            const months = parseInt(document.getElementById('slider-3').value, 10);
+            const hoursPerWeek = parseInt(document.getElementById('slider-4').value, 10);
+            const budgetMillion = parseFloat(document.getElementById('slider-5').value);
+
+            document.getElementById('val-s1').innerText = ieltsConversionLabel(currentBand);
+            document.getElementById('val-s2').innerText = ieltsConversionLabel(targetBand);
+            document.getElementById('val-s3').innerText = `${months} Bulan`;
+            document.getElementById('val-s4').innerText = `${hoursPerWeek} Jam / Minggu`;
+            document.getElementById('val-s5').innerText = `Rp ${budgetMillion.toFixed(1).replace('.', ',')} Juta`;
+
+            // Rumus empiris: rata-rata kenaikan 0.5 band IELTS membutuhkan ±100–120 jam belajar terstruktur
+            const totalStudyHours = months * 4.3 * hoursPerWeek;
+            // Kenaikan melambat saat mendekati band tinggi (>=7.0)
+            const difficultyFactor = currentBand >= 7.0 ? 150 : (currentBand >= 6.0 ? 120 : 100);
+            const rawGain = Math.floor((totalStudyHours / difficultyFactor) * 2) / 2; // kelipatan 0.5
+            const cappedGain = Math.min(2.5, Math.max(0, rawGain));
+            const projectedBand = Math.min(8.5, currentBand + cappedGain);
+
+            const gap = targetBand - projectedBand;
+
+            // Update Output Metrik
+            document.getElementById('out-proj-score').innerText = `Setara IELTS ${projectedBand.toFixed(1)}`;
+            document.getElementById('out-band-gain').innerText = `+${cappedGain.toFixed(1)} Band (${Math.round(totalStudyHours)} jam)`;
+
+            const statusBadge = document.getElementById('out-status-badge');
+            if (currentBand >= targetBand) {
+                statusBadge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50";
+                statusBadge.innerText = "Siap Ujian Sekarang!";
+            } else if (gap <= 0) {
+                statusBadge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+                statusBadge.innerText = "Target Tercapai / Realistis";
+            } else if (gap <= 0.5) {
+                statusBadge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40";
+                statusBadge.innerText = "Butuh Tambahan Intensitas";
+            } else {
+                statusBadge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40";
+                statusBadge.innerText = "Kesenjangan Skor Lebar";
+            }
+
+            // Rekomendasi Tes Paling Efisien
+            let recTest = '';
+            if (schType === 'lpdp_dn' && budgetMillion < 3.0) {
+                recTest = 'TOEFL ITP Resmi ETS (± Rp 600rb) — Paling hemat dan sah untuk LPDP / BPI Dalam Negeri!';
+            } else if (schType === 'asia_eu_non_en') {
+                recTest = 'JLPT (Jepang) / TOPIK (Korea) / TestDaF (Jerman) atau IELTS Academic untuk kelas internasional';
+            } else if (budgetMillion >= 3.5) {
+                recTest = 'IELTS Academic (Computer-Delivered) atau TOEFL iBT / PTE Academic';
+            } else {
+                recTest = 'Duolingo English Test (± Rp 1,05 Jt untuk LoA kampus) + nabung untuk 1x IELTS/iBT resmi';
+            }
+            document.getElementById('out-rec-test').innerText = recTest;
+
+            // Rekomendasi Beasiswa yang Cocok
+            let recSch = '';
+            if (projectedBand >= 7.0) {
+                recSch = 'S3 LPDP Luar Negeri, Chevening (Inggris), Erasmus Mundus, Fulbright AS, & Top 50 Kampus Dunia.';
+            } else if (projectedBand >= 6.5) {
+                recSch = 'S2 LPDP Luar Negeri Reguler, Australia Awards (AAS), Manaaki New Zealand, & Kampus Eropa/Asia.';
+            } else if (projectedBand >= 6.0) {
+                recSch = 'S2/S3 LPDP Dalam Negeri, BPI Dalam Negeri, Beasiswa Unggulan, & LPDP Afirmasi/Pra-Sejahtera.';
+            } else {
+                recSch = 'Jalur Beasiswa Afirmasi / Daerah Tertinggal (dengan program Pengayaan Bahasa) atau tunda 1 gelombang untuk naik ke 6.0+.';
+            }
+            document.getElementById('out-rec-scholarship').innerText = recSch;
+
+            // Rencana Belajar Mingguan
+            const p1 = Math.max(1, Math.round(hoursPerWeek * 0.35));
+            const p2 = Math.max(1, Math.round(hoursPerWeek * 0.35));
+            const p3 = Math.max(1, hoursPerWeek - p1 - p2);
+
+            let planText = `Alokasi ${hoursPerWeek} jam/minggu selama ${months} bulan: ${p1} jam latihan Reading & Kosakata Akademik, ${p2} jam Writing Esai & Tata Bahasa terstruktur, dan ${p3} jam Listening & Speaking berwaktu. `;
+            if (gap > 0) {
+                planText += `Proyeksi Anda masih kurang ${gap.toFixed(1)} band dari target ${targetBand.toFixed(1)}—pertimbangkan menambah jam belajar mingguan atau memperpanjang waktu persiapan ${Math.ceil(gap * 2.5)} bulan lagi sebelum membayar biaya tes resmi.`;
+            } else {
+                planText += `Dengan anggaran Rp ${budgetMillion.toFixed(1).replace('.', ',')} Juta, sisihkan dana untuk 1x tes resmi 6 minggu sebelum deadline dan simpan cadangan untuk simulasi mock test resmi.`;
+            }
+            document.getElementById('out-study-plan').innerText = planText;
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. TAB 5: KUIS STUDI KASUS BEASISWA (6 SOAL)
+         * ------------------------------------------------------------------- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 border-b border-slate-200 pb-3">
+                        <span class="bg-darkSlate-900 text-scholarGold-400 px-3 py-1 rounded-full">Studi Kasus Beasiswa ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+                        <span>Benar: <strong class="text-royalIndigo-700 font-mono text-sm">${quizScore} / ${QUIZ_QUESTIONS.length}</strong></span>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed">${q.q}</h4>
+
+                    <div class="space-y-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-left bg-white hover:bg-royalIndigo-50 border border-slate-200 hover:border-royalIndigo-600 p-4 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center justify-between group">
+                                <span class="pr-3"><strong class="text-royalIndigo-700 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-300 group-hover:text-royalIndigo-600 transition shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            trackActivity('Kuis: Jawab Studi Kasus Beasiswa', 'Kuis Kasus', 'badge-quiz-count');
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore += 1;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-xs font-extrabold flex items-center space-x-2.5">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-xl"></i>
+                        <span>${isCorrect ? 'Tepat Sekali! Keputusan Beasiswa Anda Benar!' : `Kurang Tepat. Jawaban yang benar adalah ${String.fromCharCode(65 + q.answer)}`}</span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
+                        <strong class="text-darkSlate-950 block">Pembahasan Aturan Beasiswa & Sertifikasi Bahasa:</strong>
+                        <p>${q.explain}</p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="advanceQuiz()" class="bg-royalIndigo-600 hover:bg-royalIndigo-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            ${currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Kasus Berikutnya →' : 'Lihat Hasil Akhir Evaluasi'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                const container = document.getElementById('quiz-container');
+                const finalPercent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                let predicate = 'Terus Pelajari Aturan Sertifikasi Beasiswa!';
+                if (quizScore === QUIZ_QUESTIONS.length) predicate = 'Global Scholar! Skor Sempurna (100%)';
+                else if (quizScore >= 4) predicate = 'Sangat Baik! Siap Lolos Seleksi Administrasi Beasiswa';
+                else if (quizScore >= 3) predicate = 'Cukup Baik! Periksa Kembali Peta 12 Tes Bahasa';
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-br from-darkSlate-950 via-royalIndigo-900 to-scholarTeal-900 text-white p-8 rounded-3xl text-center space-y-4 shadow-xl border border-scholarGold-500/50">
+                        <div class="w-16 h-16 rounded-2xl bg-scholarGold-500/20 text-scholarGold-400 border border-scholarGold-500/40 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-scholarGold-400 block">${predicate}</span>
+                        <h4 class="font-extrabold text-2xl">Simulasi Studi Kasus Selesai!</h4>
+                        <div class="py-2">
+                            <span class="text-xs text-slate-300 block">Skor Akhir Anda (${quizScore} dari ${QUIZ_QUESTIONS.length} Studi Kasus Benar):</span>
+                            <strong class="text-4xl font-mono font-extrabold text-scholarGold-400">${finalPercent} / 100</strong>
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-scholarGold-500 hover:bg-scholarGold-400 text-darkSlate-950 font-extrabold px-6 py-2.5 rounded-xl text-xs transition shadow-lg">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Studi Kasus
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            trackActivity('Kuis: Ulangi Studi Kasus Beasiswa', 'Kuis Kasus');
+            renderQuiz();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. MODAL ANALITIK, RESET INLINE & EKSPOR JSON
+         * ------------------------------------------------------------------- */
+        function openAnalyticsModal() {
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            document.getElementById('modal-analytics').classList.remove('hidden');
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('modal-analytics').classList.add('hidden');
+        }
+
+        function toggleResetConfirm(show) {
+            const box = document.getElementById('reset-confirm-box');
+            if (!box) return;
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function executeClearAnalytics() {
+            activityLog = [];
+            localStorage.removeItem(STORAGE_KEY);
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            showToast('Seluruh riwayat aktivitas belajar LinguaScholar telah dihapus.');
+        }
+
+        function exportAnalyticsJSON() {
+            const payload = {
+                aplikasi: 'LinguaScholar - Panduan Interaktif Tes Bahasa untuk Beasiswa Dalam & Luar Negeri',
+                waktuEkspor: new Date().toISOString(),
+                totalInteraksi: activityLog.reduce((s, i) => s + i.count, 0),
+                riwayatAktivitas: activityLog
+            };
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `Analitik_LinguaScholar_${Date.now()}.json`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Data analitik berhasil diekspor ke JSON.');
+        }
+    </script>
+</body>
+</html>
