@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge & UK Global Educator Hub — Panduan Interaktif GCSE & IGCSE untuk Guru Internasional</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royalNavy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        britishBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        oxfordCrimson: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                        },
+                        britishGold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .counter-badge {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .counter-pulse {
+            animation: badgePulse 0.45s ease-out;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.22); background-color: #f59e0b; color: #0f172a; }
+            100% { transform: scale(1); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            border: 3px solid #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-oxfordCrimson-800 selection:text-white">
+
+    <!-- ================= 1. HEADER STICKY & NAVIGASI 5 TAB + LIVE COUNTER BADGES ================= -->
+    <header class="bg-gradient-to-r from-royalNavy-950 via-britishBlue-900 to-oxfordCrimson-900 text-white sticky top-0 z-40 shadow-xl border-b border-britishGold-500/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Identity -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="trackActivity('Logo Beranda Global Educator Hub', 'Navigasi Utama'); switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-oxfordCrimson-700 via-britishBlue-800 to-britishGold-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg border border-britishGold-400/70 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-white">Cambridge & UK Global Educator Hub</h1>
+                            <span class="hidden xl:inline-block text-[10px] font-mono font-bold uppercase tracking-wider bg-royalNavy-950 text-britishGold-400 border border-britishGold-500/40 px-2 py-0.5 rounded-full">Key Stage 4 Lab</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 font-medium">Panduan Interaktif GCSE & IGCSE untuk Guru Internasional</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop (5 Tab Utama) -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="trackActivity('Tab 1: Beranda & Arsitektur GCSE', 'Navigasi Menu'); switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 bg-oxfordCrimson-800 text-white shadow border border-britishGold-400/50">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span>Beranda & KS4</span>
+                        <span id="nav-count-beranda" class="text-[10px] bg-royalNavy-950 text-britishGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 2: 12 Komponen & Exam Boards', 'Navigasi Menu'); switchTab('katalog')" id="nav-katalog" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>12 Topik GCSE</span>
+                        <span id="nav-count-katalog" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 3: Matriks Komparasi Kurikulum', 'Navigasi Menu'); switchTab('komparasi')" id="nav-komparasi" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Komparasi Board</span>
+                        <span id="nav-count-komparasi" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 4: Simulator Kelas & Kelulusan', 'Navigasi Menu'); switchTab('simulator')" id="nav-simulator" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Simulator Kelas</span>
+                        <span id="nav-count-simulator" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 5: Kuis Studi Kasus Guru', 'Navigasi Menu'); switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Kuis Kasus</span>
+                        <span id="nav-count-kuis" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                </nav>
+
+                <!-- Tombol Statistik Belajar -->
+                <button onclick="openAnalyticsModal()" class="flex items-center space-x-2 bg-gradient-to-r from-britishGold-500 to-britishGold-600 hover:from-britishGold-400 hover:to-britishGold-500 text-royalNavy-950 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-lg transition transform active:scale-95 shrink-0">
+                    <i class="fa-solid fa-chart-pie text-sm"></i>
+                    <span class="hidden sm:inline">Statistik Belajar:</span>
+                    <span id="header-total-clicks" class="bg-royalNavy-950 text-britishGold-400 px-2 py-0.5 rounded-md font-mono text-xs">0 Klik</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile & Tablet -->
+            <div class="lg:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2.5 border-t border-white/15 text-xs font-semibold">
+                <button onclick="trackActivity('Tab 1: Beranda & Arsitektur GCSE', 'Navigasi Menu'); switchTab('beranda')" id="mob-nav-beranda" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-oxfordCrimson-800 text-white">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>Beranda & KS4</span>
+                    <span id="mob-count-beranda" class="text-[10px] bg-royalNavy-950 text-britishGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 2: 12 Komponen & Exam Boards', 'Navigasi Menu'); switchTab('katalog')" id="mob-nav-katalog" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>12 Topik GCSE</span>
+                    <span id="mob-count-katalog" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 3: Matriks Komparasi Kurikulum', 'Navigasi Menu'); switchTab('komparasi')" id="mob-nav-komparasi" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Komparasi Board</span>
+                    <span id="mob-count-komparasi" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 4: Simulator Kelas & Kelulusan', 'Navigasi Menu'); switchTab('simulator')" id="mob-nav-simulator" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Simulator Kelas</span>
+                    <span id="mob-count-simulator" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 5: Kuis Studi Kasus Guru', 'Navigasi Menu'); switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Kuis Kasus</span>
+                    <span id="mob-count-kuis" class="text-[10px] bg-britishGold-500 text-royalNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- =====================================================================
+             TAB 1: BERANDA & ARSITEKTUR KURIKULUM GCSE/IGCSE
+             ===================================================================== -->
+        <section id="sec-beranda" class="tab-content space-y-8">
+            <!-- Hero Banner Interaktif -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-royalNavy-950 via-britishBlue-900 to-oxfordCrimson-900 text-white p-6 sm:p-10 shadow-2xl border border-britishGold-500/40">
+                <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-globe text-[16rem] text-britishGold-400"></i>
+                </div>
+                <div class="relative z-10 max-w-4xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-oxfordCrimson-700/60 text-rose-100 border border-rose-400/40 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                            Key Stage 4 (Usia 14–16 Tahun • Kelas 10–11)
+                        </span>
+                        <span class="bg-britishGold-500/20 text-britishGold-400 border border-britishGold-500/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            Cambridge CAIE • Pearson Edexcel • OxfordAQA
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Peta Jalan Akademik Mengajar Kurikulum GCSE & IGCSE di Sekolah Internasional
+                    </h2>
+                    <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+                        <strong>GCSE (General Certificate of Secondary Education)</strong> dan versi globalnya <strong>IGCSE (International GCSE)</strong> adalah kualifikasi akademik akhir jenjang menengah (Key Stage 4) yang menjadi pintu masuk menuju <em>A-Level</em>, <em>IB Diploma</em>, dan universitas terkemuka dunia. Bagi guru yang berkarier di sekolah internasional (SPK di Indonesia maupun sekolah British di luar negeri), penguasaan terhadap <em>Assessment Objectives</em>, sistem <em>Mark Scheme</em>, serta strategi diferensiasi siswa EAL adalah kunci profesionalisme mengajar.
+                    </p>
+
+                    <!-- Ringkasan 3 Pilar Perbedaan UK GCSE vs IGCSE & Kompetensi Guru -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                        <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/15">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-britishGold-400 font-bold block">UK Domestic GCSE</span>
+                            <p class="text-xs text-slate-200 mt-1 leading-relaxed">Diregulasi ketat oleh <strong>Ofqual (Inggris)</strong>, menggunakan skala nilai <strong>9–1</strong>, sangat berfokus pada konteks Inggris Raya, dan wajib bagi sekolah negeri di Inggris.</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/15">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-britishGold-400 font-bold block">International GCSE (IGCSE)</span>
+                            <p class="text-xs text-slate-200 mt-1 leading-relaxed">Dirancang khusus untuk <strong>sekolah internasional di >150 negara</strong> (konteks multikultural, ramah siswa EAL, tersedia skala A*–G maupun 9–1).</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-3.5 rounded-2xl border border-white/15">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-britishGold-400 font-bold block">Kompetensi Utama Guru</span>
+                            <p class="text-xs text-slate-200 mt-1 leading-relaxed">Menguasai <em>Command Words</em>, menyelaraskan RPP dengan <em>Syllabus Code</em>, melatih teknik menjawab berbasis <em>Mark Scheme</em>, & menulis <em>Predicted Grades</em>.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="trackActivity('CTA Hero: Eksplorasi 12 Topik GCSE', 'Beranda & KS4'); switchTab('katalog')" class="bg-britishGold-500 hover:bg-britishGold-400 text-royalNavy-950 font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                            <span>Bedah 12 Komponen & Exam Boards</span>
+                        </button>
+                        <button onclick="trackActivity('CTA Hero: Buka Simulator Kelas', 'Beranda & KS4'); switchTab('simulator')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2">
+                            <i class="fa-solid fa-sliders text-britishGold-400"></i>
+                            <span>Uji Strategi di Simulator Kelas</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 PILAR KURIKULUM & PEDAGOGI GURU INTERNASIONAL -->
+            <div class="space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-oxfordCrimson-800">Fondasi Pedagogi & Asesmen Inggris</span>
+                    <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">4 Pilar Kurikulum & Pedagogi Guru Internasional</h3>
+                    <p class="text-xs text-slate-500">Klik setiap kartu pilar untuk membedah standar resmi Cambridge/Ofqual dan penerapannya di ruang kelas</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pilar 1 -->
+                    <div onclick="openPilarModal('grading_9_1')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-britishBlue-800 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-britishBlue-900 text-britishGold-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-ranking-star"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-britishBlue-800 transition">1. Sistem Penilaian 9–1 vs A*–G & UMS/PUM</h4>
+                                <span id="badge-pilar-grading_9_1" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Memahami reformasi skala angka <strong>9–1</strong> (di mana Grade 9 lebih tinggi dari A* lama, Grade 7 setara A, dan Grade 4 merupakan batas <em>Standard Pass</em> setara C) serta arti <strong>PUM (Percentage Uniform Mark)</strong> dan <strong>UMS (Uniform Mark Scale)</strong> pada rapor siswa.
+                            </p>
+                            <div class="text-[11px] font-mono text-britishBlue-800 font-semibold">
+                                Klik untuk rincian konversi skor mentah (Raw Mark) ke PUM →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2 -->
+                    <div onclick="openPilarModal('assessment_objectives')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-oxfordCrimson-700 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-oxfordCrimson-800 text-white flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-oxfordCrimson-800 transition">2. Assessment Objectives (AO1, AO2, AO3, AO4)</h4>
+                                <span id="badge-pilar-assessment_objectives" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Setiap soal ujian GCSE/IGCSE dipetakan ke bobot tujuan asesmen baku: <strong>AO1</strong> (Knowledge & Understanding), <strong>AO2</strong> (Application of Knowledge), <strong>AO3</strong> (Analysis, Evaluation & Judgement), dan <strong>AO4</strong> (Practical / Experimental / Creative Skills).
+                            </p>
+                            <div class="text-[11px] font-mono text-oxfordCrimson-800 font-semibold">
+                                Klik untuk cara merancang soal berbasis bobot AO →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3 -->
+                    <div onclick="openPilarModal('core_extended')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-britishGold-500 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-britishGold-500 text-royalNavy-950 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-code-branch"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-britishGold-700 transition">3. Core vs Extended Tiering (Foundation vs Higher)</h4>
+                                <span id="badge-pilar-core_extended" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pada mata pelajaran seperti Matematika, Sains, dan Bahasa Asing, guru wajib merekomendasikan jalur ujian siswa: <strong>Core / Foundation Tier</strong> (dibatasi maksimal nilai C atau Grade 5) atau <strong>Extended / Higher Tier</strong> (cakupan materi penuh hingga A* atau Grade 9).
+                            </p>
+                            <div class="text-[11px] font-mono text-britishGold-700 font-semibold">
+                                Klik untuk panduan waktu & kriteria penentuan Tier siswa →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 4 -->
+                    <div onclick="openPilarModal('pedagogy_moderation')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-royalNavy-900 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-royalNavy-900 text-britishGold-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-royalNavy-900 transition">4. Pedagogi Aktif, Command Words, & Mark Scheme Moderation</h4>
+                                <span id="badge-pilar-pedagogy_moderation" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Mengajar di sekolah British menuntut pembiasaan siswa terhadap <strong>Command Words</strong> (misal <em>State</em> vs <em>Explain</em> vs <em>Evaluate</em>), penggunaan rubrik <strong>Level of Response (LoR)</strong>, serta moderasi internal antar-guru sejawat sebelum nilai dikirim ke Cambridge/Pearson.
+                            </p>
+                            <div class="text-[11px] font-mono text-royalNavy-900 font-semibold">
+                                Klik untuk teknik AFL (Assessment for Learning) kelas British →
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABEL REFERENSI CEPAT SKALA NILAI 9–1 VS A*–G & STANDAR UNIVERSITAS -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-britishBlue-800">Tabel Referensi Silang Resmi Ofqual & Cambridge</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Konversi Skala Nilai GCSE 9–1 vs IGCSE A*–G, PUM, & Kualifikasi Lanjut</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Klik baris tingkat nilai untuk mencatat interaksi dan memahami makna akademiknya bagi kelanjutan studi siswa.</p>
+                    </div>
+                    <span id="badge-grade-table" class="counter-badge bg-oxfordCrimson-100 text-oxfordCrimson-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-oxfordCrimson-200 self-start sm:self-auto">
+                        👁️ 0x baris nilai diklik
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-royalNavy-950 text-white">
+                                <th class="p-3.5 font-extrabold bg-britishBlue-900">Skala Baru (9–1)</th>
+                                <th class="p-3.5 font-extrabold bg-oxfordCrimson-800">Skala Lama (A*–G)</th>
+                                <th class="p-3.5 font-extrabold bg-royalNavy-900">Rentang PUM (%)</th>
+                                <th class="p-3.5 font-extrabold bg-britishGold-600">Jalur Tier Ujian</th>
+                                <th class="p-3.5 font-extrabold">Implikasi Studi Lanjut (A-Level / IB / Universitas)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr onclick="trackActivity('Tabel Nilai: Grade 9 (A** / Top A*)', 'Beranda & KS4', 'badge-grade-table')" class="hover:bg-britishBlue-50/70 cursor-pointer transition bg-britishBlue-50/30">
+                                <td class="p-3.5 font-mono font-extrabold text-britishBlue-900 text-sm">Grade 9</td>
+                                <td class="p-3.5 font-mono font-extrabold text-oxfordCrimson-800">Top A* (A**)</td>
+                                <td class="p-3.5 font-mono font-bold">90 – 100</td>
+                                <td class="p-3.5 font-semibold text-britishBlue-800">Hanya Extended / Higher</td>
+                                <td class="p-3.5 text-slate-800 font-semibold">± 5% siswa terbaik dunia; sangat kuat untuk aplikasi Oxford, Cambridge, & Russell Group.</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel Nilai: Grade 8 & 7 (A* / A)', 'Beranda & KS4', 'badge-grade-table')" class="hover:bg-britishBlue-50/70 cursor-pointer transition">
+                                <td class="p-3.5 font-mono font-extrabold text-britishBlue-800 text-sm">Grade 8 & 7</td>
+                                <td class="p-3.5 font-mono font-bold text-oxfordCrimson-700">A* (8) & A (7)</td>
+                                <td class="p-3.5 font-mono font-bold">80 – 89</td>
+                                <td class="p-3.5 font-semibold text-britishBlue-800">Hanya Extended / Higher</td>
+                                <td class="p-3.5 text-slate-700">Syarat utama mengambil subjek tersebut pada jenjang <strong>A-Level</strong> atau <strong>IB Higher Level (HL)</strong>.</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel Nilai: Grade 6 & 5 (Strong Pass / B)', 'Beranda & KS4', 'badge-grade-table')" class="hover:bg-britishBlue-50/70 cursor-pointer transition">
+                                <td class="p-3.5 font-mono font-extrabold text-slate-900 text-sm">Grade 6 & 5</td>
+                                <td class="p-3.5 font-mono font-bold">B (6) & High C (5)</td>
+                                <td class="p-3.5 font-mono font-bold">60 – 79</td>
+                                <td class="p-3.5 text-slate-700">Extended (6–5) / Maks. Core (5)</td>
+                                <td class="p-3.5 text-slate-800 font-semibold"><strong>Grade 5 = "Strong Pass"</strong>; batas tertinggi yang dapat dicapai siswa jalur Core/Foundation.</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel Nilai: Grade 4 (Standard Pass / C)', 'Beranda & KS4', 'badge-grade-table')" class="hover:bg-britishBlue-50/70 cursor-pointer transition bg-amber-50/40">
+                                <td class="p-3.5 font-mono font-extrabold text-britishGold-700 text-sm">Grade 4</td>
+                                <td class="p-3.5 font-mono font-bold text-britishGold-700">Low–Mid C</td>
+                                <td class="p-3.5 font-mono font-bold">50 – 59</td>
+                                <td class="p-3.5 text-slate-700">Core & Extended</td>
+                                <td class="p-3.5 text-slate-800 font-semibold"><strong>"Standard Pass"</strong>; syarat minimal kelulusan Inggris & Bahasa Inggris/Matematika universitas UK.</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel Nilai: Grade 3, 2, 1 (D–G)', 'Beranda & KS4', 'badge-grade-table')" class="hover:bg-britishBlue-50/70 cursor-pointer transition">
+                                <td class="p-3.5 font-mono font-bold text-slate-600">Grade 3 – 1</td>
+                                <td class="p-3.5 font-mono text-slate-600">D (3), E/F (2), G (1)</td>
+                                <td class="p-3.5 font-mono text-slate-500">20 – 49</td>
+                                <td class="p-3.5 text-slate-600">Core & Extended</td>
+                                <td class="p-3.5 text-slate-600">Di bawah Standard Pass; siswa sering diminta mengambil ujian ulang (<em>resit</em>) pada subjek inti.</td>
+                            </tr>
+                            <tr onclick="trackActivity('Tabel Nilai: Grade U (Ungraded)', 'Beranda & KS4', 'badge-grade-table')" class="hover:bg-britishBlue-50/70 cursor-pointer transition">
+                                <td class="p-3.5 font-mono font-bold text-rose-700">Grade U</td>
+                                <td class="p-3.5 font-mono font-bold text-rose-700">Ungraded (U)</td>
+                                <td class="p-3.5 font-mono text-rose-600">&lt; 20</td>
+                                <td class="p-3.5 text-rose-700">Tidak Lulus</td>
+                                <td class="p-3.5 text-slate-600">Skor mentah di bawah batas minimal Grade 1/G; tidak diterbitkan sertifikat untuk subjek tersebut.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: KATALOG 12 KOMPONEN, EXAM BOARDS, & STRATEGI MENGAJAR GCSE/IGCSE
+             ===================================================================== -->
+        <section id="sec-katalog" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-oxfordCrimson-800">Pustaka Kompetensi Guru Internasional</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">12 Komponen, Exam Boards, & Strategi Mengajar GCSE/IGCSE</h3>
+                        <p class="text-xs text-slate-500 mt-1">Filter berdasarkan bidang atau cari istilah kurikulum, lalu klik kartu untuk membedah 4 aspek: Konsep Resmi, Implikasi di Kelas, Kesalahan Umum Guru Pemula, dan Tips Wawancara Sekolah Internasional.</p>
+                    </div>
+                    <!-- Filter Kategori & Pencarian Real-Time -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <select id="topic-cat-filter" onchange="trackActivity('Filter Kategori GCSE: ' + this.value, '12 Topik GCSE'); renderCatalog12Grid()" class="bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-britishBlue-800">
+                            <option value="all">Semua Kategori (12 Topik)</option>
+                            <option value="Exam Boards & Regulasi">Exam Boards & Regulasi (3 Topik)</option>
+                            <option value="Struktur Penilaian & Tier">Struktur Penilaian & Tier (4 Topik)</option>
+                            <option value="Pedagogi & Kelas Internasional">Pedagogi & Kelas Internasional (3 Topik)</option>
+                            <option value="Karier & Sertifikasi Guru">Karier & Sertifikasi Guru (2 Topik)</option>
+                        </select>
+                        <div class="relative sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="topic-search" oninput="renderCatalog12Grid()" placeholder="Cari CAIE, Edexcel, EAL, PGCEi, NEA..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-britishBlue-800 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 12 Kartu Topik GCSE/IGCSE -->
+            <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: MATRIKS KOMPARASI EXAM BOARDS & KURIKULUM (6 PARAMETER)
+             ===================================================================== -->
+        <section id="sec-komparasi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-britishBlue-800">Analisis Kurikulum & Dewan Ujian</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Matriks Komparasi Exam Boards & Kurikulum (6 Parameter Analisis)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Gunakan 3 tombol preset cepat di bawah atau pilih sendiri 2 hingga 3 entitas untuk membandingkan regulasi, skala nilai, struktur asesmen, dukungan siswa EAL, dan pengakuan global.</p>
+                    </div>
+                    <span id="badge-compare-view" class="counter-badge bg-oxfordCrimson-100 text-oxfordCrimson-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-oxfordCrimson-200 self-start md:self-auto">
+                        👁️ 0x komparasi dianalisis
+                    </span>
+                </div>
+
+                <!-- 3 Tombol Preset Cepat + Toggle 2/3 Kolom -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap gap-2 text-xs font-bold">
+                        <button onclick="applyComparePreset('boards_3')" id="preset-btn-boards_3" class="preset-btn px-3.5 py-2 rounded-xl bg-royalNavy-900 text-britishGold-400 shadow transition">
+                            Preset 1: Cambridge CAIE vs Pearson Edexcel vs OxfordAQA
+                        </button>
+                        <button onclick="applyComparePreset('uk_igcse_merdeka')" id="preset-btn-uk_igcse_merdeka" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-britishBlue-800 transition">
+                            Preset 2: UK GCSE vs IGCSE vs Kurikulum Merdeka / IB MYP
+                        </button>
+                        <button onclick="applyComparePreset('tiers_3')" id="preset-btn-tiers_3" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-britishBlue-800 transition">
+                            Preset 3: Core/Foundation vs Extended/Higher vs Linear Full Assessment
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start lg:self-auto">
+                        <button onclick="setCompareColumnCount(2)" id="btn-col-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">2 Kolom</button>
+                        <button onclick="setCompareColumnCount(3)" id="btn-col-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-britishBlue-800 text-white transition">3 Kolom</button>
+                    </div>
+                </div>
+
+                <!-- Dropdown Pemilih Kolom -->
+                <div id="compare-dropdowns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-britishBlue-900 block">Entitas Pembanding 1</label>
+                        <select id="comp-dim-1" onchange="handleCompareDropdownChange(1)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-britishBlue-800"></select>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-oxfordCrimson-800 block">Entitas Pembanding 2</label>
+                        <select id="comp-dim-2" onchange="handleCompareDropdownChange(2)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-britishBlue-800"></select>
+                    </div>
+                    <div id="comp-dim-box-3" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-britishGold-700 block">Entitas Pembanding 3</label>
+                        <select id="comp-dim-3" onchange="handleCompareDropdownChange(3)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-britishBlue-800"></select>
+                    </div>
+                </div>
+
+                <!-- Tabel Matriks 6 Parameter -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compare-matrix-table" class="w-full text-left text-xs border-collapse"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: SIMULATOR PERENCANAAN KELAS & PREDIKSI KELULUSAN GCSE
+             ===================================================================== -->
+        <section id="sec-simulator" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-britishGold-700">International Classroom Policy Lab</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Simulator Perencanaan Kelas & Prediksi Kelulusan GCSE</h3>
+                        <p class="text-xs text-slate-500 mt-1">Atur 5 tuas kebijakan pedagogi di kelas Key Stage 4 Anda untuk melihat proyeksi tingkat kelulusan (Grade 4+/C+), persentase nilai puncak (Grade 7–9 / A–A*), indeks kesiapan audit exam board, dan diagnosis mentor akademik.</p>
+                    </div>
+                    <span id="badge-sim-run" class="counter-badge bg-amber-100 text-amber-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-amber-200 self-start sm:self-auto">
+                        👁️ 0x simulasi dijalankan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Control Panel (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Slider 1 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">1. Intensitas Latihan Past Papers & Bedah Mark Scheme</span>
+                                <span id="val-s1" class="bg-britishBlue-900 text-britishGold-400 font-mono px-2.5 py-0.5 rounded-md">65%</span>
+                            </div>
+                            <input type="range" id="slider-1" min="0" max="100" step="5" value="65" oninput="runClassroomSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Ceramah Buku Teks)</span>
+                                <span>50% (Latihan Berkala)</span>
+                                <span>100% (Terstruktur & Examiner Report)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">2. Dukungan Bahasa EAL & Scaffolding Command Words</span>
+                                <span id="val-s2" class="bg-oxfordCrimson-800 text-white font-mono px-2.5 py-0.5 rounded-md">60%</span>
+                            </div>
+                            <input type="range" id="slider-2" min="0" max="100" step="5" value="60" oninput="runClassroomSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Tanpa Scaffolding Bahasa)</span>
+                                <span>50% (Glosarium Istilah)</span>
+                                <span>100% (Sentence Starters & Bedah AO)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">3. Akurasi Diferensiasi Core / Foundation vs Extended / Higher</span>
+                                <span id="val-s3" class="bg-britishBlue-900 text-britishGold-400 font-mono px-2.5 py-0.5 rounded-md">70%</span>
+                            </div>
+                            <input type="range" id="slider-3" min="0" max="100" step="5" value="70" oninput="runClassroomSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Semua Dipaksa Extended)</span>
+                                <span>50% (Pemetaan Tengah Tahun)</span>
+                                <span>100% (Berbasis Data Diagnostik)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 4 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">4. Siklus Umpan Balik Formatif (AFL) & Mock Exam</span>
+                                <span id="val-s4" class="bg-oxfordCrimson-800 text-white font-mono px-2.5 py-0.5 rounded-md">65%</span>
+                            </div>
+                            <input type="range" id="slider-4" min="0" max="100" step="5" value="65" oninput="runClassroomSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Hanya Ujian Akhir)</span>
+                                <span>50% (Kuis Tiap Bab)</span>
+                                <span>100% (DIRT Feedback & 2x Full Mock)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 5 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">5. Praktikum / Inquiry-Based Learning & Persiapan NEA</span>
+                                <span id="val-s5" class="bg-britishGold-600 text-white font-mono px-2.5 py-0.5 rounded-md">55%</span>
+                            </div>
+                            <input type="range" id="slider-5" min="0" max="100" step="5" value="55" oninput="runClassroomSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Hafalan Teori)</span>
+                                <span>50% (Demonstrasi Guru)</span>
+                                <span>100% (Eksperimen Aktif & Moderasi)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Proyeksi Real-Time (5 Cols) -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-royalNavy-950 via-britishBlue-900 to-oxfordCrimson-900 text-white rounded-3xl p-6 flex flex-col justify-between space-y-5 shadow-2xl border border-britishGold-500/40 sticky top-20">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <span class="text-[11px] font-mono text-britishGold-400 uppercase tracking-widest font-bold">Proyeksi Kohort Key Stage 4</span>
+                                <h4 class="text-xl font-extrabold">Hasil & Kesiapan Inspeksi</h4>
+                            </div>
+                            <span id="out-grade-badge" class="text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                                Outstanding Cohort
+                            </span>
+                        </div>
+
+                        <!-- 3 Metrik Utama -->
+                        <div class="space-y-3">
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Proyeksi Tingkat Kelulusan (Grade 4+ / C+)</span>
+                                    <strong id="out-pass-rate" class="text-2xl font-mono font-extrabold text-britishGold-400">84.5%</strong>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-slate-300 block">Benchmark UK:</span>
+                                    <strong class="text-xs font-mono text-emerald-300">~68% – 72%</strong>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Persentase Nilai Tinggi (Grade 7–9 / A–A*)</span>
+                                    <strong id="out-top-grades" class="text-2xl font-mono font-extrabold text-rose-300">34.0%</strong>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-slate-300 block">Kesiapan A-Level/IB:</span>
+                                    <strong id="out-alevel-ready" class="text-xs font-mono text-britishGold-300">Sangat Siap</strong>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Indeks Kesiapan Audit Exam Board (BSO / COBIS)</span>
+                                    <strong id="out-audit-index" class="text-2xl font-mono font-extrabold text-sky-300">86 / 100</strong>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-slate-300 block">Status Moderasi:</span>
+                                    <strong id="out-audit-status" class="text-xs font-mono text-emerald-300">Sesuai Standar</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Diagnosis Mentor Akademik Internasional -->
+                        <div class="bg-royalNavy-950/85 border border-britishGold-500/35 p-4 rounded-2xl space-y-1.5 text-xs">
+                            <h5 class="font-bold text-britishGold-400 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-user-tie"></i>
+                                <span>Diagnosis Head of Department / Mentor Akademik:</span>
+                            </h5>
+                            <p id="out-mentor-diagnosis" class="text-slate-200 leading-relaxed">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: KUIS EVALUASI 6 STUDI KASUS GURU INTERNASIONAL
+             ===================================================================== -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-oxfordCrimson-800 text-britishGold-400 flex items-center justify-center font-bold text-xl shadow">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-xl">Kuis Studi Kasus Guru Internasional GCSE/IGCSE (6 Skenario)</h3>
+                            <p class="text-xs text-slate-500">Uji kesiapan profesional Anda menghadapi situasi nyata di kelas internasional & wawancara rekrutmen guru: Core vs Extended, Command Words, Predicted Grades, siswa EAL, NEA/Coursework, dan Linear vs Modular.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 self-start sm:self-auto">
+                        <span id="badge-quiz-count" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200">
+                            👁️ 0x soal dijawab
+                        </span>
+                        <button onclick="openAnalyticsModal()" class="bg-royalNavy-900 hover:bg-royalNavy-800 text-britishGold-400 text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+                            Grafik Analitik
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kontainer Kuis -->
+                <div id="quiz-container" class="max-w-3xl mx-auto"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-royalNavy-950 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-oxfordCrimson-800 text-britishGold-400 flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <span class="font-bold text-slate-200">Cambridge & UK Global Educator Hub • Panduan Interaktif GCSE & IGCSE untuk Guru Internasional</span>
+            </div>
+            <p class="text-center sm:text-right text-slate-500">
+                Referensi: Ofqual UK Regulatory Framework, Cambridge Assessment International Education (CAIE), Pearson Edexcel, & OxfordAQA.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING ACTION BUTTON (FAB) ANALITIK ================= -->
+    <button onclick="openAnalyticsModal(); trackActivity('Tombol Melayang Statistik Belajar', 'Navigasi Analitik')" class="fixed bottom-6 right-6 bg-gradient-to-r from-royalNavy-950 via-britishBlue-900 to-oxfordCrimson-900 text-white p-3.5 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition z-40 flex items-center space-x-3 border-2 border-britishGold-500/80">
+        <div class="relative">
+            <i class="fa-solid fa-chart-pie text-xl text-britishGold-400"></i>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-oxfordCrimson-500 rounded-full animate-ping"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-[10px] uppercase font-bold tracking-wider text-britishGold-400">Statistik Belajar</span>
+            <span id="fab-total-clicks" class="font-extrabold text-sm font-mono leading-none text-white">0 Interaksi</span>
+        </div>
+    </button>
+
+    <!-- ================= MODAL 1: PANEL ANALITIK AKTIVITAS BELAJAR ================= -->
+    <div id="modal-analytics" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 bg-royalNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-gradient-to-r from-royalNavy-950 via-britishBlue-900 to-oxfordCrimson-900 text-white p-5 flex items-center justify-between border-b border-britishGold-500/40">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-britishGold-500 text-royalNavy-950 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Panel Analitik Aktivitas Belajar Guru Internasional</h3>
+                        <p class="text-xs text-slate-300">Rekapitulasi interaksi & persentase penguasaan 12 komponen kurikulum GCSE/IGCSE</p>
+                    </div>
+                </div>
+                <button onclick="closeAnalyticsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Total Klik Belajar</span>
+                        <strong id="modal-total-clicks" class="text-2xl text-britishBlue-800 font-extrabold font-mono">0</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Tersimpan di browser Anda</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Kategori Teraktif</span>
+                        <strong id="modal-top-category" class="text-sm text-slate-800 font-extrabold block truncate mt-1">-</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Topik paling sering diklik</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Cakupan 12 Topik GCSE</span>
+                        <div class="flex items-center space-x-2 mt-1.5">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div id="modal-progress-bar" class="bg-britishBlue-800 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <span id="modal-progress-percent" class="text-xs font-extrabold text-britishBlue-800 font-mono">0%</span>
+                        </div>
+                        <span id="modal-coverage-detail" class="text-[11px] text-slate-400 block mt-1">0 dari 12 topik dipelajari</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center items-center">
+                        <h4 class="text-xs font-extrabold text-slate-700 mb-3 uppercase tracking-wider">Distribusi Klik Per Kategori</h4>
+                        <div class="w-48 h-48 relative flex items-center justify-center">
+                            <canvas id="analyticsChart"></canvas>
+                            <p id="chart-empty-msg" class="text-xs text-slate-400 italic text-center hidden">Belum ada data klik untuk grafik.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Top 5 Materi Terpopuler</h4>
+                        <div id="top-5-list" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Konfirmasi Reset Inline (Tanpa alert/confirm) -->
+                <div id="reset-confirm-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 text-amber-950 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation text-britishGold-600 text-base"></i>
+                        <span><strong>Konfirmasi Reset:</strong> Yakin ingin menghapus seluruh riwayat aktivitas belajar GCSE/IGCSE?</span>
+                    </div>
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="executeClearAnalytics()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Ya, Hapus Semua</button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Batal</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tabel Log Riwayat Interaksi</h4>
+                        <button onclick="toggleResetConfirm(true)" class="text-rose-600 hover:text-rose-700 text-xs font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-100 text-slate-800 sticky top-0 font-bold">
+                                <tr>
+                                    <th class="p-2.5">Sub-Materi / Komponen</th>
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5 text-center">Jumlah Klik</th>
+                                    <th class="p-2.5 text-right">Waktu Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-log-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 flex items-center justify-between border-t border-slate-200">
+                <button onclick="exportAnalyticsJSON()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-export text-britishBlue-800"></i>
+                    <span>Ekspor JSON</span>
+                </button>
+                <button onclick="closeAnalyticsModal()" class="bg-royalNavy-900 hover:bg-royalNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: DETAIL PILAR / 4 ASPEK TOPIK GCSE ================= -->
+    <div id="modal-detail" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-royalNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div id="detail-modal-header" class="p-6 text-white relative bg-gradient-to-r from-royalNavy-950 via-britishBlue-900 to-oxfordCrimson-900"></div>
+            <div id="detail-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 custom-scrollbar flex-grow"></div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="bg-royalNavy-900 hover:bg-royalNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 space-y-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. DATASET LENGKAP CAMBRIDGE & UK GLOBAL EDUCATOR HUB:
+         *    - 4 Pilar Kurikulum & Pedagogi Guru Internasional
+         *    - 12 Komponen, Exam Boards, & Strategi Mengajar GCSE/IGCSE (4 Aspek per Topik)
+         *    - Matriks Komparasi Exam Boards & Kurikulum (6 Parameter + 3 Preset)
+         *    - Simulator Perencanaan Kelas & Prediksi Kelulusan GCSE
+         *    - 6 Soal Kuis Studi Kasus Guru Internasional
+         * ------------------------------------------------------------------- */
+
+        const PILAR_DETAILS = {
+            grading_9_1: {
+                trackName: 'Pilar 1: Sistem Penilaian 9–1 vs A*–G & UMS/PUM',
+                badgeId: 'badge-pilar-grading_9_1',
+                title: '1. Sistem Penilaian 9–1 vs A*–G & UMS/PUM',
+                subtitle: 'Memahami konversi skor mentah (Raw Mark) menjadi nilai akhir standar Inggris.',
+                section1Title: 'Mengapa Inggris Beralih ke Skala 9–1?',
+                section1Body: '• Membedakan Siswa Puncak: Pada skala lama A*–G, terlalu banyak siswa memperoleh nilai A*. Skala baru memecah A* dan A menjadi 3 tingkat (9, 8, 7), sehingga Grade 9 diberikan hanya kepada sekitar 5% peraih skor tertinggi dunia.\n• Batas Kelulusan Baru: Grade 4 ditetapkan sebagai "Standard Pass" (setara batas bawah nilai C), sedangkan Grade 5 ditetapkan sebagai "Strong Pass" (setara batas atas C / bawah B).\n• Fleksibilitas Cambridge IGCSE: Untuk sekolah di luar Inggris, Cambridge menawarkan dua opsi kode silabus terpisah—skala A*–G atau skala 9–1—sesuai kebijakan universitas tujuan siswa.',
+                section2Title: 'Apa Itu PUM (Percentage Uniform Mark) & UMS?',
+                section2Body: '• Raw Mark: Jumlah poin mentah yang didapat siswa pada lembar jawaban (misal 142 dari 200).\n• Grade Threshold / Boundary: Ambang batas skor mentah yang ditetapkan dewan penguji setelah seluruh ujian dikoreksi (menyesuaikan tingkat kesulitan soal tahun tersebut).\n• PUM (Cambridge) & UMS (Edexcel/AQA): Angka standar 0–100 yang menunjukkan posisi siswa di dalam suatu grade (misal PUM 85 berarti berada tepat di tengah Grade A/7; PUM 79 berarti nyaris menyentuh batas Grade A).'
+            },
+            assessment_objectives: {
+                trackName: 'Pilar 2: Assessment Objectives (AO1–AO4)',
+                badgeId: 'badge-pilar-assessment_objectives',
+                title: '2. Assessment Objectives (AO1, AO2, AO3, AO4)',
+                subtitle: 'Arsitektur kognitif di balik penyusunan silabus, soal ujian, dan RPP guru.',
+                section1Title: '4 Tingkat Tujuan Asesmen Baku',
+                section1Body: '• AO1 (Knowledge & Understanding): Mengingat, mendefinisikan, dan menjelaskan fakta, konsep, hukum, atau kosakata teknis subjek.\n• AO2 (Application of Knowledge & Understanding): Menerapkan konsep atau rumus ke dalam konteks/skenario baru yang belum pernah ditemui di buku teks (unfamiliar contexts).\n• AO3 (Analysis, Evaluation & Judgement): Menafsirkan data, membandingkan argumen, mengidentifikasi bias/keterbatasan metode, dan menarik kesimpulan beralasan.\n• AO4 (Practical / Experimental / Creative Skills): Keterampilan merancang eksperimen sains, mengolah data laboratorium, atau mencipta karya seni/desain.',
+                section2Title: 'Implikasi Langsung bagi RPP & Evaluasi Harian Guru',
+                section2Body: 'Guru internasional tidak boleh hanya memberikan ulangan harian yang 90% berupa hafalan definisi (AO1). Di setiap silabus (misal Cambridge IGCSE Biology 0610), tercantum persentase pasti bobot AO (misal AO1: 50%, AO2: 30%, AO3: 20%). Ulangan formatif guru harus mencerminkan proporsi ini agar siswa terbiasa berpikir analitis sejak kelas 10.'
+            },
+            core_extended: {
+                trackName: 'Pilar 3: Core vs Extended Tiering',
+                badgeId: 'badge-pilar-core_extended',
+                title: '3. Core vs Extended Tiering (Foundation vs Higher)',
+                subtitle: 'Sistem jalur berjenjang untuk mengoptimalkan potensi setiap profil kemampuan siswa.',
+                section1Title: 'Mekanisme Dua Jalur Ujian',
+                section1Body: '• Core / Foundation Tier: Dirancang bagi siswa yang membutuhkan fondasi konsep inti dengan tingkat abstraksi yang terukur. Nilai tertinggi yang dapat diraih dibatasi (capped) pada Grade C (skala A*–G) atau Grade 5 (skala 9–1).\n• Extended / Higher Tier: Mencakup seluruh materi Core ditambah materi suplemen (Supplement) yang lebih kompleks dan analitis. Membuka peluang meraih Grade A* / Grade 9, namun memiliki risiko jatuh ke Ungraded (U) jika skor siswa di bawah ambang batas dasar.',
+                section2Title: 'Kapan Guru Menetapkan Tier Siswa?',
+                section2Body: 'Pada tahun pertama (Kelas 10 / Year 10), praktik terbaik di sekolah internasional adalah mengajarkan fondasi bersama sembari memperkenalkan materi Extended. Keputusan final pendaftaran Tier (Exam Entries) dilakukan pada pertengahan Kelas 11 (setelah hasil Mock Exam Januari) berdasarkan bukti data akademik dan diskusi bersama orang tua siswa.'
+            },
+            pedagogy_moderation: {
+                trackName: 'Pilar 4: Pedagogi Aktif, Command Words, & Moderation',
+                badgeId: 'badge-pilar-pedagogy_moderation',
+                title: '4. Pedagogi Aktif, Command Words, & Mark Scheme Moderation',
+                subtitle: 'Standar kualitas pengajaran dan penjaminan mutu penilaian internal sekolah British.',
+                section1Title: 'Pengajaran Berbasis Command Words & AFL',
+                section1Body: '• Command Words Literacy: Siswa internasional sering kehilangan poin bukan karena tidak tahu materi, melainkan karena menulis definisi (Describe) padahal soal meminta alasan kausal (Explain) atau penimbangan pro-kontra (Evaluate).\n• AFL (Assessment for Learning) & DIRT: Guru menggunakan teknik "Dedicated Improvement and Reflection Time" (DIRT), di mana siswa mengoreksi jawaban mereka sendiri menggunakan Mark Scheme resmi dan tinta hijau/ungu.',
+                section2Title: 'Moderasi Internal & Standarisasi Departemen',
+                section2Body: 'Sebelum nilai Mock Exam atau skor Non-Exam Assessment (NEA/Coursework) dikirimkan ke dewan ujian, guru-guru dalam satu departemen wajib melakukan "Internal Standardisation & Moderation" (saling menilai sampel pekerjaan siswa secara buta/blind marking) untuk memastikan konsistensi penerapan rubrik.'
+            }
+        };
+
+        // 12 Komponen, Exam Boards, & Strategi Mengajar GCSE/IGCSE (4 Aspek Lengkap)
+        const CATALOG_12_TOPICS = [
+            {
+                id: 'caie_board',
+                title: '1. Cambridge Assessment International Education (CAIE)',
+                category: 'Exam Boards & Regulasi',
+                badgeColor: 'bg-britishBlue-100 text-britishBlue-900',
+                codeRef: 'Cambridge IGCSE • >70 Subjek • Seri Ujian Mei/Juni & Okt/Nov',
+                summary: 'Dewan ujian internasional bagian dari University of Cambridge yang paling luas digunakan oleh sekolah SPK dan internasional di Indonesia serta Asia.',
+                concept: 'Cambridge IGCSE menawarkan lebih dari 70 mata pelajaran (termasuk 30+ bahasa) dengan fleksibilitas pemilihan skala nilai A*–G atau 9–1 (di wilayah tertentu). Memiliki dua musim ujian utama: May/June dan October/November (serta March khusus India). Dokumen kunci bagi guru meliputi Syllabus, Specimen Papers, Mark Schemes, dan Examiner Reports.',
+                classroom: 'Guru wajib memeriksa kode silabus 4 digit (misal 0580 Mathematics atau 0620 Chemistry) dan memastikan tahun berlakunya (misal Syllabus for examination in 2026–2028) karena perubahan silabus sering menambah atau menghapus sub-topik tertentu.',
+                pitfalls: 'Menggunakan buku teks edisi lama tanpa mengecek pembaruan silabus terbaru dari Cambridge School Support Hub, atau mengabaikan perbedaan waktu lokal (Administrative Zone 4/5 untuk Indonesia) pada jadwal ujian.',
+                interviewTip: 'Tunjukkan bahwa Anda terbiasa mengakses "Cambridge School Support Hub", menganalisis "Principal Examiner Report for Teachers (PERT)", dan memetakan skema kerja (Scheme of Work) langsung dari dokumen silabus resmi.'
+            },
+            {
+                id: 'pearson_edexcel',
+                title: '2. Pearson Edexcel International GCSE',
+                category: 'Exam Boards & Regulasi',
+                badgeColor: 'bg-britishBlue-100 text-britishBlue-900',
+                codeRef: 'Pearson Edexcel • Skala 9–1 • Opsi Linear & Modular',
+                summary: 'Dewan ujian terbesar di Inggris yang mengadopsi penuh skala penilaian 9–1 serta menawarkan fleksibilitas jalur Linear maupun Modular pada subjek tertentu.',
+                concept: 'Pearson Edexcel International GCSE (kode 4MA1, 4BI1, dll.) menggunakan skala penilaian 9–1 secara eksklusif agar sejajar langsung dengan standar UK Domestic GCSE. Sejak 2024, Pearson juga memperkenalkan rute Modular International GCSE pada berbagai subjek sehingga siswa dapat mencicil unit ujian per sesi.',
+                classroom: 'Soal-soal Edexcel terkenal memiliki tingkat literasi bacaan yang kaya konteks dunia nyata dan alokasi poin (mark allocation) yang terstruktur pada bagian akhir soal (extended-response questions bernilai 6 hingga 12 poin).',
+                pitfalls: 'Tidak melatih siswa mengelola waktu pada soal bernilai besar di akhir kertas ujian, atau mencampuradukkan kode spesifikasi UK GCSE (1MA1) dengan International GCSE (4MA1).',
+                interviewTip: 'Tekankan kemampuan Anda memanfaatkan "ResultsPlus" (alat analisis performa soal milik Edexcel) untuk mendiagnosis kelemahan siswa per topik dan per Assessment Objective.'
+            },
+            {
+                id: 'oxford_aqa',
+                title: '3. OxfordAQA International GCSE',
+                category: 'Exam Boards & Regulasi',
+                badgeColor: 'bg-britishBlue-100 text-britishBlue-900',
+                codeRef: 'OxfordAQA • Fair Assessment • Skala 9–1',
+                summary: 'Kemitraan antara Oxford University Press dan AQA (dewan ujian terbesar di Inggris) yang mengusung prinsip "Fair Assessment" bebas bias budaya lokal Inggris.',
+                concept: 'OxfordAQA merancang International GCSE dengan skala 9–1 yang secara eksplisit menghindari idiom atau konteks budaya lokal Inggris (seperti aturan kriket atau sistem pos Inggris) agar siswa internasional maupun penutur EAL tidak dirugikan secara linguistik saat memahami soal.',
+                classroom: 'Guru didorong untuk mengembangkan keterampilan berpikir tingkat tinggi (higher-order thinking) dan proyek riset mandiri (seperti International EPQ) sejalan dengan sumber belajar Oxford University Press.',
+                pitfalls: 'Menganggap seluruh soal AQA domestik Inggris identik dengan OxfordAQA International, padahal struktur kertas ujian dan distribusi bobot AO-nya telah disesuaikan untuk konteks global.',
+                interviewTip: 'Soroti bagaimana prinsip "Fair Assessment" OxfordAQA membantu siswa non-native English (EAL) menunjukkan pemahaman konseptual sejati tanpa terhambat bias budaya.'
+            },
+            {
+                id: 'core_extended_tier',
+                title: '4. Skema Core vs Extended (Foundation vs Higher Tier)',
+                category: 'Struktur Penilaian & Tier',
+                badgeColor: 'bg-oxfordCrimson-100 text-oxfordCrimson-900',
+                codeRef: 'Paper 1/3 (Core) vs Paper 2/4 (Extended) • Capped Grades',
+                summary: 'Mekanisme diferensiasi jalur ujian pada subjek berjenjang seperti Matematika, Sains, dan Bahasa Asing.',
+                concept: 'Siswa pada jalur Core (Cambridge) atau Foundation (Edexcel) hanya mengerjakan materi inti dengan batas nilai maksimal C / Grade 5. Siswa jalur Extended / Higher mengerjakan materi inti ditambah materi perluasan (Supplement) dengan rentang nilai A*–E / Grade 9–4 (atau 3).',
+                classroom: 'Guru harus menerapkan pengelompokan fleksibel (flexible setting) atau diferensiasi tugas di kelas agar siswa Core membangun kepercayaan diri mencapai Grade C/5, sementara siswa Extended tertantang dengan soal multi-langkah.',
+                pitfalls: 'Memaksakan seluruh siswa masuk ke jalur Extended demi gengsi sekolah, yang justru berisiko membuat siswa berkemampuan dasar jatuh ke nilai Ungraded (U) karena soal terlalu sulit.',
+                interviewTip: 'Jelaskan proses pengambilan keputusan berbasis data (baseline test, tes formatif, dan Mock Exam) serta komunikasi empatik dengan orang tua saat merekomendasikan jalur Core atau Extended.'
+            },
+            {
+                id: 'mark_scheme_examiner',
+                title: '5. Bedah Mark Scheme & Examiner Reports',
+                category: 'Struktur Penilaian & Tier',
+                badgeColor: 'bg-oxfordCrimson-100 text-oxfordCrimson-900',
+                codeRef: 'M-Marks, A-Marks, B-Marks • Level of Response (LoR)',
+                summary: 'Membaca pikiran penguji resmi melalui simbol penilaian Mark Scheme dan laporan evaluasi tahunan penguji.',
+                concept: 'Mark Scheme GCSE/IGCSE memiliki kode spesifik: M-marks (Method marks untuk langkah kerja benar meski hasil akhir salah), A-marks (Accuracy marks), B-marks (Independent marks), serta rubrik Level of Response (Level 1–4) untuk esai Humaniora/Bahasa. Examiner Reports merangkum kesalahan paling sering dilakukan kandidat di seluruh dunia.',
+                classroom: 'Guru membiasakan siswa menulis langkah kerja lengkap pada Matematika/Sains (untuk mengamankan M-marks) dan menggunakan frasa kunci (underlined words) yang wajib muncul agar poin diberikan.',
+                pitfalls: 'Memberi nilai "setengah benar" secara subjektif seperti penilaian sekolah biasa, padahal pada sistem Inggris poin diberikan secara ketat berdasarkan indikator yang tercantum di Mark Scheme.',
+                interviewTip: 'Berikan contoh nyata bagaimana Anda menggunakan "Examiner Report" tahun lalu untuk memperbaiki miskonsepsi umum siswa pada topik tertentu di kelas Anda.'
+            },
+            {
+                id: 'command_words',
+                title: '6. Penguasaan Command Words (Describe, Explain, Evaluate)',
+                category: 'Pedagogi & Kelas Internasional',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                codeRef: 'State • Describe • Explain • Compare • Analyse • Evaluate',
+                summary: 'Kata kerja perintah baku yang menentukan struktur jawaban dan tingkat kognitif yang dituntut oleh soal ujian.',
+                concept: 'Setiap Command Word memiliki definisi hukum yang kaku: "State/Identify" cukup menyebutkan fakta singkat; "Describe" memaparkan apa yang terjadi/terlihat pada grafik tanpa perlu alasan; "Explain" wajib menyertakan mekanisme sebab-akibat ("because / therefore"); sedangkan "Evaluate/Discuss" menuntut penimbangan argumen pro-kontra dan kesimpulan akhir.',
+                classroom: 'Guru memasang dinding kata perintah (Command Word Wall) di kelas dan melatih siswa menggarisbawahi kata perintah serta jumlah poin [marks] sebelum mulai menulis jawaban.',
+                pitfalls: 'Siswa menulis paragraf panjang menjelaskan "mengapa" grafik naik ketika soal hanya meminta "Describe the trend" (buang waktu tanpa tambahan poin), atau hanya menyebut satu sisi ketika diminta "Evaluate".',
+                interviewTip: 'Peragakan teknik "BUG the Question" (Box the command word, Underline key terms, Glance at the marks) yang dapat Anda terapkan sejak hari pertama mengajar.'
+            },
+            {
+                id: 'nea_coursework',
+                title: '7. Non-Exam Assessment (NEA), Coursework, & Practicals',
+                category: 'Struktur Penilaian & Tier',
+                badgeColor: 'bg-oxfordCrimson-100 text-oxfordCrimson-900',
+                codeRef: 'Component 03/04 • Alternative to Practical • Internal Moderation',
+                summary: 'Komponen penilaian berbasis proyek, portofolio, eksperimen laboratorium, atau ujian lisan di luar kertas ujian tertulis.',
+                concept: 'Subjek seperti Art & Design, Computer Science, Drama, dan Bahasa memiliki komponen NEA/Coursework yang dinilai oleh guru sekolah lalu dimoderasi secara eksternal oleh dewan ujian. Pada Sains IGCSE, sekolah internasional dapat memilih Practical Test (Paper 5) atau Alternative to Practical (Paper 6 — ujian tertulis berbasis skenario laboratorium).',
+                classroom: 'Guru wajib menyimpan log autentikasi karya siswa, melakukan praktikum laboratorium secara rutin meski sekolah memilih Paper 6, dan mematuhi tenggat unggah sampel moderasi digital.',
+                pitfalls: 'Memberikan bantuan koreksi yang terlalu jauh pada draf Coursework siswa sehingga melanggar aturan autentikasi dewan ujian (malpractice).',
+                interviewTip: 'Jelaskan pengalaman Anda membimbing proyek siswa secara bertahap dengan umpan balik umum yang sah sesuai panduan "Instructions for Conducting Coursework".'
+            },
+            {
+                id: 'eal_differentiation',
+                title: '8. Diferensiasi Kelas EAL (English as an Additional Language)',
+                category: 'Pedagogi & Kelas Internasional',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                codeRef: 'BICS vs CALP • Vocabulary Tier 2 & 3 • Dual Coding',
+                summary: 'Strategi mengajar siswa multinasional yang fasih berbahasa Inggris sehari-hari namun masih berjuang dengan bahasa akademik.',
+                concept: 'Di sekolah internasional, mayoritas siswa adalah penutur EAL yang menguasai bahasa Inggris percakapan (BICS), tetapi membutuhkan dukungan untuk bahasa akademik abstrak (CALP). Guru perlu membedakan kosakata Tier 2 (istilah lintas disiplin seperti "analyse, significant, factor") dan Tier 3 (istilah teknis subjek seperti "mitosis, tariff, quadratic").',
+                classroom: 'Menerapkan "Sentence Starters" (kerangka kalimat pembuka), glosarium dwibahasa/visual, "Dual Coding" (memadukan diagram dengan teks ringkas), dan waktu berpikir (wait time) sebelum menunjuk siswa menjawab.',
+                pitfalls: 'Menurunkan standar intelektual materi hanya karena kemampuan bahasa Inggris siswa terbatas, padahal siswa tersebut sangat cerdas secara konseptual.',
+                interviewTip: 'Sampaikan prinsip emas pendidikan internasional: "Every teacher in an international school is a teacher of language"—tunjukkan contoh lembar kerja (worksheet) terdiferensiasi untuk siswa EAL.'
+            },
+            {
+                id: 'access_arrangements',
+                title: '9. Access Arrangements & Special Considerations (SEND)',
+                category: 'Pedagogi & Kelas Internasional',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                codeRef: 'Extra Time 25% • Word Processor • Reader / Scribe • SEND',
+                summary: 'Akomodasi resmi bagi siswa berkebutuhan khusus (SEND) atau kondisi medis agar mereka dapat mengikuti ujian secara adil.',
+                concept: 'Access Arrangements (seperti tambahan waktu ujian 25%, penggunaan pengolah kata tanpa pemeriksa ejaan, kertas cetak besar, atau ruang terpisah) disetujui sebelum ujian berdasarkan bukti psikologis dan "Normal Way of Working" di kelas. Special Considerations adalah penyesuaian pasca-ujian akibat kejadian mendadak (sakit akut/duka) saat hari ujian.',
+                classroom: 'Guru subjek bekerja sama dengan koordinator SENCO (Special Educational Needs Coordinator) untuk menerapkan akomodasi tersebut secara konsisten dalam ulangan kelas sehari-hari sebagai bukti dokumentasi.',
+                pitfalls: 'Baru mengusulkan tambahan waktu (Extra Time) menjelang ujian akhir tanpa catatan bukti bahwa siswa memang menggunakan fasilitas tersebut dalam pembelajaran rutin.',
+                interviewTip: 'Tunjukkan kepekaan inklusif Anda dan pemahaman mengenai kolaborasi guru kelas dengan departemen Learning Support / SENCO.'
+            },
+            {
+                id: 'academic_integrity',
+                title: '10. Academic Integrity & Pencegahan Plagiarisme / AI Misuse',
+                category: 'Struktur Penilaian & Tier',
+                badgeColor: 'bg-oxfordCrimson-100 text-oxfordCrimson-900',
+                codeRef: 'JCQ / Cambridge Malpractice Rules • AI Use Policy',
+                summary: 'Protokol ketat integritas akademik, pencegahan kecurangan ujian, dan tata kelola penggunaan kecerdasan buatan (AI).',
+                concept: 'Dewan ujian Inggris menerapkan sanksi diskualifikasi seluruh mata pelajaran apabila ditemukan plagiarisme atau penggunaan AI generatif (seperti ChatGPT) yang tidak diakui dalam komponen Coursework/NEA. Siswa wajib menandatangani deklarasi keaslian karya dan mencantumkan sitasi sumber secara akurat.',
+                classroom: 'Guru merancang tugas proses bertahap (outline, catatan riset, draf bertanggal di Google Docs dengan riwayat versi/version history) serta mengajarkan literasi sitasi sejak kelas 10.',
+                pitfalls: 'Menerima tugas esai panjang yang dikerjakan sepenuhnya di rumah tanpa memantau proses penyusunannya di kelas, sehingga sulit memverifikasi keaslian karya siswa.',
+                interviewTip: 'Jelaskan bagaimana Anda memanfaatkan riwayat revisi dokumen digital dan wawancara lisan singkat (viva voce) untuk memastikan integritas akademik siswa di era AI.'
+            },
+            {
+                id: 'teacher_qualifications',
+                title: '11. Kualifikasi Guru Internasional (PGCEi, iQTS, & Cambridge PDQ)',
+                category: 'Karier & Sertifikasi Guru',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                codeRef: 'PGCEi • iQTS (UK Gov) • Cambridge PDQ • BSO / COBIS',
+                summary: 'Peta sertifikasi profesional bagi guru Indonesia dan global untuk meningkatkan daya saing dan jenjang karier di sekolah internasional.',
+                concept: '• PGCEi (Postgraduate Certificate in Education International): Program pascasarjana teori & refleksi pedagogi dari universitas Inggris (misal Nottingham, Warwick, Sunderland) yang dapat ditempuh sambil mengajar.\n• iQTS (International Qualified Teacher Status): Kualifikasi mengajar resmi berstandar pemerintah Inggris (DfE) yang setara penuh dengan QTS domestik Inggris.\n• Cambridge PDQ (Professional Development Qualifications): Sertifikat/Diploma praktik mengajar reflektif terakreditasi Cambridge.',
+                classroom: 'Guru mengintegrasikan siklus penelitian tindakan kelas (Action Research), observasi sejawat (Peer Observation), dan portofolio bukti dampak pembelajaran siswa.',
+                pitfalls: 'Mengira bahwa kemampuan bahasa Inggris yang fasih saja sudah cukup tanpa memahami kerangka pedagogi British, Safeguarding (perlindungan anak), dan penilaian berbasis kriteria.',
+                interviewTip: 'Pelajari standar "Safeguarding & Child Protection" (KCSIE) serta komitmen pengembangan profesional berkelanjutan (CPD)—dua hal yang hampir selalu ditanyakan kepala sekolah internasional!'
+            },
+            {
+                id: 'mock_predicted_grades',
+                title: '12. Mock Exams, Predicted Grades, & Grade Boundaries',
+                category: 'Karier & Sertifikasi Guru',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                codeRef: 'Mock Examinations • Forecast / Predicted Grades • UCAS',
+                summary: 'Siklus ujian percobaan sekolah dan tanggung jawab guru dalam menetapkan prediksi nilai akhir yang akurat dan etis.',
+                concept: 'Mock Exams adalah simulasi ujian penuh di bawah kondisi ruang ujian resmi (biasanya diadakan pada November/Januari kelas 11). Hasil Mock Exam menjadi dasar utama guru menetapkan "Forecast / Predicted Grades" yang digunakan untuk penentuan Tier ujian, pendaftaran Sixth Form (A-Level/IB), serta pendaftaran awal universitas (UCAS).',
+                classroom: 'Guru mengoreksi kertas Mock Exam secara ketat menggunakan Mark Scheme tahun ujian terkait, mengadakan sesi "Walking-Talking Mock" (membahas soal langkah demi langkah), dan menyusun rencana intervensi personal bagi siswa di batas nilai (borderline Grade 3/4 atau 6/7).',
+                pitfalls: 'Memberikan Predicted Grade yang terlalu melambung (over-inflated) demi menyenangkan orang tua, yang justru merusak kredibilitas sekolah di mata universitas dan membuat siswa lengah belajar.',
+                interviewTip: 'Jelaskan pendekatan berbasis bukti (triangulasi data Mock Exam, tes topik, dan tren perkembangan siswa) untuk menghasilkan Predicted Grades yang akurat, adil, dan dapat dipertanggungjawabkan.'
+            }
+        ];
+
+        // Dataset Matriks Komparasi (Tab 3 — 6 Parameter Analisis)
+        const COMPARE_ENTITIES_DATA = {
+            caie: {
+                id: 'caie',
+                title: 'Cambridge CAIE (IGCSE)',
+                badge: 'Paling Populer di Asia & SPK',
+                headerBg: 'bg-britishBlue-900',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Bagian dari University of Cambridge; digunakan di >10.000 sekolah di 160 negara (paling dominan di Indonesia).',
+                    'Menyediakan pilihan kode silabus A*–G atau 9–1 (tergantung wilayah/kebijakan sekolah) dilengkapi PUM (0–100).',
+                    'Umumnya Linear (seluruh ujian diambil pada akhir program di seri Mei/Juni atau Okt/Nov), dengan opsi staged assessment pada beberapa subjek.',
+                    'Dirancang khusus untuk siswa multikultural dan penutur bahasa kedua (EAL); bebas idiom lokal Inggris.',
+                    'Menyediakan jalur Core (maks. C/5) vs Extended (hingga A*/9) serta opsi Practical Test atau Alternative to Practical.',
+                    'Diakui penuh oleh seluruh universitas Inggris (termasuk Oxbridge), AS (Ivy League), Australia, Eropa, & Asia.'
+                ]
+            },
+            edexcel: {
+                id: 'edexcel',
+                title: 'Pearson Edexcel (IGCSE)',
+                badge: 'Skala 9–1 & Opsi Modular',
+                headerBg: 'bg-oxfordCrimson-800',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Bagian dari Pearson plc (organisasi pendidikan terbesar di Inggris); hadir di ribuan sekolah internasional di >80 negara.',
+                    'Menggunakan skala angka 9–1 secara penuh pada seluruh mata pelajaran International GCSE agar sejajar langsung dengan UK GCSE.',
+                    'Menawarkan fleksibilitas jalur Linear maupun rute Modular baru (siswa dapat menempuh unit ujian secara bertahap per sesi).',
+                    'Konteks soal modern dan terstruktur; dilengkapi alat analitik digital ResultsPlus untuk membedah performa per soal.',
+                    'Menyediakan Foundation Tier (maks. Grade 5) vs Higher Tier (Grade 9–4) pada subjek berjenjang seperti Matematika.',
+                    'Diakui setara penuh dengan UK GCSE oleh seluruh universitas di Inggris, Persemakmuran, AS, dan dunia.'
+                ]
+            },
+            oxfordaqa: {
+                id: 'oxfordaqa',
+                title: 'OxfordAQA (IGCSE)',
+                badge: 'Prinsip Fair Assessment',
+                headerBg: 'bg-royalNavy-900',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Usaha patungan Oxford University Press (OUP) dan AQA (dewan ujian terbesar untuk sekolah di Inggris).',
+                    'Menggunakan skala angka 9–1 berstandar Ofqual dengan penjaminan kesetaraan mutu Inggris.',
+                    'Mayoritas berbentuk Linear dengan asesmen berfokus pada penerapan pengetahuan dan keterampilan riset (International EPQ).',
+                    'Mengusung "Fair Assessment": menguji kompetensi subjek tanpa hambatan bahasa Inggris yang terlalu rumit atau bias budaya lokal UK.',
+                    'Tersedia Foundation Tier (Grade 5–1) dan Higher Tier (Grade 9–4) pada Matematika serta pilihan Bahasa Inggris yang fleksibel.',
+                    'Diakui penuh oleh universitas papan atas di Inggris, AS, Kanada, Australia, dan Timur Tengah.'
+                ]
+            },
+            uk_gcse: {
+                id: 'uk_gcse',
+                title: 'UK Domestic GCSE',
+                badge: 'Kurikulum Nasional Inggris',
+                headerBg: 'bg-britishBlue-800',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Diregulasi langsung oleh Ofqual (pemerintah Inggris); wajib di sekolah negeri Inggris, Wales, dan Irlandia Utara.',
+                    'Wajib menggunakan skala angka 9–1 sejak reformasi kurikulum Inggris 2017–2020.',
+                    '100% Linear; komponen Coursework/NEA dikurangi drastis pada sebagian besar subjek akademik.',
+                    'Menggunakan referensi geografi, sejarah, sastra, dan budaya Inggris Raya yang kental.',
+                    'Foundation Tier (Grade 5–1) vs Higher Tier (Grade 9–4) serta Practical Endorsement wajib di laboratorium sekolah UK.',
+                    'Kualifikasi standar nasional Inggris Raya untuk lanjut ke A-Level, T-Level, dan universitas UK.'
+                ]
+            },
+            igcse_general: {
+                id: 'igcse_general',
+                title: 'International GCSE (IGCSE)',
+                badge: 'Adaptasi Sekolah Internasional',
+                headerBg: 'bg-oxfordCrimson-700',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Dikelola oleh CAIE, Pearson Edexcel, dan OxfordAQA bagi sekolah internasional di lebih dari 150 negara (termasuk SPK Indonesia).',
+                    'Tersedia skala 9–1 maupun A*–G (khusus Cambridge) sesuai kebutuhan regulasi lokal dan tujuan studi siswa.',
+                    'Tersedia sesi ujian multi-musim (Mei/Juni & Okt/Nov) serta opsi Linear maupun Modular.',
+                    'Dirancang dengan perspektif global, studi kasus internasional, dan dukungan bahasa bagi siswa EAL.',
+                    'Memiliki opsi Alternative to Practical (ujian tertulis praktikum) bagi sekolah dengan keterbatasan alat lab.',
+                    'Diakui setara dengan UK GCSE oleh universitas dunia dan Kemendikbudristek (melalui mekanisme penyetaraan SPK).'
+                ]
+            },
+            merdeka_ib: {
+                id: 'merdeka_ib',
+                title: 'Kurikulum Merdeka / IB MYP',
+                badge: 'Pembanding Nasional & IB',
+                headerBg: 'bg-britishGold-600',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Kurikulum Merdeka (Kemendikbudristek RI — Fase E Kelas 10) atau IB Middle Years Programme (IBO — Jenjang SMP/SMA awal).',
+                    'Kurikulum Merdeka memakai skala 0–100 & deskripsi capaian; IB MYP memakai kriteria A–D dengan skor akhir 1–7.',
+                    'Berbasis penilaian formatif/sumatif berkelanjutan oleh guru sekolah, proyek P5 (Merdeka), atau eAssessment & Personal Project (IB MYP).',
+                    'Kurikulum Merdeka berfokus pada konteks nasional & kearifan lokal; IB MYP menekankan konsep interdisipliner global.',
+                    'Tidak ada pembagian jalur ujian Core/Extended eksternal; diferensiasi dilakukan langsung oleh guru di dalam kelas.',
+                    'Kurikulum Merdeka untuk ijazah nasional RI; IB MYP merupakan jembatan menuju IB Diploma Programme (IBDP).'
+                ]
+            },
+            core_tier: {
+                id: 'core_tier',
+                title: 'Core / Foundation Tier',
+                badge: 'Fondasi Inti • Maks. C / 5',
+                headerBg: 'bg-slate-700',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Disediakan oleh CAIE, Edexcel, dan OxfordAQA pada mata pelajaran berjenjang (Matematika, Sains, Bahasa).',
+                    'Rentang nilai dibatasi dari Grade C hingga G (skala lama) atau Grade 5 hingga 1 (skala 9–1).',
+                    'Kertas ujian terpisah (misal Paper 1 & Paper 3 pada Cambridge) yang hanya menguji silabus inti (Core content).',
+                    'Struktur kalimat soal lebih ringkas, bertahap (scaffolded), dan mengurangi beban kognitif bahasa abstrak.',
+                    'Mengamankan kelulusan Standard Pass (Grade C / 4) hingga Strong Pass (Grade 5) tanpa risiko terjatuh ke nilai U.',
+                    'Memenuhi syarat kelulusan umum GCSE/IGCSE, namun biasanya belum cukup untuk mengambil subjek tersebut di A-Level.'
+                ]
+            },
+            extended_tier: {
+                id: 'extended_tier',
+                title: 'Extended / Higher Tier',
+                badge: 'Materi Penuh • Hingga A* / 9',
+                headerBg: 'bg-britishBlue-900',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Jalur standar bagi siswa berkemampuan menengah ke atas yang menargetkan nilai puncak (Grade 7–9 / A–A*).',
+                    'Membuka seluruh rentang nilai tertinggi dari A* hingga E (skala lama) atau Grade 9 hingga 4/3 (skala 9–1).',
+                    'Mengerjakan kertas ujian tingkat lanjut (misal Paper 2 & Paper 4 pada Cambridge) yang mencakup Core + Supplement.',
+                    'Menuntut kemampuan penalaran tingkat tinggi (AO2 & AO3), pemecahan masalah kompleks, dan esai analitis.',
+                    'Memiliki ambang batas lulus minimal lebih tinggi; jika skor di bawah batas Grade E/3 maka langsung mendapat nilai U.',
+                    'Wajib ditempuh bagi siswa yang berencana melanjutkan subjek tersebut ke jenjang A-Level, IB HL, atau jurusan kompetitif.'
+                ]
+            },
+            linear_full: {
+                id: 'linear_full',
+                title: 'Linear Full Assessment',
+                badge: 'Semua Subjek Non-Tiered',
+                headerBg: 'bg-oxfordCrimson-900',
+                params: [
+                    '1. Badan Regulasi & Cakupan',
+                    '2. Skala Penilaian Resmi',
+                    '3. Struktur Ujian (Linear vs Modular)',
+                    '4. Konteks Soal & Ramah EAL',
+                    '5. Pilihan Tier & Praktikum',
+                    '6. Pengakuan Universitas Global'
+                ],
+                values: [
+                    'Diterapkan pada mayoritas subjek Humaniora & Sosial (History, Geography, Economics, Business Studies, Computer Science).',
+                    'Seluruh kandidat mengikuti kertas ujian yang sama dengan peluang meraih rentang nilai penuh dari A*–G atau 9–1.',
+                    'Seluruh komponen kertas ujian ditempuh pada satu sesi ujian akhir di penghujung program studi 2 tahun.',
+                    'Diferensiasi terjadi di dalam soal itu sendiri (incline of difficulty: dimulai dari soal AO1 mudah hingga esai AO3 sulit).',
+                    'Tidak ada pemilihan Core vs Extended; guru mendiferensiasi target pencapaian siswa melalui strategi belajar di kelas.',
+                    'Diakui secara luas sebagai bukti ketahanan akademik dan penguasaan materi komprehensif pada akhir Key Stage 4.'
+                ]
+            }
+        };
+
+        // 6 Soal Kuis Studi Kasus Guru Internasional (Tab 5)
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. Anda mengajar Cambridge IGCSE Mathematics (0580) di kelas 11. Seorang siswa memiliki pemahaman dasar yang baik namun sering kesulitan pada soal aljabar abstrak tingkat lanjut dan berisiko mendapatkan nilai U jika dipaksakan mengambil kertas Extended. Orang tuanya menginginkan nilai minimal Grade C (Standard Pass) agar ia lulus syarat kelulusan SMA. Apa rekomendasi terbaik Anda?",
+                options: [
+                    "Mendaftarkan siswa tersebut pada jalur Core Tier (Paper 1 & 3) karena jalur ini menguji materi inti dengan tingkat kesulitan terukur dan memungkinkan siswa meraih hingga Grade C (atau Grade 5)",
+                    "Tetap mendaftarkannya ke jalur Extended Tier karena jalur Core hanya memberikan nilai maksimal Grade E",
+                    "Membiarkan siswa mengerjakan Paper 1 (Core) dan Paper 4 (Extended) secara bersamaan",
+                    "Mengganti kode silabus siswa menjadi UK Domestic GCSE tanpa persetujuan kepala sekolah"
+                ],
+                answer: 0,
+                explain: "Jalur Core Tier dirancang khusus untuk mengamankan potensi siswa agar mencapai hingga Grade C (skala A*–G) atau Grade 5 (skala 9–1) dengan fokus pada penguasaan konsep inti tanpa risiko jatuh ke Ungraded (U) akibat soal Supplement Extended yang terlalu kompleks."
+            },
+            {
+                q: "2. Dalam ujian IGCSE Geography / Economics bernilai 6 poin, soal berbunyi: 'Evaluate the impact of multinational corporations on developing economies.' Seorang siswa EAL menulis definisi perusahaan multinasional dan menyebutkan 3 keuntungan saja tanpa membahas dampak negatif maupun kesimpulan akhir. Mengapa ia tidak bisa memperoleh nilai penuh?",
+                options: [
+                    "Karena siswa tersebut seharusnya menggambar grafik penawaran dan permintaan",
+                    "Karena Command Word 'Evaluate' menuntut penimbangan dua sisi argumen (keuntungan dan kerugian/keterbatasan) yang diakhiri dengan keputusan/penilaian beralasan (AO3), bukan sekadar deskripsi satu sisi",
+                    "Karena tulisan siswa kurang dari 500 kata",
+                    "Karena soal bernilai 6 poin hanya menilai hafalan definisi (AO1)"
+                ],
+                answer: 1,
+                explain: "Dalam taksonomi Command Words GCSE/IGCSE, kata perintah 'Evaluate' menguji Assessment Objective 3 (AO3). Kandidat wajib menganalisis argumen pendukung maupun kontra/keterbatasan serta memberikan kesimpulan atau penilaian akhir (supported judgement) untuk menembus Level tertinggi pada rubrik Mark Scheme."
+            },
+            {
+                q: "3. Menjelang batas akhir pendaftaran Sixth Form (A-Level) dan pengiriman data ke dewan ujian, Anda diminta menyerahkan 'Predicted Grades' (Forecast Grades) untuk 25 siswa kelas 11 Anda. Beberapa orang tua meminta Anda menaikkan prediksi nilai anak mereka dari Grade 5 menjadi Grade 8 agar terlihat bagus. Sikap profesional guru internasional yang tepat adalah...",
+                options: [
+                    "Menaikkan seluruh Predicted Grades sebesar 2 tingkat agar orang tua senang",
+                    "Menetapkan Predicted Grades secara objektif berdasarkan triangulasi bukti data (hasil Mock Exam, tes topik, dan tren peningkatan siswa) serta menjelaskan standar penilaian tersebut secara empatik kepada orang tua",
+                    "Mengosongkan kolom Predicted Grades dan menyerahkannya kepada bagian tata usaha",
+                    "Memberikan prediksi nilai rendah kepada seluruh siswa agar mereka takut dan belajar lebih giat"
+                ],
+                answer: 1,
+                explain: "Predicted Grades harus berbasis bukti akademik yang dapat dipertanggungjawabkan (triangulasi Mock Exam dan asesmen formatif). Inflasi prediksi nilai yang tidak realistis merusak kredibilitas sekolah di mata universitas dan membuat siswa lengah mempersiapkan ujian akhir."
+            },
+            {
+                q: "4. Di kelas IGCSE Science Anda terdapat beberapa siswa EAL (English as an Additional Language) yang sangat cerdas secara logika sains, namun sering kehilangan poin saat menjawab soal uraian panjang karena bingung menyusun kalimat ilmiah dalam bahasa Inggris. Strategi diferensiasi kelas manakah yang paling efektif?",
+                options: [
+                    "Melarang siswa menggunakan bahasa Inggris dan meminta mereka menjawab dalam bahasa ibu saat ujian resmi Cambridge",
+                    "Memberikan dukungan bahasa (scaffolding) berupa glosarium kosakata teknis (Tier 3), kerangka pembuka kalimat (Sentence Starters), dan pelatihan membedah Command Words tanpa menurunkan standar konsep sains",
+                    "Mengurangi materi sains mereka hingga setara tingkat sekolah dasar",
+                    "Meminta mereka menghafal seluruh isi buku teks kata demi kata"
+                ],
+                answer: 1,
+                explain: "Di sekolah internasional, guru menerapkan prinsip 'High Challenge, High Support': standar konseptual materi tetap dijaga tinggi sementara hambatan bahasa (CALP) dijembatani melalui scaffolding kosakata Tier 2/3, Sentence Starters, dan representasi visual (Dual Coding)."
+            },
+            {
+                q: "5. Anda membimbing komponen Non-Exam Assessment (NEA) / Coursework pada mata pelajaran IGCSE Art & Design / Computer Science. Dua minggu sebelum tenggat pengumpulan, seorang siswa menyerahkan esai evaluasi proyek yang bahasanya jauh melampaui kemampuan menulisnya sehari-hari dan tidak sesuai dengan catatan prosesnya di kelas. Tindakan yang wajib dilakukan guru adalah...",
+                options: [
+                    "Langsung mengunggah karya tersebut ke portal dewan ujian agar tidak melewati tenggat waktu",
+                    "Menahan pengiriman, memeriksa riwayat versi dokumen (version history), serta melakukan wawancara verifikasi keaslian karya (viva voce) sesuai protokol Academic Integrity & pencegahan AI Misuse",
+                    "Menulis ulang bagian yang mencurigakan atas nama siswa tersebut",
+                    "Memberikan nilai maksimal karena bahasanya terlihat sangat akademis"
+                ],
+                answer: 1,
+                explain: "Berdasarkan regulasi JCQ dan Cambridge mengenai Academic Integrity & AI Misuse, guru tidak boleh mengautentikasi karya yang diragukan keasliannya. Guru wajib memverifikasi riwayat proses pembuatan karya dan melakukan klarifikasi lisan sebelum menandatangani deklarasi keaslian."
+            },
+            {
+                q: "6. Dalam wawancara kerja di sebuah sekolah internasional British di Jakarta/Surabaya, Kepala Sekolah bertanya: 'Apa perbedaan utama antara jalur Linear dan jalur Modular pada kualifikasi GCSE/IGCSE?' Jawaban mana yang menunjukkan pemahaman paling akurat?",
+                options: [
+                    "Jalur Linear berarti siswa hanya belajar secara daring, sedangkan Modular berarti tatap muka di kelas",
+                    "Pada jalur Linear (seperti mayoritas Cambridge IGCSE & UK GCSE), seluruh kertas ujian ditempuh pada satu sesi akhir program 2 tahun; sedangkan pada jalur Modular (seperti rute baru Pearson Edexcel International GCSE), ujian dibagi ke dalam unit-unit yang dapat ditempuh secara bertahap per sesi",
+                    "Jalur Linear hanya menggunakan skala huruf A–E, sedangkan Modular menggunakan skala 1–100",
+                    "Jalur Linear tidak memiliki ujian tertulis sama sekali"
+                ],
+                answer: 1,
+                explain: "Linear assessment mensyaratkan seluruh ujian akhir diambil di penghujung program studi (biasanya akhir kelas 11), sedangkan Modular assessment memungkinkan siswa mengambil ujian per unit secara bertahap di beberapa musim ujian dan mengulang unit tertentu jika diperlukan."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. STATE APLIKASI & SISTEM PELACAKAN AKTIVITAS (LOCALSTORAGE)
+         * ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'gcse_teacher_activity_log';
+        let activityLog = [];
+        let compareColumnCount = 3;
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let analyticsChartInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadActivityLog();
+            renderCatalog12Grid();
+            initCompareDropdowns();
+            applyComparePreset('boards_3', false);
+            runClassroomSimulator(false);
+            renderQuiz();
+            refreshAllBadgesAndAnalytics();
+        });
+
+        function loadActivityLog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) activityLog = parsed;
+                }
+            } catch (e) {
+                activityLog = [];
+            }
+        }
+
+        function saveActivityLog() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+            } catch (e) {
+                console.warn('Gagal menyimpan log:', e);
+            }
+        }
+
+        function trackActivity(itemName, categoryName, pulseBadgeId = null) {
+            const nowStr = new Date().toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            let entry = activityLog.find(item => item.name === itemName);
+            if (entry) {
+                entry.count += 1;
+                entry.lastTime = nowStr;
+            } else {
+                entry = {
+                    name: itemName,
+                    category: categoryName,
+                    count: 1,
+                    lastTime: nowStr
+                };
+                activityLog.push(entry);
+            }
+
+            saveActivityLog();
+            refreshAllBadgesAndAnalytics();
+            showToast(`Tercatat: ${itemName} (+1)`);
+
+            if (pulseBadgeId) {
+                const badgeEl = document.getElementById(pulseBadgeId);
+                if (badgeEl) {
+                    badgeEl.classList.remove('counter-pulse');
+                    void badgeEl.offsetWidth;
+                    badgeEl.classList.add('counter-pulse');
+                }
+            }
+        }
+
+        function getCount(itemName) {
+            const found = activityLog.find(i => i.name === itemName);
+            return found ? found.count : 0;
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PEMBARUAN BADGE REAL-TIME & MODAL ANALITIK
+         * ------------------------------------------------------------------- */
+        function refreshAllBadgesAndAnalytics() {
+            // 1. Update Nav Tab Counters (Desktop & Mobile)
+            const navMap = [
+                { key: 'Tab 1: Beranda & Arsitektur GCSE', desk: 'nav-count-beranda', mob: 'mob-count-beranda' },
+                { key: 'Tab 2: 12 Komponen & Exam Boards', desk: 'nav-count-katalog', mob: 'mob-count-katalog' },
+                { key: 'Tab 3: Matriks Komparasi Kurikulum', desk: 'nav-count-komparasi', mob: 'mob-count-komparasi' },
+                { key: 'Tab 4: Simulator Kelas & Kelulusan', desk: 'nav-count-simulator', mob: 'mob-count-simulator' },
+                { key: 'Tab 5: Kuis Studi Kasus Guru', desk: 'nav-count-kuis', mob: 'mob-count-kuis' }
+            ];
+            navMap.forEach(n => {
+                const c = getCount(n.key);
+                const dEl = document.getElementById(n.desk);
+                const mEl = document.getElementById(n.mob);
+                if (dEl) dEl.innerText = c;
+                if (mEl) mEl.innerText = c;
+            });
+
+            // 2. Update 4 Pilar & Tabel Nilai Badges
+            Object.values(PILAR_DETAILS).forEach(p => {
+                const el = document.getElementById(p.badgeId);
+                if (el) el.innerText = `👁️ ${getCount(p.trackName)}x dipelajari`;
+            });
+
+            const gradeTotal = activityLog
+                .filter(i => i.name.startsWith('Tabel Nilai:'))
+                .reduce((s, i) => s + i.count, 0);
+            const gradeBadge = document.getElementById('badge-grade-table');
+            if (gradeBadge) gradeBadge.innerText = `👁️ ${gradeTotal}x baris nilai diklik`;
+
+            // 3. Update 12 Topik GCSE Badges
+            CATALOG_12_TOPICS.forEach(item => {
+                const el = document.getElementById(`badge-topic-${item.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Topik GCSE: ${item.title}`)}x dipelajari`;
+            });
+
+            // 4. Update Komparasi, Simulator & Kuis Badges
+            const compBadge = document.getElementById('badge-compare-view');
+            if (compBadge) compBadge.innerText = `👁️ ${getCount('Komparasi: Analisis Exam Board')}x komparasi dianalisis`;
+
+            const simBadge = document.getElementById('badge-sim-run');
+            if (simBadge) simBadge.innerText = `👁️ ${getCount('Simulator: Prediksi Kelulusan GCSE')}x simulasi dijalankan`;
+
+            const quizBadge = document.getElementById('badge-quiz-count');
+            if (quizBadge) quizBadge.innerText = `👁️ ${getCount('Kuis: Jawab Studi Kasus Guru')}x soal dijawab`;
+
+            // 5. Total Klik Global
+            const totalAll = activityLog.reduce((sum, item) => sum + item.count, 0);
+            document.getElementById('header-total-clicks').innerText = `${totalAll} Klik`;
+            document.getElementById('fab-total-clicks').innerText = `${totalAll} Interaksi`;
+            document.getElementById('modal-total-clicks').innerText = totalAll;
+
+            // 6. Kategori Teraktif
+            const catTotals = {};
+            activityLog.forEach(item => {
+                catTotals[item.category] = (catTotals[item.category] || 0) + item.count;
+            });
+            let topCat = '-';
+            let maxVal = 0;
+            Object.entries(catTotals).forEach(([cat, val]) => {
+                if (val > maxVal) {
+                    maxVal = val;
+                    topCat = cat;
+                }
+            });
+            document.getElementById('modal-top-category').innerText = topCat;
+
+            // 7. Persentase Cakupan Materi (12 Topik GCSE)
+            const targetKeys = new Set(CATALOG_12_TOPICS.map(m => `Topik GCSE: ${m.title}`));
+            const exploredCount = activityLog.filter(item => targetKeys.has(item.name)).length;
+            const totalModules = targetKeys.size; // 12
+            const pct = Math.min(100, Math.round((exploredCount / totalModules) * 100));
+
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('modal-progress-percent').innerText = `${pct}%`;
+            document.getElementById('modal-coverage-detail').innerText = `${exploredCount} dari ${totalModules} topik dipelajari`;
+
+            // 8. Top 5 Materi Terpopuler
+            const top5 = [...activityLog].sort((a, b) => b.count - a.count).slice(0, 5);
+            const top5El = document.getElementById('top-5-list');
+            if (top5.length === 0) {
+                top5El.innerHTML = `<p class="text-slate-400 italic py-4 text-center">Belum ada interaksi tercatat. Klik kartu pilar atau salah satu dari 12 Topik GCSE/IGCSE untuk mulai belajar!</p>`;
+            } else {
+                top5El.innerHTML = top5.map((item, idx) => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="truncate pr-2 font-semibold text-slate-700">
+                            <span class="inline-block w-5 text-oxfordCrimson-800 font-extrabold">#${idx + 1}</span> ${item.name}
+                        </span>
+                        <span class="bg-britishGold-100 text-britishGold-700 px-2 py-0.5 rounded-md font-mono font-extrabold shrink-0">${item.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 9. Tabel Log Interaksi
+            const tbody = document.getElementById('analytics-log-tbody');
+            if (activityLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 italic">Belum ada data aktivitas belajar.</td></tr>`;
+            } else {
+                const reversed = [...activityLog].reverse();
+                tbody.innerHTML = reversed.map(item => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="p-2.5 text-slate-500">${item.category}</td>
+                        <td class="p-2.5 text-center font-extrabold text-britishBlue-800 font-mono">${item.count}</td>
+                        <td class="p-2.5 text-right text-slate-400 text-[11px] font-mono">${item.lastTime}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 10. Chart.js Doughnut
+            renderDoughnutChart(catTotals);
+        }
+
+        function renderDoughnutChart(catTotals) {
+            const canvas = document.getElementById('analyticsChart');
+            const emptyMsg = document.getElementById('chart-empty-msg');
+            if (!canvas) return;
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+                analyticsChartInstance = null;
+            }
+
+            if (labels.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            analyticsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#1e3a8a', // British Royal Blue
+                            '#9f1239', // Oxford Crimson
+                            '#f59e0b', // British Gold
+                            '#0f172a', // Royal Navy
+                            '#be123c', // Crimson 700
+                            '#2563eb', // Blue 600
+                            '#d97706'  // Gold 600
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.parsed} klik`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            while (container.children.length >= 3) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = "bg-royalNavy-950/95 text-white border border-britishGold-500/70 text-xs px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2.5 transition-all duration-300 transform translate-x-4 opacity-0";
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-oxfordCrimson-800 text-britishGold-400 flex items-center justify-center text-[10px] shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="truncate font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVIGASI ANTAR TAB
+         * ------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`sec-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-oxfordCrimson-800', 'text-white', 'shadow', 'border', 'border-britishGold-400/50');
+                btn.classList.add('text-slate-300');
+            });
+            const activeDesk = document.getElementById(`nav-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-oxfordCrimson-800', 'text-white', 'shadow', 'border', 'border-britishGold-400/50');
+                activeDesk.classList.remove('text-slate-300');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-oxfordCrimson-800', 'text-white');
+                btn.classList.add('bg-white/10', 'text-slate-300');
+            });
+            const activeMob = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-oxfordCrimson-800', 'text-white');
+                activeMob.classList.remove('bg-white/10', 'text-slate-300');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. MODAL DETAIL PILAR (TAB 1)
+         * ------------------------------------------------------------------- */
+        function openPilarModal(pilarKey) {
+            const data = PILAR_DETAILS[pilarKey];
+            if (!data) return;
+
+            trackActivity(data.trackName, 'Beranda & KS4', data.badgeId);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-britishGold-500/20 text-britishGold-400 border border-britishGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Pilar Kurikulum & Pedagogi GCSE
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${data.title}</h3>
+                <p class="text-xs text-slate-300 mt-1">${data.subtitle}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-britishGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(data.trackName)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-royalNavy-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-book-open text-britishBlue-800"></i>
+                        <span>${data.section1Title}</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed whitespace-pre-line">${data.section1Body}</p>
+                </div>
+
+                <div class="bg-oxfordCrimson-50 p-4 rounded-2xl border border-oxfordCrimson-200 space-y-1.5">
+                    <h4 class="font-extrabold text-oxfordCrimson-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-chalkboard-user text-oxfordCrimson-700"></i>
+                        <span>${data.section2Title}</span>
+                    </h4>
+                    <p class="text-oxfordCrimson-950 leading-relaxed whitespace-pre-line">${data.section2Body}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. TAB 2: KATALOG 12 KOMPONEN, EXAM BOARDS, & STRATEGI MENGAJAR
+         * ------------------------------------------------------------------- */
+        function renderCatalog12Grid() {
+            const container = document.getElementById('catalog-12-grid');
+            if (!container) return;
+
+            const catFilter = document.getElementById('topic-cat-filter').value;
+            const query = (document.getElementById('topic-search').value || '').toLowerCase();
+
+            const filtered = CATALOG_12_TOPICS.filter(item => {
+                const matchCat = catFilter === 'all' || item.category === catFilter;
+                const matchQuery = item.title.toLowerCase().includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.codeRef.toLowerCase().includes(query) ||
+                    item.concept.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <i class="fa-solid fa-book-open text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-600">Tidak ada topik GCSE/IGCSE yang cocok dengan filter atau kata kunci Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const count = getCount(`Topik GCSE: ${item.title}`);
+                return `
+                    <div onclick="openTopicDetailModal('${item.id}')" class="bg-white rounded-2xl border-2 border-slate-200/90 hover:border-britishBlue-800 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between p-5 space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.category}
+                                </span>
+                                <span id="badge-topic-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x dipelajari
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-britishBlue-800 transition leading-snug">${item.title}</h4>
+                                <span class="text-[11px] font-mono text-oxfordCrimson-800 font-bold block mt-0.5">${item.codeRef}</span>
+                                <p class="text-xs text-slate-600 leading-relaxed mt-2">${item.summary}</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-britishBlue-800 group-hover:underline">
+                            <span>Bedah 4 Aspek Pedagogi & Wawancara</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openTopicDetailModal(topicId) {
+            const item = CATALOG_12_TOPICS.find(m => m.id === topicId);
+            if (!item) return;
+
+            trackActivity(`Topik GCSE: ${item.title}`, '12 Topik GCSE', `badge-topic-${item.id}`);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-britishGold-500/20 text-britishGold-400 border border-britishGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${item.category}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${item.title}</h3>
+                <p class="text-xs text-slate-300 font-mono mt-0.5">${item.codeRef}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-britishGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(`Topik GCSE: ${item.title}`)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <!-- Aspek 1: Konsep & Standar Resmi -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-royalNavy-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-landmark text-britishBlue-800"></i>
+                        <span>1. Konsep & Standar Resmi</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed">${item.concept}</p>
+                </div>
+
+                <!-- Aspek 2: Implikasi Praktis di Kelas -->
+                <div class="bg-britishBlue-50 p-4 rounded-2xl border border-britishBlue-200 space-y-1.5">
+                    <h4 class="font-extrabold text-britishBlue-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-chalkboard-user text-britishBlue-700"></i>
+                        <span>2. Implikasi Praktis di Kelas</span>
+                    </h4>
+                    <p class="text-britishBlue-950 leading-relaxed">${item.classroom}</p>
+                </div>
+
+                <!-- Aspek 3: Kesalahan Umum Guru Pemula -->
+                <div class="bg-oxfordCrimson-50 p-4 rounded-2xl border border-oxfordCrimson-200 space-y-1.5">
+                    <h4 class="font-extrabold text-oxfordCrimson-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation text-oxfordCrimson-700"></i>
+                        <span>3. Kesalahan Umum Guru Pemula</span>
+                    </h4>
+                    <p class="text-oxfordCrimson-950 leading-relaxed">${item.pitfalls}</p>
+                </div>
+
+                <!-- Aspek 4: Tips Lolos Wawancara Sekolah Internasional -->
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-briefcase text-britishGold-600"></i>
+                        <span>4. Tips Lolos Wawancara Sekolah Internasional</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed">${item.interviewTip}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. TAB 3: MATRIKS KOMPARASI EXAM BOARDS & KURIKULUM (6 PARAMETER)
+         * ------------------------------------------------------------------- */
+        function initCompareDropdowns() {
+            const allItems = Object.values(COMPARE_ENTITIES_DATA);
+            [1, 2, 3].forEach(col => {
+                const sel = document.getElementById(`comp-dim-${col}`);
+                if (!sel) return;
+                sel.innerHTML = allItems.map(d => `<option value="${d.id}">${d.title}</option>`).join('');
+            });
+        }
+
+        function applyComparePreset(presetKey, shouldTrack = true) {
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.className = "preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-britishBlue-800 transition";
+            });
+            const activeBtn = document.getElementById(`preset-btn-${presetKey}`);
+            if (activeBtn) {
+                activeBtn.className = "preset-btn px-3.5 py-2 rounded-xl bg-royalNavy-900 text-britishGold-400 shadow transition";
+            }
+
+            setCompareColumnCount(3, false);
+
+            if (presetKey === 'boards_3') {
+                document.getElementById('comp-dim-1').value = 'caie';
+                document.getElementById('comp-dim-2').value = 'edexcel';
+                document.getElementById('comp-dim-3').value = 'oxfordaqa';
+            } else if (presetKey === 'uk_igcse_merdeka') {
+                document.getElementById('comp-dim-1').value = 'uk_gcse';
+                document.getElementById('comp-dim-2').value = 'igcse_general';
+                document.getElementById('comp-dim-3').value = 'merdeka_ib';
+            } else if (presetKey === 'tiers_3') {
+                document.getElementById('comp-dim-1').value = 'core_tier';
+                document.getElementById('comp-dim-2').value = 'extended_tier';
+                document.getElementById('comp-dim-3').value = 'linear_full';
+            }
+
+            if (shouldTrack) {
+                trackActivity('Komparasi: Analisis Exam Board', 'Komparasi Board', 'badge-compare-view');
+                trackActivity(`Preset Komparasi: ${presetKey.replace(/_/g, ' ').toUpperCase()}`, 'Komparasi Board');
+            }
+
+            renderCompareTable();
+        }
+
+        function setCompareColumnCount(count, shouldTrack = true) {
+            compareColumnCount = count;
+            const btn2 = document.getElementById('btn-col-2');
+            const btn3 = document.getElementById('btn-col-3');
+            const box3 = document.getElementById('comp-dim-box-3');
+            const grid = document.getElementById('compare-dropdowns-grid');
+
+            if (count === 2) {
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-britishBlue-800 text-white transition";
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+            } else {
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-britishBlue-800 text-white transition";
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-3 gap-4";
+            }
+
+            if (shouldTrack) {
+                trackActivity(`Mode Komparasi ${count} Kolom`, 'Komparasi Board');
+            }
+            renderCompareTable();
+        }
+
+        function handleCompareDropdownChange(colNum) {
+            const sel = document.getElementById(`comp-dim-${colNum}`);
+            const chosen = COMPARE_ENTITIES_DATA[sel.value];
+            trackActivity('Komparasi: Analisis Exam Board', 'Komparasi Board', 'badge-compare-view');
+            if (chosen) {
+                trackActivity(`Pilih Komparasi: ${chosen.title}`, 'Komparasi Board');
+            }
+            renderCompareTable();
+        }
+
+        function renderCompareTable() {
+            const table = document.getElementById('compare-matrix-table');
+            if (!table) return;
+
+            const d1 = COMPARE_ENTITIES_DATA[document.getElementById('comp-dim-1').value] || COMPARE_ENTITIES_DATA.caie;
+            const d2 = COMPARE_ENTITIES_DATA[document.getElementById('comp-dim-2').value] || COMPARE_ENTITIES_DATA.edexcel;
+            const d3 = compareColumnCount === 3 ? (COMPARE_ENTITIES_DATA[document.getElementById('comp-dim-3').value] || COMPARE_ENTITIES_DATA.oxfordaqa) : null;
+
+            const selected = d3 ? [d1, d2, d3] : [d1, d2];
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-royalNavy-950 text-white">
+                        <th class="p-4 font-extrabold w-44">6 Parameter Analisis</th>
+                        ${selected.map(dim => `
+                            <th class="p-4 font-extrabold ${dim.headerBg}">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider text-britishGold-300 mb-0.5">${dim.badge}</span>
+                                <span class="text-sm">${dim.title}</span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    ${d1.params.map((paramLabel, rowIdx) => `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-4 font-bold text-slate-800 bg-slate-50">${paramLabel}</td>
+                            ${selected.map((dim, colIdx) => `
+                                <td class="p-4 text-slate-700 leading-relaxed ${colIdx === 1 ? 'bg-oxfordCrimson-50/25' : (colIdx === 2 ? 'bg-britishGold-50/25' : '')}">
+                                    ${dim.values[rowIdx] || '-'}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. TAB 4: SIMULATOR PERENCANAAN KELAS & PREDIKSI KELULUSAN GCSE
+         * ------------------------------------------------------------------- */
+        function runClassroomSimulator(shouldTrack = true) {
+            if (shouldTrack) {
+                trackActivity('Simulator: Prediksi Kelulusan GCSE', 'Simulator Kelas', 'badge-sim-run');
+            }
+
+            const s1 = parseInt(document.getElementById('slider-1').value, 10); // Past papers & Mark scheme
+            const s2 = parseInt(document.getElementById('slider-2').value, 10); // EAL & Command words
+            const s3 = parseInt(document.getElementById('slider-3').value, 10); // Core vs Extended
+            const s4 = parseInt(document.getElementById('slider-4').value, 10); // AFL & Mock Exam
+            const s5 = parseInt(document.getElementById('slider-5').value, 10); // Praktikum & NEA
+
+            document.getElementById('val-s1').innerText = `${s1}%`;
+            document.getElementById('val-s2').innerText = `${s2}%`;
+            document.getElementById('val-s3').innerText = `${s3}%`;
+            document.getElementById('val-s4').innerText = `${s4}%`;
+            document.getElementById('val-s5').innerText = `${s5}%`;
+
+            // Kalkulasi Proyeksi Tingkat Kelulusan (Grade 4+ / C+)
+            const passRate = Math.min(99.5, Math.max(42.0,
+                44 + (s1 * 0.14) + (s2 * 0.13) + (s3 * 0.14) + (s4 * 0.10) + (s5 * 0.06)
+            ));
+
+            // Kalkulasi Persentase Nilai Puncak (Grade 7–9 / A–A*)
+            const topGrades = Math.min(75.0, Math.max(5.0,
+                4 + (s1 * 0.18) + (s2 * 0.08) + (s3 * 0.10) + (s4 * 0.12) + (s5 * 0.10)
+            ));
+
+            // Indeks Kesiapan Audit Exam Board (BSO / COBIS / Cambridge Inspection)
+            const auditIndex = Math.min(100, Math.round(
+                (s1 * 0.20) + (s2 * 0.20) + (s3 * 0.20) + (s4 * 0.20) + (s5 * 0.20)
+            ));
+
+            document.getElementById('out-pass-rate').innerText = `${passRate.toFixed(1)}%`;
+            document.getElementById('out-top-grades').innerText = `${topGrades.toFixed(1)}%`;
+            document.getElementById('out-audit-index').innerText = `${auditIndex} / 100`;
+
+            const badge = document.getElementById('out-grade-badge');
+            const alevelReady = document.getElementById('out-alevel-ready');
+            const auditStatus = document.getElementById('out-audit-status');
+            let diagnosis = '';
+
+            if (passRate >= 85 && topGrades >= 35) {
+                badge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50";
+                badge.innerText = "Outstanding Cohort";
+                alevelReady.innerText = "Sangat Siap (A-Level/IB)";
+                auditStatus.innerText = "Lolos Penuh";
+                diagnosis = "Perencanaan pedagogi kelas Anda berada pada standar sekolah internasional unggulan (British School Overseas). Kombinasi latihan Mark Scheme, dukungan bahasa EAL, dan penempatan Tier yang akurat memaksimalkan kelulusan Grade 4+ sekaligus mencetak banyak peraih Grade 7–9.";
+            } else if (passRate >= 72) {
+                badge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40";
+                badge.innerText = "Good / Solid Cohort";
+                alevelReady.innerText = "Cukup Siap";
+                auditStatus.innerText = "Memenuhi Standar";
+                diagnosis = "Performa kelas Anda sudah melampaui rata-rata kelulusan nasional Inggris (~70%). Untuk mendongkrak perolehan Grade 7–9 (A–A*), tingkatkan frekuensi umpan balik formatif DIRT (Dedicated Improvement and Reflection Time) serta latihan soal AO3 (Evaluasi/Analisis).";
+            } else {
+                badge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/50";
+                badge.innerText = "Needs Intervention";
+                alevelReady.innerText = "Perlu Penguatan";
+                auditStatus.innerText = "Perlu Perbaikan";
+                diagnosis = "Peringatan Akademik: Rendahnya dukungan bahasa EAL/Command Words atau ketidaktepatan penempatan Core vs Extended berisiko membuat siswa borderline jatuh di bawah Grade 4/C. Segera jadwalkan diagnostik awal, bedah Mark Scheme bersama siswa, dan tinjau ulang Tier ujian sebelum pendaftaran final.";
+            }
+
+            document.getElementById('out-mentor-diagnosis').innerText = diagnosis;
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. TAB 5: KUIS EVALUASI 6 STUDI KASUS GURU INTERNASIONAL
+         * ------------------------------------------------------------------- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 border-b border-slate-200 pb-3">
+                        <span class="bg-royalNavy-900 text-britishGold-400 px-3 py-1 rounded-full">Studi Kasus Guru ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+                        <span>Benar: <strong class="text-britishBlue-800 font-mono text-sm">${quizScore} / ${QUIZ_QUESTIONS.length}</strong></span>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed">${q.q}</h4>
+
+                    <div class="space-y-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-left bg-white hover:bg-britishBlue-50 border border-slate-200 hover:border-britishBlue-800 p-4 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center justify-between group">
+                                <span class="pr-3"><strong class="text-britishBlue-800 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-300 group-hover:text-britishBlue-800 transition shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            trackActivity('Kuis: Jawab Studi Kasus Guru', 'Kuis Kasus', 'badge-quiz-count');
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore += 1;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-xs font-extrabold flex items-center space-x-2.5">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-xl"></i>
+                        <span>${isCorrect ? 'Tepat Sekali! Keputusan Pedagogis Anda Sesuai Standar Internasional!' : `Kurang Tepat. Jawaban yang benar adalah ${String.fromCharCode(65 + q.answer)}`}</span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
+                        <strong class="text-royalNavy-950 block">Pembahasan Pedagogi & Regulasi GCSE/IGCSE:</strong>
+                        <p>${q.explain}</p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="advanceQuiz()" class="bg-oxfordCrimson-800 hover:bg-oxfordCrimson-700 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            ${currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Kasus Berikutnya →' : 'Lihat Hasil Akhir Evaluasi'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                const container = document.getElementById('quiz-container');
+                const finalPercent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                let predicate = 'Terus Dalami Standar Pedagogi GCSE/IGCSE!';
+                if (quizScore === QUIZ_QUESTIONS.length) predicate = 'Outstanding International Educator! Skor Sempurna (100%)';
+                else if (quizScore >= 4) predicate = 'Sangat Siap Mengajar & Lolos Wawancara Sekolah Internasional!';
+                else if (quizScore >= 3) predicate = 'Cukup Baik! Pelajari Kembali 12 Topik Kurikulum GCSE';
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-br from-royalNavy-950 via-britishBlue-900 to-oxfordCrimson-900 text-white p-8 rounded-3xl text-center space-y-4 shadow-xl border border-britishGold-500/50">
+                        <div class="w-16 h-16 rounded-2xl bg-britishGold-500/20 text-britishGold-400 border border-britishGold-500/40 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-britishGold-400 block">${predicate}</span>
+                        <h4 class="font-extrabold text-2xl">Simulasi Studi Kasus Selesai!</h4>
+                        <div class="py-2">
+                            <span class="text-xs text-slate-300 block">Skor Akhir Anda (${quizScore} dari ${QUIZ_QUESTIONS.length} Studi Kasus Benar):</span>
+                            <strong class="text-4xl font-mono font-extrabold text-britishGold-400">${finalPercent} / 100</strong>
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-britishGold-500 hover:bg-britishGold-400 text-royalNavy-950 font-extrabold px-6 py-2.5 rounded-xl text-xs transition shadow-lg">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Studi Kasus
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            trackActivity('Kuis: Ulangi Studi Kasus Guru', 'Kuis Kasus');
+            renderQuiz();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. MODAL ANALITIK, RESET INLINE & EKSPOR JSON
+         * ------------------------------------------------------------------- */
+        function openAnalyticsModal() {
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            document.getElementById('modal-analytics').classList.remove('hidden');
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('modal-analytics').classList.add('hidden');
+        }
+
+        function toggleResetConfirm(show) {
+            const box = document.getElementById('reset-confirm-box');
+            if (!box) return;
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function executeClearAnalytics() {
+            activityLog = [];
+            localStorage.removeItem(STORAGE_KEY);
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            showToast('Seluruh riwayat aktivitas belajar GCSE/IGCSE telah dihapus.');
+        }
+
+        function exportAnalyticsJSON() {
+            const payload = {
+                aplikasi: 'Cambridge & UK Global Educator Hub — Panduan Interaktif GCSE & IGCSE untuk Guru Internasional',
+                waktuEkspor: new Date().toISOString(),
+                totalInteraksi: activityLog.reduce((s, i) => s + i.count, 0),
+                riwayatAktivitas: activityLog
+            };
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `Analitik_GCSE_Educator_Hub_${Date.now()}.json`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Data analitik berhasil diekspor ke JSON.');
+        }
+    </script>
+</body>
+</html>
