@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuruPro PedagogiHub — Kerangka Berpikir, Metode Mengajar, & Skrip Kelas Profesional</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Merriweather & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pedagogiSlate: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        deepEmerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        warmAmber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        skyAccent: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .counter-badge {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .counter-pulse {
+            animation: badgePulse 0.45s ease-out;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.22); background-color: #f59e0b; color: #0f172a; }
+            100% { transform: scale(1); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #064e3b;
+            border: 3px solid #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-deepEmerald-700 selection:text-white">
+
+    <!-- ================= 1. HEADER STICKY & NAVIGASI 5 TAB + LIVE COUNTER BADGES ================= -->
+    <header class="bg-gradient-to-r from-pedagogiSlate-950 via-deepEmerald-900 to-pedagogiSlate-900 text-white sticky top-0 z-40 shadow-xl border-b border-warmAmber-500/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Identity -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="trackActivity('Logo Beranda GuruPro PedagogiHub', 'Navigasi Utama'); switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-deepEmerald-600 via-skyAccent-600 to-warmAmber-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg border border-warmAmber-400/70 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-white">GuruPro PedagogiHub</h1>
+                            <span class="hidden xl:inline-block text-[10px] font-mono font-bold uppercase tracking-wider bg-pedagogiSlate-950 text-warmAmber-400 border border-warmAmber-500/40 px-2 py-0.5 rounded-full">Pedagogy Studio</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 font-medium">Kerangka Berpikir, Metode Mengajar, & Skrip Kelas Profesional</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop (5 Tab Utama) -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="trackActivity('Tab 1: Kerangka Berpikir & Alur', 'Navigasi Menu'); switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 bg-deepEmerald-600 text-white shadow border border-warmAmber-400/50">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Kerangka & Alur</span>
+                        <span id="nav-count-beranda" class="text-[10px] bg-pedagogiSlate-950 text-warmAmber-400 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 2: 12 Metode Mengajar', 'Navigasi Menu'); switchTab('metode')" id="nav-metode" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>12 Metode</span>
+                        <span id="nav-count-metode" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 3: Bank 18 Skrip Kelas', 'Navigasi Menu'); switchTab('skrip')" id="nav-skrip" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Bank Skrip</span>
+                        <span id="nav-count-skrip" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 4: Komparasi & Simulator', 'Navigasi Menu'); switchTab('komparasi')" id="nav-komparasi" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Komparasi & Sim</span>
+                        <span id="nav-count-komparasi" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Kuis Kasus</span>
+                        <span id="nav-count-kuis" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                </nav>
+
+                <!-- Tombol Statistik Belajar -->
+                <button onclick="openAnalyticsModal()" class="flex items-center space-x-2 bg-gradient-to-r from-warmAmber-500 to-warmAmber-600 hover:from-warmAmber-400 hover:to-warmAmber-500 text-pedagogiSlate-950 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-lg transition transform active:scale-95 shrink-0">
+                    <i class="fa-solid fa-chart-pie text-sm"></i>
+                    <span class="hidden sm:inline">Statistik Belajar:</span>
+                    <span id="header-total-clicks" class="bg-pedagogiSlate-950 text-warmAmber-400 px-2 py-0.5 rounded-md font-mono text-xs">0 Klik</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile & Tablet -->
+            <div class="lg:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2.5 border-t border-white/15 text-xs font-semibold">
+                <button onclick="trackActivity('Tab 1: Kerangka Berpikir & Alur', 'Navigasi Menu'); switchTab('beranda')" id="mob-nav-beranda" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-deepEmerald-600 text-white">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Kerangka & Alur</span>
+                    <span id="mob-count-beranda" class="text-[10px] bg-pedagogiSlate-950 text-warmAmber-400 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 2: 12 Metode Mengajar', 'Navigasi Menu'); switchTab('metode')" id="mob-nav-metode" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>12 Metode</span>
+                    <span id="mob-count-metode" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 3: Bank 18 Skrip Kelas', 'Navigasi Menu'); switchTab('skrip')" id="mob-nav-skrip" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Bank Skrip</span>
+                    <span id="mob-count-skrip" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 4: Komparasi & Simulator', 'Navigasi Menu'); switchTab('komparasi')" id="mob-nav-komparasi" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Komparasi & Sim</span>
+                    <span id="mob-count-komparasi" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Kuis Kasus</span>
+                    <span id="mob-count-kuis" class="text-[10px] bg-warmAmber-500 text-pedagogiSlate-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- =====================================================================
+             TAB 1: BERANDA & KERANGKA BERPIKIR GURU (PEDAGOGICAL MINDSET & LESSON CYCLE)
+             ===================================================================== -->
+        <section id="sec-beranda" class="tab-content space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pedagogiSlate-950 via-deepEmerald-900 to-skyAccent-900 text-white p-6 sm:p-10 shadow-2xl border border-warmAmber-500/40">
+                <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-seedling text-[16rem] text-warmAmber-400"></i>
+                </div>
+                <div class="relative z-10 max-w-4xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-deepEmerald-600/40 text-emerald-200 border border-emerald-400/40 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                            Backward Design • Scaffolding • Cognitive Load • AfL
+                        </span>
+                        <span class="bg-warmAmber-500/20 text-warmAmber-400 border border-warmAmber-500/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            Panduan Praktis Guru Profesional
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Kerangka Berpikir & Bekerja Guru Profesional: Dari Rencana ke Transformasi Kelas
+                    </h2>
+                    <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+                        Mengajar yang berdampak bukanlah sekadar menghabiskan bab buku teks dari halaman pertama hingga terakhir. Guru profesional merancang pembelajaran dari <strong>tujuan pemahaman akhir</strong>, mengelola <strong>beban kognitif memori kerja siswa</strong>, memberikan <strong>scaffolding bertahap</strong>, dan menguasai <strong>skrip komunikasi kelas</strong> mulai dari kalimat pembuka yang memantik rasa ingin tahu hingga kalimat penutup yang mengunci ingatan jangka panjang.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="trackActivity('CTA Hero: Jelajahi 12 Metode Mengajar', 'Kerangka & Alur'); switchTab('metode')" class="bg-warmAmber-500 hover:bg-warmAmber-400 text-pedagogiSlate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <span>Eksplorasi 12 Metode Mengajar</span>
+                        </button>
+                        <button onclick="trackActivity('CTA Hero: Buka Bank 18 Skrip Kelas', 'Kerangka & Alur'); switchTab('skrip')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2">
+                            <i class="fa-solid fa-comments text-warmAmber-400"></i>
+                            <span>Salin 18 Skrip Pembuka–Penutup</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 PILAR KERANGKA BERPIKIR GURU PROFESIONAL -->
+            <div class="space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-deepEmerald-700">Landasan Ilmu Kognitif & Pedagogi</span>
+                    <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">4 Pilar Kerangka Berpikir Guru (Pedagogical Mindset)</h3>
+                    <p class="text-xs text-slate-500">Klik setiap kartu pilar untuk membedah prinsip ilmiah dan cara menerapkannya saat merancang modul ajar</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pilar 1: Backward Design (UbD) -->
+                    <div onclick="openPilarModal('ubd')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-deepEmerald-600 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-deepEmerald-800 text-warmAmber-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-deepEmerald-700 transition">1. Backward Design (Understanding by Design / UbD)</h4>
+                                <span id="badge-pilar-ubd" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Alih-alih bertanya <em>"Aktivitas apa yang seru hari ini?"</em>, guru memulai dari <strong>Tahap 1: Tujuan Pemahaman Akhir</strong>, lalu merancang <strong>Tahap 2: Bukti Asesmen</strong> (bagaimana siswa membuktikan paham), baru menyusun <strong>Tahap 3: Aktivitas Belajar</strong> yang selaras.
+                            </p>
+                            <div class="text-[11px] font-mono text-deepEmerald-700 font-semibold">
+                                Klik untuk membedah 3 tahap Backward Design (Wiggins & McTighe) →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2: ZPD & Scaffolding -->
+                    <div onclick="openPilarModal('zpd')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-skyAccent-600 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-skyAccent-700 text-white flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-stairs"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-skyAccent-700 transition">2. Zone of Proximal Development (ZPD) & Scaffolding</h4>
+                                <span id="badge-pilar-zpd" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Mengajar tepat di zona tantangan optimal (tidak terlalu mudah hingga bosan, tidak terlalu sulit hingga frustrasi) melalui pelepasan tanggung jawab bertahap: <strong>I Do</strong> (Guru memodelkan) → <strong>We Do</strong> (Latihan terbimbing) → <strong>You Do</strong> (Mandiri).
+                            </p>
+                            <div class="text-[11px] font-mono text-skyAccent-700 font-semibold">
+                                Klik untuk teknik Scaffolding & pelepasan bertahap →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3: Cognitive Load Theory & Dual Coding -->
+                    <div onclick="openPilarModal('clt')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-warmAmber-500 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-warmAmber-500 text-pedagogiSlate-950 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-warmAmber-700 transition">3. Cognitive Load Theory & Dual Coding</h4>
+                                <span id="badge-pilar-clt" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Memori kerja (<em>Working Memory</em>) manusia hanya mampu menampung 4–7 potongan informasi baru sekaligus. Guru mencegah <em>cognitive overload</em> dengan memecah materi (<em>Chunking</em>), memakai <em>Worked Examples</em>, dan memadukan visual dengan verbal (<em>Dual Coding</em>).
+                            </p>
+                            <div class="text-[11px] font-mono text-warmAmber-700 font-semibold">
+                                Klik untuk prinsip desain slide & instruksi anti-overload →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 4: Growth Mindset & Assessment for Learning -->
+                    <div onclick="openPilarModal('afl')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-pedagogiSlate-800 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-pedagogiSlate-900 text-warmAmber-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-pedagogiSlate-900 transition">4. Growth Mindset & Assessment for Learning (AfL)</h4>
+                                <span id="badge-pilar-afl" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Menjadikan kesalahan di kelas sebagai data diagnostik, bukan vonis kegagalan. Guru melakukan pengecekan pemahaman <em>real-time</em> (<em>hinge questions, mini-whiteboard, cold calling</em>) dan memberikan umpan balik yang mendorong perbaikan tindakan nyata.
+                            </p>
+                            <div class="text-[11px] font-mono text-pedagogiSlate-800 font-semibold">
+                                Klik untuk strategi umpan balik formatif & Hinge Questions →
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIMELINE INTERAKTIF 5 TAHAP ALUR KERJA MENGAJAR (1 SESI PERTEMUAN 90 MENIT) -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-skyAccent-700">Alur Kerja Operasional Guru (Teaching Workflow)</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Siklus 5 Tahap Mengajar dalam 1 Sesi Pertemuan (90 Menit)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Klik setiap tahap di bawah untuk melihat daftar periksa tindakan guru (Teacher Actions), indikator respons siswa, dan estimasi alokasi waktu.</p>
+                    </div>
+                    <span id="badge-workflow-stage" class="counter-badge bg-deepEmerald-100 text-deepEmerald-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-deepEmerald-200 self-start sm:self-auto">
+                        👁️ 0x tahap alur diklik
+                    </span>
+                </div>
+
+                <!-- 5 Tombol Tahap Timeline -->
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                    <button onclick="selectWorkflowStage(0)" id="wf-btn-0" class="wf-btn p-3.5 rounded-2xl border-2 border-deepEmerald-600 bg-deepEmerald-50 text-left transition shadow-sm">
+                        <span class="text-[10px] font-mono font-extrabold text-deepEmerald-700 block">TAHAP 1 • PRA-KELAS</span>
+                        <strong class="text-xs font-extrabold text-slate-900 block mt-0.5">Kesiapan Kognitif & Ruang</strong>
+                        <span class="text-[10px] text-slate-500 block mt-1">Sebelum Bel Masuk</span>
+                    </button>
+                    <button onclick="selectWorkflowStage(1)" id="wf-btn-1" class="wf-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-deepEmerald-500 text-left transition">
+                        <span class="text-[10px] font-mono font-extrabold text-skyAccent-700 block">TAHAP 2 • MENIT 0–10</span>
+                        <strong class="text-xs font-extrabold text-slate-900 block mt-0.5">Pembukaan, Hook & Tujuan</strong>
+                        <span class="text-[10px] text-slate-500 block mt-1">10% Durasi Sesi</span>
+                    </button>
+                    <button onclick="selectWorkflowStage(2)" id="wf-btn-2" class="wf-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-deepEmerald-500 text-left transition">
+                        <span class="text-[10px] font-mono font-extrabold text-warmAmber-700 block">TAHAP 3 • MENIT 10–55</span>
+                        <strong class="text-xs font-extrabold text-slate-900 block mt-0.5">Eksplorasi & Scaffolding Inti</strong>
+                        <span class="text-[10px] text-slate-500 block mt-1">50% Durasi Sesi</span>
+                    </button>
+                    <button onclick="selectWorkflowStage(3)" id="wf-btn-3" class="wf-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-deepEmerald-500 text-left transition">
+                        <span class="text-[10px] font-mono font-extrabold text-deepEmerald-700 block">TAHAP 4 • MENIT 55–75</span>
+                        <strong class="text-xs font-extrabold text-slate-900 block mt-0.5">Cek Pemahaman & Diferensiasi</strong>
+                        <span class="text-[10px] text-slate-500 block mt-1">22% Durasi Sesi</span>
+                    </button>
+                    <button onclick="selectWorkflowStage(4)" id="wf-btn-4" class="wf-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-deepEmerald-500 text-left transition">
+                        <span class="text-[10px] font-mono font-extrabold text-rose-700 block">TAHAP 5 • MENIT 75–90</span>
+                        <strong class="text-xs font-extrabold text-slate-900 block mt-0.5">Penutupan, Refleksi & Exit Ticket</strong>
+                        <span class="text-[10px] text-slate-500 block mt-1">18% Durasi Sesi</span>
+                    </button>
+                </div>
+
+                <!-- Panel Detail Tahap Aktif -->
+                <div id="workflow-detail-panel" class="bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200">
+                    <!-- Di-render dinamis oleh JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: KATALOG 12 METODE MENGAJAR MODERN & PRAKTIS
+             ===================================================================== -->
+        <section id="sec-metode" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-deepEmerald-700">Repertoar Pedagogis Guru</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Katalog 12 Metode Mengajar Modern & Praktis</h3>
+                        <p class="text-xs text-slate-500 mt-1">Pilih filter kategori atau ketik kata kunci, lalu klik kartu metode untuk membedah sintaks langkah demi langkah, waktu terbaik pemakaian, contoh konkret di kelas, serta antisipasi tantangannya.</p>
+                    </div>
+                    <!-- Pencarian Real-Time -->
+                    <div class="relative sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="method-search" oninput="renderMethods12Grid()" placeholder="Cari Jigsaw, PBL, Flipped, 5E, Socratic..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-deepEmerald-600 transition">
+                    </div>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
+                    <button onclick="setMethodCategoryFilter('Semua')" id="mcat-Semua" class="mcat-pill px-3.5 py-1.5 rounded-full bg-deepEmerald-700 text-white shadow transition">
+                        Semua (12 Metode)
+                    </button>
+                    <button onclick="setMethodCategoryFilter('Aktif & Kolaboratif')" id="mcat-Aktif & Kolaboratif" class="mcat-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Aktif & Kolaboratif
+                    </button>
+                    <button onclick="setMethodCategoryFilter('Inkuiri & Proyek')" id="mcat-Inkuiri & Proyek" class="mcat-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Inkuiri & Proyek
+                    </button>
+                    <button onclick="setMethodCategoryFilter('Eksplisit & Terstruktur')" id="mcat-Eksplisit & Terstruktur" class="mcat-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Eksplisit & Terstruktur
+                    </button>
+                    <button onclick="setMethodCategoryFilter('Diferensiasi & Teknologi')" id="mcat-Diferensiasi & Teknologi" class="mcat-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Diferensiasi & Teknologi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid 12 Kartu Metode Mengajar -->
+            <div id="methods-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: BANK 18 SKRIP & KALIMAT KUNCI MENGAJAR (PEMBUKAAN – PENUTUPAN)
+             ===================================================================== -->
+        <section id="sec-skrip" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-warmAmber-700">Classroom Verbal Toolkit</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Bank 18 Skrip & Kalimat Kunci Mengajar (Pembukaan sampai Penutupan)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Kumpulan skrip kalimat siap ucap untuk membangun koneksi emosional, memberikan instruksi jernih tanpa kebingungan, memantik pemikiran kritis, menjaga fokus kelas, hingga menutup pelajaran secara berkesan. Klik tombol <strong>"Salin Kalimat"</strong> untuk langsung menyalin ke papan klip.</p>
+                    </div>
+                    <span id="badge-script-copies" class="counter-badge bg-amber-100 text-amber-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-amber-200 self-start lg:self-auto shrink-0">
+                        📋 0x skrip disalin
+                    </span>
+                </div>
+
+                <!-- Filter Fase Kelas -->
+                <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
+                    <button onclick="setScriptPhaseFilter('Semua Fase')" id="sphase-Semua Fase" class="sphase-pill px-3 py-1.5 rounded-full bg-pedagogiSlate-900 text-warmAmber-400 shadow transition">
+                        Semua Fase (18 Skrip)
+                    </button>
+                    <button onclick="setScriptPhaseFilter('1. Pembukaan & Ice Breaking')" id="sphase-1. Pembukaan & Ice Breaking" class="sphase-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        1. Pembukaan & Ice Breaking
+                    </button>
+                    <button onclick="setScriptPhaseFilter('2. Apersepsi & Tujuan Belajar')" id="sphase-2. Apersepsi & Tujuan Belajar" class="sphase-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        2. Apersepsi & Tujuan Belajar
+                    </button>
+                    <button onclick="setScriptPhaseFilter('3. Transisi & Instruksi Tugas')" id="sphase-3. Transisi & Instruksi Tugas" class="sphase-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        3. Transisi & Instruksi Tugas
+                    </button>
+                    <button onclick="setScriptPhaseFilter('4. Pertanyaan Pemantik & Scaffolding')" id="sphase-4. Pertanyaan Pemantik & Scaffolding" class="sphase-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        4. Pertanyaan Pemantik & Scaffolding
+                    </button>
+                    <button onclick="setScriptPhaseFilter('5. Manajemen Kelas & Fokus')" id="sphase-5. Manajemen Kelas & Fokus" class="sphase-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        5. Manajemen Kelas & Fokus
+                    </button>
+                    <button onclick="setScriptPhaseFilter('6. Penutupan, Refleksi & Exit Ticket')" id="sphase-6. Penutupan, Refleksi & Exit Ticket" class="sphase-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        6. Penutupan, Refleksi & Exit Ticket
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid 18 Kartu Skrip Mengajar -->
+            <div id="scripts-18-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: MATRIKS KOMPARASI METODE & SIMULATOR RANCANGAN PEMBELAJARAN
+             ===================================================================== -->
+        <section id="sec-komparasi" class="tab-content hidden space-y-8">
+            <!-- Bagian A: Matriks Komparasi Metode Mengajar (6 Parameter) -->
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-deepEmerald-700">Pemilihan Strategi Berbasis Konteks</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Matriks Komparasi Metode Mengajar (6 Parameter Pedagogis)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Bandingkan 2 hingga 3 metode mengajar secara berdampingan untuk menentukan metode paling tepat sesuai karakteristik materi dan profil siswa.</p>
+                    </div>
+                    <span id="badge-compare-view" class="counter-badge bg-deepEmerald-100 text-deepEmerald-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-deepEmerald-200 self-start md:self-auto">
+                        👁️ 0x komparasi dianalisis
+                    </span>
+                </div>
+
+                <!-- 3 Tombol Preset Cepat + Toggle 2/3 Kolom -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap gap-2 text-xs font-bold">
+                        <button onclick="applyComparePreset('direct_pbl_inquiry')" id="preset-btn-direct_pbl_inquiry" class="preset-btn px-3.5 py-2 rounded-xl bg-pedagogiSlate-900 text-warmAmber-400 shadow transition">
+                            Preset 1: Direct Instruction vs PBL vs Inquiry 5E
+                        </button>
+                        <button onclick="applyComparePreset('coop_flipped_station')" id="preset-btn-coop_flipped_station" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-deepEmerald-600 transition">
+                            Preset 2: Cooperative Jigsaw vs Flipped Classroom vs Station Rotation
+                        </button>
+                        <button onclick="applyComparePreset('socratic_case_kolb')" id="preset-btn-socratic_case_kolb" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-deepEmerald-600 transition">
+                            Preset 3: Socratic Seminar vs Case-Based vs Experiential Kolb
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start lg:self-auto">
+                        <button onclick="setCompareColumnCount(2)" id="btn-col-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">2 Kolom</button>
+                        <button onclick="setCompareColumnCount(3)" id="btn-col-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-deepEmerald-700 text-white transition">3 Kolom</button>
+                    </div>
+                </div>
+
+                <!-- Dropdown Pemilih Kolom -->
+                <div id="compare-dropdowns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-deepEmerald-800 block">Metode Pembanding 1</label>
+                        <select id="comp-dim-1" onchange="handleCompareDropdownChange(1)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-deepEmerald-600"></select>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-skyAccent-700 block">Metode Pembanding 2</label>
+                        <select id="comp-dim-2" onchange="handleCompareDropdownChange(2)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-deepEmerald-600"></select>
+                    </div>
+                    <div id="comp-dim-box-3" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-warmAmber-700 block">Metode Pembanding 3</label>
+                        <select id="comp-dim-3" onchange="handleCompareDropdownChange(3)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-deepEmerald-600"></select>
+                    </div>
+                </div>
+
+                <!-- Tabel Matriks 6 Parameter -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compare-matrix-table" class="w-full text-left text-xs border-collapse"></table>
+                </div>
+            </div>
+
+            <!-- Bagian B: Simulator Rancangan Pembelajaran & Keterlibatan Kelas -->
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-warmAmber-700">Lesson Design & Engagement Lab</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Simulator Rancangan Pembelajaran & Keterlibatan Kelas</h3>
+                        <p class="text-xs text-slate-500 mt-1">Atur 5 tuas desain pembelajaran di bawah untuk memproyeksikan tingkat keterlibatan aktif siswa (<em>Student Engagement</em>), retensi pemahaman jangka panjang (<em>Deep Retention</em>), indeks fokus kelas, serta umpan balik supervisi akademik.</p>
+                    </div>
+                    <span id="badge-sim-run" class="counter-badge bg-amber-100 text-amber-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-amber-200 self-start sm:self-auto">
+                        👁️ 0x simulasi dijalankan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Control Panel (7 Cols) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Slider 1 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">1. Kejelasan Tujuan Belajar & Hook Awal (0–10 Menit)</span>
+                                <span id="val-s1" class="bg-deepEmerald-800 text-warmAmber-400 font-mono px-2.5 py-0.5 rounded-md">75%</span>
+                            </div>
+                            <input type="range" id="slider-1" min="0" max="100" step="5" value="75" oninput="runLessonSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Langsung Suruh Buka Halaman)</span>
+                                <span>50% (Menyebut Topik)</span>
+                                <span>100% (Hook Kontekstual & Tujuan Jelas)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">2. Proporsi Active Learning & Scaffolding vs Ceramah Satu Arah</span>
+                                <span id="val-s2" class="bg-skyAccent-700 text-white font-mono px-2.5 py-0.5 rounded-md">70%</span>
+                            </div>
+                            <input type="range" id="slider-2" min="0" max="100" step="5" value="70" oninput="runLessonSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Ceramah Penuh 90 Menit)</span>
+                                <span>50% (Diskusi Sesekali)</span>
+                                <span>100% (I Do – We Do – You Do Terstruktur)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">3. Kualitas Pertanyaan Pemantik HOTS & Wait Time (3–5 Detik)</span>
+                                <span id="val-s3" class="bg-deepEmerald-800 text-warmAmber-400 font-mono px-2.5 py-0.5 rounded-md">65%</span>
+                            </div>
+                            <input type="range" id="slider-3" min="0" max="100" step="5" value="65" oninput="runLessonSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Pertanyaan Ya/Tidak)</span>
+                                <span>50% (Pertanyaan Hafalan)</span>
+                                <span>100% (Mengapa/Bagaimana + Think-Pair-Share)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 4 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">4. Frekuensi Cek Pemahaman (AfL) & Umpan Balik Formatif</span>
+                                <span id="val-s4" class="bg-skyAccent-700 text-white font-mono px-2.5 py-0.5 rounded-md">70%</span>
+                            </div>
+                            <input type="range" id="slider-4" min="0" max="100" step="5" value="70" oninput="runLessonSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% ("Sudah paham semua?" Saja)</span>
+                                <span>50% (Tanya 2 Siswa Terdepan)</span>
+                                <span>100% (Mini-Whiteboard / Hinge Question)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 5 -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">5. Kekuatan Penutupan, Refleksi Metakognitif & Exit Ticket</span>
+                                <span id="val-s5" class="bg-warmAmber-600 text-white font-mono px-2.5 py-0.5 rounded-md">65%</span>
+                            </div>
+                            <input type="range" id="slider-5" min="0" max="100" step="5" value="65" oninput="runLessonSimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0% (Terpotong Bel Pulang)</span>
+                                <span>50% (Guru Menyimpulkan Sendiri)</span>
+                                <span>100% (Siswa Merangkum + Exit Ticket 3-2-1)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Proyeksi Real-Time (5 Cols) -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-pedagogiSlate-950 via-deepEmerald-900 to-skyAccent-900 text-white rounded-3xl p-6 flex flex-col justify-between space-y-5 shadow-2xl border border-warmAmber-500/40 sticky top-20">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <span class="text-[11px] font-mono text-warmAmber-400 uppercase tracking-widest font-bold">Proyeksi Ekosistem Kelas</span>
+                                <h4 class="text-xl font-extrabold">Dampak Pembelajaran</h4>
+                            </div>
+                            <span id="out-grade-badge" class="text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                                Kelas Transformatif
+                            </span>
+                        </div>
+
+                        <!-- 3 Metrik Proyeksi -->
+                        <div class="space-y-3">
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Proyeksi Keterlibatan Siswa (Engagement)</span>
+                                    <strong id="out-engagement" class="text-2xl font-mono font-extrabold text-warmAmber-400">84.0%</strong>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-slate-300 block">Partisipasi Aktif:</span>
+                                    <strong id="out-part-label" class="text-xs font-mono text-emerald-300">Tinggi & Merata</strong>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Retensi Pemahaman Mendalam (Deep Retention)</span>
+                                    <strong id="out-retention" class="text-2xl font-mono font-extrabold text-sky-300">79.5%</strong>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-slate-300 block">Memori Jangka Panjang:</span>
+                                    <strong id="out-mem-label" class="text-xs font-mono text-warmAmber-300">Terkonsolidasi</strong>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/10 p-4 rounded-2xl border border-white/15 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[11px] text-slate-300 block">Indeks Fokus & Alur Manajemen Kelas</span>
+                                    <strong id="out-focus-index" class="text-2xl font-mono font-extrabold text-emerald-300">86 / 100</strong>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] text-slate-300 block">Stabilitas Transisi:</span>
+                                    <strong id="out-trans-label" class="text-xs font-mono text-emerald-300">Kondusif</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Umpan Balik Pedagogis -->
+                        <div class="bg-pedagogiSlate-950/85 border border-warmAmber-500/35 p-4 rounded-2xl space-y-1.5 text-xs">
+                            <h5 class="font-bold text-warmAmber-400 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-user-check"></i>
+                                <span>Umpan Balik Supervisi Akademik:</span>
+                            </h5>
+                            <p id="out-mentor-feedback" class="text-slate-200 leading-relaxed">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: KUIS STUDI KASUS PEDAGOGI (6 SOAL DILEMA KELAS)
+             ===================================================================== -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-deepEmerald-800 text-warmAmber-400 flex items-center justify-center font-bold text-xl shadow">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-xl">Kuis Studi Kasus Pedagogi & Dilema Kelas (6 Skenario Nyata)</h3>
+                            <p class="text-xs text-slate-500">Uji ketajaman pengambilan keputusan pedagogis Anda menghadapi kelas yang pasif/hening, beban kognitif berlebih saat kerja kelompok, penutupan pelajaran yang terburu-buru, transisi kelas yang gaduh, pemilihan Direct Instruction vs Inkuiri, dan umpan balik formatif.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 self-start sm:self-auto">
+                        <span id="badge-quiz-count" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200">
+                            👁️ 0x soal dijawab
+                        </span>
+                        <button onclick="openAnalyticsModal()" class="bg-pedagogiSlate-900 hover:bg-pedagogiSlate-800 text-warmAmber-400 text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+                            Grafik Analitik
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kontainer Kuis -->
+                <div id="quiz-container" class="max-w-3xl mx-auto"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-pedagogiSlate-950 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-deepEmerald-700 text-warmAmber-400 flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <span class="font-bold text-slate-200">GuruPro PedagogiHub • Kerangka Berpikir, Metode Mengajar, & Skrip Kelas Profesional</span>
+            </div>
+            <p class="text-center sm:text-right text-slate-500">
+                Referensi: Understanding by Design (Wiggins & McTighe), Vygotsky ZPD, Cognitive Load Theory (Sweller), Rosenshine's Principles, & Assessment for Learning (Wiliam).
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING ACTION BUTTON (FAB) ANALITIK ================= -->
+    <button onclick="openAnalyticsModal(); trackActivity('Tombol Melayang Statistik Belajar', 'Navigasi Analitik')" class="fixed bottom-6 right-6 bg-gradient-to-r from-pedagogiSlate-950 via-deepEmerald-900 to-pedagogiSlate-900 text-white p-3.5 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition z-40 flex items-center space-x-3 border-2 border-warmAmber-500/80">
+        <div class="relative">
+            <i class="fa-solid fa-chart-pie text-xl text-warmAmber-400"></i>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-deepEmerald-500 rounded-full animate-ping"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-[10px] uppercase font-bold tracking-wider text-warmAmber-400">Statistik Belajar</span>
+            <span id="fab-total-clicks" class="font-extrabold text-sm font-mono leading-none text-white">0 Interaksi</span>
+        </div>
+    </button>
+
+    <!-- ================= MODAL 1: PANEL ANALITIK AKTIVITAS BELAJAR ================= -->
+    <div id="modal-analytics" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 bg-pedagogiSlate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-gradient-to-r from-pedagogiSlate-950 via-deepEmerald-900 to-skyAccent-900 text-white p-5 flex items-center justify-between border-b border-warmAmber-500/40">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-warmAmber-500 text-pedagogiSlate-950 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Panel Analitik Aktivitas Belajar GuruPro</h3>
+                        <p class="text-xs text-slate-300">Rekapitulasi interaksi & cakupan penguasaan 12 metode mengajar</p>
+                    </div>
+                </div>
+                <button onclick="closeAnalyticsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Total Klik Belajar</span>
+                        <strong id="modal-total-clicks" class="text-2xl text-deepEmerald-700 font-extrabold font-mono">0</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Tersimpan di browser Anda</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Kategori Teraktif</span>
+                        <strong id="modal-top-category" class="text-sm text-slate-800 font-extrabold block truncate mt-1">-</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Topik paling sering diklik</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Cakupan 12 Metode Mengajar</span>
+                        <div class="flex items-center space-x-2 mt-1.5">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div id="modal-progress-bar" class="bg-deepEmerald-600 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <span id="modal-progress-percent" class="text-xs font-extrabold text-deepEmerald-700 font-mono">0%</span>
+                        </div>
+                        <span id="modal-coverage-detail" class="text-[11px] text-slate-400 block mt-1">0 dari 12 metode dipelajari</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center items-center">
+                        <h4 class="text-xs font-extrabold text-slate-700 mb-3 uppercase tracking-wider">Distribusi Klik Per Kategori</h4>
+                        <div class="w-48 h-48 relative flex items-center justify-center">
+                            <canvas id="analyticsChart"></canvas>
+                            <p id="chart-empty-msg" class="text-xs text-slate-400 italic text-center hidden">Belum ada data klik untuk grafik.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Top 5 Materi Terpopuler</h4>
+                        <div id="top-5-list" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Konfirmasi Reset Inline (Tanpa alert/confirm) -->
+                <div id="reset-confirm-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 text-amber-950 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation text-warmAmber-600 text-base"></i>
+                        <span><strong>Konfirmasi Reset:</strong> Yakin ingin menghapus seluruh riwayat aktivitas belajar GuruPro PedagogiHub?</span>
+                    </div>
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="executeClearAnalytics()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Ya, Hapus Semua</button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Batal</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tabel Log Riwayat Interaksi</h4>
+                        <button onclick="toggleResetConfirm(true)" class="text-rose-600 hover:text-rose-700 text-xs font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-100 text-slate-800 sticky top-0 font-bold">
+                                <tr>
+                                    <th class="p-2.5">Sub-Materi / Komponen</th>
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5 text-center">Jumlah Klik</th>
+                                    <th class="p-2.5 text-right">Waktu Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-log-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 flex items-center justify-between border-t border-slate-200">
+                <button onclick="exportAnalyticsJSON()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-export text-deepEmerald-700"></i>
+                    <span>Ekspor JSON</span>
+                </button>
+                <button onclick="closeAnalyticsModal()" class="bg-pedagogiSlate-900 hover:bg-pedagogiSlate-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: DETAIL PILAR / 4 ASPEK METODE MENGAJAR ================= -->
+    <div id="modal-detail" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-pedagogiSlate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div id="detail-modal-header" class="p-6 text-white relative bg-gradient-to-r from-pedagogiSlate-950 via-deepEmerald-900 to-skyAccent-900"></div>
+            <div id="detail-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 custom-scrollbar flex-grow"></div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="bg-pedagogiSlate-900 hover:bg-pedagogiSlate-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 space-y-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. DATASET LENGKAP GURUPRO PEDAGOGIHUB:
+         *    - 4 Pilar Kerangka Berpikir Guru
+         *    - 5 Tahap Siklus Mengajar 1 Sesi Pertemuan (90 Menit)
+         *    - 12 Metode Mengajar Modern & Praktis (4 Aspek Detail per Metode)
+         *    - 18 Skrip & Kalimat Kunci Mengajar (6 Fase Kelas)
+         *    - Matriks Komparasi Metode Mengajar (6 Parameter)
+         *    - 6 Soal Kuis Studi Kasus Pedagogi
+         * ------------------------------------------------------------------- */
+
+        const PILAR_DETAILS = {
+            ubd: {
+                trackName: 'Pilar 1: Backward Design (Understanding by Design)',
+                badgeId: 'badge-pilar-ubd',
+                title: '1. Backward Design (Understanding by Design / UbD)',
+                subtitle: 'Merancang pembelajaran dari tujuan pemahaman akhir (Grant Wiggins & Jay McTighe).',
+                section1Title: '3 Tahap Berpikir Mundur (Backward Planning)',
+                section1Body: '• Tahap 1 — Menetapkan Hasil yang Diinginkan (Desired Results): Apa konsep besar (Enduring Understandings) dan pertanyaan esensial yang harus tetap diingat siswa 5 tahun setelah ujian selesai?\n• Tahap 2 — Menentukan Bukti Asesmen (Acceptable Evidence): Sebelum memilih metode mengajar, guru menetapkan tugas kinerja atau rubrik bukti yang menunjukkan siswa benar-benar paham (bukan sekadar menghafal definisi).\n• Tahap 3 — Merancang Pengalaman Belajar (Learning Plan): Baru memilih metode, media, dan urutan aktivitas yang membekali siswa agar sukses mencapai bukti pada Tahap 2.',
+                section2Title: 'Perubahan Pola Pikir Guru di Kelas',
+                section2Body: 'Guru tidak lagi terjebak "Twin Sins of Design" (kesalahan kembar perencanaan): sekadar sibuk membuat aktivitas yang tampak menyenangkan tanpa tujuan kognitif jelas, atau sekadar mengejar target menghabiskan seluruh bab buku teks tanpa peduli apakah siswa memahaminya.'
+            },
+            zpd: {
+                trackName: 'Pilar 2: Zone of Proximal Development & Scaffolding',
+                badgeId: 'badge-pilar-zpd',
+                title: '2. Zone of Proximal Development (ZPD) & Scaffolding',
+                subtitle: 'Menjembatani jarak antara apa yang bisa dilakukan siswa sendiri dan dengan bantuan.',
+                section1Title: 'Model Pelepasan Tanggung Jawab Bertahap (GRR)',
+                section1Body: '• I Do (Focused Instruction): Guru memodelkan proses berpikir secara eksplisit ("Think-Aloud") sambil menunjukkan langkah kerja yang benar.\n• We Do (Guided Instruction): Guru dan siswa mengerjakan masalah bersama; guru mengajukan pertanyaan penuntun dan segera meluruskan miskonsepsi.\n• You Do Together (Collaborative Learning): Siswa berlatih dalam pasangan atau kelompok kecil dengan dukungan kerangka kerja (checklist/sentence starters).\n• You Do Alone (Independent Practice): Siswa mengerjakan tugas secara mandiri setelah kerangka bantuan (scaffolding) dilepas perlahan.',
+                section2Title: 'Aturan Emas Scaffolding',
+                section2Body: 'Scaffolding bersifat sementara seperti perancah bangunan: harus dipasang saat siswa membangun pemahaman baru, dan harus dilepas bertahap ketika siswa mulai mampu berdiri sendiri agar tidak tercipta ketergantungan.'
+            },
+            clt: {
+                trackName: 'Pilar 3: Cognitive Load Theory & Dual Coding',
+                badgeId: 'badge-pilar-clt',
+                title: '3. Cognitive Load Theory & Dual Coding',
+                subtitle: 'Menghormati batas kapasitas memori kerja otak siswa agar belajar efektif.',
+                section1Title: 'Mengelola 3 Jenis Beban Kognitif (John Sweller)',
+                section1Body: '• Intrinsic Load (Beban Intrinsik): Tingkat kerumitan alami materi. Dikelola dengan memecah konsep kompleks menjadi potongan-potongan kecil berurutan (Chunking & Sequencing).\n• Extraneous Load (Beban Ekstrinsik): Gangguan yang tidak perlu akibat slide penuh teks kecil, instruksi berbelit-belit, atau tata letak membingungkan. Wajib dipangkas habis oleh guru!\n• Germane Load (Beban Konstruktif): Energi mental yang digunakan otak untuk membangun skema pemahaman jangka panjang melalui latihan terstruktur dan Worked Examples.',
+                section2Title: 'Penerapan Dual Coding di Papan Tulis & Slide',
+                section2Body: 'Otak manusia memiliki dua saluran pemrosesan terpisah: saluran visual dan saluran verbal. Menggabungkan diagram/skema sederhana dengan penjelasan lisan guru secara sinkron menggandakan kapasitas serap informasi dibandingkan membaca paragraf panjang di layar.'
+            },
+            afl: {
+                trackName: 'Pilar 4: Growth Mindset & Assessment for Learning',
+                badgeId: 'badge-pilar-afl',
+                title: '4. Growth Mindset & Assessment for Learning (AfL)',
+                subtitle: 'Menjadikan evaluasi sebagai kompas navigasi pembelajaran saat pelajaran berlangsung.',
+                section1Title: '5 Strategi Inti Assessment for Learning (Dylan Wiliam)',
+                section1Body: '1. Mengklarifikasi dan membagikan tujuan belajar serta kriteria sukses secara transparan sejak awal.\n2. Menciptakan diskusi kelas dan pertanyaan diagnostik (Hinge Questions) yang membongkar bukti pemahaman seluruh siswa (bukan hanya 2 siswa yang mengacungkan tangan).\n3. Memberikan umpan balik yang menggerakkan pembelajar maju (spesifik pada proses dan langkah perbaikan berikutnya, bukan sekadar angka atau pujian kosong).\n4. Mengaktifkan siswa sebagai sumber belajar bagi teman sebaya (Peer Assessment berbasis rubrik).\n5. Mengaktifkan siswa sebagai pemilik proses belajarnya sendiri (Self-Regulation & Metakognisi).',
+                section2Title: 'Membangun Budaya Kelas Ramah Kesalahan',
+                section2Body: 'Gunakan kata ajaib "Belum" (The Power of Yet — Carol Dweck): ketika siswa berkata "Saya tidak bisa pecahan/aljabar", guru merespons "Kamu BELUM menguasainya, mari kita lihat langkah mana yang perlu kita latih hari ini."'
+            }
+        };
+
+        // 5 Tahap Siklus Mengajar 1 Sesi Pertemuan (90 Menit)
+        const WORKFLOW_STAGES = [
+            {
+                stageTitle: 'Tahap 1: Pra-Kelas — Kesiapan Kognitif & Tata Ruang (Sebelum Bel Masuk)',
+                badgeColor: 'bg-deepEmerald-100 text-deepEmerald-900',
+                goal: 'Menyiapkan arsitektur pelajaran, bahan ajar bebas beban kognitif berlebih, dan lingkungan kelas yang siap belajar.',
+                teacherActions: [
+                    'Menuliskan Agenda Singkat & Tujuan Belajar (Learning Objective) di sudut papan tulis yang selalu terlihat.',
+                    'Menyiapkan "Do Now" / Tugas Pemanasan 3 menit di meja atau layar agar siswa langsung aktif begitu masuk kelas.',
+                    'Memeriksa kesiapan alat peraga, LKPD terdiferensiasi, dan posisi tempat duduk sesuai metode hari ini.'
+                ],
+                studentIndicators: 'Siswa masuk kelas dengan tenang, langsung mengetahui apa yang harus dikerjakan tanpa menunggu perintah berulang.'
+            },
+            {
+                stageTitle: 'Tahap 2: Pembukaan, Hook, & Koneksi Tujuan (Menit 0–10)',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                goal: 'Menangkap perhatian emosional/intelektual siswa, mengaktifkan pengetahuan awal (apersepsi), dan menyepakati target belajar.',
+                teacherActions: [
+                    'Menyapa siswa dengan hangat di pintu masuk dan melakukan pengecekan kesiapan emosi singkat.',
+                    'Memberikan "Hook" (pertanyaan paradoks, fenomena nyata, gambar kontras, atau studi kasus singkat) dalam 2–3 menit pertama.',
+                    'Menghubungkan materi pertemuan lalu dengan tujuan hari ini dalam bahasa yang dipahami siswa.'
+                ],
+                studentIndicators: 'Seluruh pandangan mata tertuju pada stimulus pembuka; siswa mulai berdiskusi ringan atau menebak jawaban.'
+            },
+            {
+                stageTitle: 'Tahap 3: Eksplorasi Konsep & Scaffolding Inti (Menit 10–55)',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                goal: 'Membangun pemahaman konsep baru secara bertahap melalui pemodelan guru dan eksplorasi aktif siswa.',
+                teacherActions: [
+                    'Menyajikan konsep inti dalam potongan singkat (10–12 menit per segmen) dengan contoh konkret (Worked Examples).',
+                    'Menerapkan siklus I Do → We Do → You Do Together secara disiplin.',
+                    'Berkeliling memantau proses kerja siswa (Active Monitoring) sambil memberikan pertanyaan pemantik, bukan langsung memberi jawaban.'
+                ],
+                studentIndicators: 'Siswa aktif mencatat struktur konsep, berdiskusi produktif dalam kelompok, dan berani mencoba memecahkan soal.'
+            },
+            {
+                stageTitle: 'Tahap 4: Cek Pemahaman (AfL) & Diferensiasi (Menit 55–75)',
+                badgeColor: 'bg-deepEmerald-100 text-deepEmerald-900',
+                goal: 'Mendiagnosis siapa yang sudah paham, siapa yang masih miskonsepsi, dan memberikan latihan sesuai tingkat kesiapan.',
+                teacherActions: [
+                    'Mengajukan "Hinge Question" (pertanyaan persimpangan) menggunakan mini-whiteboard, angkat jari, atau kartu pilihan ganda serentak.',
+                    'Jika <70% siswa menjawab benar, guru melakukan pengajaran ulang (reteaching) dengan analogi berbeda sebelum lanjut.',
+                    'Memberikan tugas tantangan pengayaan bagi siswa yang cepat selesai, serta pendampingan kelompok kecil (small-group clinic) bagi yang tertinggal.'
+                ],
+                studentIndicators: 'Semua siswa memberikan respons yang terlihat oleh guru; siswa memperoleh umpan balik spesifik atas pekerjaannya.'
+            },
+            {
+                stageTitle: 'Tahap 5: Penutupan, Refleksi Metakognitif, & Exit Ticket (Menit 75–90)',
+                badgeColor: 'bg-rose-100 text-rose-900',
+                goal: 'Mengunci ingatan jangka panjang sebelum bel berbunyi dan mengumpulkan data untuk merancang pertemuan berikutnya.',
+                teacherActions: [
+                    'Menghentikan aktivitas utama 10–12 menit sebelum bel (jangan sampai penutupan terpotong bel pulang!).',
+                    'Meminta siswa merangkum 1–2 ide kunci dengan kata-kata mereka sendiri (bukan guru yang berceramah ulang).',
+                    'Mengumpulkan "Exit Ticket" (1 pertanyaan kunci + 1 hal yang masih membingungkan) di pintu keluar.'
+                ],
+                studentIndicators: 'Siswa meninggalkan kelas dengan rasa pencapaian jelas, mengetahui apa yang telah dipelajari dan apa langkah selanjutnya.'
+            }
+        ];
+
+        // 12 Metode Mengajar Modern & Praktis (4 Aspek Detail per Metode)
+        const CATALOG_12_METHODS = [
+            {
+                id: 'direct_instruction',
+                title: '1. Direct Instruction & Gradual Release (I Do, We Do, You Do)',
+                category: 'Eksplisit & Terstruktur',
+                badgeColor: 'bg-deepEmerald-100 text-deepEmerald-900',
+                tagline: 'Pengajaran eksplisit terstruktur berbasis prinsip ilmu kognitif Rosenshine.',
+                summary: 'Metode pengajaran sistematis di mana guru memecah konsep kompleks menjadi langkah kecil, memodelkan cara berpikir, lalu melepas tanggung jawab latihan secara bertahap.',
+                syntax: '1. Review & Apersepsi (5 menit): Mengulas prasyarat pengetahuan.\n2. I Do — Pemodelan Eksplisit: Guru mendemonstrasikan penyelesaian masalah sambil menyuarakan proses berpikirnya (Think-Aloud).\n3. We Do — Latihan Terbimbing: Guru dan siswa mengerjakan soal bersama dengan cek pemahaman tiap langkah.\n4. You Do — Latihan Mandiri: Siswa berlatih mandiri setelah tingkat penguasaan terbimbing mencapai minimal 80%.',
+                whenToUse: 'Sangat efektif saat memperkenalkan konsep baru yang abstrak, keterampilan prosedural (matematika, tata bahasa, rumus sains), atau pada siswa pemula yang belum memiliki skema pengetahuan dasar.',
+                classroomExample: 'Saat mengajarkan persamaan kuadrat atau penulisan paragraf argumentatif, guru menampilkan satu contoh beranotasi di papan tulis, membedah setiap bagiannya bersama kelas, lalu meminta siswa meniru pola struktur tersebut pada topik baru.',
+                challenges: 'Tantangan: Berisiko berubah menjadi ceramah pasif yang membosankan jika durasi "I Do" terlalu lama.\nSolusi: Batasi paparan guru maksimal 10 menit per segmen dan sisipkan pertanyaan serentak (mini-whiteboard) setiap 3–5 menit.'
+            },
+            {
+                id: 'pbl_problem',
+                title: '2. Problem-Based Learning (PBL — Pembelajaran Berbasis Masalah)',
+                category: 'Inkuiri & Proyek',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                tagline: 'Masalah autentik sebagai pemicu utama siswa mencari dan membangun konsep.',
+                summary: 'Siswa dihadapkan pada skenario masalah dunia nyata yang terbuka (ill-structured) di awal pembelajaran sehingga mereka terdorong mengidentifikasi apa yang perlu dipelajari untuk memecahkannya.',
+                syntax: '1. Orientasi Masalah Autentik: Guru menyajikan dilema/masalah nyata yang belum memiliki jawaban tunggal.\n2. Identifikasi Kebutuhan Belajar: Siswa mendaftar "Apa yang sudah diketahui" dan "Apa yang perlu dicari tahu".\n3. Investigasi Mandiri & Kelompok: Siswa mengumpulkan data, literatur, dan melakukan analisis.\n4. Pengembangan & Presentasi Solusi: Kelompok memaparkan rekomendasi solusi berbasis bukti.\n5. Refleksi Proses Berpikir: Evaluasi kekuatan dan kelemahan strategi pemecahan masalah.',
+                whenToUse: 'Ideal untuk melatih penalaran tingkat tinggi (HOTS), analisis kausal, dan penerapan lintas konsep pada siswa menengah hingga atas yang sudah memiliki fondasi literasi dasar.',
+                classroomExample: 'Dalam pelajaran IPA/Geografi, siswa diberi data kualitas air sungai kota yang menurun drastis dan diminta berperan sebagai tim konsultan lingkungan untuk merancang solusi teknis dan kebijakan yang layak secara anggaran.',
+                challenges: 'Tantangan: Siswa pemula sering tersesat dan mengalami cognitive overload karena terlalu banyak variabel.\nSolusi: Sediakan "Peta Panduan Investigasi" (scaffolding pertanyaan kunci) dan titik cek (checkpoint) berkala bersama guru.'
+            },
+            {
+                id: 'pjbl_project',
+                title: '3. Project-Based Learning (PjBL — Pembelajaran Berbasis Proyek)',
+                category: 'Inkuiri & Proyek',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                tagline: 'Belajar mendalam melalui penciptaan produk nyata untuk audiens autentik.',
+                summary: 'Pembelajaran jangka menengah (1–4 minggu) yang berpusat pada pertanyaan pemandu (Driving Question) dan menghasilkan karya, purwarupa, kampanye, atau publikasi nyata.',
+                syntax: '1. Pertanyaan Pemandu (Driving Question) & Peluncuran Proyek.\n2. Perencanaan Proyek & Penyusunan Linimasa/Rubrik Kualitas.\n3. Riset, Perancangan, & Pembuatan Purwarupa (Prototyping).\n4. Umpan Balik Sejawat & Revisi Berkala (Critique & Revision).\n5. Pameran Karya / Presentasi Publik (Public Product) & Refleksi.',
+                whenToUse: 'Cocok untuk mengintegrasikan beberapa kompetensi dasar sekaligus, menumbuhkan kepemilikan belajar (student agency), kreativitas, dan keterampilan manajemen waktu.',
+                classroomExample: 'Dalam pelajaran Sejarah & Bahasa, siswa mewawancarai tokoh lokal atau meneliti arsip daerah, lalu memproduksi film dokumenter pendek 5 menit atau pameran infografis interaktif bagi orang tua dan warga sekolah.',
+                challenges: 'Tantangan: Proyek sering hanya berfokus pada estetika kerajinan tangan (hiasan) tanpa kedalaman konsep akademik.\nSolusi: Gunakan rubrik penilaian yang memberi bobot 70% pada akurasi konsep/argumen dan 30% pada kualitas penyajian produk.'
+            },
+            {
+                id: 'inquiry_5e',
+                title: '4. Inquiry-Based Learning (Model 5E: Engage–Evaluate)',
+                category: 'Inkuiri & Proyek',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                tagline: 'Menemukan konsep ilmiah melalui observasi, hipotesis, dan pembuktian.',
+                summary: 'Siklus konstruktivis 5 tahap (Engage, Explore, Explain, Elaborate, Evaluate) di mana siswa mengalami fenomena terlebih dahulu sebelum guru memperkenalkan istilah formalnya.',
+                syntax: '1. Engage (Libatkan): Memantik rasa ingin tahu lewat demonstrasi/fenomena mengejutkan.\n2. Explore (Eksplorasi): Siswa melakukan percobaan/observasi data secara langsung sebelum diberi tahu rumusnya.\n3. Explain (Jelaskan): Siswa memaparkan temuan awal, lalu guru mengklarifikasi istilah dan konsep ilmiah formal.\n4. Elaborate (Elaborasi): Siswa menerapkan konsep baru pada situasi baru yang lebih menantang.\n5. Evaluate (Evaluasi): Penilaian pemahaman konseptual dan refleksi proses inkuiri.',
+                whenToUse: 'Sangat ampuh untuk pembelajaran Sains, Matematika konseptual, dan Fenomena Sosial agar siswa memahami "mengapa rumus/hukum itu bekerja" bukan sekadar menghafalnya.',
+                classroomExample: 'Sebelum mengajarkan hukum Archimedes atau massa jenis, siswa diberi berbagai benda dan wadah air untuk menguji benda mana yang terapung/tenggelam, mencatat pola massa dan volumenya, lalu merumuskan kesimpulan bersama guru.',
+                challenges: 'Tantangan: Membutuhkan alokasi waktu lebih panjang dan berisiko memunculkan miskonsepsi jika tahap "Explain" kurang tegas.\nSolusi: Pastikan guru melakukan sintesis konseptual yang eksplisit dan akurat pada tahap Explain.'
+            },
+            {
+                id: 'cooperative_jigsaw',
+                title: '5. Cooperative Learning (Jigsaw & Think-Pair-Share)',
+                category: 'Aktif & Kolaboratif',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                tagline: 'Ketergantungan positif dan akuntabilitas individu dalam kelompok.',
+                summary: 'Struktur kerja sama terencana di mana keberhasilan kelompok bergantung pada kontribusi unik setiap anggota, mencegah fenomena "penumpang gelap" (free-rider).',
+                syntax: '• Think-Pair-Share: (1) Siswa berpikir & menulis jawaban sendiri 1 menit → (2) Berdiskusi dengan teman sebangku 2 menit → (3) Berbagi ke seluruh kelas.\n• Jigsaw: (1) Kelompok Asal membagi 4 sub-topik berbeda → (2) Anggota dengan sub-topik sama berkumpul di Kelompok Ahli untuk mendalami materi → (3) Kembali ke Kelompok Asal untuk saling mengajarkan.',
+                whenToUse: 'Sangat efektif untuk membedah bacaan panjang yang dapat dibagi menjadi beberapa sudut pandang, melatih empati, dan mengaktifkan siswa yang pemalu berbicara di depan kelas besar.',
+                classroomExample: 'Dalam pelajaran Ekonomi/Sosiologi, 4 anggota kelompok masing-masing menjadi ahli pada aspek Dampak Ekonomi, Sosial, Lingkungan, dan Regulasi dari energi terbarukan, lalu saling mengajarkan sebelum kuis individu.',
+                challenges: 'Tantangan: Satu siswa yang kurang menguasai materi di Kelompok Ahli dapat salah mengajarkan teman di Kelompok Asalnya.\nSolusi: Guru memeriksa ringkasan Kelompok Ahli terlebih dahulu sebelum mereka kembali ke Kelompok Asal.'
+            },
+            {
+                id: 'flipped_classroom',
+                title: '6. Flipped Classroom (Kelas Terbalik)',
+                category: 'Diferensiasi & Teknologi',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                tagline: 'Memindahkan paparan materi dasar ke rumah, memaksimalkan latihan HOTS di kelas.',
+                summary: 'Membalik urutan tradisional: siswa mempelajari pengantar konsep (video singkat 5–7 menit atau bacaan terpandu) sebelum kelas, sehingga jam tatap muka sepenuhnya dipakai untuk diskusi, praktik, dan bimbingan guru.',
+                syntax: '1. Pra-Kelas (Asinkron): Siswa menonton video mikro atau membaca materi singkat + menjawab 3 pertanyaan cek awal.\n2. Awal Kelas (10 menit): Guru meninjau hasil kuis pra-kelas dan mengklarifikasi bagian yang paling banyak salah.\n3. Inti Kelas (65 menit): Lokakarya pemecahan masalah tingkat tinggi, proyek, dan pendampingan personal oleh guru.\n4. Pasca-Kelas: Refleksi dan penguatan lanjutan.',
+                whenToUse: 'Sangat berguna ketika materi memiliki banyak istilah/prosedur dasar yang menyita waktu ceramah, sementara siswa sangat membutuhkan kehadiran guru saat mengerjakan latihan sulit.',
+                classroomExample: 'Guru merekam penjelasan langkah dasar analisis statistik berdurasi 6 menit untuk ditonton siswa sebelum kelas. Saat di kelas, seluruh 90 menit digunakan untuk mengolah data riset nyata dengan bimbingan langsung guru.',
+                challenges: 'Tantangan: Sebagian siswa datang ke kelas tanpa menonton materi pra-kelas atau terkendala gawai di rumah.\nSolusi: Sediakan stasiun menonton 7 menit di sudut kelas saat awal pelajaran bagi siswa yang belum sempat mengakses materi di rumah.'
+            },
+            {
+                id: 'socratic_seminar',
+                title: '7. Socratic Seminar & Dialogic Teaching',
+                category: 'Aktif & Kolaboratif',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                tagline: 'Dialog intelektual berbasis teks dan bukti tanpa dominasi ceramah guru.',
+                summary: 'Diskusi terstruktur berbentuk lingkaran di mana siswa saling mengajukan pertanyaan terbuka, menanggapi argumen teman dengan bukti teks/data, dan membangun pemahaman kolektif.',
+                syntax: '1. Persiapan Teks/Stimulus: Siswa membaca teks/kasus yang sama dan menandai bagian penting serta menulis 2 pertanyaan terbuka.\n2. Kesepakatan Norma Dialog: Menghargai pendapat, merujuk bukti ("Berdasarkan paragraf 3..."), dan menyimak aktif.\n3. Pertanyaan Pembuka oleh Guru: Guru melontarkan satu pertanyaan esensial tanpa jawaban tunggal.\n4. Dialog Terpimpin Siswa: Siswa saling menyambung argumen; guru hanya berperan sebagai fasilitator penyeimbang.\n5. Refleksi Akhir (Debrief): Mengevaluasi kualitas argumen dan pergeseran sudut pandang.',
+                whenToUse: 'Luar biasa efektif untuk pelajaran Bahasa/Sastra, Sejarah, PKn/Etika, Filsafat, dan isu sosio-saintifik (seperti etika kecerdasan buatan atau rekayasa genetika).',
+                classroomExample: 'Siswa duduk melingkar membahas dilema etika pemanfaatan AI dalam dunia kerja. Setiap siswa memegang 2 "kartu bicara" (talking chips) agar tidak ada satu orang pun yang memonopoli pembicaraan.',
+                challenges: 'Tantangan: Diskusi didominasi 3–4 siswa yang paling vokal sementara yang lain diam.\nSolusi: Gunakan format "Fishbowl" (lingkaran dalam berdiskusi, lingkaran luar mengamati & memberi umpan balik) serta aturan maksimal 2 kali bicara sebelum semua teman mendapat giliran.'
+            },
+            {
+                id: 'station_rotation',
+                title: '8. Station Rotation & Learning Centers',
+                category: 'Diferensiasi & Teknologi',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                tagline: 'Diferensiasi modalitas belajar dan bimbingan kelompok kecil secara bergilir.',
+                summary: 'Ruang kelas dibagi menjadi 3–4 pos aktivitas berbeda (misal: Pos Bimbingan Guru, Pos Eksplorasi Digital/Video, Pos Latihan Kolaboratif, Pos Pengayaan) yang dirotasi setiap 15–20 menit.',
+                syntax: '1. Pembagian Kelompok Berdasarkan Data Diagnostik (Kelompok A, B, C).\n2. Penjelasan Instruksi Setiap Pos & Pengatur Waktu (Timer) di Layar.\n3. Rotasi Siklus 1, 2, dan 3: Di Pos Bimbingan Guru, guru memberikan scaffolding khusus sesuai level kelompok tersebut.\n4. Pleno Penutup: Konsolidasi temuan dari seluruh pos.',
+                whenToUse: 'Sangat ideal untuk kelas dengan kesenjangan kemampuan siswa yang lebar (heterogen), kelas besar, atau saat fasilitas laboratorium/komputer jumlahnya terbatas.',
+                classroomExample: 'Dalam kelas 32 siswa, setiap 18 menit kelompok berpindah: Pos 1 berdiskusi intensif 8 orang bersama guru; Pos 2 mengerjakan simulasi interaktif; Pos 3 membedah kartu studi kasus.',
+                challenges: 'Tantangan: Kekacauan dan kebisingan saat waktu perpindahan antar-pos.\nSolusi: Latih prosedur transisi "15 Detik Pindah Pos Tanpa Suara" dan pasang penghitung waktu mundur (countdown timer) yang terlihat seluruh kelas.'
+            },
+            {
+                id: 'gamification_gbl',
+                title: '9. Gamification & Game-Based Learning',
+                category: 'Diferensiasi & Teknologi',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                tagline: 'Memanfaatkan mekanika permainan untuk meningkatkan motivasi intrinsik dan ketekunan.',
+                summary: 'Menerapkan elemen permainan (misi bertingkat, umpan balik instan, lencana pencapaian, teka-teki escape room) untuk mengubah latihan soal yang repetitif menjadi tantangan yang memikat.',
+                syntax: '1. Narasi Misi & Aturan Main Jelas.\n2. Tantangan Bertingkat (Level 1 Dasar → Level 3 Bos/Tantangan HOTS).\n3. Umpan Balik Instan & Sistem "Nyawa/Coba Lagi" (mendorong Growth Mindset).\n4. Debriefing Akademik: Menghubungkan kemenangan permainan dengan konsep inti pelajaran.',
+                whenToUse: 'Sangat efektif untuk sesi pengulangan materi (review sebelum ujian), penguasaan kosakata/rumus dasar, dan membangkitkan energi kelas pada jam-jam rawan kantuk (siang hari).',
+                classroomExample: 'Guru merancang "Classroom Escape Room" 4 gembok kode: kelompok harus memecahkan 4 soal analisis konsep secara berurutan untuk menemukan kombinasi angka pembuka amplop misi terakhir.',
+                challenges: 'Tantangan: Siswa terlalu fokus mengejar poin/kecepatan hingga menebak asal-asalan tanpa berpikir.\nSolusi: Berikan penalti waktu kecil untuk jawaban tebakan asal dan wajibkan penjelasan singkat sebelum kode diterima.'
+            },
+            {
+                id: 'case_based',
+                title: '10. Case-Based Learning (Studi Kasus Nyata)',
+                category: 'Inkuiri & Proyek',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                tagline: 'Melatih pengambilan keputusan profesional melalui analisis peristiwa nyata.',
+                summary: 'Siswa menganalisis narasi peristiwa nyata yang detail (lengkap dengan data, konflik kepentingan, dan keterbatasan sumber daya) untuk mengambil keputusan yang dapat dipertanggungjawabkan secara teoretis.',
+                syntax: '1. Membaca & Memetakan Fakta Kasus (Siapa aktor, apa masalah inti, data apa yang tersedia?).\n2. Analisis Menggunakan Kerangka Teori Pelajaran.\n3. Mengidentifikasi Alternatif Keputusan beserta Risiko Masing-Masing.\n4. Debat/Pleno Keputusan & Perbandingan dengan Kejadian Nyata.',
+                whenToUse: 'Sangat kuat untuk pelajaran Bisnis/Ekonomi, Hukum/PKn, Biologi/Kesehatan, Geografi, dan Pendidikan Karakter.',
+                classroomExample: 'Siswa mempelajari kasus nyata kegagalan peluncuran produk sebuah perusahaan atau dilema evakuasi bencana gunung berapi, lalu menyusun memo keputusan strategis 1 halaman.',
+                challenges: 'Tantangan: Siswa sering memberikan opini dangkal berbasis perasaan pribadi tanpa merujuk data kasus.\nSolusi: Wajibkan setiap klaim argumen disertai minimal 1 kutipan data angka atau fakta dari lembar kasus.'
+            },
+            {
+                id: 'peer_reciprocal',
+                title: '11. Peer Teaching & Reciprocal Teaching',
+                category: 'Aktif & Kolaboratif',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                tagline: 'Belajar paling mendalam terjadi ketika seseorang harus mengajarkannya kepada orang lain.',
+                summary: 'Dalam Reciprocal Teaching (Palincsar & Brown), siswa dalam kelompok kecil bergantian memimpin dialog menggunakan 4 strategi: Memprediksi, Bertanya, Mengklarifikasi, dan Merangkum.',
+                syntax: '1. Pemodelan 4 Peran oleh Guru (Predictor, Questioner, Clarifier, Summarizer).\n2. Pembagian Segmen Bacaan/Konsep.\n3. Praktik Dialog Kelompok Kecil dengan Kartu Panduan Peran.\n4. Rotasi Peran pada Segmen Berikutnya agar setiap siswa melatih keempat keterampilan kognitif.',
+                whenToUse: 'Sangat ampuh untuk meningkatkan pemahaman membaca teks ilmiah/akademik yang padat dan melatih metakognisi siswa.',
+                classroomExample: 'Saat membaca artikel jurnal sains populer, Siswa A memprediksi isi paragraf, Siswa B membuat 2 pertanyaan HOTS, Siswa C mencari arti istilah sulit, dan Siswa D merangkum intinya dalam 2 kalimat.',
+                challenges: 'Tantangan: Siswa bingung harus berkata apa saat menjalankan perannya.\nSolusi: Berikan "Kartu Kalimat Pembuka" pada setiap kartu peran (misal: "Bagian yang masih membingungkan bagi saya adalah...").'
+            },
+            {
+                id: 'experiential_kolb',
+                title: '12. Experiential Learning (Siklus Kolb 4 Tahap)',
+                category: 'Aktif & Kolaboratif',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                tagline: 'Transformasi pengalaman langsung menjadi pengetahuan melalui refleksi sistematis.',
+                summary: 'Berdasarkan teori David Kolb, pembelajaran utuh terjadi ketika siswa melewati 4 putaran siklus: Pengalaman Konkret → Observasi Reflektif → Konseptualisasi Abstrak → Eksperimen Aktif.',
+                syntax: '1. Concrete Experience (Melakukan): Simulasi, praktikum, observasi lapangan, atau bermain peran.\n2. Reflective Observation (Merefleksikan): Apa yang terjadi? Mengapa hasilnya demikian?\n3. Abstract Conceptualization (Menyimpulkan Teori): Menghubungkan temuan dengan hukum/teori umum.\n4. Active Experimentation (Menguji Ulang): Mencoba menerapkan teori pada skenario baru.',
+                whenToUse: 'Ideal untuk praktikum laboratorium, keterampilan komunikasi/bahasa, kewirausahaan, olahraga, seni, dan pembelajaran kontekstual berbasis lingkungan.',
+                classroomExample: 'Siswa melakukan simulasi negosiasi perdagangan internasional (Pengalaman) → mendiskusikan mengapa kesepakatan gagal (Refleksi) → mempelajari teori keunggulan komparatif (Konseptualisasi) → mengulang negosiasi dengan strategi baru (Eksperimen).',
+                challenges: 'Tantangan: Guru sering berhenti di tahap pertama (aktivitas seru) tanpa melakukan tahap 2 dan 3 (refleksi dan abstraksi teori).\nSolusi: Alokasikan waktu khusus minimal 15 menit untuk jurnal refleksi terstruktur dan penarikan kesimpulan konseptual.'
+            }
+        ];
+
+        // 18 Skrip & Kalimat Kunci Mengajar (6 Fase Kelas)
+        const SCRIPTS_18_DATA = [
+            // FASE 1: Pembukaan & Ice Breaking (3 Skrip)
+            {
+                id: 'scr_1',
+                phase: '1. Pembukaan & Ice Breaking',
+                badgeColor: 'bg-deepEmerald-100 text-deepEmerald-900',
+                situation: 'Menyambut Siswa & Membangun Kehadiran Emosional (30 Detik Pertama)',
+                scriptText: '“Selamat pagi semuanya! Sebelum kita membuka buku atau layar, tarik napas sejenak. Coba tunjukkan dengan jari kalian dari angka 1 sampai 5: angka 5 artinya energi kalian penuh siap belajar, angka 1 artinya hari ini terasa berat. Terima kasih sudah jujur—apapun angkanya hari ini, kita akan melangkah bersama satu tahap demi satu tahap.”',
+                psychology: 'Menciptakan rasa aman psikologis (psychological safety), memvalidasi emosi siswa, dan memberi sinyal cepat kepada guru mengenai kondisi energi kelas tanpa menyita waktu pelajaran.'
+            },
+            {
+                id: 'scr_2',
+                phase: '1. Pembukaan & Ice Breaking',
+                badgeColor: 'bg-deepEmerald-100 text-deepEmerald-900',
+                situation: 'Hook Fenomena Paradoks / Memantik Rasa Ingin Tahu',
+                scriptText: '“Perhatikan dua gambar di layar ini. Keduanya menggunakan bahan yang sama persis, tetapi hasilnya bertolak belakang 180 derajat. Dalam 60 detik ke depan, bisikkan ke teman sebangkumu: kira-kira faktor tersembunyi apa yang menyebabkan perbedaan ini? Belum perlu takut salah, saya hanya ingin mendengar dugaan paling masuk akal dari kalian.”',
+                psychology: 'Memanfaatkan "Curiosity Gap" (kesenjangan rasa ingin tahu) dan menurunkan kecemasan salah menjawab dengan meminta dugaan awal berpasangan sebelum ditanya di depan umum.'
+            },
+            {
+                id: 'scr_3',
+                phase: '1. Pembukaan & Ice Breaking',
+                badgeColor: 'bg-deepEmerald-100 text-deepEmerald-900',
+                situation: 'Mengaktifkan Tugas Pemanasan (Do Now) Secara Mandiri',
+                scriptText: '“Selamat datang! Di papan tulis sudah tersedia 3 soal pemanasan dari materi pertemuan lalu. Silakan langsung dikerjakan di buku catatan dalam 4 menit ke depan tanpa perlu menunggu instruksi tambahan. Waktu dimulai sekarang.”',
+                psychology: 'Membangun rutinitas kelas yang disiplin (bell-to-bell learning), mengaktifkan memori jangka panjang melalui retrieval practice, dan menghilangkan waktu terbuang di awal jam.'
+            },
+
+            // FASE 2: Apersepsi & Tujuan Belajar (3 Skrip)
+            {
+                id: 'scr_4',
+                phase: '2. Apersepsi & Tujuan Belajar',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                situation: 'Menghubungkan Materi Lama dengan Konsep Baru (Bridging)',
+                scriptText: '“Minggu lalu kalian sudah berhasil menguasai cara menghitung kecepatan rata-rata. Hari ini kita akan naik satu tingkat: bagaimana jika kecepatannya terus berubah setiap detik? Konsep hari ini adalah kunci yang dipakai insinyur untuk merancang sistem pengereman otomatis mobil modern.”',
+                psychology: 'Menghubungkan skema pengetahuan lama dengan pengetahuan baru (scaffolding kognitif) sekaligus menjawab pertanyaan batin siswa: "Untuk apa saya mempelajari ini di dunia nyata?"'
+            },
+            {
+                id: 'scr_5',
+                phase: '2. Apersepsi & Tujuan Belajar',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                situation: 'Menyampaikan Tujuan Belajar & Kriteria Sukses Secara Transparan',
+                scriptText: '“Target kita hari ini sangat jelas: di akhir 90 menit nanti, kalian akan mampu membedakan dua jenis argumen ini dan menulis satu paragraf evaluasi yang didukung data. Kalian tahu kalian sudah berhasil jika tulisan kalian memuat 3 komponen pada daftar cek di papan tulis.”',
+                psychology: 'Mengurangi ketidakpastian kognitif dan memberi siswa kompas mandiri (self-monitoring) untuk menilai kualitas pekerjaan mereka sendiri.'
+            },
+            {
+                id: 'scr_6',
+                phase: '2. Apersepsi & Tujuan Belajar',
+                badgeColor: 'bg-skyAccent-100 text-skyAccent-900',
+                situation: 'Mengecek Pengetahuan Prasyarat Tanpa Mempermalukan Siswa',
+                scriptText: '“Sebelum kita melangkah ke rumus inti, mari kita pastikan fondasinya kokoh. Siapa yang masih ingat satu istilah kunci dari bab sebelumnya? Angkat tangan jika ingat, atau angkat jempol menyamping jika butuh pengingat singkat 30 detik.”',
+                psychology: 'Menormalkan kebutuhan akan pengulangan materi sehingga siswa tidak berpura-pura paham hanya karena takut terlihat tertinggal.'
+            },
+
+            // FASE 3: Transisi & Instruksi Tugas (3 Skrip)
+            {
+                id: 'scr_7',
+                phase: '3. Transisi & Instruksi Tugas',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                situation: 'Memberikan Instruksi Berlapis dengan Teknik "What – How – Time – Check"',
+                scriptText: '“Tahan dulu alat tulisnya dan arahkan pandangan ke depan selama 30 detik. Sebentar lagi, kalian akan bekerja berpasangan (SIAPA) untuk menganalisis dua grafik di halaman 42 dan menuliskan 3 kesimpulan (APA) dalam waktu 8 menit (WAKTU). Sebelum mulai, Andi, boleh ulangi singkat apa tugas pertama yang harus dilakukan?”',
+                psychology: 'Menahan pembagian alat/kertas sebelum instruksi selesai mencegah perhatian terpecah, dan teknik "Check for Understanding" memastikan instruksi benar-benar dipahami sebelum siswa bergerak.'
+            },
+            {
+                id: 'scr_8',
+                phase: '3. Transisi & Instruksi Tugas',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                situation: 'Transisi Perpindahan Kelompok yang Cepat & Tertib',
+                scriptText: '“Ketika saya mengucapkan kata ‘Mulai’, silakan bawa buku catatan dan pulpen saja, lalu bergabung dengan kelompok masing-masing di sudut yang sudah ditandai dalam hitungan 15 detik tanpa suara. Siap? Mulai!”',
+                psychology: 'Memberi batas waktu konkret (15 detik), instruksi barang yang dibawa, dan kata pemicu ("Mulai") memangkas waktu transisi yang biasanya menghabiskan 5–7 menit pelajaran.'
+            },
+            {
+                id: 'scr_9',
+                phase: '3. Transisi & Instruksi Tugas',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                situation: 'Pelepasan Bertahap dari Pemodelan Guru (I Do) ke Latihan Siswa (You Do)',
+                scriptText: '“Baru saja kalian melihat bagaimana saya membedah soal nomor 1 langkah demi langkah. Sekarang giliran kalian mencoba soal nomor 2 dengan pola yang sama. Jika terjebak di langkah kedua, lihat kembali catatan berwarna biru di papan tulis sebelum bertanya kepada saya.”',
+                psychology: 'Mendorong kemandirian belajar (self-regulated learning) dengan mengarahkan siswa memanfaatkan alat bantu visual terlebih dahulu sebelum bergantung pada guru.'
+            },
+
+            // FASE 4: Pertanyaan Pemantik & Scaffolding (3 Skrip)
+            {
+                id: 'scr_10',
+                phase: '4. Pertanyaan Pemantik & Scaffolding',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                situation: 'Memancing Penalaran Mendalam Saat Siswa Menjawab Singkat (Probing)',
+                scriptText: '“Jawabanmu menarik dan mengarah ke titik yang tepat. Sekarang, coba bantu teman-temanmu memahami proses berpikirnya: bukti atau alasan apa yang membuatmu yakin memilih kesimpulan itu, dan apa yang terjadi jika salah satu variabelnya kita ubah?”',
+                psychology: 'Menggeser fokus dari sekadar "jawaban benar/salah" menjadi eksplorasi proses penalaran (AO2/AO3) yang memperkaya pemahaman seluruh kelas.'
+            },
+            {
+                id: 'scr_11',
+                phase: '4. Pertanyaan Pemantik & Scaffolding',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                situation: 'Merespons Jawaban Siswa yang Masih Keliru Secara Konstruktif',
+                scriptText: '“Terima kasih sudah berani mencoba! Bagian awal langkahmu sudah tepat sekali karena kamu mengidentifikasi variabel bebasnya dengan benar. Mari kita periksa bersama bagian perhitungannya: jika angka ini dibagi dua, apakah hasilnya membesar atau mengecil?”',
+                psychology: 'Melindungi harga diri siswa dengan mengapresiasi bagian yang sudah benar terlebih dahulu, lalu memberikan petunjuk terarah (scaffolding) agar siswa menemukan sendiri koreksinya.'
+            },
+            {
+                id: 'scr_12',
+                phase: '4. Pertanyaan Pemantik & Scaffolding',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                situation: 'Mengaktifkan Seluruh Kelas dengan Wait Time & Cold Calling Ramah',
+                scriptText: '“Saya akan mengajukan satu pertanyaan penting, dan saya ingin semua orang memikirkannya dalam diam selama 5 detik penuh—belum ada yang angkat tangan dulu... (jeda 5 detik)... Sekarang, coba Rina bagikan pemikiranmu, lalu setelah itu kita akan mendengar tanggapan dari sisi kanan kelas.”',
+                psychology: 'Memberi "Wait Time" 3–5 detik meningkatkan kualitas dan panjang jawaban siswa secara drastis serta memberi kesempatan berpikir bagi siswa yang memproses informasi lebih tenang.'
+            },
+
+            // FASE 5: Manajemen Kelas & Fokus (3 Skrip)
+            {
+                id: 'scr_13',
+                phase: '5. Manajemen Kelas & Fokus',
+                badgeColor: 'bg-rose-100 text-rose-900',
+                situation: 'Menarik Kembali Perhatian Kelas Saat Diskusi Kelompok Ramai (Attention Signal)',
+                scriptText: '“Mata ke depan dalam 3... terima kasih kelompok depan yang sudah berhenti berdiskusi... 2... terima kasih barisan tengah yang sudah meletakkan pulpen... dan 1, seluruh perhatian kembali ke papan tulis. Luar biasa, kalian fokus kembali dalam 4 detik.”',
+                psychology: 'Menggunakan narasi positif (Positive Framing) dengan memuji siswa yang sudah patuh jauh lebih efektif dan berwibawa daripada berteriak "Diam semuanya!"'
+            },
+            {
+                id: 'scr_14',
+                phase: '5. Manajemen Kelas & Fokus',
+                badgeColor: 'bg-rose-100 text-rose-900',
+                situation: 'Mengalihkan Perilaku Siswa yang Mengobrol Tanpa Menghentikan Alur Pelajaran',
+                scriptText: '“(Sambil berjalan mendekat ke meja siswa dan tetap melanjutkan penjelasan)... Seperti yang baru saja kita bahas, faktor kedua sangat menentukan hasil akhir—dan saya ingin memastikan kelompok di sudut kanan juga mencatat poin ini agar siap untuk tantangan berikutnya.”',
+                psychology: 'Kombinasi kedekatan fisik (proximity control) dan pengalihan tugas secara halus menjaga martabat siswa di depan teman sebaya tanpa memicu konfrontasi.'
+            },
+            {
+                id: 'scr_15',
+                phase: '5. Manajemen Kelas & Fokus',
+                badgeColor: 'bg-rose-100 text-rose-900',
+                situation: 'Menjaga Fokus Saat Muncul Gangguan atau Pertanyaan di Luar Topik',
+                scriptText: '“Pertanyaan yang sangat kritis! Topik itu berkaitan erat dengan bab bulan depan. Supaya fokus kita hari ini tetap tajam pada target utama, mari kita tulis pertanyaanmu di sudut ‘Parkir Pertanyaan’ papan tulis, dan akan kita bahas 5 menit sebelum pelajaran usai.”',
+                psychology: 'Menghargai rasa ingin tahu siswa sekaligus menjaga batas waktu dan struktur kognitif pelajaran agar tidak melebar keluar jalur.'
+            },
+
+            // FASE 6: Penutupan, Refleksi & Exit Ticket (3 Skrip)
+            {
+                id: 'scr_16',
+                phase: '6. Penutupan, Refleksi & Exit Ticket',
+                badgeColor: 'bg-teal-100 text-teal-900',
+                situation: 'Sintesis Pemahaman oleh Siswa (Student-Led Summary)',
+                scriptText: '“Kita sudah sampai di 8 menit terakhir. Tutup dulu buku catatan kalian. Coba bayangkan adik kelas bertanya: ‘Hari ini kalian belajar apa sih?’ Rangkumkan inti pelajaran hari ini dalam maksimal 2 kalimat dengan bahasa kalian sendiri, lalu sampaikan ke teman sebelah kalian.”',
+                psychology: 'Memaksa otak melakukan pengambilan kembali informasi (retrieval practice) tanpa melihat catatan merupakan salah satu teknik terkuat untuk mengunci memori jangka panjang.'
+            },
+            {
+                id: 'scr_17',
+                phase: '6. Penutupan, Refleksi & Exit Ticket',
+                badgeColor: 'bg-teal-100 text-teal-900',
+                situation: 'Refleksi Metakognitif & Exit Ticket 3-2-1 Sebelum Keluar Kelas',
+                scriptText: '“Sebelum bel berbunyi, ambil kartu Exit Ticket di meja kalian. Tuliskan 2 hal baru yang sudah kalian kuasai hari ini, dan 1 pertanyaan atau bagian yang masih terasa kabur. Serahkan kartu ini di pintu keluar—jawaban kalian akan menjadi bahan utama pembuka kelas kita pertemuan berikutnya.”',
+                psychology: 'Memberikan data diagnostik instan bagi guru tentang 100% siswa di kelas, sehingga rencana mengajar pertemuan berikutnya benar-benar berbasis kebutuhan nyata.'
+            },
+            {
+                id: 'scr_18',
+                phase: '6. Penutupan, Refleksi & Exit Ticket',
+                badgeColor: 'bg-teal-100 text-teal-900',
+                situation: 'Kalimat Penutup Apresiatif & Jembatan ke Pertemuan Berikutnya',
+                scriptText: '“Saya sangat mengapresiasi ketekunan kalian hari ini, terutama saat berdiskusi membedah studi kasus tadi meskipun sempat menemui jalan buntu di awal. Pertemuan berikutnya kita akan menguji konsep ini dalam simulasi nyata. Terima kasih, sampai jumpa dan tetap semangat!”',
+                psychology: 'Menutup sesi dengan penguatan Growth Mindset (memuji ketekunan proses, bukan sekadar kepintaran bawaan) dan meninggalkan kesan emosional positif di akhir pertemuan.'
+            }
+        ];
+
+        // Dataset Matriks Komparasi Metode Mengajar (Tab 4 — 6 Parameter)
+        const COMPARE_METHODS_DATA = {
+            direct: {
+                id: 'direct',
+                title: 'Direct Instruction (I Do–We Do–You Do)',
+                badge: 'Eksplisit • Terstruktur',
+                headerBg: 'bg-deepEmerald-800',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Arsitek kognitif & model eksplisit: memecah materi, mencontohkan langkah kerja, dan memandu latihan.',
+                    'Menyimak aktif, meniru struktur pemecahan masalah pada latihan terbimbing, lalu berlatih mandiri.',
+                    'Rendah hingga Terkendali (sangat ramah bagi siswa pemula karena ada Worked Examples).',
+                    'Efisien & terprediksi (1–2 sesi pertemuan untuk penguasaan konsep dasar).',
+                    'Kuis diagnostik cepat, mini-whiteboard, latihan soal berjenjang, dan tes penguasaan prosedural.',
+                    'Berubah menjadi ceramah satu arah yang pasif jika guru lupa menyisipkan cek pemahaman berkala.'
+                ]
+            },
+            pbl: {
+                id: 'pbl',
+                title: 'Problem-Based Learning (PBL)',
+                badge: 'Inkuiri • Pemecahan Masalah',
+                headerBg: 'bg-skyAccent-700',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Perancang skenario masalah, fasilitator metakognitif, dan pemberi pertanyaan pemantik.',
+                    'Penyelidik aktif: mengidentifikasi kesenjangan pengetahuan, meriset data, dan merumuskan solusi.',
+                    'Tinggi (membutuhkan pengetahuan prasyarat atau scaffolding lembar kerja terstruktur).',
+                    'Sedang hingga Panjang (2–4 sesi pertemuan agar analisis masalah tidak dangkal).',
+                    'Rubrik analisis masalah, presentasi rekomendasi solusi, dan refleksi proses penalaran.',
+                    'Siswa mengalami frustrasi (cognitive overload) jika dilepas menyelidiki masalah tanpa bekal konsep dasar.'
+                ]
+            },
+            inquiry5e: {
+                id: 'inquiry5e',
+                title: 'Inquiry-Based Learning (Model 5E)',
+                badge: 'Konstruktivis • Eksplorasi',
+                headerBg: 'bg-warmAmber-600',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Penyedia fenomena pemantik, pembimbing observasi, dan pengklarifikasi konsep formal di tahap Explain.',
+                    'Pengamat & penemu pola: menguji hipotesis sebelum menghafal definisi/rumus buku teks.',
+                    'Sedang (terbantu oleh pengalaman langsung saat tahap Explore).',
+                    'Sedang (1–3 sesi pertemuan lengkap dari Engage hingga Evaluate).',
+                    'Laporan observasi, jurnal hipotesis, dan soal transfer konsep ke konteks baru (Elaborate).',
+                    'Terbentuk miskonsepsi konsep jika guru tidak melakukan penguatan teori yang jelas pada tahap Explain.'
+                ]
+            },
+            jigsaw: {
+                id: 'jigsaw',
+                title: 'Cooperative Learning (Jigsaw)',
+                badge: 'Kolaboratif • Akuntabel',
+                headerBg: 'bg-pedagogiSlate-900',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Perancang struktur ketergantungan positif, verifikator Kelompok Ahli, dan penjaga ritme waktu.',
+                    'Menjadi ahli pada satu sub-topik dan bertanggung jawab mengajarkannya kepada teman Kelompok Asal.',
+                    'Sedang (beban materi dibagi rata menjadi 3–4 bagian yang lebih ringkas).',
+                    '1–2 sesi pertemuan (membutuhkan disiplin waktu pada fase Kelompok Ahli & Kelompok Asal).',
+                    'Kuis individu setelah diskusi kelompok (untuk memastikan akuntabilitas tiap anggota).',
+                    'Penyebaran pemahaman yang kurang akurat jika guru tidak mengecek catatan Kelompok Ahli terlebih dahulu.'
+                ]
+            },
+            flipped: {
+                id: 'flipped',
+                title: 'Flipped Classroom (Kelas Terbalik)',
+                badge: 'Teknologi • Lokakarya Kelas',
+                headerBg: 'bg-deepEmerald-900',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Kurator/pembuat video mikro pra-kelas dan mentor pendamping praktik HOTS saat tatap muka.',
+                    'Mempelajari pengantar secara mandiri di rumah dan aktif berlatih/berdiskusi di kelas.',
+                    'Rendah saat menonton video (bisa diulang/dijeda), tinggi saat praktik aplikasi di kelas.',
+                    'Berkelanjutan (membutuhkan persiapan materi digital pra-kelas).',
+                    'Kuis singkat pra-kelas (3 soal cek pemahaman) dan asesmen kinerja selama lokakarya kelas.',
+                    'Kesenjangan kesiapan jika ada siswa yang tidak mengakses materi pra-kelas (perlu stasiun catch-up 5 menit).'
+                ]
+            },
+            station: {
+                id: 'station',
+                title: 'Station Rotation (Pos Belajar)',
+                badge: 'Diferensiasi • Multi-Modal',
+                headerBg: 'bg-skyAccent-900',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Memberikan bimbingan intensif kelompok kecil pada Pos Guru sembari memantau kemandirian pos lain.',
+                    'Bergerak aktif antar-pos sesuai jadwal dan menyelesaikan target tugas di tiap stasiun.',
+                    'Terkendali (tugas pada Pos Guru disesuaikan langsung dengan tingkat kesiapan kelompok).',
+                    '1 sesi penuh (misal 3 pos × 20 menit + 15 menit pembukaan/penutupan).',
+                    'Observasi langsung di Pos Guru, lembar hasil kerja tiap pos, dan Exit Ticket akhir.',
+                    'Kegaduhan saat rotasi jika instruksi pos mandiri tidak jelas atau waktu perpindahan tidak dilatih.'
+                ]
+            },
+            socratic: {
+                id: 'socratic',
+                title: 'Socratic Seminar',
+                badge: 'Dialogis • Berpikir Kritis',
+                headerBg: 'bg-rose-800',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Pemilih teks stimulus, penanya pertanyaan pembuka esensial, dan penjaga etika dialog intelektual.',
+                    'Menganalisis teks, mengajukan pertanyaan terbuka, dan berargumen dengan merujuk bukti.',
+                    'Tinggi (membutuhkan persiapan membaca dan menganotasi teks sebelum seminar dimulai).',
+                    '1 sesi penuh (45–60 menit untuk persiapan, dialog lingkaran, dan refleksi).',
+                    'Rubrik partisipasi berbasis bukti teks, catatan anotasi, dan esai refleksi pasca-seminar.',
+                    'Dominasi oleh segelintir siswa vokal jika tidak diatur dengan mekanisme Fishbowl atau kartu bicara.'
+                ]
+            },
+            casebased: {
+                id: 'casebased',
+                title: 'Case-Based Learning (Studi Kasus)',
+                badge: 'Kontekstual • Keputusan Nyata',
+                headerBg: 'bg-amber-700',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Kurator kasus nyata yang relevan, penanya probing dilema, dan pemimpin pleno sintesis.',
+                    'Membedah data kasus, menimbang alternatif tindakan, dan mempertahankan keputusan secara logis.',
+                    'Sedang hingga Tinggi (tergantung kompleksitas data pada dokumen kasus).',
+                    '1–2 sesi pertemuan.',
+                    'Memo keputusan tertulis, rubrik kualitas argumentasi berbasis data, dan diskusi pleno.',
+                    'Diskusi melebar menjadi opini subjektif tanpa dasar teori jika siswa tidak diwajibkan mengutip data kasus.'
+                ]
+            },
+            kolb: {
+                id: 'kolb',
+                title: 'Experiential Learning (Siklus Kolb)',
+                badge: 'Pengalaman • Refleksi',
+                headerBg: 'bg-teal-800',
+                params: [
+                    '1. Peran Utama Guru',
+                    '2. Peran Utama Siswa',
+                    '3. Beban Kognitif Awal',
+                    '4. Kebutuhan Waktu',
+                    '5. Jenis Asesmen Cocok',
+                    '6. Risiko Jika Salah Kelola'
+                ],
+                values: [
+                    'Perancang simulasi/pengalaman konkret dan pemandu refleksi menuju konseptualisasi teori.',
+                    'Mengalami langsung, merefleksikan pola kejadian, merumuskan konsep, dan mengujinya kembali.',
+                    'Rendah–Sedang (belajar berangkat dari pengalaman nyata yang mudah dirasakan).',
+                    '2–3 sesi pertemuan agar keempat tahap siklus Kolb berjalan utuh.',
+                    'Jurnal refleksi terstruktur, rubrik kinerja praktik, dan uji penerapan pada skenario baru.',
+                    'Hanya berhenti pada aktivitas seru tanpa penarikan kesimpulan konsep akademik yang kokoh.'
+                ]
+            }
+        };
+
+        // 6 Soal Kuis Studi Kasus Pedagogi (Tab 5)
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. Anda mengajukan pertanyaan tingkat tinggi (HOTS) kepada kelas, namun seluruh kelas terdiam hening selama 3 detik. Banyak guru pemula langsung panik lalu menjawab pertanyaannya sendiri atau menunjuk siswa terpintar di bangku depan. Berdasarkan prinsip pedagogi efektif, tindakan apa yang seharusnya dilakukan guru?",
+                options: [
+                    "Segera menjawab pertanyaan itu sendiri agar waktu pelajaran tidak terbuang percuma",
+                    "Mempertahankan 'Wait Time' (jeda hening) hingga 5–7 detik penuh atau meminta siswa melakukan 'Think-Pair-Share' (berdiskusi 60 detik dengan teman sebangku) sebelum memanggil jawaban secara acak ramah",
+                    "Memarahi siswa karena dianggap tidak memperhatikan penjelasan guru",
+                    "Mengganti pertanyaan HOTS tersebut dengan pertanyaan hafalan 'Ya atau Tidak'"
+                ],
+                answer: 1,
+                explain: "Penelitian Mary Budd Rowe menunjukkan bahwa rata-rata guru hanya menunggu kurang dari 1 detik setelah bertanya. Memperpanjang 'Wait Time' hingga 5 detik atau memberi kesempatan berbisik berpasangan (Think-Pair-Share) memberi waktu otak siswa memproses informasi sehingga partisipasi dan kualitas jawaban meningkat drastis."
+            },
+            {
+                q: "2. Dalam pembelajaran IPA/Ekonomi, seorang guru langsung memberikan proyek investigasi bebas tanpa memberikan contoh pengerjaan (Worked Examples) maupun penjelasan konsep dasar terlebih dahulu. Akibatnya, sebagian besar kelompok kebingungan dan ribut sendiri. Fenomena kognitif apa yang sedang terjadi?",
+                options: [
+                    "Cognitive Overload pada memori kerja (Working Memory) siswa karena beban intrinsik materi terlalu tinggi tanpa didukung scaffolding awal yang memadai",
+                    "Siswa memiliki kecerdasan yang rendah sehingga tidak cocok belajar aktif",
+                    "Materi pelajaran terlalu mudah bagi siswa",
+                    "Waktu istirahat sekolah terlalu singkat"
+                ],
+                answer: 0,
+                explain: "Berdasarkan Cognitive Load Theory (John Sweller), memori kerja siswa pemula sangat terbatas. Ketika mereka diminta memecahkan masalah kompleks tanpa fondasi skema konsep atau Worked Examples, memori kerja mereka mengalami overload. Guru perlu memulai dengan Direct Instruction/Scaffolding singkat sebelum melepas siswa ke eksplorasi bebas."
+            },
+            {
+                q: "3. Pukul 10.28, dua menit sebelum bel pergantian jam berbunyi, Anda baru saja selesai menjelaskan contoh soal terakhir. Apa cara menutup pelajaran yang paling berdampak untuk mengunci ingatan jangka panjang siswa?",
+                options: [
+                    "Terus berbicara mengejar 2 halaman materi berikutnya sampai bel berbunyi keras",
+                    "Bertanya 'Sudah paham semua?' lalu langsung menutup buku ketika siswa serempak menjawab 'Sudah!'",
+                    "Meminta siswa menutup buku catatan selama 2 menit terakhir dan menuliskan 1 ide kunci hari ini serta 1 hal yang masih membingungkan pada kartu Exit Ticket (Retrieval Practice)",
+                    "Memberikan tugas rumah 30 soal tanpa penjelasan"
+                ],
+                answer: 2,
+                explain: "Bertanya 'Sudah paham semua?' adalah ilusi evaluasi. Menggunakan 2–5 menit terakhir untuk Retrieval Practice (merangkum tanpa melihat catatan) dan Exit Ticket memaksa otak siswa memanggil ulang memori sekaligus memberi guru data diagnostik akurat untuk pertemuan berikutnya."
+            },
+            {
+                q: "4. Setiap kali Anda meminta siswa membentuk kelompok diskusi di kelas, suasana langsung menjadi gaduh selama 6 menit karena siswa bingung harus duduk di mana, membawa apa, dan mengerjakan bagian yang mana. Strategi manajemen kelas mana yang paling tepat untuk membenahi situasi ini?",
+                options: [
+                    "Menghapus seluruh aktivitas diskusi kelompok selamanya dan kembali ke ceramah penuh",
+                    "Menahan pembagian lembar kerja sampai instruksi selesai, menggunakan pola instruksi 'Siapa – Apa – Waktu – Cek Pemahaman', dan melatih prosedur transisi 15 detik dengan penghitung waktu di layar",
+                    "Berteriak lebih keras mengalahkan suara siswa agar mereka segera duduk",
+                    "Membiarkan siswa mengatur sendiri tanpa batas waktu"
+                ],
+                answer: 1,
+                explain: "Kekacauan transisi hampir selalu bersumber dari instruksi yang diberikan saat siswa sudah memegang alat/kertas atau instruksi yang kurang konkret. Teknik 'Hold the Materials', struktur 'Siapa–Apa–Waktu–Cek', dan countdown timer membuat transisi berjalan mulus dalam hitungan detik."
+            },
+            {
+                q: "5. Anda akan mengajarkan topik baru yang sarat dengan konsep abstrak dan aturan prosedural berjenjang kepada siswa yang belum memiliki pengetahuan prasyarat yang kuat. Metode mana yang paling tepat digunakan pada tahap awal pembelajaran?",
+                options: [
+                    "Langsung menggunakan Socratic Seminar tanpa teks bacaan",
+                    "Direct Instruction dengan siklus Gradual Release of Responsibility (I Do → We Do → You Do) yang dipadukan dengan pengecekan pemahaman berkala",
+                    "Membebaskan siswa mencari sendiri di internet selama 90 menit tanpa panduan",
+                    "Memberikan ujian sumatif di menit pertama"
+                ],
+                answer: 1,
+                explain: "Untuk pengetahuan konseptual dan prosedural baru yang terstruktur, bukti riset ilmu kognitif (Rosenshine's Principles) menunjukkan bahwa Direct Instruction dengan pemodelan eksplisit (I Do) dan latihan terbimbing (We Do) jauh lebih efektif membangun fondasi skema sebelum siswa masuk ke proyek atau inkuiri."
+            },
+            {
+                q: "6. Saat memeriksa tugas esai atau pemecahan masalah siswa di tengah pelajaran (Assessment for Learning), jenis umpan balik (feedback) manakah yang paling mendorong Growth Mindset dan perbaikan kinerja siswa?",
+                options: [
+                    "Menulis nilai angka '65' dengan tinta merah besar tanpa catatan apa pun",
+                    "Menulis pujian umum 'Bagus, kamu memang anak pintar!' pada setiap lembar kerja",
+                    "Memberikan umpan balik spesifik pada proses dan langkah perbaikan berikutnya: 'Alur argumenmu di paragraf pertama sudah logis; sekarang tambahkan satu bukti data pada paragraf kedua agar kesimpulanmu lebih kuat'",
+                    "Menyoret seluruh halaman dan menyuruh siswa menyalin jawaban milik teman sebangkunya"
+                ],
+                answer: 2,
+                explain: "Menurut Dylan Wiliam dan Carol Dweck, umpan balik formatif yang efektif harus spesifik pada tugas/proses (bukan melabeli kecerdasan pribadi) dan memberikan tindakan konkret (feed-forward) yang dapat langsung dikerjakan siswa untuk memperbaiki kualitas karyanya."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. STATE APLIKASI & SISTEM PELACAKAN AKTIVITAS (LOCALSTORAGE)
+         * ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'gurupro_pedagogi_activity_log';
+        let activityLog = [];
+        let activeMethodCategory = 'Semua';
+        let activeScriptPhase = 'Semua Fase';
+        let compareColumnCount = 3;
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let analyticsChartInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadActivityLog();
+            selectWorkflowStage(0, false);
+            renderMethods12Grid();
+            renderScripts18Grid();
+            initCompareDropdowns();
+            applyComparePreset('direct_pbl_inquiry', false);
+            runLessonSimulator(false);
+            renderQuiz();
+            refreshAllBadgesAndAnalytics();
+        });
+
+        function loadActivityLog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) activityLog = parsed;
+                }
+            } catch (e) {
+                activityLog = [];
+            }
+        }
+
+        function saveActivityLog() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+            } catch (e) {
+                console.warn('Gagal menyimpan log:', e);
+            }
+        }
+
+        function trackActivity(itemName, categoryName, pulseBadgeId = null) {
+            const nowStr = new Date().toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            let entry = activityLog.find(item => item.name === itemName);
+            if (entry) {
+                entry.count += 1;
+                entry.lastTime = nowStr;
+            } else {
+                entry = {
+                    name: itemName,
+                    category: categoryName,
+                    count: 1,
+                    lastTime: nowStr
+                };
+                activityLog.push(entry);
+            }
+
+            saveActivityLog();
+            refreshAllBadgesAndAnalytics();
+            showToast(`Tercatat: ${itemName} (+1)`);
+
+            if (pulseBadgeId) {
+                const badgeEl = document.getElementById(pulseBadgeId);
+                if (badgeEl) {
+                    badgeEl.classList.remove('counter-pulse');
+                    void badgeEl.offsetWidth;
+                    badgeEl.classList.add('counter-pulse');
+                }
+            }
+        }
+
+        function getCount(itemName) {
+            const found = activityLog.find(i => i.name === itemName);
+            return found ? found.count : 0;
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PEMBARUAN BADGE REAL-TIME & MODAL ANALITIK
+         * ------------------------------------------------------------------- */
+        function refreshAllBadgesAndAnalytics() {
+            // 1. Update Nav Tab Counters (Desktop & Mobile)
+            const navMap = [
+                { key: 'Tab 1: Kerangka Berpikir & Alur', desk: 'nav-count-beranda', mob: 'mob-count-beranda' },
+                { key: 'Tab 2: 12 Metode Mengajar', desk: 'nav-count-metode', mob: 'mob-count-metode' },
+                { key: 'Tab 3: Bank 18 Skrip Kelas', desk: 'nav-count-skrip', mob: 'mob-count-skrip' },
+                { key: 'Tab 4: Komparasi & Simulator', desk: 'nav-count-komparasi', mob: 'mob-count-komparasi' },
+                { key: 'Tab 5: Kuis Studi Kasus', desk: 'nav-count-kuis', mob: 'mob-count-kuis' }
+            ];
+            navMap.forEach(n => {
+                const c = getCount(n.key);
+                const dEl = document.getElementById(n.desk);
+                const mEl = document.getElementById(n.mob);
+                if (dEl) dEl.innerText = c;
+                if (mEl) mEl.innerText = c;
+            });
+
+            // 2. Update 4 Pilar & Workflow Stage Badges
+            Object.values(PILAR_DETAILS).forEach(p => {
+                const el = document.getElementById(p.badgeId);
+                if (el) el.innerText = `👁️ ${getCount(p.trackName)}x dipelajari`;
+            });
+
+            const wfTotal = activityLog
+                .filter(i => i.name.startsWith('Alur Mengajar:'))
+                .reduce((s, i) => s + i.count, 0);
+            const wfBadge = document.getElementById('badge-workflow-stage');
+            if (wfBadge) wfBadge.innerText = `👁️ ${wfTotal}x tahap alur diklik`;
+
+            // 3. Update 12 Metode Mengajar Badges
+            CATALOG_12_METHODS.forEach(item => {
+                const el = document.getElementById(`badge-method-${item.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Metode Mengajar: ${item.title}`)}x dipelajari`;
+            });
+
+            // 4. Update Bank Skrip Badges
+            const totalScriptCopies = activityLog
+                .filter(i => i.name.startsWith('Salin Skrip:'))
+                .reduce((s, i) => s + i.count, 0);
+            const scrBadge = document.getElementById('badge-script-copies');
+            if (scrBadge) scrBadge.innerText = `📋 ${totalScriptCopies}x skrip disalin`;
+
+            SCRIPTS_18_DATA.forEach(s => {
+                const el = document.getElementById(`badge-scr-${s.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Salin Skrip: ${s.situation}`)}x disalin`;
+            });
+
+            // 5. Update Komparasi, Simulator & Kuis Badges
+            const compBadge = document.getElementById('badge-compare-view');
+            if (compBadge) compBadge.innerText = `👁️ ${getCount('Komparasi: Bandingkan Metode Mengajar')}x komparasi dianalisis`;
+
+            const simBadge = document.getElementById('badge-sim-run');
+            if (simBadge) simBadge.innerText = `👁️ ${getCount('Simulator: Rancangan Pembelajaran')}x simulasi dijalankan`;
+
+            const quizBadge = document.getElementById('badge-quiz-count');
+            if (quizBadge) quizBadge.innerText = `👁️ ${getCount('Kuis: Jawab Studi Kasus Pedagogi')}x soal dijawab`;
+
+            // 6. Total Klik Global
+            const totalAll = activityLog.reduce((sum, item) => sum + item.count, 0);
+            document.getElementById('header-total-clicks').innerText = `${totalAll} Klik`;
+            document.getElementById('fab-total-clicks').innerText = `${totalAll} Interaksi`;
+            document.getElementById('modal-total-clicks').innerText = totalAll;
+
+            // 7. Kategori Teraktif
+            const catTotals = {};
+            activityLog.forEach(item => {
+                catTotals[item.category] = (catTotals[item.category] || 0) + item.count;
+            });
+            let topCat = '-';
+            let maxVal = 0;
+            Object.entries(catTotals).forEach(([cat, val]) => {
+                if (val > maxVal) {
+                    maxVal = val;
+                    topCat = cat;
+                }
+            });
+            document.getElementById('modal-top-category').innerText = topCat;
+
+            // 8. Persentase Cakupan Materi (12 Metode Mengajar)
+            const targetKeys = new Set(CATALOG_12_METHODS.map(m => `Metode Mengajar: ${m.title}`));
+            const exploredCount = activityLog.filter(item => targetKeys.has(item.name)).length;
+            const totalModules = targetKeys.size; // 12
+            const pct = Math.min(100, Math.round((exploredCount / totalModules) * 100));
+
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('modal-progress-percent').innerText = `${pct}%`;
+            document.getElementById('modal-coverage-detail').innerText = `${exploredCount} dari ${totalModules} metode dipelajari`;
+
+            // 9. Top 5 Materi Terpopuler
+            const top5 = [...activityLog].sort((a, b) => b.count - a.count).slice(0, 5);
+            const top5El = document.getElementById('top-5-list');
+            if (top5.length === 0) {
+                top5El.innerHTML = `<p class="text-slate-400 italic py-4 text-center">Belum ada interaksi tercatat. Klik kartu pilar, metode mengajar, atau salin skrip kelas untuk mulai belajar!</p>`;
+            } else {
+                top5El.innerHTML = top5.map((item, idx) => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="truncate pr-2 font-semibold text-slate-700">
+                            <span class="inline-block w-5 text-deepEmerald-700 font-extrabold">#${idx + 1}</span> ${item.name}
+                        </span>
+                        <span class="bg-warmAmber-100 text-warmAmber-700 px-2 py-0.5 rounded-md font-mono font-extrabold shrink-0">${item.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 10. Tabel Log Interaksi
+            const tbody = document.getElementById('analytics-log-tbody');
+            if (activityLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 italic">Belum ada data aktivitas belajar.</td></tr>`;
+            } else {
+                const reversed = [...activityLog].reverse();
+                tbody.innerHTML = reversed.map(item => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="p-2.5 text-slate-500">${item.category}</td>
+                        <td class="p-2.5 text-center font-extrabold text-deepEmerald-700 font-mono">${item.count}</td>
+                        <td class="p-2.5 text-right text-slate-400 text-[11px] font-mono">${item.lastTime}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 11. Chart.js Doughnut
+            renderDoughnutChart(catTotals);
+        }
+
+        function renderDoughnutChart(catTotals) {
+            const canvas = document.getElementById('analyticsChart');
+            const emptyMsg = document.getElementById('chart-empty-msg');
+            if (!canvas) return;
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+                analyticsChartInstance = null;
+            }
+
+            if (labels.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            analyticsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#059669', // Deep Emerald
+                            '#0284c7', // Sky Accent
+                            '#f59e0b', // Warm Amber
+                            '#0f172a', // Pedagogi Slate
+                            '#10b981', // Emerald 500
+                            '#064e3b', // Emerald 900
+                            '#d97706'  // Amber 600
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.parsed} klik`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            while (container.children.length >= 3) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = "bg-pedagogiSlate-950/95 text-white border border-warmAmber-500/70 text-xs px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2.5 transition-all duration-300 transform translate-x-4 opacity-0";
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-deepEmerald-600 text-warmAmber-400 flex items-center justify-center text-[10px] shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="truncate font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVIGASI ANTAR TAB
+         * ------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`sec-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-deepEmerald-600', 'text-white', 'shadow', 'border', 'border-warmAmber-400/50');
+                btn.classList.add('text-slate-300');
+            });
+            const activeDesk = document.getElementById(`nav-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-deepEmerald-600', 'text-white', 'shadow', 'border', 'border-warmAmber-400/50');
+                activeDesk.classList.remove('text-slate-300');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-deepEmerald-600', 'text-white');
+                btn.classList.add('bg-white/10', 'text-slate-300');
+            });
+            const activeMob = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-deepEmerald-600', 'text-white');
+                activeMob.classList.remove('bg-white/10', 'text-slate-300');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. MODAL DETAIL PILAR & SIKLUS ALUR MENGAJAR (TAB 1)
+         * ------------------------------------------------------------------- */
+        function openPilarModal(pilarKey) {
+            const data = PILAR_DETAILS[pilarKey];
+            if (!data) return;
+
+            trackActivity(data.trackName, 'Kerangka & Alur', data.badgeId);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-warmAmber-500/20 text-warmAmber-400 border border-warmAmber-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Pilar Kerangka Berpikir Guru
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${data.title}</h3>
+                <p class="text-xs text-slate-300 mt-1">${data.subtitle}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-warmAmber-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(data.trackName)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-pedagogiSlate-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-book-open text-deepEmerald-700"></i>
+                        <span>${data.section1Title}</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed whitespace-pre-line">${data.section1Body}</p>
+                </div>
+
+                <div class="bg-deepEmerald-50 p-4 rounded-2xl border border-deepEmerald-200 space-y-1.5">
+                    <h4 class="font-extrabold text-deepEmerald-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-lightbulb text-warmAmber-600"></i>
+                        <span>${data.section2Title}</span>
+                    </h4>
+                    <p class="text-deepEmerald-950 leading-relaxed whitespace-pre-line">${data.section2Body}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function selectWorkflowStage(idx, shouldTrack = true) {
+            const stage = WORKFLOW_STAGES[idx];
+            if (!stage) return;
+
+            document.querySelectorAll('.wf-btn').forEach((btn, i) => {
+                if (i === idx) {
+                    btn.className = "wf-btn p-3.5 rounded-2xl border-2 border-deepEmerald-600 bg-deepEmerald-50 text-left transition shadow-sm";
+                } else {
+                    btn.className = "wf-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-deepEmerald-500 text-left transition";
+                }
+            });
+
+            if (shouldTrack) {
+                trackActivity(`Alur Mengajar: ${stage.stageTitle.split('—')[0].trim()}`, 'Kerangka & Alur', 'badge-workflow-stage');
+            }
+
+            const panel = document.getElementById('workflow-detail-panel');
+            if (!panel) return;
+
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${stage.stageTitle}</h4>
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${stage.badgeColor} self-start sm:self-auto">Tujuan Pedagogis Tahap Ini</span>
+                    </div>
+                    <p class="text-xs text-slate-700 font-semibold leading-relaxed">${stage.goal}</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-7 bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                            <span class="text-[11px] font-extrabold uppercase text-deepEmerald-800 block">
+                                <i class="fa-solid fa-list-check mr-1"></i> Daftar Periksa Tindakan Guru (Teacher Actions):
+                            </span>
+                            <ul class="space-y-1.5 text-xs text-slate-700">
+                                ${stage.teacherActions.map(act => `
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fa-solid fa-circle-check text-deepEmerald-600 mt-0.5 shrink-0"></i>
+                                        <span>${act}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <div class="md:col-span-5 bg-skyAccent-50 p-4 rounded-xl border border-skyAccent-200 space-y-1.5 flex flex-col justify-center">
+                            <span class="text-[11px] font-extrabold uppercase text-skyAccent-900 block">
+                                <i class="fa-solid fa-users-viewfinder mr-1"></i> Indikator Keberhasilan pada Siswa:
+                            </span>
+                            <p class="text-xs text-skyAccent-950 leading-relaxed font-medium">${stage.studentIndicators}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. TAB 2: KATALOG 12 METODE MENGAJAR MODERN & PRAKTIS
+         * ------------------------------------------------------------------- */
+        function setMethodCategoryFilter(catName) {
+            activeMethodCategory = catName;
+            document.querySelectorAll('.mcat-pill').forEach(btn => {
+                btn.className = "mcat-pill px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            });
+            const activeBtn = document.getElementById(`mcat-${catName}`);
+            if (activeBtn) {
+                activeBtn.className = "mcat-pill px-3.5 py-1.5 rounded-full bg-deepEmerald-700 text-white shadow transition";
+            }
+            trackActivity(`Filter Metode: ${catName}`, '12 Metode');
+            renderMethods12Grid();
+        }
+
+        function renderMethods12Grid() {
+            const container = document.getElementById('methods-12-grid');
+            if (!container) return;
+
+            const query = (document.getElementById('method-search').value || '').toLowerCase();
+
+            const filtered = CATALOG_12_METHODS.filter(item => {
+                const matchCat = activeMethodCategory === 'Semua' || item.category === activeMethodCategory;
+                const matchQuery = item.title.toLowerCase().includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.tagline.toLowerCase().includes(query) ||
+                    item.syntax.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <i class="fa-solid fa-chalkboard-user text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-600">Tidak ada metode mengajar yang cocok dengan pencarian Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const count = getCount(`Metode Mengajar: ${item.title}`);
+                return `
+                    <div onclick="openMethodDetailModal('${item.id}')" class="bg-white rounded-2xl border-2 border-slate-200/90 hover:border-deepEmerald-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between p-5 space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.category}
+                                </span>
+                                <span id="badge-method-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x dipelajari
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-deepEmerald-700 transition leading-snug">${item.title}</h4>
+                                <span class="text-[11px] font-mono text-skyAccent-700 font-bold block mt-0.5">${item.tagline}</span>
+                                <p class="text-xs text-slate-600 leading-relaxed mt-2">${item.summary}</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-deepEmerald-700 group-hover:underline">
+                            <span>Sintaks Langkah, Contoh Kelas & Solusi</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openMethodDetailModal(methodId) {
+            const item = CATALOG_12_METHODS.find(m => m.id === methodId);
+            if (!item) return;
+
+            trackActivity(`Metode Mengajar: ${item.title}`, '12 Metode', `badge-method-${item.id}`);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-warmAmber-500/20 text-warmAmber-400 border border-warmAmber-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${item.category}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${item.title}</h3>
+                <p class="text-xs text-slate-300 mt-0.5">${item.tagline}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-warmAmber-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(`Metode Mengajar: ${item.title}`)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <!-- Bagian 1: Konsep & Sintaks Langkah -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-pedagogiSlate-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-list-ol text-deepEmerald-700"></i>
+                        <span>1. Konsep & Sintaks Langkah Pelaksanaan</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed whitespace-pre-line">${item.syntax}</p>
+                </div>
+
+                <!-- Bagian 2: Kapan Paling Efektif Digunakan -->
+                <div class="bg-skyAccent-50 p-4 rounded-2xl border border-skyAccent-200 space-y-1.5">
+                    <h4 class="font-extrabold text-skyAccent-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-clock text-skyAccent-700"></i>
+                        <span>2. Kapan Paling Efektif Digunakan?</span>
+                    </h4>
+                    <p class="text-skyAccent-950 leading-relaxed">${item.whenToUse}</p>
+                </div>
+
+                <!-- Bagian 3: Contoh Penerapan Konkret di Kelas -->
+                <div class="bg-deepEmerald-50 p-4 rounded-2xl border border-deepEmerald-200 space-y-1.5">
+                    <h4 class="font-extrabold text-deepEmerald-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-chalkboard text-deepEmerald-700"></i>
+                        <span>3. Contoh Penerapan Konkret di Kelas</span>
+                    </h4>
+                    <p class="text-deepEmerald-950 leading-relaxed">${item.classroomExample}</p>
+                </div>
+
+                <!-- Bagian 4: Tantangan & Solusi Antisipasi -->
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-shield-halved text-warmAmber-600"></i>
+                        <span>4. Tantangan Lapangan & Solusi Antisipasi</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed whitespace-pre-line">${item.challenges}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. TAB 3: BANK 18 SKRIP & KALIMAT KUNCI MENGAJAR + COPY CLIPBOARD
+         * ------------------------------------------------------------------- */
+        function setScriptPhaseFilter(phaseName) {
+            activeScriptPhase = phaseName;
+            document.querySelectorAll('.sphase-pill').forEach(btn => {
+                btn.className = "sphase-pill px-3 py-1.5 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            });
+            const activeBtn = document.getElementById(`sphase-${phaseName}`);
+            if (activeBtn) {
+                activeBtn.className = "sphase-pill px-3 py-1.5 rounded-full bg-pedagogiSlate-900 text-warmAmber-400 shadow transition";
+            }
+            trackActivity(`Filter Fase Skrip: ${phaseName}`, 'Bank Skrip');
+            renderScripts18Grid();
+        }
+
+        function renderScripts18Grid() {
+            const container = document.getElementById('scripts-18-grid');
+            if (!container) return;
+
+            const filtered = SCRIPTS_18_DATA.filter(s => activeScriptPhase === 'Semua Fase' || s.phase === activeScriptPhase);
+
+            container.innerHTML = filtered.map(item => {
+                const count = getCount(`Salin Skrip: ${item.situation}`);
+                return `
+                    <div class="bg-white rounded-2xl border-2 border-slate-200 hover:border-deepEmerald-600 shadow-sm hover:shadow-lg transition p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.phase}
+                                </span>
+                                <span id="badge-scr-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x disalin
+                                </span>
+                            </div>
+
+                            <h4 class="font-extrabold text-slate-900 text-sm">${item.situation}</h4>
+
+                            <!-- Kotak Kalimat Guru Siap Ucap -->
+                            <div class="bg-pedagogiSlate-950 text-slate-100 p-4 rounded-2xl border-l-4 border-warmAmber-500 font-serif italic text-xs leading-relaxed shadow-inner">
+                                ${item.scriptText}
+                            </div>
+
+                            <!-- Mengapa Kalimat Ini Efektif (Psikologi Belajar) -->
+                            <div class="bg-deepEmerald-50/70 p-3 rounded-xl border border-deepEmerald-200/80 text-[11px] text-deepEmerald-950 leading-relaxed">
+                                <strong class="text-deepEmerald-800"><i class="fa-solid fa-brain mr-1"></i> Mengapa Efektif (Psikologi Belajar):</strong>
+                                ${item.psychology}
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex justify-end">
+                            <button onclick="copyScriptToClipboard('${item.id}')" class="bg-deepEmerald-700 hover:bg-deepEmerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2 shadow-sm active:scale-95">
+                                <i class="fa-regular fa-copy text-warmAmber-400"></i>
+                                <span>Salin Kalimat</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function copyScriptToClipboard(scriptId) {
+            const item = SCRIPTS_18_DATA.find(s => s.id === scriptId);
+            if (!item) return;
+
+            const cleanText = item.scriptText.replace(/^[“"]|[”"]$/g, '');
+
+            // Gunakan textarea + document.execCommand('copy') agar andal di seluruh lingkungan iFrame
+            const tempInput = document.createElement('textarea');
+            tempInput.value = cleanText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.warn('Fallback copy error:', err);
+            }
+            document.body.removeChild(tempInput);
+
+            trackActivity(`Salin Skrip: ${item.situation}`, 'Bank Skrip', `badge-scr-${item.id}`);
+            const totalBadge = document.getElementById('badge-script-copies');
+            if (totalBadge) {
+                totalBadge.classList.remove('counter-pulse');
+                void totalBadge.offsetWidth;
+                totalBadge.classList.add('counter-pulse');
+            }
+            showToast(`Skrip disalin ke papan klip!`);
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. TAB 4: MATRIKS KOMPARASI METODE & SIMULATOR RANCANGAN PEMBELAJARAN
+         * ------------------------------------------------------------------- */
+        function initCompareDropdowns() {
+            const allItems = Object.values(COMPARE_METHODS_DATA);
+            [1, 2, 3].forEach(col => {
+                const sel = document.getElementById(`comp-dim-${col}`);
+                if (!sel) return;
+                sel.innerHTML = allItems.map(d => `<option value="${d.id}">${d.title}</option>`).join('');
+            });
+        }
+
+        function applyComparePreset(presetKey, shouldTrack = true) {
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.className = "preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-deepEmerald-600 transition";
+            });
+            const activeBtn = document.getElementById(`preset-btn-${presetKey}`);
+            if (activeBtn) {
+                activeBtn.className = "preset-btn px-3.5 py-2 rounded-xl bg-pedagogiSlate-900 text-warmAmber-400 shadow transition";
+            }
+
+            setCompareColumnCount(3, false);
+
+            if (presetKey === 'direct_pbl_inquiry') {
+                document.getElementById('comp-dim-1').value = 'direct';
+                document.getElementById('comp-dim-2').value = 'pbl';
+                document.getElementById('comp-dim-3').value = 'inquiry5e';
+            } else if (presetKey === 'coop_flipped_station') {
+                document.getElementById('comp-dim-1').value = 'jigsaw';
+                document.getElementById('comp-dim-2').value = 'flipped';
+                document.getElementById('comp-dim-3').value = 'station';
+            } else if (presetKey === 'socratic_case_kolb') {
+                document.getElementById('comp-dim-1').value = 'socratic';
+                document.getElementById('comp-dim-2').value = 'casebased';
+                document.getElementById('comp-dim-3').value = 'kolb';
+            }
+
+            if (shouldTrack) {
+                trackActivity('Komparasi: Bandingkan Metode Mengajar', 'Komparasi & Sim', 'badge-compare-view');
+                trackActivity(`Preset Komparasi: ${presetKey.replace(/_/g, ' ').toUpperCase()}`, 'Komparasi & Sim');
+            }
+
+            renderCompareTable();
+        }
+
+        function setCompareColumnCount(count, shouldTrack = true) {
+            compareColumnCount = count;
+            const btn2 = document.getElementById('btn-col-2');
+            const btn3 = document.getElementById('btn-col-3');
+            const box3 = document.getElementById('comp-dim-box-3');
+            const grid = document.getElementById('compare-dropdowns-grid');
+
+            if (count === 2) {
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-deepEmerald-700 text-white transition";
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+            } else {
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-deepEmerald-700 text-white transition";
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-3 gap-4";
+            }
+
+            if (shouldTrack) {
+                trackActivity(`Mode Komparasi ${count} Kolom`, 'Komparasi & Sim');
+            }
+            renderCompareTable();
+        }
+
+        function handleCompareDropdownChange(colNum) {
+            const sel = document.getElementById(`comp-dim-${colNum}`);
+            const chosen = COMPARE_METHODS_DATA[sel.value];
+            trackActivity('Komparasi: Bandingkan Metode Mengajar', 'Komparasi & Sim', 'badge-compare-view');
+            if (chosen) {
+                trackActivity(`Pilih Komparasi: ${chosen.title}`, 'Komparasi & Sim');
+            }
+            renderCompareTable();
+        }
+
+        function renderCompareTable() {
+            const table = document.getElementById('compare-matrix-table');
+            if (!table) return;
+
+            const d1 = COMPARE_METHODS_DATA[document.getElementById('comp-dim-1').value] || COMPARE_METHODS_DATA.direct;
+            const d2 = COMPARE_METHODS_DATA[document.getElementById('comp-dim-2').value] || COMPARE_METHODS_DATA.pbl;
+            const d3 = compareColumnCount === 3 ? (COMPARE_METHODS_DATA[document.getElementById('comp-dim-3').value] || COMPARE_METHODS_DATA.inquiry5e) : null;
+
+            const selected = d3 ? [d1, d2, d3] : [d1, d2];
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-pedagogiSlate-950 text-white">
+                        <th class="p-4 font-extrabold w-44">6 Parameter Pedagogis</th>
+                        ${selected.map(dim => `
+                            <th class="p-4 font-extrabold ${dim.headerBg}">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider text-warmAmber-300 mb-0.5">${dim.badge}</span>
+                                <span class="text-sm">${dim.title}</span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    ${d1.params.map((paramLabel, rowIdx) => `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-4 font-bold text-slate-800 bg-slate-50">${paramLabel}</td>
+                            ${selected.map((dim, colIdx) => `
+                                <td class="p-4 text-slate-700 leading-relaxed ${colIdx === 1 ? 'bg-skyAccent-50/25' : (colIdx === 2 ? 'bg-amber-50/25' : '')}">
+                                    ${dim.values[rowIdx] || '-'}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+        }
+
+        function runLessonSimulator(shouldTrack = true) {
+            if (shouldTrack) {
+                trackActivity('Simulator: Rancangan Pembelajaran', 'Komparasi & Sim', 'badge-sim-run');
+            }
+
+            const s1 = parseInt(document.getElementById('slider-1').value, 10); // Hook & Tujuan
+            const s2 = parseInt(document.getElementById('slider-2').value, 10); // Active Learning & Scaffolding
+            const s3 = parseInt(document.getElementById('slider-3').value, 10); // HOTS & Wait Time
+            const s4 = parseInt(document.getElementById('slider-4').value, 10); // AfL & Feedback
+            const s5 = parseInt(document.getElementById('slider-5').value, 10); // Penutupan & Exit Ticket
+
+            document.getElementById('val-s1').innerText = `${s1}%`;
+            document.getElementById('val-s2').innerText = `${s2}%`;
+            document.getElementById('val-s3').innerText = `${s3}%`;
+            document.getElementById('val-s4').innerText = `${s4}%`;
+            document.getElementById('val-s5').innerText = `${s5}%`;
+
+            // Proyeksi Student Engagement %
+            const engagement = Math.min(99.0, Math.max(25.0,
+                26 + (s1 * 0.20) + (s2 * 0.26) + (s3 * 0.16) + (s4 * 0.08) + (s5 * 0.05)
+            ));
+
+            // Proyeksi Deep Retention %
+            const retention = Math.min(98.0, Math.max(20.0,
+                22 + (s1 * 0.10) + (s2 * 0.18) + (s3 * 0.16) + (s4 * 0.18) + (s5 * 0.18)
+            ));
+
+            // Indeks Fokus & Alur Manajemen Kelas
+            const focusIndex = Math.min(100, Math.round(
+                (s1 * 0.22) + (s2 * 0.20) + (s3 * 0.18) + (s4 * 0.20) + (s5 * 0.20)
+            ));
+
+            document.getElementById('out-engagement').innerText = `${engagement.toFixed(1)}%`;
+            document.getElementById('out-retention').innerText = `${retention.toFixed(1)}%`;
+            document.getElementById('out-focus-index').innerText = `${focusIndex} / 100`;
+
+            const badge = document.getElementById('out-grade-badge');
+            const partLabel = document.getElementById('out-part-label');
+            const memLabel = document.getElementById('out-mem-label');
+            const transLabel = document.getElementById('out-trans-label');
+            let feedback = '';
+
+            if (engagement >= 80 && retention >= 75) {
+                badge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50";
+                badge.innerText = "Kelas Transformatif";
+                partLabel.innerText = "Tinggi & Merata";
+                memLabel.innerText = "Terkonsolidasi Kuat";
+                transLabel.innerText = "Sangat Kondusif";
+                feedback = "Rancangan sesi Anda mencerminkan praktik pedagogi terbaik: dibuka dengan hook kontekstual, dipandu melalui siklus I Do–We Do–You Do, dikawal oleh pengecekan AfL real-time, serta dikunci dengan refleksi penutup dan Exit Ticket.";
+            } else if (engagement >= 62) {
+                badge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/40";
+                badge.innerText = "Cukup Interaktif";
+                partLabel.innerText = "Moderat";
+                memLabel.innerText = "Perlu Penguatan";
+                transLabel.innerText = "Cukup Stabil";
+                feedback = "Alur kelas sudah berjalan baik, namun masih ada potensi peningkatan retensi jangka panjang. Pastikan Anda menyisihkan 8–10 menit terakhir khusus untuk penutupan berbasis Retrieval Practice siswa dan memperpanjang Wait Time setelah melontarkan pertanyaan HOTS.";
+            } else {
+                badge.className = "text-[10px] font-extrabold px-3 py-1 rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/50";
+                badge.innerText = "Risiko Pasif / Overload";
+                partLabel.innerText = "Rendah / Didominasi Guru";
+                memLabel.innerText = "Mudah Lupa (<24 Jam)";
+                transLabel.innerText = "Rawan Kehilangan Fokus";
+                feedback = "Peringatan Supervisi: Dominasi ceramah satu arah dan minimnya cek pemahaman (AfL) membuat siswa cepat kehilangan fokus. Pecah materi menjadi segmen 10 menit, tambahkan aktivitas berpasangan (Think-Pair-Share), dan wajibkan Exit Ticket sebelum bel pulang.";
+            }
+
+            document.getElementById('out-mentor-feedback').innerText = feedback;
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. TAB 5: KUIS STUDI KASUS PEDAGOGI (6 SOAL)
+         * ------------------------------------------------------------------- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 border-b border-slate-200 pb-3">
+                        <span class="bg-pedagogiSlate-900 text-warmAmber-400 px-3 py-1 rounded-full">Studi Kasus Pedagogi ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+                        <span>Benar: <strong class="text-deepEmerald-700 font-mono text-sm">${quizScore} / ${QUIZ_QUESTIONS.length}</strong></span>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed">${q.q}</h4>
+
+                    <div class="space-y-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-left bg-white hover:bg-deepEmerald-50 border border-slate-200 hover:border-deepEmerald-600 p-4 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center justify-between group">
+                                <span class="pr-3"><strong class="text-deepEmerald-700 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-300 group-hover:text-deepEmerald-600 transition shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            trackActivity('Kuis: Jawab Studi Kasus Pedagogi', 'Kuis Kasus', 'badge-quiz-count');
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore += 1;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-xs font-extrabold flex items-center space-x-2.5">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-xl"></i>
+                        <span>${isCorrect ? 'Tepat Sekali! Keputusan Pedagogis Anda Berbasis Ilmu Belajar!' : `Kurang Tepat. Jawaban yang benar adalah ${String.fromCharCode(65 + q.answer)}`}</span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
+                        <strong class="text-pedagogiSlate-950 block">Pembahasan Ilmu Kognitif & Praktik Kelas:</strong>
+                        <p>${q.explain}</p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="advanceQuiz()" class="bg-deepEmerald-700 hover:bg-deepEmerald-800 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            ${currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Kasus Berikutnya →' : 'Lihat Hasil Akhir Evaluasi'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                const container = document.getElementById('quiz-container');
+                const finalPercent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                let predicate = 'Terus Asah Kerangka Berpikir & Skrip Kelas Anda!';
+                if (quizScore === QUIZ_QUESTIONS.length) predicate = 'Master Educator! Skor Sempurna (100%)';
+                else if (quizScore >= 4) predicate = 'Sangat Kompeten! Siap Memimpin Kelas yang Transformatif';
+                else if (quizScore >= 3) predicate = 'Cukup Baik! Pelajari Kembali 4 Pilar & 12 Metode Mengajar';
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-br from-pedagogiSlate-950 via-deepEmerald-900 to-skyAccent-900 text-white p-8 rounded-3xl text-center space-y-4 shadow-xl border border-warmAmber-500/50">
+                        <div class="w-16 h-16 rounded-2xl bg-warmAmber-500/20 text-warmAmber-400 border border-warmAmber-500/40 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-warmAmber-400 block">${predicate}</span>
+                        <h4 class="font-extrabold text-2xl">Simulasi Studi Kasus Selesai!</h4>
+                        <div class="py-2">
+                            <span class="text-xs text-slate-300 block">Skor Akhir Anda (${quizScore} dari ${QUIZ_QUESTIONS.length} Studi Kasus Benar):</span>
+                            <strong class="text-4xl font-mono font-extrabold text-warmAmber-400">${finalPercent} / 100</strong>
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-warmAmber-500 hover:bg-warmAmber-400 text-pedagogiSlate-950 font-extrabold px-6 py-2.5 rounded-xl text-xs transition shadow-lg">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Studi Kasus
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            trackActivity('Kuis: Ulangi Studi Kasus Pedagogi', 'Kuis Kasus');
+            renderQuiz();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. MODAL ANALITIK, RESET INLINE & EKSPOR JSON
+         * ------------------------------------------------------------------- */
+        function openAnalyticsModal() {
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            document.getElementById('modal-analytics').classList.remove('hidden');
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('modal-analytics').classList.add('hidden');
+        }
+
+        function toggleResetConfirm(show) {
+            const box = document.getElementById('reset-confirm-box');
+            if (!box) return;
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function executeClearAnalytics() {
+            activityLog = [];
+            localStorage.removeItem(STORAGE_KEY);
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            showToast('Seluruh riwayat aktivitas belajar GuruPro PedagogiHub telah dihapus.');
+        }
+
+        function exportAnalyticsJSON() {
+            const payload = {
+                aplikasi: 'GuruPro PedagogiHub — Kerangka Berpikir, Metode Mengajar, & Skrip Kelas Profesional',
+                waktuEkspor: new Date().toISOString(),
+                totalInteraksi: activityLog.reduce((s, i) => s + i.count, 0),
+                riwayatAktivitas: activityLog
+            };
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `Analitik_GuruPro_PedagogiHub_${Date.now()}.json`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Data analitik berhasil diekspor ke JSON.');
+        }
+    </script>
+</body>
+</html>
