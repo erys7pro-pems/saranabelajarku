@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EkonS1 Hub — Kurikulum Inti Ilmu Ekonomi Jenjang Sarjana (S1)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Counter -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-3 rounded-full shadow-lg shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer">
+    <span class="text-lg">📊</span>
+    <span class="text-sm">Statistik</span>
+    <span id="fab-counter" class="bg-slate-950 text-amber-400 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-md">
+            ∑
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              EkonS1 <span class="text-amber-400">Hub</span>
+            </h1>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Intisari Kurikulum Ilmu Ekonomi Jenjang Sarjana (S1)</p>
+          </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            <span>📈 Analitik Belajar</span>
+            <span id="header-total-clicks" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full text-xs font-bold">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Tabs">
+        <button onclick="switchTab('beranda')" id="tab-btn-beranda" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-amber-500 text-slate-950">
+          <span>🏛️ Beranda & Peta S1</span>
+          <span id="badge-tab-beranda" class="bg-slate-950/20 px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>📚 12 Model Fundamental</span>
+          <span id="badge-tab-katalog" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>⚖️ Matriks Komparasi</span>
+          <span id="badge-tab-komparasi" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>🎛️ Simulator Makro & Pasar</span>
+          <span id="badge-tab-simulator" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: BERANDA ==================== -->
+    <section id="tab-beranda" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60 border border-slate-800 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">
+            <span>🎓 Peta Intisari Sarjana Ilmu Ekonomi (4 Tahun dalam 1 Dashboard)</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Berpikir Seperti Seorang Ekonom: <span class="text-amber-400">Kelangkaan, Insentif, &amp; Keseimbangan</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Ilmu ekonomi bukan sekadar soal uang atau saham—melainkan kerangka berpikir sistematis tentang bagaimana individu, perusahaan, dan pemerintah mengambil keputusan di tengah keterbatasan sumber daya. Jelajahi 4 pilar utama kurikulum S1 Ekonomi, 12 model teoretis fundamental, simulator kebijakan makro, hingga uji kasus nyata.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('katalog')" class="gold-gradient text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition cursor-pointer">
+              Jelajahi 12 Model Inti →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+              Uji Simulator Kebijakan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilar Utama S1 Ilmu Ekonomi -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">4 Pilar Utama Kurikulum S1 Ilmu Ekonomi</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Klik setiap pilar untuk membuka ringkasan intuisi, perangkat matematis, dan aplikasi kebijakannya.</p>
+          </div>
+        </div>
+        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Peta Jalan Semester 1 - 8 -->
+      <div class="glass-card rounded-2xl p-6">
+        <div class="mb-5">
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">Peta Jalan Perkuliahan (Semester 1 – 8)</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Bagaimana mata kuliah disusun secara bertingkat dari intuisi dasar hingga riset empiris.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="trackEvent('pilar', 'Peta Semester 1-2: Fondasi & Matematika')" class="bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 rounded-xl p-4 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Tahun 1 (Sem 1–2)</span>
+              <span class="text-xs text-slate-500" data-count-key="Peta Semester 1-2: Fondasi & Matematika">👁️ 0x dipelajari</span>
+            </div>
+            <h4 class="font-bold text-white mb-2">Fondasi &amp; Bahasa Matematis</h4>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+              <li>Pengantar Ilmu Ekonomi (Mikro &amp; Makro)</li>
+              <li>Matematika Ekonomi (Kalkulus &amp; Optimasi)</li>
+              <li>Statistika Ekonomi &amp; Probabilitas</li>
+              <li>Akuntansi Pengantar &amp; Sejarah Pemikiran</li>
+            </ul>
+          </div>
+
+          <div onclick="trackEvent('pilar', 'Peta Semester 3-4: Teori Menengah')" class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-4 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Tahun 2 (Sem 3–4)</span>
+              <span class="text-xs text-slate-500" data-count-key="Peta Semester 3-4: Teori Menengah">👁️ 0x dipelajari</span>
+            </div>
+            <h4 class="font-bold text-white mb-2">Teori Menengah (Intermediate)</h4>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+              <li>Teori Ekonomi Mikro I &amp; II (Lagrangian)</li>
+              <li>Teori Ekonomi Makro I &amp; II (IS-LM, Solow)</li>
+              <li>Ekonometrika Dasar (Regresi OLS)</li>
+              <li>Ekonomi Moneter &amp; Perbankan</li>
+            </ul>
+          </div>
+
+          <div onclick="trackEvent('pilar', 'Peta Semester 5-6: Terapan & Konsentrasi')" class="bg-slate-900/90 border border-slate-800 hover:border-sky-500/50 rounded-xl p-4 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Tahun 3 (Sem 5–6)</span>
+              <span class="text-xs text-slate-500" data-count-key="Peta Semester 5-6: Terapan & Konsentrasi">👁️ 0x dipelajari</span>
+            </div>
+            <h4 class="font-bold text-white mb-2">Ekonomi Terapan &amp; Konsentrasi</h4>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+              <li>Ekonomi Publik &amp; Keuangan Negara</li>
+              <li>Ekonomi Internasional (Perdagangan &amp; Valas)</li>
+              <li>Ekonomi Pembangunan &amp; Kelembagaan</li>
+              <li>Ekonometrika Lanjutan (Panel &amp; Time Series)</li>
+            </ul>
+          </div>
+
+          <div onclick="trackEvent('pilar', 'Peta Semester 7-8: Riset & Skripsi')" class="bg-slate-900/90 border border-slate-800 hover:border-purple-500/50 rounded-xl p-4 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-400">Tahun 4 (Sem 7–8)</span>
+              <span class="text-xs text-slate-500" data-count-key="Peta Semester 7-8: Riset & Skripsi">👁️ 0x dipelajari</span>
+            </div>
+            <h4 class="font-bold text-white mb-2">Sintesis Kebijakan &amp; Riset Empiris</h4>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+              <li>Metodologi Penelitian Ekonomi</li>
+              <li>Seminar Kebijakan Ekonomi Aktual</li>
+              <li>Evaluasi Dampak Kebijakan (RCT / DiD)</li>
+              <li>Skripsi / Tugas Akhir Empiris</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 12 MODEL ==================== -->
+    <section id="tab-katalog" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Katalog 12 Konsep &amp; Model Fundamental S1 Ekonomi</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Klik kartu mana pun untuk membedah logika inti, persamaan utama, contoh nyata, dan jebakan analisisnya.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="Cari konsep (mis. IS-LM, OLS, Nash)..." class="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2" id="catalog-filters">
+        <button onclick="setCatalogFilter('Semua')" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Semua (12)</button>
+        <button onclick="setCatalogFilter('Mikroekonomi')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">Mikroekonomi</button>
+        <button onclick="setCatalogFilter('Makroekonomi')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">Makroekonomi</button>
+        <button onclick="setCatalogFilter('Ekonometrika & Metode')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">Ekonometrika &amp; Metode</button>
+        <button onclick="setCatalogFilter('Publik & Internasional')" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer">Publik &amp; Internasional</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Matriks Komparasi Kerangka Analisis Ekonomi</h2>
+        <p class="text-xs sm:text-sm text-slate-400">Bandingkan 2 hingga 3 konsep atau instrumen kebijakan ekonomi secara berdampingan.</p>
+      </div>
+
+      <!-- Preset Buttons -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="applyComparePreset('kebijakan')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 cursor-pointer">
+          Preset 1: Fiskal vs Moneter vs Sisi Penawaran
+        </button>
+        <button onclick="applyComparePreset('pasar')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 cursor-pointer">
+          Preset 2: Persaingan Sempurna vs Oligopoli vs Monopoli
+        </button>
+        <button onclick="applyComparePreset('cabang')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 cursor-pointer">
+          Preset 3: Mikro vs Makro vs Ekonometrika
+        </button>
+      </div>
+
+      <!-- Selectors -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1.5">Kolom 1</label>
+          <select id="cmp-select-1" onchange="renderComparisonTable()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1.5">Kolom 2</label>
+          <select id="cmp-select-2" onchange="renderComparisonTable()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1.5">Kolom 3 (Opsional)</label>
+          <select id="cmp-select-3" onchange="renderComparisonTable()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse" id="comparison-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR MAKRO ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Simulator Kebijakan Makroekonomi &amp; Transmisi Pasar</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Ubah 5 tuas kebijakan pemerintah &amp; bank sentral untuk melihat proyeksi pertumbuhan PDB, inflasi, pengangguran, dan defisit APBN.</p>
+        </div>
+        <button onclick="resetSimulator()" class="self-start px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 cursor-pointer">
+          ↺ Reset ke Baseline
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-5">
+          <h3 class="font-bold text-white text-base border-b border-slate-800 pb-3">Tuas Kebijakan Fiskal, Moneter, &amp; Struktural</h3>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-300">1. Suku Bunga Acuan Bank Sentral (BI-Rate)</span>
+              <span id="val-rate" class="text-amber-400">6.0%</span>
+            </div>
+            <input type="range" id="sim-rate" min="2" max="12" step="0.5" value="6" oninput="updateSimulator(true)" class="w-full accent-amber-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-1">Bunga tinggi mengerem inflasi (AD turun), tetapi memperlambat investasi &amp; kredit.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-300">2. Pertumbuhan Belanja Infrastruktur &amp; Modal (APBN)</span>
+              <span id="val-spending" class="text-emerald-400">+5%</span>
+            </div>
+            <input type="range" id="sim-spending" min="-5" max="15" step="1" value="5" oninput="updateSimulator(true)" class="w-full accent-emerald-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-1">Efek pengganda fiskal (multiplier) mendorong output jangka pendek dan kapasitas produksi.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-300">3. Perubahan Tarif Pajak (PPN &amp; PPh Badan)</span>
+              <span id="val-tax" class="text-sky-400">0%</span>
+            </div>
+            <input type="range" id="sim-tax" min="-5" max="5" step="0.5" value="0" oninput="updateSimulator(true)" class="w-full accent-sky-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-1">Kenaikan pajak menekan konsumsi rumah tangga (disposable income), namun menyehatkan fiskal.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-300">4. Subsidi Energi &amp; Pangan (Kontrol Harga)</span>
+              <span id="val-subsidy" class="text-purple-400">Sedang (50)</span>
+            </div>
+            <input type="range" id="sim-subsidy" min="0" max="100" step="10" value="50" oninput="updateSimulator(true)" class="w-full accent-purple-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-1">Menahan inflasi administered prices dalam jangka pendek, namun membebani defisit APBN.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-300">5. Reformasi Produktivitas &amp; Iklim Investasi (TFP)</span>
+              <span id="val-tfp" class="text-rose-400">60 / 100</span>
+            </div>
+            <input type="range" id="sim-tfp" min="20" max="100" step="5" value="60" oninput="updateSimulator(true)" class="w-full accent-rose-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-1">Menggeser kurva penawaran agregat jangka panjang (LRAS) ke kanan tanpa memicu inflasi.</p>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-5">
+              <span class="text-xs font-bold text-slate-400">Proyeksi Pertumbuhan PDB</span>
+              <div id="out-gdp" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">5.1%</div>
+              <span id="out-gdp-note" class="text-[11px] text-slate-400">Sesuai potensi pertumbuhan</span>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <span class="text-xs font-bold text-slate-400">Proyeksi Tingkat Inflasi (IHK)</span>
+              <div id="out-inflation" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">2.9%</div>
+              <span id="out-inf-note" class="text-[11px] text-slate-400">Terkendali (sasaran 2.5% ± 1%)</span>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <span class="text-xs font-bold text-slate-400">Tingkat Pengangguran (TPT)</span>
+              <div id="out-unemp" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mt-1">5.2%</div>
+              <span id="out-unemp-note" class="text-[11px] text-slate-400">Hukum Okun bekerja normal</span>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+              <span class="text-xs font-bold text-slate-400">Keseimbangan Anggaran (% PDB)</span>
+              <div id="out-deficit" class="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-1">-2.3%</div>
+              <span id="out-def-note" class="text-[11px] text-slate-400">Aman di bawah batas 3% UU</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-white text-sm sm:text-base">📋 Diagnosis Mekanisme Transmisi Ekonomi</h4>
+              <span class="text-xs text-slate-400" data-count-key="Simulasi Kebijakan Makro">👁️ 0x simulasi</span>
+            </div>
+            <p id="sim-diagnosis" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            <div id="sim-tradeoff" class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-amber-300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS STUDI KASUS ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kuis Evaluasi Studi Kasus S1 Ilmu Ekonomi</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji kemampuan analisis mikro, makro, ekonometrika, dan ekonomi publik lewat 6 skenario kebijakan.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-slate-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold text-amber-400">
+            Skor: <span id="quiz-score">0</span> / <span id="quiz-total">6</span>
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400"></span>
+        <button onclick="closeDetailModal()" class="gold-gradient text-slate-950 font-bold px-5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+          Tutup Materi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ANALYTICS MODAL ==================== -->
+  <div id="analytics-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">📊 Analitik Aktivitas Belajar EkonS1</h3>
+          <p class="text-xs text-slate-400">Data tersimpan otomatis di peramban Anda (localStorage).</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Summary Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Interaksi Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-amber-400 mt-1">0</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-lg font-extrabold text-emerald-400 mt-1">-</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 12 Model Inti</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-sky-400 mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3">Distribusi Aktivitas per Kategori</h4>
+          <div class="w-56 h-56">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h4 class="text-xs font-bold text-slate-300">🏆 Top 5 Materi Terbanyak Dipelajari</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Activity Log Table -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-3">Riwayat Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Waktu</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Materi / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Actions & Inline Reset Confirmation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Statistik
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/80 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Yakin hapus semua log?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA KURIKULUM S1 EKONOMI ====================
+    const PILLARS_DATA = [
+      {
+        id: 'pilar-mikro',
+        title: '1. Teori Ekonomi Mikro',
+        badge: 'Perilaku Agen & Alokasi Pasar',
+        icon: '🔬',
+        summary: 'Mempelajari bagaimana rumah tangga memaksimalkan kepuasan (utilitas) dan perusahaan memaksimalkan laba di bawah kendala anggaran maupun teknologi.',
+        intuition: 'Inti mikroekonomi adalah trade-off dan berpikir di batas marjinal (marginal thinking). Keputusan optimal tercapai saat manfaat tambahan (Marginal Benefit) sama dengan biaya tambahan (Marginal Cost): MB = MC.',
+        formula: 'Max U(x, y) s.t. Px·x + Py·y = I   →   MRS = Px / Py',
+        application: 'Penetapan harga tiket dinamis, analisis dampak pajak cukai rokok terhadap konsumsi, desain lelang spektrum frekuensi, dan regulasi anti-monopoli (KPPU).'
+      },
+      {
+        id: 'pilar-makro',
+        title: '2. Teori Ekonomi Makro',
+        badge: 'Agregat Nasional & Siklus Bisnis',
+        icon: '🌐',
+        summary: 'Menganalisis perekonomian secara keseluruhan: pertumbuhan jangka panjang, fluktuasi siklus bisnis jangka pendek, inflasi, pengangguran, dan neraca pembayaran.',
+        intuition: 'Dalam jangka pendek, harga bersifat kaku (sticky prices) sehingga permintaan agregat menggerakkan output. Dalam jangka panjang, kapasitas produksi (modal, tenaga kerja, teknologi) menentukan kemakmuran.',
+        formula: 'Y = C(Y - T) + I(r) + G + NX(e)',
+        application: 'Penetapan suku bunga acuan Bank Indonesia (BI-Rate), perancangan defisit APBN saat resesi, pengendalian inflasi pangan, dan stabilisasi nilai tukar Rupiah.'
+      },
+      {
+        id: 'pilar-ekonometrika',
+        title: '3. Ekonometrika & Metode Kuantitatif',
+        badge: 'Pengujian Empiris & Kausalitas',
+        icon: '📐',
+        summary: 'Menggabungkan teori ekonomi, matematika, dan statistika untuk menguji hipotesis menggunakan data dunia nyata serta membedakan korelasi dari sebab-akibat.',
+        intuition: 'Data ekonomi hampir selalu bersifat observasional (bukan eksperimen laboratorium). Mahasiswa S1 dilatih mendeteksi bias variabel tersembunyi (omitted variable bias) dan endogenitas.',
+        formula: 'Yᵢ = β₀ + β₁Xᵢ + uᵢ   |   E(uᵢ | Xᵢ) = 0',
+        application: 'Mengukur seberapa besar kenaikan upah minimum memengaruhi penyerapan tenaga kerja, atau mengevaluasi efektivitas program bantuan sosial terhadap penurunan kemiskinan.'
+      },
+      {
+        id: 'pilar-terapan',
+        title: '4. Ekonomi Publik, Pembangunan, & Internasional',
+        badge: 'Kebijakan Negara & Ekonomi Global',
+        icon: '🏛️',
+        summary: 'Menerapkan perangkat mikro, makro, dan ekonometrika untuk menjawab persoalan ketimpangan, barang publik, perdagangan lintas negara, dan transformasi struktural.',
+        intuition: 'Pasar sangat efisien mengalokasikan barang privat, tetapi gagal pada barang publik, polusi (eksternalitas), dan ketimpangan ekstrem—di sinilah intervensi negara diuji efisiensinya.',
+        formula: 'SMB = SMC (Efisiensi Sosial)  |  CA = X - M + NY + NCT',
+        application: 'Perancangan pajak karbon, subsidi pendidikan, hilirisasi industri, perjanjian perdagangan bebas (FTA), dan penanggulangan jebakan pendapatan menengah (middle-income trap).'
+      }
+    ];
+
+    const CATALOG_DATA = [
+      {
+        id: 'mod-1',
+        title: 'Kelangkaan, Biaya Peluang, & Kurva PPF',
+        category: 'Mikroekonomi',
+        level: 'Semester 1',
+        tagline: 'Tidak ada makan siang gratis (There is no such thing as a free lunch).',
+        logic: 'Karena sumber daya terbatas sementara keinginan tidak terbatas, setiap pilihan mengorbankan alternatif terbaik berikutnya (Opportunity Cost). Kurva Batas Kemungkinan Produksi (PPF) menggambarkan efisiensi dan biaya peluang yang meningkat.',
+        equation: 'Opportunity Cost = Unit yang Dikorbankan / Unit yang Diperoleh',
+        example: 'Anggaran APBN Rp100 triliun yang dipakai untuk subsidi BBM memiliki biaya peluang berupa pembangunan 1.500 km jalan tol atau beasiswa penuh bagi ratusan ribu mahasiswa.',
+        pitfall: 'Mengabaikan biaya implisit (waktu dan modal sendiri yang hilang) dan hanya menghitung biaya eksplisit akuntansi.'
+      },
+      {
+        id: 'mod-2',
+        title: 'Permintaan, Penawaran, & Elastisitas',
+        category: 'Mikroekonomi',
+        level: 'Semester 1',
+        tagline: 'Seberapa sensitif pembeli dan penjual merespons perubahan harga?',
+        logic: 'Ekuilibrium pasar terjadi saat jumlah yang diminta sama dengan jumlah yang ditawarkan. Elastisitas harga mengukur persentase perubahan kuantitas akibat perubahan harga 1%, menentukan siapa yang menanggung beban pajak (tax incidence).',
+        equation: 'Ed = (%ΔQd) / (%ΔP) = (dQ/dP) · (P/Q)',
+        example: 'Permintaan beras dan BBM bersifat inelastis (|Ed| < 1), sehingga kenaikan harga atau pajak langsung membebani konsumen dan memicu tekanan sosial.',
+        pitfall: 'Menyamakan kemiringan kurva (slope) dengan elastisitas. Pada kurva permintaan linear, kemiringannya tetap tetapi elastisitasnya berubah di setiap titik.'
+      },
+      {
+        id: 'mod-3',
+        title: 'Teori Perilaku Konsumen & Produksi',
+        category: 'Mikroekonomi',
+        level: 'Semester 3',
+        tagline: 'Optimasi terkendala menggunakan kurva indiferens dan isokuan.',
+        logic: 'Konsumen memilih kombinasi barang pada kurva indiferens tertinggi yang masih terjangkau garis anggaran. Produsen meminimalkan biaya pada isokuan tertentu dengan menyamakan rasio produk marjinal terhadap harga input.',
+        equation: 'MUx / Px = MUy / Py   &   MP_L / w = MP_K / r',
+        example: 'Ketika upah buruh (w) naik tajam relatif terhadap biaya sewa mesin (r), pabrik tekstil beralih ke otomasi (substitusi input tenaga kerja ke modal).',
+        pitfall: 'Mencampuradukkan Efek Substitusi (selalu negatif terhadap harga) dengan Efek Pendapatan (bisa positif pada barang inferior/Giffen).'
+      },
+      {
+        id: 'mod-4',
+        title: 'Struktur Pasar: Persaingan Sempurna hingga Monopoli',
+        category: 'Mikroekonomi',
+        level: 'Semester 3',
+        tagline: 'Bagaimana kekuatan pasar memengaruhi harga dan kesejahteraan sosial.',
+        logic: 'Pada persaingan sempurna, perusahaan adalah price taker (P = MC) sehingga surplus total maksimal. Pada monopoli, perusahaan membatasi output agar MR = MC dan menetapkan P > MC, menciptakan hilangnya kesejahteraan (Deadweight Loss).',
+        equation: 'Kaidah Laba Maksimal: MR = MC   |   Indeks Lerner: L = (P - MC)/P = -1/Ed',
+        example: 'Layanan utilitas jaringan listrik/air (monopoli alamiah) diatur tarifnya oleh pemerintah agar tidak memungut harga monopoli.',
+        pitfall: 'Mengira monopoli selalu untung besar. Jika kurva biaya rata-rata (AC) berada di atas kurva permintaan, monopolis tetap bisa merugi.'
+      },
+      {
+        id: 'mod-5',
+        title: 'Kegagalan Pasar, Eksternalitas, & Barang Publik',
+        category: 'Publik & Internasional',
+        level: 'Semester 4',
+        tagline: 'Mengapa pasar bebas gagal mengurus polusi dan pertahanan negara?',
+        logic: 'Eksternalitas muncul saat aktivitas satu pihak memengaruhi pihak lain tanpa kompensasi harga (misal polusi pabrik). Barang publik bersifat non-rival dan non-excludable sehingga memicu masalah penumpang gelap (free-rider).',
+        equation: 'Pajak Pigouvian (t*) = Marginal External Cost (MEC) pada Q optimal',
+        example: 'Penerapan pajak karbon atau perdagangan emisi (cap-and-trade) untuk menginternalisasi biaya kerusakan lingkungan ke dalam neraca perusahaan.',
+        pitfall: 'Mengasumsikan setiap kegagalan pasar otomatis selesai jika diurus pemerintah, padahal ada risiko kegagalan pemerintah (government failure / rent-seeking).'
+      },
+      {
+        id: 'mod-6',
+        title: 'Teori Permainan (Game Theory) & Nash Equilibrium',
+        category: 'Mikroekonomi',
+        level: 'Semester 4',
+        tagline: 'Keputusan strategis ketika hasil Anda bergantung pada langkah lawan.',
+        logic: 'Dalam oligopoli, perusahaan saling berinteraksi secara strategis. Nash Equilibrium tercapai ketika tidak satu pun pemain bisa meningkatkan hasilnya dengan mengubah strateginya sendirian.',
+        equation: 'uᵢ(sᵢ*, s₋ᵢ*) ≥ uᵢ(sᵢ, s₋ᵢ*) untuk setiap pemain i',
+        example: 'Perang harga antara dua maskapai penerbangan atau aplikasi transportasi online (Dilema Tahanan / Prisoner’s Dilemma) yang menggerus margin keduanya.',
+        pitfall: 'Mengira Nash Equilibrium selalu menghasilkan kondisi terbaik bersama (Pareto Optimal)—padahal dalam Prisoner’s Dilemma kedua pihak justru terjebak.'
+      },
+      {
+        id: 'mod-7',
+        title: 'Pendapatan Nasional (PDB), Inflasi, & Pengangguran',
+        category: 'Makroekonomi',
+        level: 'Semester 2',
+        tagline: 'Tiga indikator utama detak jantung perekonomian sebuah negara.',
+        logic: 'PDB mengukur nilai pasar seluruh barang dan jasa akhir yang diproduksi di dalam negeri dalam periode tertentu. PDB Riil menghilangkan efek inflasi untuk mengukur pertumbuhan volume produksi yang sebenarnya.',
+        equation: 'PDB (Pengeluaran) = C + I + G + (X - M)   |   Deflator = (PDB Nominal / PDB Riil) × 100',
+        example: 'Pertumbuhan ekonomi Indonesia 5% berarti nilai output riil meningkat 5% dibanding tahun sebelumnya setelah dikoreksi dengan perubahan harga.',
+        pitfall: 'Menghitung nilai barang setengah jadi (intermediate goods) ke dalam PDB sehingga terjadi penghitungan ganda (double counting).'
+      },
+      {
+        id: 'mod-8',
+        title: 'Model Keseimbangan Umum IS-LM & AD-AS',
+        category: 'Makroekonomi',
+        level: 'Semester 4',
+        tagline: 'Mesin utama analisis fluktuasi ekonomi jangka pendek.',
+        logic: 'Kurva IS merepresentasikan keseimbangan pasar barang (Investasi = Tabungan), sedangkan LM merepresentasikan keseimbangan pasar uang. Perpotongannya menentukan suku bunga dan output keseimbangan jangka pendek.',
+        equation: 'IS: Y = C(Y-T) + I(r) + G   |   LM: M/P = L(r, Y)',
+        example: 'Ekspansi fiskal (G naik) menggeser kurva IS ke kanan, menaikkan output Y sekaligus mendorong suku bunga r naik (efek crowding-out parsial).',
+        pitfall: 'Menggunakan model IS-LM klasik tanpa penyesuaian tingkat harga untuk menganalisis lonjakan inflasi jangka menengah.'
+      },
+      {
+        id: 'mod-9',
+        title: 'Kebijakan Fiskal vs Moneter & Trilema Ekonomi Terbuka',
+        category: 'Makroekonomi',
+        level: 'Semester 5',
+        tagline: 'Bauran kebijakan (policy mix) menjaga stabilitas sekaligus pertumbuhan.',
+        logic: 'Kebijakan fiskal dikelola Kementerian Keuangan (pajak & belanja), sedangkan kebijakan moneter dikelola Bank Sentral (suku bunga & likuiditas). Dalam ekonomi terbuka, negara hanya bisa memilih 2 dari 3: kurs tetap, arus modal bebas, atau moneter independen (Mundell-Fleming Trilemma).',
+        equation: 'Aturan Taylor: i = r* + π + 0.5(π - π*) + 0.5(y - y*)',
+        example: 'Indonesia memilih arus modal bebas dan kebijakan moneter independen (Inflation Targeting), sehingga nilai tukar Rupiah dibiarkan mengambang terkendali.',
+        pitfall: 'Memaksakan kurs tetap mati-matian saat arus modal bebas keluar tanpa cadangan devisa memadai, yang memicu krisis mata uang.'
+      },
+      {
+        id: 'mod-10',
+        title: 'Model Pertumbuhan Ekonomi Solow & Produktivitas (TFP)',
+        category: 'Makroekonomi',
+        level: 'Semester 4',
+        tagline: 'Mengapa negara kaya tetap tumbuh sementara akumulasi modal saja melambat?',
+        logic: 'Model Solow menunjukkan bahwa akumulasi modal fisik mengalami diminishing returns hingga mencapai titik mapan (steady state). Pertumbuhan standar hidup per kapita secara berkelanjutan hanya digerakkan oleh kemajuan teknologi dan produktivitas faktor total (TFP).',
+        equation: 'Δk = s·f(k) - (δ + n + g)k',
+        example: 'Investasi pendidikan, riset, dan digitalisasi logistik meningkatkan TFP sehingga ekonomi tumbuh tanpa sekadar menambah jam kerja atau pabrik.',
+        pitfall: 'Mengira tingkat tabungan yang sangat tinggi bisa menaikkan laju pertumbuhan PDB per kapita selamanya (ia hanya menaikkan level steady state).'
+      },
+      {
+        id: 'mod-11',
+        title: 'Perdagangan Internasional, Keunggulan Komparatif, & Kurs',
+        category: 'Publik & Internasional',
+        level: 'Semester 5',
+        tagline: 'Mengapa negara tetap berdagang meski satu negara unggul di semua produk?',
+        logic: 'Teori Ricardo membuktikan perdagangan saling menguntungkan selama tiap negara berspesialisasi pada komoditas dengan biaya peluang terendah (keunggulan komparatif), bukan keunggulan absolut.',
+        equation: 'Kurs Riil (ε) = (e · P*) / P',
+        example: 'Indonesia mengekspor produk sawit, nikel olahan, dan tekstil lalu mengimpor mesin presisi dan gandum karena perbedaan struktur biaya peluang.',
+        pitfall: 'Berpikir perdagangan internasional adalah permainan zero-sum di mana ekspor selalu baik dan impor selalu merugikan.'
+      },
+      {
+        id: 'mod-12',
+        title: 'Regresi Linear (OLS) & Identifikasi Kausalitas',
+        category: 'Ekonometrika & Metode',
+        level: 'Semester 4',
+        tagline: 'Menjawab pertanyaan "Apakah X benar-benar menyebabkan Y?" dengan data.',
+        logic: 'Ordinary Least Squares (OLS) mengestimasi hubungan linear antarvariabel. Agar koefisien β₁ bermakna kausal dan tidak bias (BLUE), variabel penjelas tidak boleh berkorelasi dengan faktor error yang tidak teramati.',
+        equation: 'Y = β₀ + β₁X₁ + β₂X₂ + ... + ε   (Asumsi Gauss-Markov)',
+        example: 'Menggunakan metode Difference-in-Differences (DiD) untuk membandingkan daerah penerima program kartu prakerja dengan daerah kontrol sebelum dan sesudah program.',
+        pitfall: 'Menyimpulkan hubungan sebab-akibat hanya dari nilai R-squared tinggi atau korelasi sederhana (spurious regression).'
+      }
+    ];
+
+    const COMPARE_ITEMS = {
+      'Fiskal': {
+        name: 'Kebijakan Fiskal',
+        otoritas: 'Pemerintah (Kementerian Keuangan & DPR)',
+        instrumen: 'Belanja Negara (G), Pajak (T), Subsidi, Pembiayaan Utang',
+        mekanisme: 'Langsung memengaruhi permintaan agregat (C dan G) serta insentif sektor riil',
+        kecepatan: 'Lambat diputuskan (butuh proses politik APBN), tetapi dampak riil langsung',
+        risiko: 'Defisit membengkak, utang publik naik, efek crowding-out suku bunga',
+        contoh: 'Stimulus infrastruktur, bantuan sosial saat resesi, insentif PPN DTP'
+      },
+      'Moneter': {
+        name: 'Kebijakan Moneter',
+        otoritas: 'Bank Sentral Independen (Bank Indonesia / The Fed)',
+        instrumen: 'Suku Bunga Acuan (BI-Rate), Operasi Pasar Terbuka, GWM',
+        mekanisme: 'Memengaruhi biaya pinjaman, nilai tukar, harga aset, dan ekspektasi inflasi',
+        kecepatan: 'Cepat diputuskan (Rapat Dewan Gubernur bulanan), butuh jeda 3–6 kuartal ke sektor riil',
+        risiko: 'Terlalu ketat memicu resesi; terlalu longgar memicu inflasi dan pelemahan kurs',
+        contoh: 'Kenaikan BI-Rate saat inflasi pangan/global melonjak'
+      },
+      'SupplySide': {
+        name: 'Kebijakan Sisi Penawaran',
+        otoritas: 'Pemerintah Lintas Kementerian & Regulator',
+        instrumen: 'Deregulasi, Pendidikan Vokasi, R&D, Infrastruktur Logistik',
+        mekanisme: 'Meningkatkan produktivitas (TFP) dan menggeser kurva LRAS ke kanan',
+        kecepatan: 'Jangka menengah hingga panjang (3–10 tahun)',
+        risiko: 'Biaya awal tinggi dan hasil politik tidak instan dalam satu siklus pemilu',
+        contoh: 'Reformasi perizinan investasi, pembangunan pelabuhan terintegrasi'
+      },
+      'PersainganSempurna': {
+        name: 'Persaingan Sempurna',
+        otoritas: 'Banyak penjual & pembeli kecil (Price Taker)',
+        instrumen: 'Produk homogen sempurna, bebas keluar-masuk pasar',
+        mekanisme: 'Harga ditentukan sepenuhnya oleh pasar; P = MR = MC',
+        kecepatan: 'Laba ekonomi jangka panjang = 0 (hanya laba normal)',
+        risiko: 'Minim insentif riset mahal karena produk mudah ditiru',
+        contoh: 'Pasar komoditas pertanian dasar (gabah, sayuran segar) tanpa merek'
+      },
+      'Oligopoli': {
+        name: 'Oligopoli',
+        otoritas: 'Beberapa perusahaan besar yang saling memengaruhi',
+        instrumen: 'Strategi harga, iklan, diferensiasi produk, kapasitas',
+        mekanisme: 'Interdependensi strategis (dianalisis dengan Game Theory)',
+        kecepatan: 'Laba positif bertahan jika ada hambatan masuk (barriers to entry)',
+        risiko: 'Potensi kartel terselubung atau perang harga yang merusak',
+        contoh: 'Operator telekomunikasi seluler, maskapai penerbangan, perbankan besar'
+      },
+      'Monopoli': {
+        name: 'Monopoli',
+        otoritas: 'Satu penjual tunggal (Price Maker)',
+        instrumen: 'Penetapan harga dan pembatasan kuantitas output (MR = MC)',
+        mekanisme: 'Harga ditetapkan di atas biaya marjinal (P > MC)',
+        kecepatan: 'Menimbulkan Deadweight Loss (hilangnya surplus konsumen)',
+        risiko: 'Inefisiensi operasional (X-inefficiency) dan harga mahal bagi masyarakat',
+        contoh: 'Transmisi jaringan listrik nasional (PLN) atau distribusi air perpipaan'
+      },
+      'Mikro': {
+        name: 'Ekonomi Mikro',
+        otoritas: 'Unit analisis: Individu, Rumah Tangga, Perusahaan, Pasar Spesifik',
+        instrumen: 'Utilitas, Biaya Marjinal, Elastisitas, Struktur Pasar, Game Theory',
+        mekanisme: 'Optimasi terkendala dan keseimbangan parsial/umum',
+        kecepatan: 'Fokus pada efisiensi alokasi sumber daya dan harga relatif',
+        risiko: 'Fallacy of composition jika langsung digeneralisasi ke level negara',
+        contoh: 'Analisis dampak kenaikan cukai terhadap konsumsi rokok'
+      },
+      'Makro': {
+        name: 'Ekonomi Makro',
+        otoritas: 'Unit analisis: Perekonomian Nasional & Global secara Agregat',
+        instrumen: 'PDB, Inflasi, Pengangguran, Suku Bunga, APBN, Nilai Tukar',
+        mekanisme: 'Interaksi pasar barang, pasar uang, pasar tenaga kerja, dan neraca pembayaran',
+        kecepatan: 'Fokus pada stabilitas siklus jangka pendek & pertumbuhan jangka panjang',
+        risiko: 'Mengabaikan heterogenitas distribusi antar-daerah atau kelompok pendapatan',
+        contoh: 'Proyeksi pertumbuhan ekonomi Indonesia dan strategi meredam resesi global'
+      },
+      'Ekonometrika': {
+        name: 'Ekonometrika',
+        otoritas: 'Unit analisis: Data Empiris (Cross-section, Time Series, Panel)',
+        instrumen: 'Regresi OLS, Instrumental Variables (IV), DiD, ARIMA, VAR',
+        mekanisme: 'Estimasi parameter dan pengujian hipotesis statistik',
+        kecepatan: 'Menjembatani model teoretis abstrak dengan fakta lapangan',
+        risiko: 'Bias endogenitas jika spesifikasi model tidak memenuhi asumsi identifikasi',
+        contoh: 'Mengukur dampak riil bantuan tunai terhadap tingkat putus sekolah'
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        q: '1. Pemerintah menaikkan tarif cukai hasil tembakau (rokok) sebesar 12%. Karena permintaan rokok bersifat relatif inelastis dalam jangka pendek, siapa yang menanggung sebagian besar beban pajak (tax incidence) tersebut?',
+        options: [
+          'Sebagian besar ditanggung oleh produsen rokok karena mereka yang menyetor cukai ke negara',
+          'Sebagian besar ditanggung oleh konsumen dalam bentuk kenaikan harga eceran',
+          'Terbagi tepat 50% produsen dan 50% konsumen tanpa memandang elastisitas',
+          'Tidak ada yang menanggung karena kuantitas permintaan turun hingga nol'
+        ],
+        answer: 1,
+        explanation: 'Prinsip Tax Incidence dalam Mikroekonomi menyatakan bahwa sisi pasar yang lebih inelastis menanggung porsi beban pajak lebih besar. Karena konsumen rokok kurang sensitif terhadap perubahan harga (inelastis), produsen dapat meneruskan sebagian besar kenaikan cukai ke harga jual.'
+      },
+      {
+        q: '2. Ketika perekonomian mengalami tekanan inflasi tinggi akibat lonjakan permintaan agregat (overheating), kombinasi bauran kebijakan (policy mix) klasik yang paling konsisten untuk menstabilkan harga adalah...',
+        options: [
+          'Menurunkan suku bunga acuan dan memperbesar defisit belanja subsidi',
+          'Menaikkan suku bunga acuan (moneter ketat) dan menahan belanja non-prioritas (fiskal hati-hati)',
+          'Mencetak uang baru untuk membiayai proyek infrastruktur secara masif',
+          'Menurunkan tarif pajak penghasilan sambil menurunkan giro wajib minimum bank'
+        ],
+        answer: 1,
+        explanation: 'Untuk meredam inflasi tarikan permintaan (demand-pull inflation), bank sentral menaikkan suku bunga (menggeser LM/AD ke kiri) dan pemerintah menjaga disiplin fiskal agar permintaan agregat kembali sejajar dengan kapasitas produksi.'
+      },
+      {
+        q: '3. Dalam Model Pertumbuhan Solow, apa yang terjadi pada jangka panjang jika suatu negara terus menaikkan tingkat tabungan dan investasi fisik tanpa disertai inovasi teknologi atau peningkatan produktivitas (TFP)?',
+        options: [
+          'Laju pertumbuhan PDB per kapita akan meningkat selamanya tanpa batas',
+          'Ekonomi mencapai titik mapan (steady state) baru yang lebih tinggi, tetapi laju pertumbuhan per kapita akhirnya kembali melambat',
+          'Tingkat pengangguran otomatis turun menjadi nol persen',
+          'Modal fisik tidak pernah mengalami penyusutan (depresiasi)'
+        ],
+        answer: 1,
+        explanation: 'Akibat hukum hasil tambahan yang semakin berkurang (diminishing marginal returns to capital), akumulasi modal fisik saja hanya menaikkan level pendapatan steady state, bukan laju pertumbuhan jangka panjang. Pertumbuhan berkelanjutan membutuhkan kemajuan teknologi (TFP).'
+      },
+      {
+        q: '4. Seorang peneliti S1 menemukan korelasi positif yang kuat antara jumlah polisi di suatu kota dengan jumlah tindak kriminalitas menggunakan regresi sederhana (OLS). Mengapa koefisien tersebut TIDAK boleh langsung disimpulkan bahwa "polisi menyebabkan kejahatan"?',
+        options: [
+          'Karena nilai R-squared pasti berada di bawah 0.1',
+          'Karena terjadi bias kausalitas terbalik (reverse causality) dan variabel tersembunyi (ukuran populasi/kepadatan kota)',
+          'Karena regresi OLS hanya berlaku untuk data deret waktu (time series)',
+          'Karena jumlah polisi tidak bisa diukur secara kuantitatif'
+        ],
+        answer: 1,
+        explanation: 'Ini contoh klasik masalah endogenitas dalam Ekonometrika: kota dengan tingkat kriminalitas tinggi memang menugaskan lebih banyak polisi (reverse causality). Diperlukan metode identifikasi seperti Instrumental Variables (IV) atau natural experiment untuk mengisolasi efek kausalnya.'
+      },
+      {
+        q: '5. Mengapa perusahaan di pasar Persaingan Monopolistik maupun Monopoli memproduksi pada tingkat output di mana MR = MC, namun tetap menetapkan harga (P) lebih tinggi daripada Biaya Marjinal (MC)?',
+        options: [
+          'Karena kurva permintaan yang mereka hadapi miring ke bawah (downward sloping), sehingga untuk menjual unit tambahan harga harus diturunkan (P > MR)',
+          'Karena pemerintah mewajibkan margin keuntungan minimal 50%',
+          'Karena biaya tetap (fixed cost) mereka selalu sama dengan nol',
+          'Karena mereka bertindak sebagai price taker sempurna'
+        ],
+        answer: 0,
+        explanation: 'Ketika perusahaan memiliki kekuatan pasar dan menghadapi kurva permintaan menurun, pendapatan marjinal (MR) selalu berada di bawah harga (P). Saat perusahaan memilih kuantitas optimal di titik MR = MC, harga dibaca dari kurva permintaan di atasnya sehingga P > MC.'
+      },
+      {
+        q: '6. Menurut Trilema Ekonomi Terbuka (Mundell-Fleming), jika Indonesia mempertahankan sistem lalu lintas devisa bebas (arus modal bebas keluar-masuk) dan menginginkan Bank Indonesia tetap independen mengatur BI-Rate untuk menjaga inflasi domestik, konsekuensinya adalah...',
+        options: [
+          'Nilai tukar Rupiah harus dibiarkan bergerak fleksibel mengikuti mekanisme pasar (tidak bisa dipatok tetap secara kaku)',
+          'Ekspor dan impor harus dilarang sepenuhnya',
+          'APBN tidak boleh memiliki komponen utang luar negeri',
+          'Suku bunga domestik harus selalu sama persis dengan suku bunga Amerika Serikat'
+        ],
+        answer: 0,
+        explanation: 'Impossible Trinity menyatakan suatu negara tidak bisa secara bersamaan memiliki (1) nilai tukar tetap, (2) arus modal bebas, dan (3) kebijakan moneter independen. Dengan memilih opsi (2) dan (3), Indonesia menerapkan sistem nilai tukar mengambang terkendali.'
+      }
+    ];
+
+    // ==================== STATE & ANALYTICS ====================
+    const STORAGE_KEY = 'ekons1_activity_log';
+    let activityLog = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let currentFilter = 'Semua';
+    let quizAnswers = {};
+    let analyticsChart = null;
+
+    function saveLog() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      updateAllCounters();
+    }
+
+    function trackEvent(category, label, showToastMsg = true) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 200) activityLog.pop();
+      saveLog();
+      if (showToastMsg) {
+        showToast(`Dipantau: ${label}`);
+      }
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(item => item.label === label).length;
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-slate-900/95 border border-amber-500/40 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-lg transition-all duration-300';
+      el.textContent = `✓ ${message}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 1800);
+    }
+
+    function updateAllCounters() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      // Tab badges
+      const tabMap = {
+        beranda: 'Tab: Beranda & Peta S1',
+        katalog: 'Tab: 12 Model Fundamental',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Makro & Pasar',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([key, label]) => {
+        const badge = document.getElementById(`badge-tab-${key}`);
+        if (badge) badge.textContent = getCountByLabel(label);
+      });
+
+      // All item badges
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        const c = getCountByLabel(key);
+        el.textContent = `👁️ ${c}x dipelajari`;
+      });
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-slate-950');
+        btn.classList.add('bg-slate-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      activeBtn.classList.remove('bg-slate-900', 'text-slate-300');
+      activeBtn.classList.add('bg-amber-500', 'text-slate-950');
+
+      const tabNames = {
+        beranda: 'Tab: Beranda & Peta S1',
+        katalog: 'Tab: 12 Model Fundamental',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Makro & Pasar',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackEvent('Navigasi', tabNames[tabId], false);
+    }
+
+    // ==================== RENDER BERANDA PILLARS ====================
+    function renderPillars() {
+      const grid = document.getElementById('pillars-grid');
+      grid.innerHTML = PILLARS_DATA.map(p => `
+        <div onclick="openPillarModal('${p.id}')" class="glass-card hover:border-amber-500/60 rounded-2xl p-5 transition cursor-pointer group">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-amber-500/20 flex items-center justify-center text-2xl transition">${p.icon}</div>
+              <div>
+                <span class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider">${p.badge}</span>
+                <h4 class="font-extrabold text-white text-base sm:text-lg">${p.title}</h4>
+              </div>
+            </div>
+            <span class="text-xs text-slate-400 whitespace-nowrap" data-count-key="${p.title}">👁️ 0x dipelajari</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">${p.summary}</p>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-amber-300 overflow-x-auto">
+            ${p.formula}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPillarModal(id) {
+      const p = PILLARS_DATA.find(item => item.id === id);
+      if (!p) return;
+      trackEvent('Pilar Utama', p.title);
+      document.getElementById('modal-category').textContent = p.badge;
+      document.getElementById('modal-title').textContent = `${p.icon} ${p.title}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">💡 Logika & Intuisi Akademik</h4>
+          <p>${p.intuition}</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-1">📐 Formulasi Matematis Inti</h4>
+          <div class="font-mono text-amber-300 text-xs sm:text-sm bg-slate-900 p-3 rounded-xl border border-slate-800 mt-1">${p.formula}</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-1">🏛️ Aplikasi Kebijakan & Dunia Nyata</h4>
+          <p>${p.application}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(p.title)} kali`;
+      openDetailModal();
+    }
+
+    // ==================== RENDER KATALOG 12 MODEL ====================
+    function setCatalogFilter(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-slate-950');
+        btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+      });
+      event.target.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+      event.target.classList.add('bg-amber-500', 'text-slate-950');
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = (document.getElementById('catalog-search').value || '').toLowerCase();
+      const filtered = CATALOG_DATA.filter(item => {
+        const matchCat = currentFilter === 'Semua' || item.category === currentFilter;
+        const matchQuery = item.title.toLowerCase().includes(query) ||
+                           item.tagline.toLowerCase().includes(query) ||
+                           item.logic.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById('catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada model ekonomi yang cocok dengan pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(m => `
+        <div onclick="openModelModal('${m.id}')" class="glass-card hover:border-amber-500/60 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${m.category}</span>
+              <span class="text-[11px] font-semibold text-slate-400">${m.level}</span>
+            </div>
+            <h3 class="font-extrabold text-white text-base mb-1.5">${m.title}</h3>
+            <p class="text-xs text-amber-400/90 font-medium italic mb-2.5">"${m.tagline}"</p>
+            <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${m.logic}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-400" data-count-key="${m.title}">👁️ ${getCountByLabel(m.title)}x dipelajari</span>
+            <span class="text-amber-400 font-bold">Bedah Model →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModelModal(id) {
+      const m = CATALOG_DATA.find(item => item.id === id);
+      if (!m) return;
+      trackEvent('Model Fundamental', m.title);
+      document.getElementById('modal-category').textContent = `${m.category} • ${m.level}`;
+      document.getElementById('modal-title').textContent = m.title;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">1. Logika & Mekanisme Inti</h4>
+          <p>${m.logic}</p>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-1">2. Persamaan / Kaidah Kunci</h4>
+          <div class="font-mono text-amber-300 text-xs sm:text-sm bg-slate-900 p-3 rounded-xl border border-slate-800 mt-1">${m.equation}</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-1">3. Contoh Kasus Nyata</h4>
+          <p>${m.example}</p>
+        </div>
+        <div class="bg-rose-950/30 border border-rose-500/30 rounded-2xl p-4">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-400 mb-1">⚠️ Jebakan Analisis Mahasiswa (Common Pitfall)</h4>
+          <p class="text-rose-100/90">${m.pitfall}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(m.title)} kali`;
+      openDetailModal();
+    }
+
+    function openDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== MATRIKS KOMPARASI ====================
+    function initComparisonSelects() {
+      const keys = Object.keys(COMPARE_ITEMS);
+      ['cmp-select-1', 'cmp-select-2', 'cmp-select-3'].forEach((selId, idx) => {
+        const sel = document.getElementById(selId);
+        sel.innerHTML = (idx === 2 ? '<option value="">-- Tidak dipilih --</option>' : '') +
+          keys.map(k => `<option value="${k}">${COMPARE_ITEMS[k].name}</option>`).join('');
+      });
+      applyComparePreset('kebijakan', false);
+    }
+
+    function applyComparePreset(preset, log = true) {
+      if (preset === 'kebijakan') {
+        document.getElementById('cmp-select-1').value = 'Fiskal';
+        document.getElementById('cmp-select-2').value = 'Moneter';
+        document.getElementById('cmp-select-3').value = 'SupplySide';
+      } else if (preset === 'pasar') {
+        document.getElementById('cmp-select-1').value = 'PersainganSempurna';
+        document.getElementById('cmp-select-2').value = 'Oligopoli';
+        document.getElementById('cmp-select-3').value = 'Monopoli';
+      } else if (preset === 'cabang') {
+        document.getElementById('cmp-select-1').value = 'Mikro';
+        document.getElementById('cmp-select-2').value = 'Makro';
+        document.getElementById('cmp-select-3').value = 'Ekonometrika';
+      }
+      if (log) trackEvent('Komparasi', `Preset Komparasi: ${preset}`);
+      renderComparisonTable();
+    }
+
+    function renderComparisonTable() {
+      const k1 = document.getElementById('cmp-select-1').value;
+      const k2 = document.getElementById('cmp-select-2').value;
+      const k3 = document.getElementById('cmp-select-3').value;
+      const selected = [k1, k2, k3].filter(Boolean).map(k => COMPARE_ITEMS[k]);
+
+      const rows = [
+        { label: 'Otoritas / Unit Analisis', key: 'otoritas' },
+        { label: 'Instrumen / Perangkat Utama', key: 'instrumen' },
+        { label: 'Mekanisme Kerja', key: 'mekanisme' },
+        { label: 'Horizon Waktu & Kecepatan', key: 'kecepatan' },
+        { label: 'Risiko / Keterbatasan', key: 'risiko' },
+        { label: 'Contoh Implementasi Nyata', key: 'contoh' }
+      ];
+
+      const table = document.getElementById('comparison-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-slate-900 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-48">Parameter Analisis</th>
+            ${selected.map(item => `<th class="p-4 text-sm font-extrabold text-amber-400">${item.name}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+          ${rows.map(r => `
+            <tr class="hover:bg-slate-900/40">
+              <td class="p-4 font-bold text-slate-300 bg-slate-950/40">${r.label}</td>
+              ${selected.map(item => `<td class="p-4 text-slate-200 leading-relaxed">${item[r.key]}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    // ==================== SIMULATOR MAKRO ====================
+    function updateSimulator(logAction = false) {
+      const rate = parseFloat(document.getElementById('sim-rate').value);
+      const spending = parseFloat(document.getElementById('sim-spending').value);
+      const tax = parseFloat(document.getElementById('sim-tax').value);
+      const subsidy = parseFloat(document.getElementById('sim-subsidy').value);
+      const tfp = parseFloat(document.getElementById('sim-tfp').value);
+
+      document.getElementById('val-rate').textContent = `${rate.toFixed(1)}%`;
+      document.getElementById('val-spending').textContent = `${spending >= 0 ? '+' : ''}${spending}%`;
+      document.getElementById('val-tax').textContent = `${tax >= 0 ? '+' : ''}${tax.toFixed(1)}%`;
+      document.getElementById('val-subsidy').textContent = subsidy >= 70 ? `Tinggi (${subsidy})` : subsidy >= 30 ? `Sedang (${subsidy})` : `Rendah (${subsidy})`;
+      document.getElementById('val-tfp').textContent = `${tfp} / 100`;
+
+      // Economic relationship approximation
+      const gdp = 5.0 - 0.25 * (rate - 6) + 0.14 * (spending - 5) - 0.22 * tax + 0.025 * (tfp - 60);
+      const inflation = 3.0 - 0.35 * (rate - 6) + 0.12 * (spending - 5) - 0.08 * tax - 0.02 * (subsidy - 50) - 0.015 * (tfp - 60);
+      const unemp = Math.max(2.5, 5.2 - 0.45 * (gdp - 5.0));
+      const deficit = -2.3 - 0.12 * (spending - 5) + 0.28 * tax - 0.015 * (subsidy - 50) + 0.15 * (gdp - 5.0);
+
+      document.getElementById('out-gdp').textContent = `${gdp.toFixed(2)}%`;
+      document.getElementById('out-inflation').textContent = `${Math.max(0.2, inflation).toFixed(2)}%`;
+      document.getElementById('out-unemp').textContent = `${unemp.toFixed(2)}%`;
+      document.getElementById('out-deficit').textContent = `${deficit.toFixed(2)}%`;
+
+      // Notes
+      document.getElementById('out-gdp-note').textContent = gdp >= 5.5 ? 'Ekspansi tinggi (dorongan investasi & belanja)' : gdp >= 4.5 ? 'Pertumbuhan stabil sesuai kapasitas' : 'Perlambatan ekonomi (risiko output gap negatif)';
+      document.getElementById('out-inf-note').textContent = inflation > 4.2 ? '⚠️ Tekanan inflasi tinggi (overheating)' : inflation < 1.5 ? '⚠️ Risiko disinflasi / permintaan lesu' : 'Terkendali dalam kisaran sasaran';
+      document.getElementById('out-def-note').textContent = deficit < -3.0 ? '🚨 Melampaui batas defisit 3% PDB!' : 'Disiplin fiskal terjaga aman';
+
+      // Diagnosis
+      let diag = '';
+      if (rate >= 8 && spending <= 2) {
+        diag = 'Kombinasi kebijakan ketat (tight monetary & fiscal) efektif meredam inflasi dengan cepat melalui penurunan permintaan agregat (AD), namun menekan investasi swasta dan memperlambat penciptaan lapangan kerja.';
+      } else if (spending >= 10 && subsidy >= 70 && tax <= 0) {
+        diag = 'Stimulus fiskal ekspansif mendorong pertumbuhan jangka pendek, tetapi kombinasi belanja tinggi dan subsidi besar berisiko melebarkan defisit APBN serta memicu tekanan inflasi jika tidak diimbangi kenaikan produktivitas.';
+      } else if (tfp >= 80) {
+        diag = 'Reformasi produktivitas (TFP) tinggi menggeser kurva penawaran agregat jangka panjang (LRAS) ke kanan, memungkinkan pertumbuhan PDB tinggi dengan tekanan inflasi yang tetap rendah.';
+      } else {
+        diag = 'Bauran kebijakan berada pada jalur moderat: transmisi suku bunga dan belanja modal menjaga keseimbangan antara stabilitas harga (inflasi) dan momentum pertumbuhan output.';
+      }
+
+      document.getElementById('sim-diagnosis').textContent = diag;
+      document.getElementById('sim-tradeoff').textContent = `💡 Trade-off Kurva Phillips & Fiskal: Dengan BI-Rate ${rate.toFixed(1)}% dan defisit ${deficit.toFixed(2)}% PDB, proyeksi pertumbuhan berada di ${gdp.toFixed(2)}% dengan inflasi ${Math.max(0.2, inflation).toFixed(2)}%.`;
+
+      if (logAction) {
+        trackEvent('Simulator', 'Simulasi Kebijakan Makro', false);
+      }
+    }
+
+    function resetSimulator() {
+      document.getElementById('sim-rate').value = 6;
+      document.getElementById('sim-spending').value = 5;
+      document.getElementById('sim-tax').value = 0;
+      document.getElementById('sim-subsidy').value = 50;
+      document.getElementById('sim-tfp').value = 60;
+      updateSimulator(true);
+      showToast('Simulator dikembalikan ke posisi baseline');
+    }
+
+    // ==================== KUIS ====================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      document.getElementById('quiz-total').textContent = QUIZ_DATA.length;
+
+      container.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) {
+                    cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  } else if (oIdx === userAns && userAns !== item.answer) {
+                    cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  } else {
+                    cls = 'bg-slate-900/50 border-slate-800 text-slate-500';
+                  }
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-emerald-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_DATA[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackEvent('Kuis', `Menjawab Soal Kuis #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    // ==================== ANALYTICS MODAL ====================
+    function openAnalyticsModal() {
+      const modal = document.getElementById('analytics-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalytics();
+    }
+
+    function closeAnalyticsModal() {
+      const modal = document.getElementById('analytics-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveLog();
+      toggleResetConfirm(false);
+      renderAnalytics();
+      showToast('Semua statistik belajar telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const blob = new Blob([JSON.stringify(activityLog, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ekons1_belajar_analytics.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAnalytics() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      // Category counts
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      // Coverage of 12 models
+      const exploredModels = CATALOG_DATA.filter(m => (labelCounts[m.title] || 0) > 0).length;
+      const pct = Math.round((exploredModels / CATALOG_DATA.length) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${exploredModels}/12)`;
+
+      // Top 5 items
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-slate-900 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-amber-400 font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      // Log table
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.slice(0, 25).map(row => `
+        <tr>
+          <td class="py-2 text-slate-400">${row.time}</td>
+          <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300">${row.category}</span></td>
+          <td class="py-2 text-slate-200">${row.label}</td>
+        </tr>
+      `).join('');
+
+      // Chart
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#f59e0b', '#10b981', '#38bdf8', '#a855f7', '#f43f5e', '#64748b']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPillars();
+      renderCatalog();
+      initComparisonSelects();
+      updateSimulator(false);
+      renderQuiz();
+      updateAllCounters();
+    });
+  </script>
+</body>
+</html>
