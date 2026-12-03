@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnzacUni Hub — Direktori & Panduan Strategis Universitas di New Zealand & Australia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .anzac-hero-gradient {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.25) 0%, rgba(15, 23, 42, 0.96) 45%, rgba(30, 58, 138, 0.35) 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .teal-badge {
+      background: rgba(13, 148, 136, 0.16);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #5eead4;
+    }
+    .royal-badge {
+      background: rgba(30, 58, 138, 0.28);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Statistik Belajar -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 gold-gradient hover:opacity-95 text-slate-950 font-extrabold px-4 py-3 rounded-full shadow-lg shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer">
+    <span class="text-base">📊</span>
+    <span class="text-xs sm:text-sm">Statistik Belajar</span>
+    <span id="fab-counter" class="bg-slate-950 text-amber-400 text-xs font-mono-code font-bold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div onclick="switchTab('beranda')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 via-blue-700 to-amber-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md group-hover:scale-105 transition">
+            🎓
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                AnzacUni <span class="text-amber-400">Hub</span>
+              </h1>
+              <span class="hidden md:inline-block text-[10px] font-mono-code font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-teal-300">
+                NZ &amp; AU Higher Ed
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Direktori &amp; Panduan Strategis Universitas di New Zealand &amp; Australia</p>
+          </div>
+        </div>
+
+        <!-- Header Action -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            <span>📈 Analitik</span>
+            <span id="header-total-clicks" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono-code text-xs">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Navigasi Utama">
+        <button onclick="switchTab('beranda')" id="tab-btn-beranda" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-amber-500 text-slate-950">
+          <span>🌏 Peta Ekosistem Kampus</span>
+          <span id="badge-tab-beranda" class="bg-slate-950/20 px-2 py-0.5 rounded-full text-[11px] font-mono-code">0</span>
+        </button>
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>🏛️ 16 Universitas Utama</span>
+          <span id="badge-tab-katalog" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono-code">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>⚖️ Matriks Komparasi</span>
+          <span id="badge-tab-komparasi" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono-code">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>🧭 Simulator Kampus &amp; Biaya</span>
+          <span id="badge-tab-simulator" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono-code">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-slate-300 hover:bg-slate-800">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono-code">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: BERANDA & PETA EKOSISTEM ==================== -->
+    <section id="tab-beranda" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl anzac-hero-gradient border border-slate-800 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="teal-badge px-3 py-1 rounded-full text-xs font-bold">🇳🇿 8 Universitas Negeri NZ (Te Pōkai Tara)</span>
+            <span class="royal-badge px-3 py-1 rounded-full text-xs font-bold">🇦🇺 Group of Eight (Go8) &amp; Unggulan Australia</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Menjelajahi Kampus Terbaik <span class="text-teal-400">Aotearoa</span> &amp; <span class="text-amber-400">Australia</span>
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Selandia Baru dan Australia merupakan dua destinasi pendidikan tinggi paling bereputasi di kawasan Asia-Pasifik—seluruh 8 universitas negeri di Selandia Baru berada di jajaran 3% teratas dunia, sementara kelompok riset <em>Group of Eight (Go8)</em> Australia secara konsisten menempati peringkat 20–90 besar global. Pelajari struktur klaster kampus, jalur beasiswa (LPDP, Manaaki, AAS), estimasi biaya, hingga hak kerja pasca-studi.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('katalog')" class="gold-gradient text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition cursor-pointer">
+              Jelajahi 16 Universitas Utama →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              Cek Kecocokan Kampus &amp; Anggaran
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilar Ekosistem Strategis -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Fondasi Sistem Pendidikan Tinggi</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">4 Pilar Ekosistem Universitas New Zealand &amp; Australia</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Klik setiap kartu pilar untuk membedah struktur klaster universitas, mekanisme pendanaan beasiswa, serta aturan akademik &amp; visa kerja.</p>
+        </div>
+        <div id="ecosystem-pillars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Interactive Country & Region Quick Explorer -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Eksplorasi Wilayah &amp; Klaster Kota</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Peta Sebaran Wilayah Kampus (NZ North/South Island &amp; Negara Bagian AU)</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Pilih wilayah di bawah untuk melihat profil kota, karakteristik biaya hidup, dan daftar universitas di kawasan tersebut.</p>
+          </div>
+          <span class="text-xs text-slate-400" data-count-key="Eksplorasi Wilayah Kampus">👁️ 0x dijelajahi</span>
+        </div>
+
+        <!-- Region Pills -->
+        <div class="flex flex-wrap gap-2" id="region-selector-buttons">
+          <button onclick="selectRegion('nz-north')" id="reg-btn-nz-north" class="reg-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white cursor-pointer">🇳🇿 NZ — North Island</button>
+          <button onclick="selectRegion('nz-south')" id="reg-btn-nz-south" class="reg-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">🇳🇿 NZ — South Island</button>
+          <button onclick="selectRegion('au-vic-nsw')" id="reg-btn-au-vic-nsw" class="reg-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">🇦🇺 AU — Victoria &amp; NSW</button>
+          <button onclick="selectRegion('au-qld-act')" id="reg-btn-au-qld-act" class="reg-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">🇦🇺 AU — Queensland &amp; ACT</button>
+          <button onclick="selectRegion('au-wa-sa')" id="reg-btn-au-wa-sa" class="reg-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">🇦🇺 AU — WA &amp; South Australia</button>
+        </div>
+
+        <!-- Region Dynamic Card -->
+        <div id="region-detail-panel" class="bg-slate-950/85 border border-slate-800 rounded-2xl p-5 sm:p-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 16 UNIVERSITAS UTAMA ==================== -->
+    <section id="tab-katalog" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Direktori Komprehensif 8 NZ + 8 AU</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Katalog 16 Universitas Utama di New Zealand &amp; Australia</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Klik kartu universitas untuk membuka profil 4 bagian: Peringkat &amp; Kota, Fakultas Unggulan, Estimasi Biaya (NZD/AUD &amp; IDR), dan Tips Beasiswa.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="uni-search" oninput="renderUniversityCatalog()" placeholder="Cari kampus, kota, atau jurusan..." class="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="uni-filter-bar">
+        <button onclick="setUniFilter('Semua')" class="uni-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Semua (16)</button>
+        <button onclick="setUniFilter('NZ')" class="uni-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">🇳🇿 New Zealand (8)</button>
+        <button onclick="setUniFilter('AU-Go8')" class="uni-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">🇦🇺 Australia — Group of Eight (8)</button>
+        <button onclick="setUniFilter('Teaching')" class="uni-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">🎓 Top Pendidikan / Teaching</button>
+        <button onclick="setUniFilter('Ekonomi')" class="uni-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer">📈 Top Ekonomi &amp; Kebijakan</button>
+      </div>
+
+      <!-- University Grid -->
+      <div id="uni-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI (7 PARAMETER) ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Perbandingan Berdampingan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Matriks Komparasi Universitas (7 Parameter Kunci)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Bandingkan hingga 3 universitas dari Selandia Baru dan Australia secara berdampingan.</p>
+        </div>
+        <span class="text-xs text-slate-400" data-count-key="Analisis Matriks Komparasi">👁️ 0x dianalisis</span>
+      </div>
+
+      <!-- 3 Quick Preset Buttons -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="applyUniComparePreset('top_riset')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35 hover:bg-amber-500/25 transition cursor-pointer">
+          🏆 Top 3 Riset (Auckland vs Melbourne vs ANU)
+        </button>
+        <button onclick="applyUniComparePreset('top_teaching')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-500/15 text-teal-300 border border-teal-500/35 hover:bg-teal-500/25 transition cursor-pointer">
+          🎓 Unggulan Pendidikan/Teaching (Auckland vs Melbourne vs Monash)
+        </button>
+        <button onclick="applyUniComparePreset('ramah_biaya')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-500/15 text-blue-300 border border-blue-500/35 hover:bg-blue-500/25 transition cursor-pointer">
+          💰 Kampus Ramah Biaya Hidup (Otago vs Canterbury vs Adelaide)
+        </button>
+      </div>
+
+      <!-- Dropdown Selectors -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-teal-300 mb-1.5">Universitas 1</label>
+          <select id="cmp-uni-1" onchange="renderUniCompareTable(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-blue-300 mb-1.5">Universitas 2</label>
+          <select id="cmp-uni-2" onchange="renderUniCompareTable(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-amber-300 mb-1.5">Universitas 3 (Opsional)</label>
+          <select id="cmp-uni-3" onchange="renderUniCompareTable(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="uni-compare-table" class="w-full text-left border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR KECOCOKAN KAMPUS & ANGGARAN ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">University Fit &amp; Budget Estimator</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Simulator Kecocokan Kampus &amp; Anggaran Studi</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Sesuaikan preferensi negara, bidang studi utama, gaya biaya hidup, dan jalur pendanaan untuk mendapatkan Top 3 Rekomendasi Kampus beserta proyeksi biayanya.</p>
+        </div>
+        <span class="text-xs text-slate-400" data-count-key="Simulasi Kecocokan Kampus">👁️ 0x simulasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Controls (5 Cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-extrabold text-white text-base border-b border-slate-800 pb-3">Profil &amp; Preferensi Studi Anda</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Pilihan Negara Tujuan</label>
+            <select id="sim-uni-country" onchange="runUniSimulator(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="ALL">Semua Negara (New Zealand &amp; Australia)</option>
+              <option value="NZ">New Zealand (8 Universitas Negeri)</option>
+              <option value="AU">Australia (Group of Eight)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Bidang Studi Utama (Major / Program)</label>
+            <select id="sim-uni-major" onchange="runUniSimulator(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="education">Pendidikan &amp; Pedagogi (Master of Teaching / Education)</option>
+              <option value="economics">Ekonomi, Bisnis, &amp; Keuangan (Economics / Commerce)</option>
+              <option value="policy">Kebijakan Publik, Sosial, &amp; Pembangunan</option>
+              <option value="stem">Sains, Teknik, Lingkungan, &amp; IT (STEM)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">3. Preferensi Biaya Hidup &amp; Lingkungan Kota</label>
+            <select id="sim-uni-living" onchange="runUniSimulator(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="any">Fleksibel (Kota Pelajar maupun Metropolitan)</option>
+              <option value="affordable">Hemat / Kota Pelajar (Dunedin, Christchurch, Hamilton, Adelaide)</option>
+              <option value="metro">Kota Metropolitan Besar (Melbourne, Sydney, Auckland, Brisbane)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">4. Jalur Pendanaan Studi</label>
+            <select id="sim-uni-funding" onchange="runUniSimulator(true)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="scholarship">Beasiswa Penuh (LPDP / Manaaki NZ / Australia Awards)</option>
+              <option value="self">Mandiri / Beasiswa Parsial Kampus</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <span class="text-[11px] font-mono-code uppercase text-amber-400 font-bold">Hasil Pencocokan Profil</span>
+                <h3 class="text-lg font-extrabold text-white">Top 3 Rekomendasi Universitas Terbaik untuk Anda</h3>
+              </div>
+              <span id="sim-funding-badge" class="px-3 py-1 rounded-full text-xs font-bold teal-badge">Target Beasiswa Penuh</span>
+            </div>
+
+            <div id="sim-top3-unis" class="space-y-3"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-amber-500 space-y-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-amber-400">💡 Strategi Persiapan Admisi &amp; Pendanaan:</h4>
+            <p id="sim-strategy-advice" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS STUDI KASUS ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Evaluasi Pemahaman Ekosistem Kampus</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kuis Studi Kasus Universitas NZ &amp; Australia (6 Skenario)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji pemahaman Anda tentang sistem 8 universitas NZ, Group of Eight Australia, kecocokan beasiswa (Manaaki, AAS, LPDP), dan jalur studi guru maupun ekonom.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-slate-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold text-amber-400 font-mono-code">
+            Skor: <span id="quiz-score">0</span> / 6
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800/80 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-bold text-slate-200">AnzacUni Hub • Direktori &amp; Panduan Strategis Universitas di New Zealand &amp; Australia</span>
+      <span class="text-slate-500">Referensi: Universities New Zealand (Te Pōkai Tara), Group of Eight (Go8), LPDP, Manaaki NZ, &amp; Australia Awards.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== DETAIL MODAL (4-SECTION UNIVERSITY / PILLAR MODAL) ==================== -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+          <p id="modal-subtitle" class="text-xs text-slate-400 mt-1 font-mono-code"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400 font-mono-code"></span>
+        <button onclick="closeDetailModal()" class="gold-gradient text-slate-950 font-extrabold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Tutup Panduan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ANALYTICS MODAL ==================== -->
+  <div id="analytics-modal" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white">📊 Analitik Aktivitas Belajar AnzacUni Hub</h3>
+          <p class="text-xs text-slate-400">Riwayat eksplorasi kampus NZ &amp; Australia tersimpan otomatis di peramban Anda.</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Interaksi Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-amber-400 font-mono-code mt-1">0</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-base font-extrabold text-teal-400 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 16 Universitas</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-blue-400 font-mono-code mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Distribusi Interaksi per Kategori</h4>
+          <div class="w-52 h-52">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">🏆 Top 5 Kampus / Topik Terpopuler</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Log Table -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">Log Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Waktu</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Materi / Kampus</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer Actions & Inline Reset Confirmation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Data
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/90 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Hapus semua log?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. DATASET LENGKAP ANZACUNI HUB ====================
+    const ECOSYSTEM_PILLARS = [
+      {
+        id: 'pilar-nz8',
+        title: '1. New Zealand’s 8 State Universities (Te Pōkai Tara)',
+        badge: '🇳🇿 Selandia Baru • 100% Top 3% Dunia',
+        icon: '🥝',
+        summary: 'Selandia Baru hanya memiliki 8 universitas negeri yang diawasi ketat oleh Universities New Zealand (Te Pōkai Tara) dan dinilai melalui Performance-Based Research Fund (PBRF).',
+        detail1Title: 'Karakteristik Sistem 8 Universitas Negeri NZ',
+        detail1: 'Berbeda dengan negara yang memiliki ratusan kampus dengan kualitas beragam, ke-8 universitas negeri di NZ memiliki standar akademik yang seragam tinggi dan seluruhnya masuk jajaran 500 besar dunia (QS World University Rankings). Pembagian wilayahnya seimbang: 5 kampus di North Island (Auckland, AUT, Waikato, Massey, Victoria Wellington) dan 3 kampus di South Island (Canterbury, Lincoln, Otago).',
+        detail2Title: 'Keunggulan Bagi Mahasiswa Indonesia',
+        detail2: 'Ukuran kelas yang lebih personal, rasio dosen-mahasiswa yang akrab, biaya kuliah serta biaya hidup yang umumnya 15–25% lebih terjangkau dibanding kota besar Australia, serta kemudahan jalur studi konversi 1 tahun (seperti Graduate Diploma in Teaching).'
+      },
+      {
+        id: 'pilar-au-go8',
+        title: '2. Australia’s Group of Eight (Go8) & Klaster Unggulan',
+        badge: '🇦🇺 Australia • Kekuatan Riset Global',
+        icon: '🦘',
+        summary: 'Australia memiliki 43 universitas yang dipimpin oleh Group of Eight (Go8)—koalisi 8 universitas riset tertua dan paling intensif riset yang menarik sebagian besar dana riset nasional Australia.',
+        detail1Title: 'Mengenal Group of Eight (Go8) vs ATN',
+        detail1: 'Go8 terdiri atas University of Melbourne, Australian National University (ANU), University of Sydney, UNSW Sydney, University of Queensland (UQ), Monash University, University of Western Australia (UWA), dan University of Adelaide. Sebagian besar anggota Go8 menempati peringkat 20–90 dunia. Selain Go8, Australia juga memiliki klaster Australian Technology Network (ATN) seperti RMIT dan UTS yang sangat kuat di bidang industri terapan dan desain.',
+        detail2Title: 'Keunggulan Bagi Mahasiswa Indonesia',
+        detail2: 'Jaringan alumni internasional yang sangat luas, fasilitas riset mutakhir, reputasi global yang diakui otomatis untuk pendaftaran beasiswa LPDP Jalur PTUD (Perguruan Tinggi Utama Dunia), serta ekosistem pasar kerja metropolitan besar.'
+      },
+      {
+        id: 'pilar-beasiswa',
+        title: '3. Jalur Beasiswa Utama Mahasiswa Indonesia',
+        badge: '🎓 LPDP • Manaaki NZ • Australia Awards',
+        icon: '🏅',
+        summary: 'Tiga skema pendanaan penuh (fully funded) utama yang paling banyak memberangkatkan pelajar dan guru Indonesia ke New Zealand dan Australia.',
+        detail1Title: 'Perbandingan Tiga Beasiswa Utama',
+        detail1: '• LPDP (Kementerian Keuangan RI): Mendanai penuh program Master dan Doktor di universitas tujuan luar negeri yang masuk daftar LPDP (termasuk seluruh Go8 Australia dan seluruh 8 universitas negeri NZ), mencakup SPP, tunjangan hidup bulanan, tiket pesawat, dan asuransi.\n• Manaaki New Zealand Scholarships: Beasiswa penuh pemerintah Selandia Baru khusus untuk studi S2/S3 di universitas NZ pada bidang prioritas (Pendidikan, Perubahan Iklim, Pertanian, Tata Kelola Publik, & Ekonomi).\n• Australia Awards Scholarships (AAS): Beasiswa prestisius pemerintah Australia untuk jenjang Master/PhD dengan dukungan pelatihan bahasa Inggris pra-keberangkatan (Pre-Departure Training) di Indonesia.',
+        detail2Title: 'Strategi Pemilihan Beasiswa',
+        detail2: 'Manaaki NZ dan AAS menekankan kontribusi pembangunan sektor publik/pendidikan dan kepemimpinan daerah, sedangkan LPDP (khususnya jalur PTUD) sangat kompetitif bagi kandidat yang sudah mengantongi Letter of Acceptance (LoA) Unconditional dari kampus peringkat atas seperti Melbourne, ANU, Sydney, atau Auckland.'
+      },
+      {
+        id: 'pilar-intake-visa',
+        title: '4. Kalender Akademik (Intake) & Hak Kerja Pasca-Studi',
+        badge: '📅 Semester 1 (Feb) & Semester 2 (Jul)',
+        icon: '🛂',
+        summary: 'Sebagai negara di belahan bumi selatan (Southern Hemisphere), tahun ajaran utama di NZ dan Australia dimulai pada bulan Februari, dengan intake kedua pada bulan Juli.',
+        detail1Title: 'Jadwal Intake & Masa Studi',
+        detail1: '• Semester 1 (Intake Utama — Februari/Maret): Menawarkan pilihan jurusan dan beasiswa paling lengkap. Batas pendaftaran umumnya Oktober–Desember tahun sebelumnya.\n• Semester 2 (Mid-Year Intake — Juli): Tersedia untuk mayoritas program Master dan Bachelor. Program Master coursework umumnya berdurasi 1,5 hingga 2 tahun di Australia, dan 1 hingga 1,5 tahun di Selandia Baru.',
+        detail2Title: 'Hak Kerja Saat Kuliah & Post-Study Work Visa',
+        detail2: '• Saat Studi: Mahasiswa internasional diizinkan bekerja paruh waktu hingga 20 jam/minggu di New Zealand dan 48 jam per dua minggu di Australia (dan penuh waktu saat libur semester).\n• Pasca-Studi: Lulusan jenjang Master dan PhD berhak mengajukan Post-Study Work Visa hingga 3 tahun di Selandia Baru (atau 2–3 tahun di Australia, bahkan lebih lama untuk area regional seperti Adelaide dan Perth).'
+      }
+    ];
+
+    const REGION_DATA = {
+      'nz-north': {
+        title: '🇳🇿 New Zealand — North Island (Pulau Utara)',
+        subtitle: 'Pusat ekonomi, pemerintahan, dan keberagaman budaya (Auckland, Wellington, Hamilton, Palmerston North)',
+        livingCost: 'NZD $22.000 – $27.000 / tahun (Auckland & Wellington tertinggi; Hamilton lebih hemat)',
+        description: 'Menampung lebih dari 75% populasi Selandia Baru dan 5 dari 8 universitas negeri. Auckland adalah pusat bisnis dan multikultural terbesar, Wellington adalah ibu kota pemerintahan dan kebijakan publik, sementara Hamilton dan Palmerston North menawarkan suasana kota pelajar yang tenang dan hijau.',
+        unis: ['University of Auckland', 'Auckland University of Technology (AUT)', 'Victoria University of Wellington', 'University of Waikato', 'Massey University']
+      },
+      'nz-south': {
+        title: '🇳🇿 New Zealand — South Island (Pulau Selatan)',
+        subtitle: 'Kota pelajar klasik, riset lingkungan, dan biaya hidup lebih bersahabat (Dunedin & Christchurch)',
+        livingCost: 'NZD $18.000 – $22.000 / tahun (Jauh lebih hemat dibanding Auckland)',
+        description: 'Terkenal dengan lanskap pegunungan Alpen Selatan dan suasana kota akademik yang kental. Dunedin (rumah bagi University of Otago) adalah satu-satunya kota pelajar sejati di NZ di mana kampus menyatu dengan pusat kota, sedangkan Christchurch (Canterbury & Lincoln) adalah pusat teknik, rekonstruksi urban, dan agribisnis.',
+        unis: ['University of Otago', 'University of Canterbury', 'Lincoln University']
+      },
+      'au-vic-nsw': {
+        title: '🇦🇺 Australia — Victoria & New South Wales (Melbourne & Sydney)',
+        subtitle: 'Jantung akademik, keuangan, seni, dan pusat kampus peringkat Top 20–40 Dunia',
+        livingCost: 'AUD $26.000 – $33.000 / tahun (Biaya sewa hunian tertinggi di Australia)',
+        description: 'Melbourne dan Sydney merupakan dua kota pendidikan terbesar di Australia yang menampung empat raksasa Group of Eight (Melbourne, Monash, Sydney, UNSW) serta kampus terapan unggulan seperti RMIT dan UTS. Sangat ideal bagi mahasiswa Ekonomi, Keuangan, Pendidikan, dan Teknik yang menginginkan eksposur industri metropolitan.',
+        unis: ['University of Melbourne', 'Monash University', 'University of Sydney', 'UNSW Sydney']
+      },
+      'au-qld-act': {
+        title: '🇦🇺 Australia — Queensland & Australian Capital Territory (Brisbane & Canberra)',
+        subtitle: 'Pusat kebijakan nasional di Canberra dan iklim subtropis dinamis di Brisbane',
+        livingCost: 'AUD $22.000 – $27.000 / tahun (Lebih terjangkau dibanding Sydney/Melbourne)',
+        description: 'Canberra (ACT) adalah pusat pemerintahan federal Australia tempat berdirinya ANU—kampus terbaik untuk Ilmu Politik, Hubungan Internasional, Ekonomi Publik, dan Riset. Brisbane (Queensland) menawarkan pertumbuhan ekonomi pesat menjelang Olimpiade 2032 dengan University of Queensland (UQ) sebagai jangkar riset utamanya.',
+        unis: ['Australian National University (ANU)', 'University of Queensland (UQ)']
+      },
+      'au-wa-sa': {
+        title: '🇦🇺 Australia — Western Australia & South Australia (Perth & Adelaide)',
+        subtitle: 'Keunggulan zona waktu WIB/WITA, biaya hidup hemat, dan insentif visa regional',
+        livingCost: 'AUD $20.000 – $24.500 / tahun (Paling hemat di antara kota-kota Go8)',
+        description: 'Perth memiliki zona waktu yang sama persis dengan WITA (tanpa perbedaan jam dengan Indonesia bagian tengah dan hanya 1 jam dari WIB), serta unggul di bidang pertambangan, energi, dan kelautan. Adelaide menawarkan biaya hidup paling terjangkau di antara seluruh kota Go8 sekaligus status regional yang memberikan tambahan poin dan durasi visa kerja pasca-studi.',
+        unis: ['University of Western Australia (UWA)', 'University of Adelaide']
+      }
+    };
+
+    // 16 Universitas Utama (8 NZ + 8 AU Go8)
+    const UNIVERSITIES_16 = [
+      // --- 8 UNIVERSITAS NEW ZEALAND ---
+      {
+        id: 'auckland',
+        name: 'University of Auckland',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Auckland, North Island',
+        rank: 'QS Top ~65 Dunia (#1 di New Zealand)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['education', 'economics', 'policy', 'stem'],
+        summary: 'Universitas riset terbesar dan berperingkat tertinggi di Selandia Baru dengan reputasi global kuat di bidang Pendidikan, Ekonomi, Teknik, dan Ilmu Sosial.',
+        faculties: 'Faculty of Education and Social Work (Top 40 dunia untuk Education), Business School (Triple Crown: AACSB, EQUIS, AMBA), Faculty of Engineering, serta Arts & Economics.',
+        costs: 'Tuition Fee: NZD $38.000 – $48.000 / tahun (± Rp360 – 455 juta)\nBiaya Hidup Auckland: NZD $24.000 – $27.000 / tahun (± Rp228 – 256 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band) untuk mayoritas S2; IELTS 7.0 untuk program registrasi guru (Teaching).',
+        careerVisa: 'Terletak di pusat bisnis terbesar NZ; lulusan Master berhak atas Post-Study Work Visa 3 tahun dan akses langsung Green List bagi bidang prioritas (termasuk guru & insinyur).',
+        tips: 'Sangat ideal bagi pendaftar LPDP jalur PTUD maupun Manaaki NZ. Untuk program Master of Teaching / GradDip Teaching, ajukan pendaftaran minimal 6 bulan sebelum intake Februari karena kuota wawancara terbatas.'
+      },
+      {
+        id: 'otago',
+        name: 'University of Otago',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Dunedin, South Island',
+        rank: 'QS Top ~210 Dunia (Tertua di NZ — 1869)',
+        tags: ['Ekonomi'],
+        livingTier: 'affordable',
+        majorsTag: ['economics', 'policy', 'stem', 'education'],
+        summary: 'Universitas tertua di Selandia Baru yang terkenal dengan budaya kota pelajar sejati, riset Ilmu Kesehatan, Ekonomi, dan Ilmu Lingkungan.',
+        faculties: 'Otago Business School (Ekonomi & Keuangan), Division of Health Sciences, Division of Humanities (Education & Politics), serta Sciences.',
+        costs: 'Tuition Fee: NZD $34.000 – $43.000 / tahun (± Rp323 – 408 juta)\nBiaya Hidup Dunedin: NZD $18.500 – $21.500 / tahun (± Rp175 – 204 juta)',
+        ielts: 'IELTS Academic 6.5 (tidak ada band di bawah 6.0) untuk program pascasarjana.',
+        careerVisa: 'Komunitas alumni yang sangat solid di seluruh NZ dan Australia; biaya hidup di Dunedin yang hemat memungkinkan mahasiswa menabung lebih baik selama masa studi.',
+        tips: 'Otago menawarkan University of Otago International Master’s Research Scholarship (NZD $17.172 + pembebasan biaya kuliah) bagi mahasiswa riset berprestasi.'
+      },
+      {
+        id: 'victoria-wellington',
+        name: 'Victoria University of Wellington',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Wellington, North Island',
+        rank: 'QS Top ~240 Dunia (#1 Riset Kebijakan & Hukum NZ)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['policy', 'economics', 'education', 'stem'],
+        summary: 'Berlokasi tepat di jantung ibu kota politik Selandia Baru, unggul dalam Kebijakan Publik, Ekonomi, Hubungan Internasional, dan Pendidikan.',
+        faculties: 'Wellington School of Business and Government (bersebelahan langsung dengan Parlemen & Kementerian NZ), Faculty of Education, serta Faculty of Law.',
+        costs: 'Tuition Fee: NZD $35.000 – $42.000 / tahun (± Rp332 – 399 juta)\nBiaya Hidup Wellington: NZD $22.500 – $25.500 / tahun (± Rp213 – 242 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band); IELTS 7.0 untuk Master of Teaching and Learning.',
+        careerVisa: 'Akses magang dan jejaring langsung dengan kementerian pemerintah NZ, Bank Sentral (RBNZ), serta lembaga riset kebijakan publik.',
+        tips: 'Pilihan nomor satu di Selandia Baru untuk ASN atau peneliti Indonesia yang mengambil Master of Public Policy (MPP) atau Master of Economics melalui LPDP atau Manaaki.'
+      },
+      {
+        id: 'canterbury',
+        name: 'University of Canterbury (UC)',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Christchurch, South Island',
+        rank: 'QS Top ~260 Dunia (Unggulan Teknik & Pendidikan)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'affordable',
+        majorsTag: ['stem', 'education', 'economics', 'policy'],
+        summary: 'Kampus modern di kota terbesar Pulau Selatan dengan reputasi kuat di bidang Teknik Sipil/Struktur, Pendidikan, dan Ilmu Data.',
+        faculties: 'Faculty of Engineering (terkemuka di bidang rekayasa gempa), Faculty of Education (Child & Family Psychology, Teaching), dan UC Business School.',
+        costs: 'Tuition Fee: NZD $34.000 – $44.000 / tahun (± Rp323 – 418 juta)\nBiaya Hidup Christchurch: NZD $19.000 – $22.000 / tahun (± Rp180 – 209 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band); IELTS 7.0 untuk jalur registrasi guru.',
+        careerVisa: 'Christchurch merupakan pusat pertumbuhan ekonomi dan teknologi baru di Pulau Selatan dengan tingkat penyerapan kerja tinggi dan biaya sewa rumah jauh di bawah Auckland.',
+        tips: 'UC menyediakan UC International First Year & Postgraduate Scholarships serta sangat ramah bagi mahasiswa yang membawa keluarga.'
+      },
+      {
+        id: 'massey',
+        name: 'Massey University',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Palmerston North, Auckland & Wellington',
+        rank: 'QS Top ~239 Dunia (Multikampus & Fleksibel)',
+        tags: ['Teaching'],
+        livingTier: 'affordable',
+        majorsTag: ['stem', 'education', 'economics', 'policy'],
+        summary: 'Satu-satunya universitas multikampus di NZ yang terkenal di bidang Pertanian, Kedokteran Hewan, Penerbangan, Bisnis, dan Pendidikan Jarak Jauh.',
+        faculties: 'College of Sciences (AgriFood & Veterinary — Top 30 dunia), Massey Business School, dan Institute of Education.',
+        costs: 'Tuition Fee: NZD $33.000 – $41.000 / tahun (± Rp313 – 389 juta)\nBiaya Hidup Palmerston North: NZD $18.000 – $21.000 / tahun (± Rp171 – 199 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band).',
+        careerVisa: 'Koneksi industri agribisnis, ketahanan pangan, dan pendidikan yang luas di seluruh wilayah North Island.',
+        tips: 'Kampus utama di Manawatū (Palmerston North) menawarkan biaya hidup paling terjangkau di Pulau Utara dengan suasana komunitas pelajar Indonesia yang hangat.'
+      },
+      {
+        id: 'waikato',
+        name: 'University of Waikato',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Hamilton & Tauranga, North Island',
+        rank: 'QS Top ~235 Dunia (Unggulan Bisnis & Pendidikan)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'affordable',
+        majorsTag: ['economics', 'education', 'stem', 'policy'],
+        summary: 'Universitas dinamis di Hamilton (90 menit di selatan Auckland) dengan Sekolah Bisnis terakreditasi Triple Crown dan Fakultas Pendidikan berperingkat tinggi.',
+        faculties: 'Waikato Management School (Triple Crown), Te Kura Toi Tangata School of Education, serta School of Computing and Mathematical Sciences.',
+        costs: 'Tuition Fee: NZD $33.500 – $40.500 / tahun (± Rp318 – 384 juta)\nBiaya Hidup Hamilton: NZD $19.000 – $22.000 / tahun (± Rp180 – 209 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band); IELTS 7.0 untuk Graduate Diploma / Master of Teaching.',
+        careerVisa: 'Berada di koridor pertumbuhan ekonomi segitiga Auckland–Hamilton–Tauranga dengan akses mudah ke peluang kerja di dua kota besar.',
+        tips: 'Waikato rutin memberikan Vice-Chancellor’s International Excellence Scholarship berupa potongan biaya kuliah hingga NZD $15.000 bagi pelamar mandiri.'
+      },
+      {
+        id: 'lincoln',
+        name: 'Lincoln University',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Lincoln (Dekat Christchurch), South Island',
+        rank: 'QS Top ~370 Dunia (Spesialis Pertanian & Lingkungan)',
+        tags: [],
+        livingTier: 'affordable',
+        majorsTag: ['stem', 'economics', 'policy'],
+        summary: 'Universitas spesialis berbasis lahan (land-based university) terkecil dan paling fokus di NZ pada Agribisnis, Ekonomi Sumber Daya, Lingkungan, dan Pariwisata.',
+        faculties: 'Faculty of Agribusiness and Commerce, Faculty of Agriculture and Life Sciences, serta Faculty of Environment, Society and Design.',
+        costs: 'Tuition Fee: NZD $33.000 – $38.500 / tahun (± Rp313 – 365 juta)\nBiaya Hidup Lincoln: NZD $18.000 – $20.500 / tahun (± Rp171 – 194 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band).',
+        careerVisa: 'Tingkat penyerapan kerja lulusan sangat tinggi di sektor pangan, agroteknologi, dan manajemen lingkungan berkelanjutan NZ.',
+        tips: 'Sangat direkomendasikan bagi penerima beasiswa Manaaki NZ atau LPDP yang mendalami Ekonomi Pertanian, Ketahanan Pangan, dan Manajemen Lingkungan.'
+      },
+      {
+        id: 'aut',
+        name: 'Auckland University of Technology (AUT)',
+        country: 'NZ',
+        cluster: 'NZ State University (Te Pōkai Tara)',
+        city: 'Auckland, North Island',
+        rank: 'QS Top ~412 Dunia (Kampus Teknologi & Industri Modern)',
+        tags: ['Teaching'],
+        livingTier: 'metro',
+        majorsTag: ['stem', 'education', 'economics'],
+        summary: 'Universitas negeri termuda dan paling modern di NZ yang berorientasi kuat pada praktik industri, teknologi digital, kesehatan, dan pendidikan terapan.',
+        faculties: 'Faculty of Design and Creative Technologies, Faculty of Business, Economics and Law, serta School of Education.',
+        costs: 'Tuition Fee: NZD $36.000 – $43.000 / tahun (± Rp342 – 408 juta)\nBiaya Hidup Auckland: NZD $24.000 – $27.000 / tahun (± Rp228 – 256 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band); IELTS 7.0 untuk program Teaching.',
+        careerVisa: 'Kurikulum mengintegrasikan proyek industri nyata (work-integrated learning) yang mempermudah transisi ke pasar kerja Auckland.',
+        tips: 'Memiliki fasilitas kampus pusat kota Auckland yang modern dan jadwal kelas fleksibel bagi mahasiswa pascasarjana.'
+      },
+
+      // --- 8 UNIVERSITAS AUSTRALIA (GROUP OF EIGHT) ---
+      {
+        id: 'melbourne',
+        name: 'University of Melbourne',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Melbourne, Victoria',
+        rank: 'QS Top ~13 Dunia (#1 di Australia)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['education', 'economics', 'policy', 'stem'],
+        summary: 'Universitas peringkat #1 di Australia dengan model kurikulum "Melbourne Model" dan keunggulan global luar biasa di bidang Pendidikan, Ekonomi, Hukum, dan Kedokteran.',
+        faculties: 'Melbourne Graduate School of Education (Top 15 dunia), Faculty of Business and Economics, Melbourne School of Government, serta Engineering & IT.',
+        costs: 'Tuition Fee: AUD $44.000 – $54.000 / tahun (± Rp457 – 561 juta)\nBiaya Hidup Melbourne: AUD $27.000 – $32.000 / tahun (± Rp280 – 332 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0) untuk umum; IELTS 7.0 (min. 7.0 Writing & Speaking) untuk Master of Teaching.',
+        careerVisa: 'Reputasi lulusan paling bergengsi di kawasan Asia-Pasifik; lulusan Master of Teaching otomatis memenuhi standar registrasi guru Victoria (VIT).',
+        tips: 'Persaingan masuk ketat—siapkan transkrip IPK minimal 3.2–3.5/4.0 dan ajukan aplikasi lebih awal untuk mendukung pendaftaran LPDP PTUD.'
+      },
+      {
+        id: 'anu',
+        name: 'Australian National University (ANU)',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Canberra, Australian Capital Territory (ACT)',
+        rank: 'QS Top ~30 Dunia (#1 Kebijakan Publik & Ekonomi Riset AU)',
+        tags: ['Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['policy', 'economics', 'stem'],
+        summary: 'Satu-satunya universitas nasional yang didirikan oleh Parlemen Australia, menjadi kiblat utama riset Ekonomi, Kebijakan Publik, Hubungan Internasional, dan Sains.',
+        faculties: 'Crawford School of Public Policy (rujukan utama ekonom & birokrat Indonesia), Research School of Economics (RSE), serta College of Science.',
+        costs: 'Tuition Fee: AUD $45.000 – $53.000 / tahun (± Rp468 – 551 juta)\nBiaya Hidup Canberra: AUD $24.000 – $27.500 / tahun (± Rp249 – 286 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 di setiap komponen).',
+        careerVisa: 'Canberra menawarkan pendapatan rata-rata tertinggi di Australia dan peluang riset kebijakan yang sangat dekat dengan lembaga pemerintahan dan think-tank.',
+        tips: 'Destinasi favorit penerima beasiswa LPDP dan Australia Awards (AAS) untuk bidang Ekonomi Pembangunan, Kebijakan Publik, dan Hubungan Internasional.'
+      },
+      {
+        id: 'sydney',
+        name: 'University of Sydney (USYD)',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Sydney, New South Wales',
+        rank: 'QS Top ~18 Dunia (Tertua di Australia — 1850)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['education', 'economics', 'policy', 'stem'],
+        summary: 'Universitas tertua di Australia dengan arsitektur ikonik dan kekuatan akademik menyeluruh di bidang Pendidikan, Bisnis, Kesehatan, dan Humaniora.',
+        faculties: 'Sydney School of Education and Social Work, University of Sydney Business School (Triple Crown), serta Faculty of Arts and Social Sciences (Economics).',
+        costs: 'Tuition Fee: AUD $46.000 – $55.000 / tahun (± Rp478 – 572 juta)\nBiaya Hidup Sydney: AUD $29.000 – $34.000 / tahun (± Rp301 – 353 juta)',
+        ielts: 'IELTS Academic 6.5–7.0 untuk pascasarjana; IELTS 7.5 (Speaking & Listening 8.0) untuk Master of Teaching.',
+        careerVisa: 'Berada di pusat keuangan dan korporasi terbesar Australia (Sydney) dengan peringkat Top 5 global dalam Graduate Employability.',
+        tips: 'Perhatikan tingginya biaya sewa akomodasi di Sydney; manfaatkan layanan hunian kampus atau berbagi apartemen di koridor kereta Redfern/Newtown.'
+      },
+      {
+        id: 'unsw',
+        name: 'UNSW Sydney (University of New South Wales)',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Sydney, New South Wales',
+        rank: 'QS Top ~19 Dunia (#1 Teknik & Bisnis-Ekonomi Kuantitatif AU)',
+        tags: ['Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['economics', 'stem', 'policy'],
+        summary: 'Raksasa riset teknologi, teknik, ekonometrika, dan keuangan di Sydney yang terkenal dengan sistem kalender akademik 3 term (UNSW3+) dan koneksi industri.',
+        faculties: 'UNSW Business School (School of Economics & Actuarial Studies — peringkat teratas riset ekonomi di AU), Faculty of Engineering, dan Law & Justice.',
+        costs: 'Tuition Fee: AUD $45.000 – $54.000 / tahun (± Rp468 – 561 juta)\nBiaya Hidup Sydney: AUD $28.500 – $33.500 / tahun (± Rp296 – 348 juta)',
+        ielts: 'IELTS Academic 6.5–7.0 (min. 6.0 per band).',
+        careerVisa: 'Jaringan perekrut perusahaan multinasional, konsultan ekonomi, dan lembaga keuangan terbesar di kawasan Sydney.',
+        tips: 'Sangat cocok bagi lulusan S1 Ekonomi atau Teknik yang menginginkan pendalaman Ekonometrika, Keuangan Kuantitatif, Energi Terbarukan, atau Ilmu Komputer.'
+      },
+      {
+        id: 'uq',
+        name: 'University of Queensland (UQ)',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Brisbane, Queensland',
+        rank: 'QS Top ~40 Dunia (Kampus Hijau Terindah di Brisbane)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['stem', 'economics', 'education', 'policy'],
+        summary: 'Universitas riset terkemuka di Queensland dengan kekuatan menonjol pada Bioteknologi, Ilmu Lingkungan, Ekonomi, Bisnis, dan Pendidikan.',
+        faculties: 'School of Economics, UQ Business School, School of Education, serta Faculty of Science (Environmental & Agricultural Sciences).',
+        costs: 'Tuition Fee: AUD $41.000 – $49.000 / tahun (± Rp426 – 509 juta)\nBiaya Hidup Brisbane: AUD $23.000 – $26.500 / tahun (± Rp239 – 275 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0); IELTS 7.5 (Speaking & Listening 8.0) untuk Master of Teaching.',
+        careerVisa: 'Brisbane menawarkan pertumbuhan lapangan kerja pesat dan biaya hidup yang jauh lebih bersahabat dibandingkan Sydney atau Melbourne.',
+        tips: 'UQ memiliki komunitas mahasiswa Indonesia dan Perhimpunan Pelajar Indonesia Australia (PPIA) yang sangat aktif membantu adaptasi keluarga baru.'
+      },
+      {
+        id: 'monash',
+        name: 'Monash University',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Melbourne, Victoria',
+        rank: 'QS Top ~37 Dunia (Universitas Terbesar di Australia)',
+        tags: ['Teaching', 'Ekonomi'],
+        livingTier: 'metro',
+        majorsTag: ['education', 'economics', 'stem', 'policy'],
+        summary: 'Universitas terbesar di Australia berdasarkan jumlah mahasiswa, sangat terkenal pada bidang Pendidikan (Education), Farmasi, Bisnis-Ekonomi, dan IT.',
+        faculties: 'Faculty of Education (Top 20 dunia — sangat populer untuk Master of Teaching & TESOL), Monash Business School (Triple Crown), dan Faculty of IT.',
+        costs: 'Tuition Fee: AUD $42.000 – $51.000 / tahun (± Rp436 – 530 juta)\nBiaya Hidup Melbourne (Clayton/Caulfield): AUD $24.500 – $28.500 / tahun (± Rp254 – 296 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0); IELTS 7.0 (min. 7.0 Speaking & Listening) untuk Master of Teaching.',
+        careerVisa: 'Kampus utama di Clayton berada di kawasan pinggiran Melbourne yang biaya sewanya lebih hemat dibanding pusat kota (CBD), dengan akses kerja industri luas.',
+        tips: 'Salah satu destinasi paling favorit guru dan dosen Indonesia karena pilihan spesialisasi Master of Education, TESOL, dan Master of Teaching-nya sangat beragam.'
+      },
+      {
+        id: 'uwa',
+        name: 'University of Western Australia (UWA)',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Perth, Western Australia',
+        rank: 'QS Top ~77 Dunia (#1 di Western Australia)',
+        tags: ['Ekonomi'],
+        livingTier: 'affordable',
+        majorsTag: ['stem', 'economics', 'education', 'policy'],
+        summary: 'Universitas riset utama di pesisir barat Australia (Perth) yang unggul dalam Teknik Pertambangan & Energi, Ilmu Kelautan, Pertanian, dan Bisnis.',
+        faculties: 'UWA Business School (Economics & Finance), School of Engineering, Graduate School of Education, serta Oceans Institute.',
+        costs: 'Tuition Fee: AUD $40.000 – $47.500 / tahun (± Rp416 – 494 juta)\nBiaya Hidup Perth: AUD $21.500 – $24.500 / tahun (± Rp223 – 254 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band).',
+        careerVisa: 'Perth berstatus regional bagi imigrasi Australia (memberikan tambahan durasi Post-Study Work Visa) serta memiliki zona waktu yang sama dengan WITA/WIB.',
+        tips: 'UWA Global Excellence Scholarship menyediakan potongan biaya kuliah otomatis berbasis IPK hingga AUD $12.000 per tahun bagi mahasiswa berprestasi.'
+      },
+      {
+        id: 'adelaide',
+        name: 'University of Adelaide',
+        country: 'AU',
+        cluster: 'Australia — Group of Eight (Go8)',
+        city: 'Adelaide, South Australia',
+        rank: 'QS Top ~82 Dunia (Kota Go8 Paling Hemat Biaya)',
+        tags: ['Ekonomi'],
+        livingTier: 'affordable',
+        majorsTag: ['stem', 'economics', 'policy', 'education'],
+        summary: 'Anggota Group of Eight di Adelaide yang memadukan kualitas riset kelas dunia dengan biaya hidup paling terjangkau di antara seluruh kota Go8.',
+        faculties: 'Adelaide Business School (Centre for Global Food and Resources & Economics), Faculty of Sciences, Engineering and Technology, serta School of Education.',
+        costs: 'Tuition Fee: AUD $39.500 – $47.000 / tahun (± Rp410 – 488 juta)\nBiaya Hidup Adelaide: AUD $20.000 – $23.000 / tahun (± Rp208 – 239 juta)',
+        ielts: 'IELTS Academic 6.5 (min. 6.0 per band).',
+        careerVisa: 'Adelaide dikategorikan sebagai kota regional oleh pemerintah federal Australia, sehingga lulusan memperoleh tambahan 1 tahun Post-Study Work Visa dan poin migrasi ekstra.',
+        tips: 'Pilihan terbaik jika Anda menginginkan ijazah universitas peringkat Top 100 dunia (Go8) namun dengan anggaran biaya hidup bulanan yang jauh lebih ringan.'
+      }
+    ];
+
+    // 6 Soal Kuis Studi Kasus
+    const QUIZ_CASES = [
+      {
+        q: '1. Ibu Sari adalah guru SMA asal Yogyakarta yang berencana mengambil program Master of Teaching dengan biaya mandiri agar lebih hemat waktu dan anggaran hidup, namun tetap ingin mengajar di negara yang universitas negerinya masuk jajaran Top 3% dunia. Pilihan mana yang paling rasional?',
+        options: [
+          'Mengambil Graduate Diploma / Master of Teaching di New Zealand (seperti University of Auckland atau Waikato) karena durasinya 1 tahun, biaya hidup lebih hemat dari Sydney/Melbourne, dan seluruh 8 universitas negeri NZ masuk jajaran Top 3% dunia',
+          'Mendaftar ke universitas swasta tanpa akreditasi di kota terpencil',
+          'Menunggu 10 tahun karena New Zealand tidak memiliki program pendidikan guru',
+          'Memilih Sydney karena biaya sewa apartemennya paling murah di seluruh Oceania'
+        ],
+        answer: 0,
+        explain: 'New Zealand menawarkan kualifikasi pendidikan guru pascasarjana berdurasi 1 tahun (Graduate Diploma in Teaching) di 8 universitas negeri yang seluruhnya bereputasi global, dengan biaya hidup yang lebih terjangkau dibanding kota metropolitan besar Australia.'
+      },
+      {
+        q: '2. Pak Budi adalah analis kebijakan ekonomi di kementerian yang lolos beasiswa LPDP dan ingin mendalami Kebijakan Publik serta Ekonomi Pembangunan di kampus riset terbaik di ibu kota negara tujuan. Dua universitas mana yang paling tepat menjadi pilihan utamanya?',
+        options: [
+          'Australian National University (ANU) di Canberra dan Victoria University of Wellington di Wellington',
+          'Lincoln University di Christchurch dan AUT di Auckland',
+          'University of Western Australia di Perth dan University of Otago di Dunedin',
+          'Hanya bisa mendaftar ke kampus politeknik kejuruan'
+        ],
+        answer: 0,
+        explain: 'ANU (melalui Crawford School of Public Policy di Canberra) dan Victoria University of Wellington (melalui Wellington School of Business and Government di ibu kota NZ) berada tepat di pusat pemerintahan masing-masing negara dan menjadi kiblat utama riset kebijakan publik serta ekonomi.'
+      },
+      {
+        q: '3. Apa makna sebenarnya dari keanggotaan "Group of Eight (Go8)" di Australia dalam konteks pemilihan universitas?',
+        options: [
+          'Delapan universitas tertua dan paling intensif riset di Australia (Melbourne, ANU, Sydney, UNSW, UQ, Monash, UWA, Adelaide) yang mendominasi peringkat global dan masuk daftar LPDP PTUD',
+          'Delapan kampus khusus pelatihan bahasa Inggris selama 3 bulan',
+          'Delapan sekolah menengah atas negeri di kota Sydney',
+          'Kelompok universitas yang tidak menerima mahasiswa internasional'
+        ],
+        answer: 0,
+        explain: 'Group of Eight (Go8) adalah koalisi 8 universitas riset terkemuka di Australia yang secara konsisten menempati peringkat 15–85 dunia dan menjadi mitra utama beasiswa LPDP maupun Australia Awards.'
+      },
+      {
+        q: '4. Seorang kandidat asal Makassar menginginkan universitas anggota Group of Eight (Go8) Australia dengan biaya hidup paling hemat, akses ke tambahan poin/durasi Post-Study Work Visa regional, ATAU kota dengan zona waktu yang sama persis dengan WITA (tanpa perbedaan jam dengan Makassar). Dua kota kampus Go8 mana yang memenuhi kriteria ini?',
+        options: [
+          'Adelaide (University of Adelaide — biaya hidup Go8 paling hemat & status regional) dan Perth (UWA — zona waktu sama persis dengan WITA & status regional)',
+          'Sydney dan Melbourne karena keduanya berstatus kota regional kecil',
+          'Auckland dan Wellington karena berada di negara bagian Victoria',
+          'Canberra dan Brisbane karena bebas biaya kuliah bagi semua orang'
+        ],
+        answer: 0,
+        explain: 'Adelaide memiliki biaya hidup paling terjangkau di antara seluruh kota Go8 sekaligus status regional imigrasi, sementara Perth (UWA) berada pada zona waktu UTC+8 (sama persis dengan WITA) dan juga berstatus regional.'
+      },
+      {
+        q: '5. Kapan jadwal intake akademik utama (Semester 1) dimulai di universitas-universitas New Zealand dan Australia?',
+        options: [
+          'Bulan Februari / awal Maret (karena berada di belahan bumi selatan / Southern Hemisphere), dengan intake kedua (Semester 2) pada bulan Juli',
+          'Bulan September seperti di Eropa dan Amerika Utara',
+          'Bulan Desember bertepatan dengan libur musim panas',
+          'Setiap minggu pertama setiap bulan sepanjang tahun'
+        ],
+        answer: 0,
+        explain: 'Karena terletak di belahan bumi selatan (Southern Hemisphere), tahun akademik utama di Selandia Baru dan Australia dimulai pada akhir Februari/awal Maret (Semester 1) dan dilanjutkan Semester 2 pada bulan Juli.'
+      },
+      {
+        q: '6. Apa perbedaan fokus utama antara beasiswa Manaaki New Zealand Scholarships dan LPDP Jalur PTUD (Perguruan Tinggi Utama Dunia)?',
+        options: [
+          'Manaaki NZ dikelola pemerintah Selandia Baru dengan penekanan kuat pada sektor pembangunan prioritas (seperti Pendidikan, Perubahan Iklim, Pertanian, Tata Kelola) tanpa wajib memiliki LoA saat mendaftar awal; sedangkan LPDP PTUD mensyaratkan pelamar sudah memegang LoA Unconditional dari kampus peringkat atas dunia',
+          'Manaaki NZ hanya berlaku untuk kuliah di Australia',
+          'LPDP PTUD melarang pelamar memilih universitas di New Zealand dan Australia',
+          'Keduanya hanya menanggung tiket pesawat tanpa biaya kuliah'
+        ],
+        answer: 0,
+        explain: 'Manaaki New Zealand Scholarships menyeleksi kandidat terlebih dahulu berdasarkan relevansi pembangunan dan kepemimpinan sebelum membantu penempatan di universitas NZ, sedangkan LPDP Jalur PTUD ditujukan bagi kandidat yang telah meraih LoA Unconditional dari universitas top dunia seperti Melbourne, Sydney, ANU, atau Auckland.'
+      }
+    ];
+
+    // ==================== 2. STATE & REAL-TIME ANALYTICS (LOCALSTORAGE) ====================
+    const STORAGE_KEY = 'anzac_uni_activity_log';
+    let activityLog = [];
+    let currentUniFilter = 'Semua';
+    let quizAnswers = {};
+    let analyticsChart = null;
+
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) activityLog = parsed;
+        }
+      } catch (e) {
+        activityLog = [];
+      }
+    }
+
+    function saveLog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      } catch (e) {
+        console.warn('Gagal menyimpan log:', e);
+      }
+      updateAllCounters();
+    }
+
+    function trackEvent(category, label, showToastMsg = true) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 250) activityLog.pop();
+      saveLog();
+      if (showToastMsg) showToast(`Tercatat: ${label}`);
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(i => i.label === label).length;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 3) container.removeChild(container.firstChild);
+
+      const el = document.createElement('div');
+      el.className = 'bg-slate-900/95 border border-amber-500/45 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xl transition-all duration-300';
+      el.textContent = `✓ ${msg}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 1800);
+    }
+
+    function updateAllCounters() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      const tabMap = {
+        beranda: 'Tab: Peta Ekosistem Kampus',
+        katalog: 'Tab: 16 Universitas Utama',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Kampus & Biaya',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([id, lbl]) => {
+        const badge = document.getElementById(`badge-tab-${id}`);
+        if (badge) badge.textContent = getCountByLabel(lbl);
+      });
+
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        const c = getCountByLabel(key);
+        el.textContent = `👁️ ${c}x dipelajari`;
+      });
+    }
+
+    // ==================== 3. TAB NAVIGATION ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-slate-950');
+        btn.classList.add('bg-slate-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-900', 'text-slate-300');
+        activeBtn.classList.add('bg-amber-500', 'text-slate-950');
+      }
+
+      const tabNames = {
+        beranda: 'Tab: Peta Ekosistem Kampus',
+        katalog: 'Tab: 16 Universitas Utama',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Kampus & Biaya',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackEvent('Navigasi', tabNames[tabId], false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 4. TAB 1: ECOSYSTEM PILLARS & REGION EXPLORER ====================
+    function renderEcosystemPillars() {
+      const grid = document.getElementById('ecosystem-pillars-grid');
+      grid.innerHTML = ECOSYSTEM_PILLARS.map(p => `
+        <div onclick="openPillarModal('${p.id}')" class="glass-card hover:border-amber-500/60 rounded-2xl p-5 transition cursor-pointer group flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-slate-800 group-hover:bg-amber-500/20 flex items-center justify-center text-2xl transition shrink-0">${p.icon}</div>
+                <div>
+                  <span class="text-[11px] font-bold text-teal-400 uppercase tracking-wider block">${p.badge}</span>
+                  <h4 class="font-extrabold text-white text-base">${p.title}</h4>
+                </div>
+              </div>
+              <span class="text-xs text-slate-400 whitespace-nowrap font-mono-code" data-count-key="${p.title}">👁️ ${getCountByLabel(p.title)}x dipelajari</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="text-xs font-bold text-amber-400 group-hover:underline pt-1">
+            Klik untuk bedah detail struktur &amp; strategi →
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPillarModal(id) {
+      const p = ECOSYSTEM_PILLARS.find(item => item.id === id);
+      if (!p) return;
+      trackEvent('Ekosistem Kampus', p.title);
+      document.getElementById('modal-category').textContent = p.badge;
+      document.getElementById('modal-title').textContent = `${p.icon} ${p.title}`;
+      document.getElementById('modal-subtitle').textContent = 'Pilar Ekosistem Pendidikan Tinggi New Zealand & Australia';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-teal-400">1. ${p.detail1Title}</h4>
+          <p class="whitespace-pre-line text-slate-200">${p.detail1}</p>
+        </div>
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">2. ${p.detail2Title}</h4>
+          <p class="whitespace-pre-line text-slate-200">${p.detail2}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(p.title)} kali`;
+      openDetailModal();
+    }
+
+    function selectRegion(regKey, shouldTrack = true) {
+      const reg = REGION_DATA[regKey];
+      if (!reg) return;
+
+      document.querySelectorAll('.reg-btn').forEach(btn => {
+        btn.className = 'reg-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`reg-btn-${regKey}`);
+      if (activeBtn) {
+        activeBtn.className = 'reg-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white shadow cursor-pointer';
+      }
+
+      const panel = document.getElementById('region-detail-panel');
+      panel.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h4 class="text-base sm:text-lg font-extrabold text-white">${reg.title}</h4>
+              <p class="text-xs text-teal-300 font-semibold">${reg.subtitle}</p>
+            </div>
+            <span class="text-xs font-mono-code bg-amber-500/15 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-xl self-start sm:self-auto">
+              💰 ${reg.livingCost}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${reg.description}</p>
+          <div>
+            <span class="text-xs font-bold text-slate-400 block mb-2">Universitas Utama di Wilayah Ini (Klik untuk lihat profil):</span>
+            <div class="flex flex-wrap gap-2">
+              ${reg.unis.map(uName => `
+                <button onclick="openUniversityByName('${uName}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-xs font-bold text-slate-200 transition cursor-pointer">
+                  🎓 ${uName}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (shouldTrack) {
+        trackEvent('Eksplorasi Wilayah', 'Eksplorasi Wilayah Kampus');
+      }
+    }
+
+    // ==================== 5. TAB 2: KATALOG 16 UNIVERSITAS ====================
+    function setUniFilter(filterVal) {
+      currentUniFilter = filterVal;
+      document.querySelectorAll('.uni-filter-btn').forEach(btn => {
+        btn.className = 'uni-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer';
+      });
+      event.target.className = 'uni-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer';
+      renderUniversityCatalog();
+    }
+
+    function renderUniversityCatalog() {
+      const query = (document.getElementById('uni-search').value || '').toLowerCase();
+      const filtered = UNIVERSITIES_16.filter(u => {
+        const matchFilter =
+          currentUniFilter === 'Semua' ||
+          (currentUniFilter === 'NZ' && u.country === 'NZ') ||
+          (currentUniFilter === 'AU-Go8' && u.country === 'AU') ||
+          (currentUniFilter === 'Teaching' && u.tags.includes('Teaching')) ||
+          (currentUniFilter === 'Ekonomi' && u.tags.includes('Ekonomi'));
+
+        const matchQuery =
+          u.name.toLowerCase().includes(query) ||
+          u.city.toLowerCase().includes(query) ||
+          u.faculties.toLowerCase().includes(query) ||
+          u.summary.toLowerCase().includes(query);
+
+        return matchFilter && matchQuery;
+      });
+
+      const grid = document.getElementById('uni-catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada universitas yang cocok dengan filter atau kata kunci pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(u => {
+        const badgeCls = u.country === 'NZ' ? 'teal-badge' : 'royal-badge';
+        const flag = u.country === 'NZ' ? '🇳🇿 New Zealand' : '🇦🇺 Australia (Go8)';
+        return `
+          <div onclick="openUniversityModal('${u.id}')" class="glass-card hover:border-amber-500/60 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${flag}</span>
+                <span class="text-[11px] font-mono-code text-slate-400" data-count-key="${u.name}">👁️ ${getCountByLabel(u.name)}x dipelajari</span>
+              </div>
+              <h3 class="font-extrabold text-white text-base sm:text-lg group-hover:text-amber-400 transition">${u.name}</h3>
+              <p class="text-xs text-slate-400 font-semibold mt-0.5">📍 ${u.city}</p>
+              <p class="text-[11px] font-mono-code text-amber-300 mt-1 mb-2.5">${u.rank}</p>
+              <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${u.summary}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <div class="flex gap-1.5">
+                ${u.tags.includes('Teaching') ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">Teaching</span>' : ''}
+                ${u.tags.includes('Ekonomi') ? '<span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-bold">Ekonomi</span>' : ''}
+              </div>
+              <span class="text-amber-400 font-extrabold group-hover:underline">Bedah 4 Aspek →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openUniversityByName(uniName) {
+      const found = UNIVERSITIES_16.find(u => u.name.toLowerCase() === uniName.toLowerCase());
+      if (found) openUniversityModal(found.id);
+    }
+
+    function openUniversityModal(id) {
+      const u = UNIVERSITIES_16.find(item => item.id === id);
+      if (!u) return;
+      trackEvent('Profil Universitas', u.name);
+
+      document.getElementById('modal-category').textContent = `${u.country === 'NZ' ? '🇳🇿' : '🇦🇺'} ${u.cluster}`;
+      document.getElementById('modal-title').textContent = u.name;
+      document.getElementById('modal-subtitle').textContent = `📍 ${u.city}  •  ${u.rank}`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-teal-400">1. Profil Akademik &amp; Reputasi Global</h4>
+          <p class="text-slate-200">${u.summary}</p>
+        </div>
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-400">2. Fakultas &amp; Bidang Studi Unggulan</h4>
+          <p class="text-slate-200">${u.faculties}</p>
+        </div>
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">3. Estimasi Biaya Kuliah, Biaya Hidup, &amp; Syarat Bahasa Inggris</h4>
+          <p class="whitespace-pre-line font-mono-code text-xs text-amber-200 bg-slate-900 p-3 rounded-xl border border-slate-800 mt-1">${u.costs}</p>
+          <p class="text-xs text-slate-300 pt-1.5"><strong>Syarat Bahasa Inggris:</strong> ${u.ielts}</p>
+        </div>
+        <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">4. Prospek Karier, Visa Pasca-Studi, &amp; Tips Beasiswa</h4>
+          <p class="text-slate-200"><strong>Karier &amp; Visa:</strong> ${u.careerVisa}</p>
+          <p class="text-emerald-200/90 pt-1"><strong>💡 Tips Admisi &amp; Beasiswa:</strong> ${u.tips}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(u.name)} kali`;
+      openDetailModal();
+    }
+
+    function openDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // ==================== 6. TAB 3: MATRIKS KOMPARASI (7 PARAMETER) ====================
+    function initUniCompareSelects() {
+      ['cmp-uni-1', 'cmp-uni-2', 'cmp-uni-3'].forEach((selId, idx) => {
+        const sel = document.getElementById(selId);
+        sel.innerHTML = (idx === 2 ? '<option value="">-- Tidak dipilih --</option>' : '') +
+          UNIVERSITIES_16.map(u => `<option value="${u.id}">${u.country === 'NZ' ? '🇳🇿' : '🇦🇺'} ${u.name}</option>`).join('');
+      });
+      applyUniComparePreset('top_riset', false);
+    }
+
+    function applyUniComparePreset(preset, log = true) {
+      if (preset === 'top_riset') {
+        document.getElementById('cmp-uni-1').value = 'auckland';
+        document.getElementById('cmp-uni-2').value = 'melbourne';
+        document.getElementById('cmp-uni-3').value = 'anu';
+      } else if (preset === 'top_teaching') {
+        document.getElementById('cmp-uni-1').value = 'auckland';
+        document.getElementById('cmp-uni-2').value = 'melbourne';
+        document.getElementById('cmp-uni-3').value = 'monash';
+      } else if (preset === 'ramah_biaya') {
+        document.getElementById('cmp-uni-1').value = 'otago';
+        document.getElementById('cmp-uni-2').value = 'canterbury';
+        document.getElementById('cmp-uni-3').value = 'adelaide';
+      }
+      if (log) trackEvent('Komparasi Kampus', 'Analisis Matriks Komparasi');
+      renderUniCompareTable(false);
+    }
+
+    function renderUniCompareTable(log = false) {
+      const ids = [
+        document.getElementById('cmp-uni-1').value,
+        document.getElementById('cmp-uni-2').value,
+        document.getElementById('cmp-uni-3').value
+      ].filter(Boolean);
+
+      const selected = ids.map(id => UNIVERSITIES_16.find(u => u.id === id)).filter(Boolean);
+      if (log) trackEvent('Komparasi Kampus', 'Analisis Matriks Komparasi');
+
+      const rows = [
+        { label: '1. Negara & Kota', fn: u => `${u.country === 'NZ' ? '🇳🇿 New Zealand' : '🇦🇺 Australia'} — ${u.city}` },
+        { label: '2. Klaster & Peringkat', fn: u => `${u.cluster}<br><span class="text-amber-300 font-mono-code text-xs">${u.rank}</span>` },
+        { label: '3. Kekuatan Bidang Studi', fn: u => u.faculties },
+        { label: '4. Estimasi Tuition Fee / Thn', fn: u => u.costs.split('\n')[0].replace('Tuition Fee: ', '') },
+        { label: '5. Estimasi Biaya Hidup / Thn', fn: u => u.costs.split('\n')[1] || '-' },
+        { label: '6. Syarat Bahasa Inggris', fn: u => u.ielts },
+        { label: '7. Prospek Karier & Visa', fn: u => u.careerVisa }
+      ];
+
+      const table = document.getElementById('uni-compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-slate-950 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-48">7 Parameter Kunci</th>
+            ${selected.map(u => `
+              <th class="p-4 text-sm font-extrabold text-amber-400">
+                <span class="block text-[10px] font-mono-code text-teal-300 mb-0.5">${u.country === 'NZ' ? 'NEW ZEALAND' : 'AUSTRALIA (Go8)'}</span>
+                ${u.name}
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+          ${rows.map(r => `
+            <tr class="hover:bg-slate-900/40">
+              <td class="p-4 font-bold text-slate-300 bg-slate-950/50">${r.label}</td>
+              ${selected.map(u => `<td class="p-4 text-slate-200 leading-relaxed">${r.fn(u)}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    // ==================== 7. TAB 4: SIMULATOR KECOCOKAN KAMPUS & ANGGARAN ====================
+    function runUniSimulator(logAction = true) {
+      const countryPref = document.getElementById('sim-uni-country').value;
+      const majorPref = document.getElementById('sim-uni-major').value;
+      const livingPref = document.getElementById('sim-uni-living').value;
+      const fundingPref = document.getElementById('sim-uni-funding').value;
+
+      const badge = document.getElementById('sim-funding-badge');
+      badge.textContent = fundingPref === 'scholarship' ? 'Jalur Beasiswa Penuh (LPDP/Manaaki/AAS)' : 'Jalur Mandiri / Parsial';
+
+      // Score every university
+      const scored = UNIVERSITIES_16.filter(u => countryPref === 'ALL' || u.country === countryPref).map(u => {
+        let score = 60;
+        const idxMajor = u.majorsTag.indexOf(majorPref);
+        if (idxMajor === 0) score += 26;
+        else if (idxMajor === 1) score += 19;
+        else if (idxMajor >= 2) score += 12;
+
+        if (livingPref === 'any' || u.livingTier === livingPref) score += 11;
+        else score -= 4;
+
+        if (fundingPref === 'self' && u.livingTier === 'affordable') score += 4;
+        if (fundingPref === 'scholarship' && (u.id === 'melbourne' || u.id === 'anu' || u.id === 'auckland' || u.id === 'victoria-wellington' || u.id === 'monash')) {
+          score += 3;
+        }
+
+        score = Math.min(99, Math.max(65, score));
+        return { uni: u, score };
+      }).sort((a, b) => b.score - a.score).slice(0, 3);
+
+      const container = document.getElementById('sim-top3-unis');
+      container.innerHTML = scored.map((item, idx) => {
+        const u = item.uni;
+        const lines = u.costs.split('\n');
+        return `
+          <div onclick="openUniversityModal('${u.id}')" class="bg-slate-950/85 hover:border-amber-500/60 border border-slate-800 rounded-2xl p-4 transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-mono-code font-extrabold text-[11px]">#${idx + 1} • ${item.score}% Cocok</span>
+                <span class="text-xs font-bold text-teal-300">${u.country === 'NZ' ? '🇳🇿 New Zealand' : '🇦🇺 Australia'}</span>
+              </div>
+              <h4 class="font-extrabold text-white text-base">${u.name}</h4>
+              <p class="text-xs text-slate-400">📍 ${u.city} • ${u.rank}</p>
+              <p class="text-[11px] font-mono-code text-slate-300 pt-1">${lines[0]} | ${lines[1] || ''}</p>
+            </div>
+            <span class="text-xs font-bold text-amber-400 whitespace-nowrap self-end sm:self-center">Lihat Detail →</span>
+          </div>
+        `;
+      }).join('');
+
+      let advice = '';
+      if (fundingPref === 'scholarship') {
+        advice = 'Untuk jalur Beasiswa Penuh (LPDP, Manaaki NZ, atau Australia Awards), biaya kuliah dan tunjangan hidup bulanan ditanggung penuh oleh pemberi beasiswa. Fokuskan strategi Anda pada pencapaian skor IELTS Academic 6.5–7.0 dan penyusunan esai kontribusi pembangunan yang tajam sesuai keunggulan riset kampus pilihan di atas.';
+      } else {
+        advice = 'Untuk jalur pendanaan mandiri, memilih kota pelajar seperti Dunedin (Otago), Christchurch (Canterbury), Hamilton (Waikato), atau Adelaide dapat menghemat biaya hidup hingga Rp60–110 juta per tahun dibandingkan Sydney atau Auckland. Manfaatkan juga hak kerja paruh waktu mahasiswa (20 jam/minggu di NZ atau 48 jam/2 minggu di AU) serta beasiswa potongan SPP kampus (International Excellence Scholarships).';
+      }
+      document.getElementById('sim-strategy-advice').textContent = advice;
+
+      if (logAction) trackEvent('Simulator Kampus', 'Simulasi Kecocokan Kampus', false);
+    }
+
+    // ==================== 8. TAB 5: KUIS STUDI KASUS ====================
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_CASES.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  else if (oIdx === userAns) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  else cls = 'bg-slate-950/60 border-slate-800 text-slate-500';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-emerald-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_CASES[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackEvent('Kuis Studi Kasus', `Menjawab Soal Kuis #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    // ==================== 9. ANALYTICS MODAL & JSON EXPORT ====================
+    function openAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalytics();
+    }
+
+    function closeAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveLog();
+      toggleResetConfirm(false);
+      renderAnalytics();
+      showToast('Statistik belajar AnzacUni Hub telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const payload = {
+        aplikasi: 'AnzacUni Hub — Direktori & Panduan Strategis Universitas di New Zealand & Australia',
+        waktuEkspor: new Date().toISOString(),
+        totalInteraksi: activityLog.length,
+        log: activityLog
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `AnzacUni_Hub_Analytics_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data analitik diekspor ke JSON');
+    }
+
+    function renderAnalytics() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      const exploredUnis = UNIVERSITIES_16.filter(u => (labelCounts[u.name] || 0) > 0).length;
+      const pct = Math.round((exploredUnis / UNIVERSITIES_16.length) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${exploredUnis}/16)`;
+
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500 italic">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-slate-900 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-amber-400 font-mono-code font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.length === 0
+        ? '<tr><td colspan="3" class="py-4 text-center text-slate-500 italic">Belum ada riwayat interaksi.</td></tr>'
+        : activityLog.slice(0, 25).map(row => `
+            <tr>
+              <td class="py-2 text-slate-400 font-mono-code">${row.time}</td>
+              <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-teal-300">${row.category}</span></td>
+              <td class="py-2 text-slate-200">${row.label}</td>
+            </tr>
+          `).join('');
+
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#0d9488', '#2563eb', '#f59e0b', '#10b981', '#8b5cf6', '#64748b']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== 10. INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLog();
+      renderEcosystemPillars();
+      selectRegion('nz-north', false);
+      renderUniversityCatalog();
+      initUniCompareSelects();
+      runUniSimulator(false);
+      renderQuiz();
+      updateAllCounters();
+    });
+  </script>
+</body>
+</html>
