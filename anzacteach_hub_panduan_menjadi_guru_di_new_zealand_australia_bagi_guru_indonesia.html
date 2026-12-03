@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnzacTeach Hub — Panduan Menjadi Guru di New Zealand & Australia bagi Guru Indonesia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Merriweather & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oceaniaNavy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        pounamuTeal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        },
+                        aussieBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        southernGold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .counter-badge {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .counter-pulse {
+            animation: badgePulse 0.45s ease-out;
+        }
+        @keyframes badgePulse {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.22); background-color: #f59e0b; color: #0f172a; }
+            100% { transform: scale(1); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0f766e;
+            border: 3px solid #f59e0b;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-pounamuTeal-700 selection:text-white">
+
+    <!-- ================= 1. HEADER STICKY & NAVIGASI 5 TAB + LIVE COUNTER BADGES ================= -->
+    <header class="bg-gradient-to-r from-oceaniaNavy-950 via-pounamuTeal-900 to-aussieBlue-900 text-white sticky top-0 z-40 shadow-xl border-b border-southernGold-500/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Identity -->
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="trackActivity('Logo Beranda AnzacTeach Hub', 'Navigasi Utama'); switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pounamuTeal-600 via-aussieBlue-700 to-southernGold-500 text-white flex items-center justify-center font-extrabold text-lg shadow-lg border border-southernGold-400/70 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-earth-oceania"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight text-white">AnzacTeach Hub</h1>
+                            <span class="hidden xl:inline-block text-[10px] font-mono font-bold uppercase tracking-wider bg-oceaniaNavy-950 text-southernGold-400 border border-southernGold-500/40 px-2 py-0.5 rounded-full">NZ & AU Educator Guide</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 font-medium">Panduan Menjadi Guru di New Zealand & Australia bagi Guru Indonesia</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop (5 Tab Utama) -->
+                <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold">
+                    <button onclick="trackActivity('Tab 1: Beranda & Peta Jalur', 'Navigasi Menu'); switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 bg-pounamuTeal-700 text-white shadow border border-southernGold-400/50">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Peta Jalur</span>
+                        <span id="nav-count-beranda" class="text-[10px] bg-oceaniaNavy-950 text-southernGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 2: 12 Persyaratan & Lembaga', 'Navigasi Menu'); switchTab('katalog')" id="nav-katalog" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-passport"></i>
+                        <span>12 Panduan</span>
+                        <span id="nav-count-katalog" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 3: Komparasi NZ vs AU', 'Navigasi Menu'); switchTab('komparasi')" id="nav-komparasi" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>NZ vs AU</span>
+                        <span id="nav-count-komparasi" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 4: Simulator Kelayakan & Biaya', 'Navigasi Menu'); switchTab('simulator')" id="nav-simulator" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Simulator</span>
+                        <span id="nav-count-simulator" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                    <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="nav-kuis" class="nav-btn px-3 py-2 rounded-xl transition-all flex items-center space-x-1.5 text-slate-300 hover:bg-white/10 hover:text-white">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Kuis Kasus</span>
+                        <span id="nav-count-kuis" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold ml-1">0</span>
+                    </button>
+                </nav>
+
+                <!-- Tombol Statistik Belajar -->
+                <button onclick="openAnalyticsModal()" class="flex items-center space-x-2 bg-gradient-to-r from-southernGold-500 to-southernGold-600 hover:from-southernGold-400 hover:to-southernGold-500 text-oceaniaNavy-950 px-3.5 py-2 rounded-xl font-extrabold text-xs shadow-lg transition transform active:scale-95 shrink-0">
+                    <i class="fa-solid fa-chart-pie text-sm"></i>
+                    <span class="hidden sm:inline">Statistik Belajar:</span>
+                    <span id="header-total-clicks" class="bg-oceaniaNavy-950 text-southernGold-400 px-2 py-0.5 rounded-md font-mono text-xs">0 Klik</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mobile & Tablet -->
+            <div class="lg:hidden flex items-center space-x-2 overflow-x-auto no-scrollbar py-2.5 border-t border-white/15 text-xs font-semibold">
+                <button onclick="trackActivity('Tab 1: Beranda & Peta Jalur', 'Navigasi Menu'); switchTab('beranda')" id="mob-nav-beranda" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-pounamuTeal-700 text-white">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Peta Jalur</span>
+                    <span id="mob-count-beranda" class="text-[10px] bg-oceaniaNavy-950 text-southernGold-400 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 2: 12 Persyaratan & Lembaga', 'Navigasi Menu'); switchTab('katalog')" id="mob-nav-katalog" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-passport"></i>
+                    <span>12 Panduan</span>
+                    <span id="mob-count-katalog" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 3: Komparasi NZ vs AU', 'Navigasi Menu'); switchTab('komparasi')" id="mob-nav-komparasi" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>NZ vs AU</span>
+                    <span id="mob-count-komparasi" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 4: Simulator Kelayakan & Biaya', 'Navigasi Menu'); switchTab('simulator')" id="mob-nav-simulator" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>Simulator</span>
+                    <span id="mob-count-simulator" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+                <button onclick="trackActivity('Tab 5: Kuis Studi Kasus', 'Navigasi Menu'); switchTab('kuis')" id="mob-nav-kuis" class="mob-nav-btn shrink-0 px-3 py-2 rounded-xl flex items-center space-x-1.5 bg-white/10 text-slate-300">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Kuis Kasus</span>
+                    <span id="mob-count-kuis" class="text-[10px] bg-southernGold-500 text-oceaniaNavy-950 px-1.5 py-0.5 rounded-full font-mono font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KONTEN UTAMA ================= -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- =====================================================================
+             TAB 1: BERANDA & PETA JALUR MENJADI GURU (NZ VS AU)
+             ===================================================================== -->
+        <section id="sec-beranda" class="tab-content space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-oceaniaNavy-950 via-pounamuTeal-900 to-aussieBlue-900 text-white p-6 sm:p-10 shadow-2xl border border-southernGold-500/40">
+                <div class="absolute -right-8 -bottom-10 opacity-10 pointer-events-none">
+                    <i class="fa-solid fa-compass text-[16rem] text-southernGold-400"></i>
+                </div>
+                <div class="relative z-10 max-w-4xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-pounamuTeal-600/40 text-teal-100 border border-teal-400/40 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase">
+                            NZQA • Teaching Council NZ • AITSL • VIT / NESA / QCT / TRBWA
+                        </span>
+                        <span class="bg-southernGold-500/20 text-southernGold-400 border border-southernGold-500/40 px-3 py-1 rounded-full text-xs font-semibold">
+                            Jalur Registrasi Langsung & Studi Lanjut (ITE)
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+                        Peta Jalan Menjadi Guru Tersertifikasi di New Zealand & Australia bagi Guru Indonesia
+                    </h2>
+                    <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">
+                        New Zealand dan Australia tengah mengalami kekurangan guru yang signifikan—terutama pada bidang <strong>STEM (Matematika, Fisika, Kimia, Teknologi), Pendidikan Anak Usia Dini (ECE), serta Pendidikan Khusus (Special Education)</strong>. Sebagai lulusan S1 atau guru dari Indonesia, Anda memiliki dua jalur legal untuk mengajar secara penuh waktu di sekolah negeri maupun swasta: <strong>Jalur Penyetaraan Kualifikasi Langsung</strong> (<em>NZQA IQA</em> di NZ / <em>AITSL Skills Assessment</em> di AU) atau <strong>Jalur Studi Bridging</strong> (<em>Graduate Diploma / Master of Teaching</em>).
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="trackActivity('CTA Hero: Simulator Kelayakan & Biaya', 'Beranda & Peta Jalur'); switchTab('simulator')" class="bg-southernGold-500 hover:bg-southernGold-400 text-oceaniaNavy-950 font-extrabold px-5 py-2.5 rounded-xl text-xs shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-calculator"></i>
+                            <span>Cek Kelayakan & Estimasi Biaya Anda</span>
+                        </button>
+                        <button onclick="trackActivity('CTA Hero: Bedah 12 Persyaratan NZ/AU', 'Beranda & Peta Jalur'); switchTab('katalog')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl text-xs transition flex items-center space-x-2">
+                            <i class="fa-solid fa-passport text-southernGold-400"></i>
+                            <span>Pelajari 12 Lembaga & Persyaratan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALUR INTERAKTIF 6 TAHAP MENJADI GURU DI NZ & AU -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-pounamuTeal-700">Roadmap Langkah Demi Langkah (Step-by-Step)</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Alur Interaktif 6 Tahap Menjadi Guru di New Zealand & Australia</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Klik setiap tahap di bawah untuk membuka modal panduan detail dokumen, estimasi durasi, dan perbedaan prosedur NZ vs AU.</p>
+                    </div>
+                    <span id="badge-roadmap-clicks" class="counter-badge bg-pounamuTeal-100 text-pounamuTeal-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-pounamuTeal-200 self-start sm:self-auto">
+                        👁️ 0x tahap alur dipelajari
+                    </span>
+                </div>
+
+                <!-- Grid 6 Kartu Tahap -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Tahap 1 -->
+                    <div onclick="openRoadmapStepModal(0)" class="bg-slate-50 hover:bg-pounamuTeal-50/70 p-5 rounded-2xl border-2 border-slate-200 hover:border-pounamuTeal-600 transition cursor-pointer flex flex-col justify-between space-y-3 group">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase bg-oceaniaNavy-900 text-southernGold-400 px-2.5 py-0.5 rounded-full">TAHAP 1</span>
+                                <span id="badge-step-0" class="counter-badge text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border">👁️ 0x</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-sm group-hover:text-pounamuTeal-800">Audit Kualifikasi Ijazah S1/PPG & Pengalaman Mengajar</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Memeriksa kesesuaian gelar S1 Pendidikan/Non-Pendidikan, transkrip SKS praktik mengajar (PPL/Practicum minimal 45 hari), serta surat keterangan kerja resmi.</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-pounamuTeal-700 group-hover:underline">Klik untuk panduan audit dokumen →</span>
+                    </div>
+
+                    <!-- Tahap 2 -->
+                    <div onclick="openRoadmapStepModal(1)" class="bg-slate-50 hover:bg-pounamuTeal-50/70 p-5 rounded-2xl border-2 border-slate-200 hover:border-pounamuTeal-600 transition cursor-pointer flex flex-col justify-between space-y-3 group">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase bg-aussieBlue-800 text-white px-2.5 py-0.5 rounded-full">TAHAP 2</span>
+                                <span id="badge-step-1" class="counter-badge text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border">👁️ 0x</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-sm group-hover:text-pounamuTeal-800">Tes Bahasa Inggris Akademik (IELTS Academic / PTE)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Memenuhi ambang batas kompetensi bahasa Inggris profesi guru: IELTS 7.0 (NZ) atau IELTS 7.5 dengan Speaking & Listening 8.0 (AU), atau opsi pengecualian lewat studi.</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-pounamuTeal-700 group-hover:underline">Klik untuk strategi skor & pengecualian →</span>
+                    </div>
+
+                    <!-- Tahap 3 -->
+                    <div onclick="openRoadmapStepModal(2)" class="bg-slate-50 hover:bg-pounamuTeal-50/70 p-5 rounded-2xl border-2 border-slate-200 hover:border-pounamuTeal-600 transition cursor-pointer flex flex-col justify-between space-y-3 group">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase bg-pounamuTeal-700 text-white px-2.5 py-0.5 rounded-full">TAHAP 3</span>
+                                <span id="badge-step-2" class="counter-badge text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border">👁️ 0x</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-sm group-hover:text-pounamuTeal-800">Penyetaraan Kualifikasi (NZQA IQA & AITSL Assessment)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Mengajukan evaluasi ijazah ke NZQA (New Zealand) untuk Level 7/8 NZQF atau AITSL (Australia) untuk menyetarakan gelar dengan standar ITE Australia.</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-pounamuTeal-700 group-hover:underline">Klik untuk rincian NZQA vs AITSL →</span>
+                    </div>
+
+                    <!-- Tahap 4 -->
+                    <div onclick="openRoadmapStepModal(3)" class="bg-slate-50 hover:bg-pounamuTeal-50/70 p-5 rounded-2xl border-2 border-slate-200 hover:border-pounamuTeal-600 transition cursor-pointer flex flex-col justify-between space-y-3 group">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase bg-southernGold-600 text-white px-2.5 py-0.5 rounded-full">TAHAP 4</span>
+                                <span id="badge-step-3" class="counter-badge text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border">👁️ 0x</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-sm group-hover:text-pounamuTeal-800">Registrasi Profesi Guru (Teaching Council NZ & Negara Bagian AU)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Mendaftar surat izin praktik mengajar: terpusat di Teaching Council of Aotearoa NZ, atau per negara bagian di Australia (VIT, NESA, QCT, TRBWA).</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-pounamuTeal-700 group-hover:underline">Klik untuk syarat lisensi mengajar →</span>
+                    </div>
+
+                    <!-- Tahap 5 -->
+                    <div onclick="openRoadmapStepModal(4)" class="bg-slate-50 hover:bg-pounamuTeal-50/70 p-5 rounded-2xl border-2 border-slate-200 hover:border-pounamuTeal-600 transition cursor-pointer flex flex-col justify-between space-y-3 group">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase bg-oceaniaNavy-900 text-southernGold-400 px-2.5 py-0.5 rounded-full">TAHAP 5</span>
+                                <span id="badge-step-4" class="counter-badge text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border">👁️ 0x</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-sm group-hover:text-pounamuTeal-800">Pengajuan Visa Kerja / Residen (Green List NZ & Skilled AU)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Memanfaatkan jalur cepat Green List Straight to Residence / AEWV di NZ, atau Skilled Independent 189 / Nominated 190 / Regional 491 / Sponsor 482 di AU.</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-pounamuTeal-700 group-hover:underline">Klik untuk opsi visa & jalur PR →</span>
+                    </div>
+
+                    <!-- Tahap 6 -->
+                    <div onclick="openRoadmapStepModal(5)" class="bg-slate-50 hover:bg-pounamuTeal-50/70 p-5 rounded-2xl border-2 border-slate-200 hover:border-pounamuTeal-600 transition cursor-pointer flex flex-col justify-between space-y-3 group">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-extrabold uppercase bg-aussieBlue-800 text-white px-2.5 py-0.5 rounded-full">TAHAP 6</span>
+                                <span id="badge-step-5" class="counter-badge text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border">👁️ 0x</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-sm group-hover:text-pounamuTeal-800">Pencarian Kerja & Adaptasi Budaya Sekolah Oceania</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Melamar melalui Education Gazette NZ atau portal sekolah negara bagian AU, menyiapkan CV bergaya ANZ, dan menguasai budaya kelas inklusif setempat.</p>
+                        </div>
+                        <span class="text-[11px] font-bold text-pounamuTeal-700 group-hover:underline">Klik untuk portal loker & adaptasi kelas →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 KARTU PILAR KRUSIAL GURU INDONESIA KE NZ & AU -->
+            <div class="space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-aussieBlue-800">Fakta Lapangan & Regulasi Utama</span>
+                    <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">4 Pilar Krusial yang Wajib Dipahami Guru Indonesia</h3>
+                    <p class="text-xs text-slate-500">Klik setiap kartu pilar untuk membedah aturan teknis, perbandingan angka, dan strategi mitigasi hambatannya</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Pilar A -->
+                    <div onclick="openPilarModal('english_bar')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-aussieBlue-700 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-aussieBlue-900 text-southernGold-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-aussieBlue-800 transition">1. Syarat Bahasa Inggris Tinggi (AU 7.5/8.0 vs NZ 7.0)</h4>
+                                <span id="badge-pilar-english_bar" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Australia mensyaratkan <strong>IELTS Academic Overall 7.5</strong> (minimal <strong>8.0 untuk Speaking & Listening</strong>, dan 7.0 untuk Reading & Writing), sementara New Zealand mensyaratkan <strong>IELTS Academic 7.0</strong> di semua band (atau PTE Academic setara).
+                            </p>
+                            <div class="text-[11px] font-mono text-aussieBlue-800 font-semibold">
+                                Klik untuk aturan penggabungan 2 tes (One Skill Retake / 2 Sittings) →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar B -->
+                    <div onclick="openPilarModal('education_pathway')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-pounamuTeal-600 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-pounamuTeal-800 text-white flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-pounamuTeal-800 transition">2. Lulusan S1 Pendidikan/PPG vs S1 Non-Pendidikan</h4>
+                                <span id="badge-pilar-education_pathway" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Baik NZQA maupun AITSL mewajibkan <strong>kualifikasi kependidikan (Initial Teacher Education / ITE)</strong> yang mencakup minimal <strong>45 hari praktik mengajar terbimbing (Supervised Practicum)</strong>. Lulusan S1 Non-Pendidikan wajib mengambil <em>Graduate Diploma</em> (1 tahun di NZ) atau <em>Master of Teaching</em> (2 tahun di AU).
+                            </p>
+                            <div class="text-[11px] font-mono text-pounamuTeal-800 font-semibold">
+                                Klik untuk solusi bagi lulusan S1 Non-Kependidikan & manfaat PPG →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar C -->
+                    <div onclick="openPilarModal('shortage_lists')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-southernGold-500 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-southernGold-500 text-oceaniaNavy-950 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-southernGold-700 transition">3. Green List (NZ) & Priority Occupation List (AU)</h4>
+                                <span id="badge-pilar-shortage_lists" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Profesi <strong>Secondary School Teacher, Primary Teacher, & Early Childhood Teacher</strong> masuk dalam daftar prioritas imigrasi kedua negara—memungkinkan akses <em>Straight to Residence</em> (NZ) begitu mendapat kontrak kerja terakreditasi, serta pemrosesan visa prioritas di Australia.
+                            </p>
+                            <div class="text-[11px] font-mono text-southernGold-700 font-semibold">
+                                Klik untuk daftar subjek paling dicari sekolah NZ & AU →
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar D -->
+                    <div onclick="openPilarModal('salary_culture')" class="bg-white p-6 rounded-2xl border-2 border-slate-200 hover:border-oceaniaNavy-800 shadow-sm hover:shadow-xl transition cursor-pointer flex items-start space-x-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-oceaniaNavy-900 text-southernGold-400 flex items-center justify-center text-xl shrink-0 shadow">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-oceaniaNavy-900 transition">4. Realitas Gaji, Beban Kerja, & Budaya Kelas Oceania</h4>
+                                <span id="badge-pilar-salary_culture" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border shrink-0">👁️ 0x dipelajari</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Gaji awal guru terakreditasi berkisar <strong>NZD $61.329 – $103.086/tahun</strong> di NZ dan <strong>AUD $80.000 – $122.000+/tahun</strong> di AU (pengalaman mengajar di Indonesia dapat diakui untuk menaikkan tangga gaji jika bukti lengkap!). Budaya sekolah menekankan kesejahteraan siswa, inklusivitas, dan respek budaya asli.
+                            </p>
+                            <div class="text-[11px] font-mono text-oceaniaNavy-900 font-semibold">
+                                Klik untuk cara klaim pengakuan masa kerja Indonesia (Salary Assessment) →
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: KATALOG 12 PERSYARATAN, LEMBAGA, & JALUR STRATEGIS
+             ===================================================================== -->
+        <section id="sec-katalog" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-pounamuTeal-700">Direktori Regulasi & Strategi Migrasi Guru</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">12 Persyaratan, Lembaga, & Jalur Strategis ke New Zealand & Australia</h3>
+                        <p class="text-xs text-slate-500 mt-1">Filter berdasarkan kategori atau ketik kata kunci (misal NZQA, AITSL, IELTS, Green List, VIT, SKCK), lalu klik kartu untuk membedah 4 aspek lengkap: Fungsi & Syarat, Biaya & Waktu, Tantangan Guru Indonesia, dan Tips Lolos.</p>
+                    </div>
+                    <!-- Filter Kategori & Pencarian Real-Time -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <select id="katalog-cat-filter" onchange="trackActivity('Filter Kategori NZ/AU: ' + this.value, '12 Panduan'); renderCatalog12Grid()" class="bg-slate-50 border border-slate-200 text-slate-700 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600">
+                            <option value="Semua">Semua Kategori (12 Topik)</option>
+                            <option value="Asesmen & Registrasi">Asesmen & Registrasi (4 Topik)</option>
+                            <option value="Bahasa & Studi Lanjut">Bahasa & Studi Lanjut (2 Topik)</option>
+                            <option value="Visa & Imigrasi">Visa & Imigrasi (3 Topik)</option>
+                            <option value="Karier & Budaya Sekolah">Karier & Budaya Sekolah (3 Topik)</option>
+                        </select>
+                        <div class="relative sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input type="text" id="katalog-search" oninput="renderCatalog12Grid()" placeholder="Cari NZQA, AITSL, VIT, 189, NCEA..." class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 12 Kartu -->
+            <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Di-render dinamis oleh JS -->
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: MATRIKS KOMPARASI NEW ZEALAND VS AUSTRALIA (7 PARAMETER KUNCI)
+             ===================================================================== -->
+        <section id="sec-komparasi" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-aussieBlue-800">Analisis Perbandingan Strategis</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl">Matriks Komparasi Jalur Guru: New Zealand vs Australia (7 Parameter Kunci)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Bandingkan 2 hingga 3 jalur secara berdampingan untuk menentukan negara dan strategi masuk yang paling sesuai dengan latar belakang ijazah, skor bahasa Inggris, serta anggaran Anda.</p>
+                    </div>
+                    <span id="badge-compare-view" class="counter-badge bg-pounamuTeal-100 text-pounamuTeal-900 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-pounamuTeal-200 self-start md:self-auto">
+                        👁️ 0x komparasi dianalisis
+                    </span>
+                </div>
+
+                <!-- 3 Tombol Preset Cepat + Toggle 2/3 Kolom -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="flex flex-wrap gap-2 text-xs font-bold">
+                        <button onclick="applyComparePreset('default_3')" id="preset-btn-default_3" class="preset-btn px-3.5 py-2 rounded-xl bg-oceaniaNavy-900 text-southernGold-400 shadow transition">
+                            Default: NZ Langsung vs AU Langsung vs Jalur Studi (ITE)
+                        </button>
+                        <button onclick="applyComparePreset('nz_vs_au_direct')" id="preset-btn-nz_vs_au_direct" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-pounamuTeal-600 transition">
+                            Fokus 2 Negara: NZ Langsung vs AU Langsung
+                        </button>
+                        <button onclick="applyComparePreset('study_nz_vs_au')" id="preset-btn-study_nz_vs_au" class="preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-pounamuTeal-600 transition">
+                            Jalur Non-Pendidikan: GradDip NZ (1 Thn) vs Master AU (2 Thn)
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-1.5 bg-white p-1 rounded-xl border border-slate-200 self-start lg:self-auto">
+                        <button onclick="setCompareColumnCount(2)" id="btn-col-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">2 Kolom</button>
+                        <button onclick="setCompareColumnCount(3)" id="btn-col-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-pounamuTeal-700 text-white transition">3 Kolom</button>
+                    </div>
+                </div>
+
+                <!-- Dropdown Pemilih Kolom -->
+                <div id="compare-dropdowns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-pounamuTeal-800 block">Jalur Pembanding 1</label>
+                        <select id="comp-dim-1" onchange="handleCompareDropdownChange(1)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600"></select>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-aussieBlue-800 block">Jalur Pembanding 2</label>
+                        <select id="comp-dim-2" onchange="handleCompareDropdownChange(2)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600"></select>
+                    </div>
+                    <div id="comp-dim-box-3" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 space-y-1.5">
+                        <label class="text-[11px] font-extrabold uppercase text-southernGold-700 block">Jalur Pembanding 3</label>
+                        <select id="comp-dim-3" onchange="handleCompareDropdownChange(3)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600"></select>
+                    </div>
+                </div>
+
+                <!-- Tabel Matriks 7 Parameter Kunci -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table id="compare-matrix-table" class="w-full text-left text-xs border-collapse"></table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: SIMULATOR KELAYAKAN & ESTIMASI BIAYA/WAKTU (NZ VS AU)
+             ===================================================================== -->
+        <section id="sec-simulator" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-southernGold-700">Oceania Teacher Eligibility & Budget Calculator</span>
+                        <h3 class="font-extrabold text-slate-900 text-xl sm:text-2xl">Simulator Kelayakan & Estimasi Biaya/Waktu (NZ vs AU)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Sesuaikan profil akademik, bidang ajar, skor IELTS/PTE saat ini, dan pengalaman mengajar Anda untuk mendapatkan proyeksi kesiapan (%), rekomendasi jalur paling realistis, estimasi biaya dalam Rupiah & NZD/AUD, durasi proses, serta checklist prioritas.</p>
+                    </div>
+                    <span id="badge-sim-run" class="counter-badge bg-amber-100 text-amber-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-amber-200 self-start sm:self-auto">
+                        👁️ 0x simulasi dijalankan
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Control Panel (6 Cols) -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <!-- Kontrol 1: Pilihan Negara Tujuan -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="text-xs font-extrabold text-slate-800 block">1. Pilihan Negara Tujuan</label>
+                            <select id="sim-country" onchange="runEligibilitySimulator(true)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600">
+                                <option value="nz">New Zealand (Aotearoa — NZQA & Teaching Council NZ)</option>
+                                <option value="au">Australia (AITSL & Registrasi Negara Bagian)</option>
+                                <option value="both">Bandingkan Keduanya (NZ vs Australia)</option>
+                            </select>
+                        </div>
+
+                        <!-- Kontrol 2: Latar Belakang Pendidikan -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="text-xs font-extrabold text-slate-800 block">2. Latar Belakang Pendidikan Terakhir di Indonesia</label>
+                            <select id="sim-education" onchange="runEligibilitySimulator(true)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600">
+                                <option value="spdp_ppg">S1 Pendidikan + PPG / Sertifikasi Pendidik (Praktik Mengajar Lengkap)</option>
+                                <option value="spd_only">S1 Pendidikan (Tanpa PPG, Memiliki Transkrip PPL/Practicum)</option>
+                                <option value="non_ed">S1 Non-Pendidikan (Murni Sains, Sastra, Teknik, Ekonomi, dll.)</option>
+                            </select>
+                        </div>
+
+                        <!-- Kontrol 3: Bidang Mengajar -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <label class="text-xs font-extrabold text-slate-800 block">3. Bidang / Jenjang Mengajar Utama</label>
+                            <select id="sim-subject" onchange="runEligibilitySimulator(true)" class="w-full bg-white border border-slate-300 text-slate-800 py-2.5 px-3.5 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pounamuTeal-600">
+                                <option value="stem">STEM & Matematika (SMP / SMA — Prioritas Tertinggi)</option>
+                                <option value="ece">Pendidikan Anak Usia Dini (ECE / TK — Kekurangan Tinggi)</option>
+                                <option value="special">Pendidikan Khusus (Special Education / Inklusi)</option>
+                                <option value="humanities">Bahasa (Inggris/Indonesia) & Humaniora (SMP / SMA)</option>
+                                <option value="primary">Guru Kelas Umum Sekolah Dasar (Primary Teacher)</option>
+                            </select>
+                        </div>
+
+                        <!-- Kontrol 4: Slider Skor IELTS Academic Saat Ini -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">4. Skor IELTS Academic Saat Ini (atau Setara PTE)</span>
+                                <span id="val-sim-ielts" class="bg-pounamuTeal-800 text-southernGold-400 font-mono px-2.5 py-0.5 rounded-md">IELTS 7.0</span>
+                            </div>
+                            <input type="range" id="sim-ielts" min="5.5" max="8.5" step="0.5" value="7.0" oninput="runEligibilitySimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>5.5 (Perlu Kursus Intensif)</span>
+                                <span>7.0 (Syarat Registrasi NZ)</span>
+                                <span>8.5 (Melampaui Syarat AU)</span>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol 5: Slider Pengalaman Mengajar Penuh Waktu -->
+                        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between items-center text-xs font-bold">
+                                <span class="text-slate-800">5. Pengalaman Mengajar Penuh Waktu (Sekolah Formal)</span>
+                                <span id="val-sim-exp" class="bg-aussieBlue-800 text-white font-mono px-2.5 py-0.5 rounded-md">3 Tahun</span>
+                            </div>
+                            <input type="range" id="sim-exp" min="0" max="10" step="1" value="3" oninput="runEligibilitySimulator(true)" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>0 Tahun (Fresh Graduate)</span>
+                                <span>3–5 Tahun (Poin Imigrasi & Tangga Gaji)</span>
+                                <span>10 Tahun (Senior Teacher)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Visual Real-Time (6 Cols) -->
+                    <div class="lg:col-span-6 bg-gradient-to-br from-oceaniaNavy-950 via-pounamuTeal-900 to-aussieBlue-900 text-white rounded-3xl p-6 flex flex-col justify-between space-y-5 shadow-2xl border border-southernGold-500/40 sticky top-20">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div>
+                                <span class="text-[11px] font-mono text-southernGold-400 uppercase tracking-widest font-bold">Hasil Analisis Profil & Simulasi</span>
+                                <h4 class="text-xl font-extrabold">Proyeksi Kesiapan & Anggaran</h4>
+                            </div>
+                            <span id="out-readiness-badge" class="text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                                Siap Registrasi Langsung
+                            </span>
+                        </div>
+
+                        <!-- 3 Kartu Metrik Utama -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-white/10 p-3.5 rounded-2xl border border-white/15">
+                                <span class="text-[10px] text-slate-300 block">Skor Kesiapan</span>
+                                <strong id="out-readiness-score" class="text-2xl font-mono font-extrabold text-southernGold-400">86%</strong>
+                                <span id="out-readiness-sub" class="text-[10px] text-emerald-300 block mt-0.5">Kandidat Kuat</span>
+                            </div>
+                            <div class="bg-white/10 p-3.5 rounded-2xl border border-white/15">
+                                <span class="text-[10px] text-slate-300 block">Estimasi Total Biaya</span>
+                                <strong id="out-cost-idr" class="text-base sm:text-lg font-mono font-extrabold text-teal-300 block mt-0.5">Rp 68 Juta</strong>
+                                <span id="out-cost-fx" class="text-[10px] text-slate-300 font-mono block mt-0.5">~NZD $7.100</span>
+                            </div>
+                            <div class="bg-white/10 p-3.5 rounded-2xl border border-white/15">
+                                <span class="text-[10px] text-slate-300 block">Estimasi Timeline</span>
+                                <strong id="out-timeline" class="text-xl font-mono font-extrabold text-sky-300">7 – 10 Bln</strong>
+                                <span id="out-timeline-sub" class="text-[10px] text-slate-300 block mt-0.5">Hingga Visa & Kontrak</span>
+                            </div>
+                        </div>
+
+                        <!-- Rekomendasi Jalur Paling Realistis -->
+                        <div class="bg-white/10 p-4 rounded-2xl border border-white/15 space-y-1">
+                            <span class="text-[10px] font-mono uppercase tracking-wider text-southernGold-400 font-bold block">
+                                <i class="fa-solid fa-route mr-1"></i> Rekomendasi Jalur Paling Realistis:
+                            </span>
+                            <h5 id="out-recommended-path" class="font-extrabold text-sm text-white">-</h5>
+                            <p id="out-path-desc" class="text-xs text-slate-200 leading-relaxed pt-0.5">-</p>
+                        </div>
+
+                        <!-- Checklist Aksi Prioritas Berikutnya -->
+                        <div class="bg-oceaniaNavy-950/85 border border-southernGold-500/35 p-4 rounded-2xl space-y-2 text-xs">
+                            <h5 class="font-bold text-southernGold-400 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-list-check"></i>
+                                <span>Checklist Aksi Prioritas Anda Berikutnya:</span>
+                            </h5>
+                            <ul id="out-priority-checklist" class="space-y-1.5 text-slate-200"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: KUIS EVALUASI 6 STUDI KASUS GURU INDONESIA KE NZ/AU
+             ===================================================================== -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-11 h-11 rounded-xl bg-pounamuTeal-800 text-southernGold-400 flex items-center justify-center font-bold text-xl shadow">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-slate-900 text-xl">Kuis Evaluasi 6 Studi Kasus Guru Indonesia ke NZ & Australia</h3>
+                            <p class="text-xs text-slate-500">Uji pemahaman Anda terhadap skenario nyata guru Indonesia: S1 Pendidikan Bahasa Inggris, lulusan S1 MIPA non-kependidikan, aturan skor IELTS 8.0 Speaking/Listening di Australia, pengakuan masa kerja untuk tangga gaji, registrasi terpusat NZ vs negara bagian AU, serta etika wawancara & safeguarding.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 self-start sm:self-auto">
+                        <span id="badge-quiz-count" class="counter-badge bg-slate-100 text-slate-800 text-xs font-extrabold px-3.5 py-1.5 rounded-full border border-slate-200">
+                            👁️ 0x soal dijawab
+                        </span>
+                        <button onclick="openAnalyticsModal()" class="bg-oceaniaNavy-900 hover:bg-oceaniaNavy-800 text-southernGold-400 text-xs font-bold px-3.5 py-1.5 rounded-full transition">
+                            Grafik Analitik
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kontainer Kuis -->
+                <div id="quiz-container" class="max-w-3xl mx-auto"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-oceaniaNavy-950 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-7 h-7 rounded-lg bg-pounamuTeal-700 text-southernGold-400 flex items-center justify-center font-bold text-xs">
+                    <i class="fa-solid fa-earth-oceania"></i>
+                </div>
+                <span class="font-bold text-slate-200">AnzacTeach Hub • Panduan Menjadi Guru di New Zealand & Australia bagi Guru Indonesia</span>
+            </div>
+            <p class="text-center sm:text-right text-slate-500">
+                Referensi: NZQA, Teaching Council of Aotearoa New Zealand, Immigration NZ (Green List), AITSL, & Australian State Teacher Regulatory Authorities.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING ACTION BUTTON (FAB) ANALITIK ================= -->
+    <button onclick="openAnalyticsModal(); trackActivity('Tombol Melayang Statistik Belajar', 'Navigasi Analitik')" class="fixed bottom-6 right-6 bg-gradient-to-r from-oceaniaNavy-950 via-pounamuTeal-900 to-aussieBlue-900 text-white p-3.5 rounded-2xl shadow-2xl hover:scale-105 active:scale-95 transition z-40 flex items-center space-x-3 border-2 border-southernGold-500/80">
+        <div class="relative">
+            <i class="fa-solid fa-chart-pie text-xl text-southernGold-400"></i>
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-pounamuTeal-500 rounded-full animate-ping"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-[10px] uppercase font-bold tracking-wider text-southernGold-400">Statistik Belajar</span>
+            <span id="fab-total-clicks" class="font-extrabold text-sm font-mono leading-none text-white">0 Interaksi</span>
+        </div>
+    </button>
+
+    <!-- ================= MODAL 1: PANEL ANALITIK AKTIVITAS BELAJAR ================= -->
+    <div id="modal-analytics" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 bg-oceaniaNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-gradient-to-r from-oceaniaNavy-950 via-pounamuTeal-900 to-aussieBlue-900 text-white p-5 flex items-center justify-between border-b border-southernGold-500/40">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-southernGold-500 text-oceaniaNavy-950 flex items-center justify-center font-extrabold text-lg">
+                        <i class="fa-solid fa-chart-column"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg">Panel Analitik Aktivitas Belajar AnzacTeach Hub</h3>
+                        <p class="text-xs text-slate-300">Rekapitulasi interaksi & persentase penguasaan 12 panduan migrasi guru NZ & AU</p>
+                    </div>
+                </div>
+                <button onclick="closeAnalyticsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 custom-scrollbar flex-grow">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Total Klik Belajar</span>
+                        <strong id="modal-total-clicks" class="text-2xl text-pounamuTeal-700 font-extrabold font-mono">0</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Tersimpan di browser Anda</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Kategori Teraktif</span>
+                        <strong id="modal-top-category" class="text-sm text-slate-800 font-extrabold block truncate mt-1">-</strong>
+                        <span class="text-[11px] text-slate-400 block mt-1">Topik paling sering diklik</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <span class="text-slate-500 text-xs font-semibold block">Cakupan 12 Panduan NZ/AU</span>
+                        <div class="flex items-center space-x-2 mt-1.5">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div id="modal-progress-bar" class="bg-pounamuTeal-600 h-full w-0 transition-all duration-500"></div>
+                            </div>
+                            <span id="modal-progress-percent" class="text-xs font-extrabold text-pounamuTeal-700 font-mono">0%</span>
+                        </div>
+                        <span id="modal-coverage-detail" class="text-[11px] text-slate-400 block mt-1">0 dari 12 panduan dipelajari</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-center items-center">
+                        <h4 class="text-xs font-extrabold text-slate-700 mb-3 uppercase tracking-wider">Distribusi Klik Per Kategori</h4>
+                        <div class="w-48 h-48 relative flex items-center justify-center">
+                            <canvas id="analyticsChart"></canvas>
+                            <p id="chart-empty-msg" class="text-xs text-slate-400 italic text-center hidden">Belum ada data klik untuk grafik.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Top 5 Materi Terpopuler</h4>
+                        <div id="top-5-list" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Konfirmasi Reset Inline (Tanpa native alert/confirm) -->
+                <div id="reset-confirm-box" class="hidden bg-amber-50 border border-amber-300 p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-2.5 text-amber-950 text-xs">
+                        <i class="fa-solid fa-triangle-exclamation text-southernGold-600 text-base"></i>
+                        <span><strong>Konfirmasi Reset:</strong> Yakin ingin menghapus seluruh riwayat aktivitas belajar AnzacTeach Hub?</span>
+                    </div>
+                    <div class="flex items-center space-x-2 self-end sm:self-auto">
+                        <button onclick="executeClearAnalytics()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Ya, Hapus Semua</button>
+                        <button onclick="toggleResetConfirm(false)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-3.5 py-1.5 rounded-xl text-xs transition">Batal</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Tabel Log Riwayat Interaksi</h4>
+                        <button onclick="toggleResetConfirm(true)" class="text-rose-600 hover:text-rose-700 text-xs font-bold flex items-center space-x-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Reset Data</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-52 overflow-y-auto custom-scrollbar">
+                        <table class="w-full text-left text-xs text-slate-600">
+                            <thead class="bg-slate-100 text-slate-800 sticky top-0 font-bold">
+                                <tr>
+                                    <th class="p-2.5">Sub-Materi / Komponen</th>
+                                    <th class="p-2.5">Kategori</th>
+                                    <th class="p-2.5 text-center">Jumlah Klik</th>
+                                    <th class="p-2.5 text-right">Waktu Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analytics-log-tbody" class="divide-y divide-slate-100 bg-white"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 flex items-center justify-between border-t border-slate-200">
+                <button onclick="exportAnalyticsJSON()" class="bg-white hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center space-x-2">
+                    <i class="fa-solid fa-file-export text-pounamuTeal-700"></i>
+                    <span>Ekspor JSON</span>
+                </button>
+                <button onclick="closeAnalyticsModal()" class="bg-oceaniaNavy-900 hover:bg-oceaniaNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL 2: DETAIL TAHAP / PILAR / 4 ASPEK PANDUAN ================= -->
+    <div id="modal-detail" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-oceaniaNavy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div id="detail-modal-header" class="p-6 text-white relative bg-gradient-to-r from-oceaniaNavy-950 via-pounamuTeal-900 to-aussieBlue-900"></div>
+            <div id="detail-modal-body" class="p-6 overflow-y-auto space-y-4 text-xs text-slate-700 custom-scrollbar flex-grow"></div>
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                <button onclick="closeDetailModal()" class="bg-oceaniaNavy-900 hover:bg-oceaniaNavy-800 text-white font-bold px-5 py-2 rounded-xl text-xs transition">
+                    Tutup Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+    <div id="toast-container" class="fixed top-20 right-4 sm:right-6 z-50 space-y-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        /* -------------------------------------------------------------------
+         * 1. DATASET LENGKAP ANZACTEACH HUB:
+         *    - 6 Tahap Alur Interaktif Menjadi Guru di NZ & AU
+         *    - 4 Kartu Pilar Krusial Guru Indonesia
+         *    - 12 Persyaratan, Lembaga, & Jalur Strategis (4 Aspek Detail)
+         *    - Matriks Komparasi NZ vs AU (7 Parameter Kunci)
+         *    - 6 Soal Kuis Studi Kasus Guru Indonesia ke NZ/AU
+         * ------------------------------------------------------------------- */
+
+        const ROADMAP_6_STEPS = [
+            {
+                stepTitle: 'Tahap 1: Audit Kualifikasi Ijazah S1/PPG & Pengalaman Mengajar',
+                trackName: 'Tahap 1 Alur: Audit Kualifikasi Ijazah & Pengalaman',
+                duration: 'Estimasi Waktu: 2 – 4 Minggu (Persiapan Dokumen di Indonesia)',
+                overview: 'Langkah pertama sebelum mengeluarkan biaya asesmen luar negeri adalah memastikan gelar S1 dan catatan praktik mengajar Anda memenuhi kriteria Initial Teacher Education (ITE) di New Zealand maupun Australia.',
+                checklist: [
+                    'Ijazah & Transkrip Nilai S1 berbahasa Inggris resmi dari kampus (atau diterjemahkan oleh Penerjemah Tersumpah / NAATI).',
+                    'Silabus / Deskripsi Mata Kuliah Kependidikan & Bukti Praktik Mengajar Lapangan (PPL / Practicum) minimal 45 hari kerja penuh (sekitar 9 minggu) yang disahkan Dekan/Ketua Prodi.',
+                    'Sertifikat Pendidik (PPG) jika ada — sangat memperkuat bukti kompetensi profesional dan posisi tangga gaji.',
+                    'Surat Keterangan Pengalaman Kerja (Statement of Service) di atas kop resmi sekolah, mencantumkan tanggal mulai–selesai, status penuh waktu (full-time), jenjang kelas, dan mata pelajaran yang diajar.'
+                ],
+                nzVsAuNote: '• New Zealand (NZQA): Menilai apakah gelar S1 Pendidikan Indonesia setara dengan Level 7 (Bachelor) atau Level 8 (dengan PPG) pada New Zealand Qualifications Framework (NZQF).\n• Australia (AITSL): Mewajibkan minimal 4 tahun studi pendidikan tinggi (misal S1 4 tahun) yang mencakup minimal 1 tahun penuh studi kependidikan (ITE) dan 45 hari Supervised Teaching Practice.'
+            },
+            {
+                stepTitle: 'Tahap 2: Tes Bahasa Inggris Akademik (IELTS Academic / PTE Academic)',
+                trackName: 'Tahap 2 Alur: Tes Bahasa Inggris Akademik (IELTS/PTE)',
+                duration: 'Estimasi Waktu: 1 – 4 Bulan (Persiapan & Pengambilan Tes)',
+                overview: 'Kompetensi bahasa Inggris adalah gerbang paling krusial karena registrasi profesi guru di NZ dan AU menuntut kemampuan komunikasi kelas yang tinggi.',
+                checklist: [
+                    'Target New Zealand (Teaching Council NZ): IELTS Academic Overall 7.0 dengan tidak ada sub-skor di bawah 7.0 (atau PTE Academic skor minimal 65 di setiap komponen).',
+                    'Target Australia (AITSL & State Boards): IELTS Academic Overall 7.5 dengan minimal 8.0 pada Speaking dan Listening, serta minimal 7.0 pada Reading dan Writing (atau PTE Academic setara: Speaking & Listening tinggi).',
+                    'Aturan Penggabungan Tes: Baik NZ maupun AU mengizinkan penggabungan hasil maksimal 2 kali tes dalam rentang 6–12 bulan dengan syarat skor keseluruhan tetap terpenuhi dan tidak ada komponen di bawah batas minimum.',
+                    'Jalur Pengecualian (IELTS Waiver): Jika Anda menempuh studi Graduate Diploma / Master of Teaching minimal 1–2 tahun penuh waktu di NZ atau AU, syarat tes bahasa Inggris registrasi guru umumnya dibebaskan!'
+                ],
+                nzVsAuNote: '• Tips Strategis: Jika skor Speaking/Listening Anda baru menyentuh 7.0–7.5, New Zealand jauh lebih mudah ditembus secara langsung dibandingkan Australia yang mematok 8.0.'
+            },
+            {
+                stepTitle: 'Tahap 3: Penyetaraan Kualifikasi (NZQA IQA & AITSL Skills Assessment)',
+                trackName: 'Tahap 3 Alur: Penyetaraan Kualifikasi (NZQA IQA & AITSL)',
+                duration: 'Estimasi Waktu: 8 – 14 Minggu Pemrosesan Resmi',
+                overview: 'Lembaga otoritas pendidikan masing-masing negara akan memverifikasi keaslian ijazah Indonesia dan menilai kesetaraan kurikulum kependidikan Anda.',
+                checklist: [
+                    'Untuk New Zealand: Mengajukan International Qualification Assessment (IQA) secara daring melalui portal NZQA (memilih kategori Teaching / Pre-approved jika tersedia). Biaya standar sekitar NZD $746 (ditambah opsi fast-track jika mendesak).',
+                    'Untuk Australia: Mengajukan Migration Skills Assessment melalui AITSL sesuai kode ANZSCO (misal 241411 Secondary School Teacher atau 241111 Early Childhood Teacher). Biaya sekitar AUD $1.050.',
+                    'Menyiapkan bukti praktik mengajar terbimbing (Practicum Statement) yang merinci usia siswa yang diajar dan durasi hari mengajar.',
+                    'Memastikan kampus di Indonesia merespons cepat jika NZQA atau AITSL melakukan verifikasi email langsung ke bagian akademik universitas.'
+                ],
+                nzVsAuNote: '• Perbedaan Penting: Hasil positif NZQA IQA digunakan untuk mendaftar ke Teaching Council NZ; sedangkan hasil positif AITSL menjadi syarat wajib untuk mengajukan visa Skilled Migration Australia (Subclass 189/190/491).'
+            },
+            {
+                stepTitle: 'Tahap 4: Registrasi Profesi Guru (Teaching Council NZ & Negara Bagian AU)',
+                trackName: 'Tahap 4 Alur: Registrasi Profesi Guru (Lisensi Mengajar)',
+                duration: 'Estimasi Waktu: 4 – 10 Minggu',
+                overview: 'Di New Zealand dan Australia, seseorang dilarang secara hukum mengajar di sekolah tanpa memiliki Practicing Certificate / Teacher Registration yang aktif.',
+                checklist: [
+                    'New Zealand (Terpusat Nasional): Mendaftar ke Teaching Council of Aotearoa New Zealand melalui portal Hapori Matatū untuk memperoleh Tōmua | Provisional Practising Certificate (berlaku untuk seluruh wilayah NZ).',
+                    'Australia (Per Negara Bagian): Mendaftar ke otoritas negara bagian tujuan Anda, misalnya VIT (Victoria), NESA (New South Wales), QCT (Queensland), atau TRBWA (Western Australia).',
+                    'Melampirkan SKCK Mabes Polri berbahasa Inggris yang masih berlaku (maksimal 6 bulan) serta pengecekan catatan kriminal dari negara mana pun tempat Anda pernah tinggal ≥12 bulan.',
+                    'Menyertakan referensi karakter profesional dari kepala sekolah atau dosen pembimbing.'
+                ],
+                nzVsAuNote: '• Catatan Mutasi Antar-Negara Bagian AU: Jika Anda sudah terdaftar penuh di satu negara bagian Australia (misal VIT Victoria), Anda dapat menggunakan mekanisme Mutual Recognition untuk pindah ke negara bagian lain.'
+            },
+            {
+                stepTitle: 'Tahap 5: Pengajuan Visa Kerja / Residen (Green List NZ & Skilled AU)',
+                trackName: 'Tahap 5 Alur: Pengajuan Visa Kerja / Residen',
+                duration: 'Estimasi Waktu: 1 – 6 Bulan (Tergantung Jenis Visa)',
+                overview: 'Berkat status kekurangan tenaga pendidik, guru memiliki jalur imigrasi yang jauh lebih cepat dibandingkan banyak profesi lainnya.',
+                checklist: [
+                    'New Zealand — Straight to Residence Visa (Green List Tier 1): Setelah memiliki Registrasi Guru NZ dan tawaran kontrak kerja penuh waktu dari Accredited Employer (sekolah terakreditasi NZ), Anda dapat langsung mengajukan Permanent Residence dari Indonesia atau setelah tiba dengan Accredited Employer Work Visa (AEWV).',
+                    'Australia — Skilled Migration (189 / 190 / 491): Mengajukan Expression of Interest (EOI) di SkillSelect berdasarkan poin usia, bahasa Inggris, pengalaman kerja, dan hasil AITSL.',
+                    'Australia — Employer Sponsored (Subclass 482 Skills in Demand / 186): Sekolah atau dinas pendidikan negara bagian (seperti NSW Dept of Education atau Victoria) mensponsori langsung visa kerja Anda.',
+                    'Menjalani pemeriksaan kesehatan (Medical Examination & Chest X-Ray) di panel klinik resmi imigrasi di Jakarta/Surabaya/Bali.'
+                ],
+                nzVsAuNote: '• Keunggulan NZ: Jalur Green List Straight to Residence tidak memakai sistem kuota undian poin seperti EOI Australia—begitu mendapat kontrak kerja sekolah terakreditasi, pengajuan residen langsung diproses.'
+            },
+            {
+                stepTitle: 'Tahap 6: Pencarian Kerja & Adaptasi Budaya Sekolah Oceania',
+                trackName: 'Tahap 6 Alur: Pencarian Kerja & Adaptasi Budaya Sekolah',
+                duration: 'Estimasi Waktu: 1 – 3 Bulan Pencarian Kerja & Induksi Awal',
+                overview: 'Wawancara kerja sekolah di NZ dan AU dapat dilakukan secara daring (Zoom/Teams) dari Indonesia, dengan fokus kuat pada pedagogi inklusif dan keselamatan anak.',
+                checklist: [
+                    'Portal Loker Resmi NZ: Education Gazette (gazette.education.govt.nz) — pusat seluruh lowongan resmi sekolah negeri dan terintegrasi di New Zealand.',
+                    'Portal Loker Resmi AU: SmartJobs (Queensland), IWorkForNSW (New South Wales), Recruitment Online (Victoria), JobsWA (Western Australia), serta Seek.com.au.',
+                    'Menyusun CV bergaya ANZ (2–3 halaman, tanpa foto/usia/status pernikahan, menonjolkan dampak pembelajaran siswa, diferensiasi kelas, dan 2–3 kontak referee profesional).',
+                    'Memahami kerangka budaya lokal: Te Tiriti o Waitangi & Manaakitanga di NZ, serta Australian Professional Standards for Teachers (APST) & Child Safe Standards di AU.'
+                ],
+                nzVsAuNote: '• Rahasia Lolos Wawancara: Panel kepala sekolah hampir selalu menanyakan skenario manajemen perilaku siswa berbasis restoratif, diferensiasi siswa beragam kemampuan, dan protokol Safeguarding.'
+            }
+        ];
+
+        const PILAR_DETAILS = {
+            english_bar: {
+                trackName: 'Pilar 1: Syarat Bahasa Inggris Tinggi (AU vs NZ)',
+                badgeId: 'badge-pilar-english_bar',
+                title: '1. Syarat Bahasa Inggris Tinggi (AU 7.5/8.0 vs NZ 7.0)',
+                subtitle: 'Mengapa skor bahasa Inggris menjadi penentu utama kelolosan registrasi guru.',
+                section1Title: 'Perbandingan Ambang Batas Resmi NZ vs Australia',
+                section1Body: '• New Zealand (Teaching Council NZ): Mensyaratkan IELTS Academic Overall 7.0 dengan minimal 7.0 di seluruh komponen (Listening, Reading, Writing, Speaking), atau PTE Academic skor minimal 65 di setiap komponen.\n• Australia (AITSL & State Boards): Mensyaratkan IELTS Academic Overall 7.5 dengan minimal 8.0 pada Speaking dan Listening, serta minimal 7.0 pada Reading dan Writing. Pada PTE Academic, aturan terbaru AITSL menuntut skor tinggi setara (Speaking & Listening di kisaran 79+ sesuai pembaruan standar masing-masing negara bagian).',
+                section2Title: 'Strategi Cerdas Mencapai Syarat Bahasa Inggris',
+                section2Body: '• Aturan 2 Kali Tes (Combining Results): Jika pada tes pertama Anda meraih Speaking 8.0 namun Listening 7.5, Anda dapat mengambil tes kedua dalam waktu 6–12 bulan; selama skor keseluruhan tetap ≥7.5 dan tidak ada komponen di bawah 7.0, kedua sertifikat dapat digabungkan.\n• Jalur IELTS Waiver via Studi Lanjut: Apabila Anda menempuh program Graduate Diploma in Teaching (1 tahun di NZ) atau Master of Teaching (2 tahun di AU) dengan syarat masuk awal IELTS 6.5–7.0, maka saat lulus Anda otomatis dibebaskan dari syarat IELTS 7.5/8.0 untuk mendaftar sebagai guru!'
+            },
+            education_pathway: {
+                trackName: 'Pilar 2: Lulusan S1 Pendidikan/PPG vs S1 Non-Pendidikan',
+                badgeId: 'badge-pilar-education_pathway',
+                title: '2. Lulusan S1 Pendidikan/PPG vs S1 Non-Pendidikan',
+                subtitle: 'Memahami aturan Initial Teacher Education (ITE) dan 45 hari praktik mengajar.',
+                section1Title: 'Kriteria Wajib Kualifikasi Kependidikan (ITE)',
+                section1Body: '• Lulusan S1 Pendidikan (S.Pd.) + PPG: Memiliki peluang paling kuat untuk jalur registrasi langsung (Direct Assessment) karena memiliki gelar kependidikan 4 tahun ditambah sertifikasi profesi dan praktik mengajar lapangan (PPL) yang terdokumentasi jelas.\n• Lulusan S1 Pendidikan (S.Pd.) Tanpa PPG: Tetap dapat mengajukan penyetaraan langsung ke NZQA atau AITSL selama transkrip akademik memuat mata kuliah pedagogi/didaktik dan surat keterangan kampus membuktikan minimal 45 hari praktik mengajar terbimbing (Supervised Practicum) di sekolah.',
+                section2Title: 'Bagaimana Jika Lulusan S1 Non-Pendidikan (S.Si., S.T., S.E., S.Hum.)?',
+                section2Body: '• Otoritas NZ dan AU TIDAK mengizinkan lulusan S1 Non-Pendidikan langsung mengajar sebagai guru penuh waktu hanya dengan pengalaman mengajar les/sekolah swasta tanpa ijazah kependidikan.\n• Solusi Terbaik: Mengambil program konversi profesi guru selama 1 tahun di New Zealand (Graduate Diploma in Teaching — Secondary/ECE) atau 2 tahun di Australia (Master of Teaching). Setelah lulus, Anda langsung memenuhi syarat registrasi penuh dan mendapatkan Post-Study Work Visa hingga 3 tahun!'
+            },
+            shortage_lists: {
+                trackName: 'Pilar 3: Green List (NZ) & Priority Occupation List (AU)',
+                badgeId: 'badge-pilar-shortage_lists',
+                title: '3. Green List (NZ) & Priority Occupation List (AU)',
+                subtitle: 'Mengapa profesi guru menjadi jalur emas imigrasi di kedua negara.',
+                section1Title: 'Daftar Bidang Mengajar Paling Dicari (High-Demand Subjects)',
+                section1Body: '• Sekolah Menengah (Secondary — SMP/SMA): Matematika, Fisika, Kimia, Biologi, Teknologi Digital/Komputer, Desain & Teknologi, serta Pendidikan Khusus.\n• Pendidikan Anak Usia Dini (Early Childhood Education / ECE): Permintaan sangat tinggi di seluruh kota besar maupun daerah di NZ dan Australia.\n• Sekolah Dasar (Primary Teacher): Juga masuk dalam daftar kekurangan guru (terutama di wilayah regional Australia dan berbagai distrik sekolah di New Zealand).',
+                section2Title: 'Keuntungan Imigrasi Bagi Guru',
+                section2Body: '• New Zealand Green List (Tier 1 — Straight to Residence): Guru Sekolah Menengah (Secondary) dan Guru ECE yang telah mengantongi registrasi Teaching Council NZ serta kontrak kerja dari sekolah terakreditasi berhak langsung mengajukan Resident Visa tanpa harus menunggu bertahun-tahun.\n• Australia Priority Processing: Aplikasi visa Skilled Independent (189) dan State Nominated (190) untuk kode okupasi guru diproses secara prioritas oleh Department of Home Affairs Australia dengan ambang undangan poin yang jauh lebih kompetitif dibanding bidang IT atau Akuntansi.'
+            },
+            salary_culture: {
+                trackName: 'Pilar 4: Realitas Gaji, Beban Kerja, & Budaya Kelas Oceania',
+                badgeId: 'badge-pilar-salary_culture',
+                title: '4. Realitas Gaji, Beban Kerja, & Budaya Kelas Oceania',
+                subtitle: 'Kesejahteraan finansial, pengakuan masa kerja Indonesia, dan etos kerja sekolah.',
+                section1Title: 'Tangga Gaji Resmi & Klaim Pengalaman Kerja Indonesia',
+                section1Body: '• New Zealand (Berdasarkan Perjanjian Kolektif Guru / STCA): Gaji awal guru terakreditasi dengan gelar S1/PPG dimulai sekitar NZD $61.329 per tahun dan meningkat bertahap hingga NZD $103.086 per tahun (di luar tunjangan manajemen kurikulum/Management Units).\n• Australia: Gaji awal guru lulusan baru dimulai sekitar AUD $80.000 – $85.000 per tahun dan mencapai AUD $115.000 – $122.000+ untuk guru berpengalaman (ditambah kontribusi dana pensiun Superannuation 11,5%–12%).\n• Rahasia Tangga Gaji (Salary Assessment): Pengalaman mengajar penuh waktu Anda di sekolah formal di Indonesia DAPAT diakui untuk menempatkan Anda langsung di tangga gaji menengah/atas (bukan dari nol), asalkan Anda menyiapkan Statement of Service lengkap dengan rincian jam kerja!',
+                section2Title: 'Budaya Kerja & Pedagogi Sekolah di NZ dan AU',
+                section2Body: '• Keseimbangan Hidup (Work-Life Balance): Jam sekolah siswa umumnya pukul 08.45–15.15, dengan alokasi waktu non-mengajar (Non-Contact / Release Time) yang dijamin secara hukum untuk perencanaan RPP dan koreksi.\n• Pendekatan Inklusif & Restoratif: Hukuman fisik maupun verbal dilarang keras. Guru berperan sebagai fasilitator yang membangun hubungan positif, menghargai keberagaman budaya (Māori/Pasifika di NZ serta Aboriginal & Torres Strait Islander di AU), dan menyesuaikan pembelajaran bagi siswa berkebutuhan khusus.'
+            }
+        };
+
+        // 12 Persyaratan, Lembaga, & Jalur Strategis (4 Aspek Lengkap per Kartu)
+        const CATALOG_12_GUIDES = [
+            {
+                id: 'nzqa_iqa',
+                title: '1. NZQA International Qualification Assessment (IQA)',
+                category: 'Asesmen & Registrasi',
+                badgeColor: 'bg-pounamuTeal-100 text-pounamuTeal-900',
+                metaTag: 'New Zealand • Wajib untuk Ijazah Luar Negeri',
+                summary: 'Lembaga otoritas kualifikasi Selandia Baru yang menilai kesetaraan ijazah S1/PPG Indonesia dengan kerangka kualifikasi NZQF Level 7/8.',
+                functionReqs: 'NZQA memverifikasi keaslian gelar S1 dan transkrip nilai Anda serta memastikan program studi memuat komponen kependidikan dan praktik mengajar (Practicum) yang memenuhi standar Teaching Council NZ. Dokumen wajib meliputi ijazah, transkrip, silabus mata kuliah kependidikan, serta surat bukti praktik mengajar dari kampus.',
+                costTime: 'Biaya: NZD $746 (± Rp7,1 juta) untuk pengajuan standar; tambahan NZD $404 jika memilih layanan percepatan (Fast-Track).\nWaktu Proses: 8 – 12 minggu (atau 4 – 6 minggu dengan Fast-Track).',
+                challenges: 'Banyak kampus di Indonesia tidak mencantumkan jumlah hari praktik mengajar (PPL) secara eksplisit pada transkrip nilai, sehingga NZQA sering meminta surat keterangan tambahan resmi dari Dekan/Rektorat.',
+                tips: 'Minta kampus menerbitkan "Practicum Verification Letter" dalam bahasa Inggris di atas kop resmi yang menyebutkan tanggal mulai–selesai PPL, nama sekolah tempat praktik, dan total hari mengajar (pastikan ≥45 hari kerja).'
+            },
+            {
+                id: 'teaching_council_nz',
+                title: '2. Teaching Council of Aotearoa New Zealand',
+                category: 'Asesmen & Registrasi',
+                badgeColor: 'bg-pounamuTeal-100 text-pounamuTeal-900',
+                metaTag: 'New Zealand • Lisensi Mengajar Nasional (Hapori Matatū)',
+                summary: 'Badan regulator profesi guru tunggal di New Zealand yang menerbitkan Practising Certificate agar Anda legal mengajar di seluruh wilayah NZ.',
+                functionReqs: 'Setelah mengantongi laporan hasil NZQA IQA dan sertifikat IELTS Academic 7.0 (atau PTE 65), Anda mengajukan aplikasi registrasi guru dan Tōmua | Provisional Practising Certificate. Anda juga wajib lolos pemeriksaan karakter (Fit to be a Teacher) dan SKCK Mabes Polri.',
+                costTime: 'Biaya: Sekitar NZD $467 – $514 (± Rp4,5 – 4,9 juta) untuk penilaian registrasi & sertifikat praktik 3 tahun.\nWaktu Proses: 4 – 8 minggu setelah dokumen lengkap.',
+                challenges: 'Keterlambatan pada proses pengecekan latar belakang kriminal internasional (International Police Clearance) atau kurang lengkapnya referensi profesional dari atasan terakhir.',
+                tips: 'Ajukan SKCK tingkat Mabes Polri (berbahasa Inggris) tepat sebelum mengunggah aplikasi agar masa berlakunya (6 bulan) masih panjang saat ditinjau oleh petugas Teaching Council.'
+            },
+            {
+                id: 'aitsl_au',
+                title: '3. AITSL (Australian Institute for Teaching and School Leadership)',
+                category: 'Asesmen & Registrasi',
+                badgeColor: 'bg-aussieBlue-100 text-aussieBlue-900',
+                metaTag: 'Australia • Otoritas Penilai Keterampilan Imigrasi Guru',
+                summary: 'Lembaga penilai resmi untuk kualifikasi guru luar negeri yang ingin mengajukan visa migrasi terampil (Skilled Migration) ke Australia.',
+                functionReqs: 'AITSL menilai kesetaraan studi minimal 4 tahun pendidikan tinggi yang mencakup minimal 1 tahun penuh studi pendidikan guru (ITE) dan 45 hari Supervised Teaching Practice sesuai jenjang (Early Childhood, Primary, atau Secondary), ditambah syarat skor bahasa Inggris AITSL.',
+                costTime: 'Biaya: AUD $1.050 (± Rp11 juta) untuk penilaian kualifikasi standar.\nWaktu Proses: 10 – 14 minggu secara daring melalui portal pemohon AITSL.',
+                challenges: 'Syarat bahasa Inggris AITSL yang tinggi (IELTS 7.5 overall dengan Speaking & Listening minimal 8.0) menjadi penyaring utama bagi pelamar dari luar negara berbahasa Inggris.',
+                tips: 'Pastikan bidang studi utama pada ijazah S1 Anda selaras dengan mata pelajaran yang diajarkan di sekolah menengah Australia (misal S1 Pendidikan Matematika/Biologi/Bahasa Inggris).'
+            },
+            {
+                id: 'au_state_boards',
+                title: '4. Registrasi Guru Negara Bagian Australia (VIT, NESA, QCT, TRBWA)',
+                category: 'Asesmen & Registrasi',
+                badgeColor: 'bg-aussieBlue-100 text-aussieBlue-900',
+                metaTag: 'Australia • Izin Praktik Wajib Per Negara Bagian',
+                summary: 'Berbeda dengan NZ yang terpusat, di Australia izin praktik mengajar diterbitkan oleh otoritas tiap negara bagian tempat sekolah berada.',
+                functionReqs: 'Lembaga utama meliputi VIT (Victoria), NESA (New South Wales), QCT (Queensland), TRBWA (Western Australia), dan TRBSA (South Australia). Anda wajib memiliki hasil penilaian AITSL/kualifikasi setara, skor bahasa Inggris, serta Working With Children Check (WWCC) negara bagian terkait.',
+                costTime: 'Biaya: Sekitar AUD $150 – $280 (± Rp1,6 – 2,9 juta) per tahun untuk biaya pendaftaran & iuran tahunan.\nWaktu Proses: 6 – 12 minggu.',
+                challenges: 'Hasil positif AITSL untuk visa imigrasi tidak otomatis menjadi surat izin mengajar di kelas; Anda tetap wajib mendaftar ke badan regulator negara bagian tujuan.',
+                tips: 'Tentukan negara bagian target Anda sejak awal (misal Victoria atau NSW yang sedang aktif merekrut guru internasional) agar Anda bisa memproses registrasi negara bagian paralel dengan pengajuan visa.'
+            },
+            {
+                id: 'english_ielts_pte',
+                title: '5. Standar Bahasa Inggris: IELTS Academic vs PTE Academic',
+                category: 'Bahasa & Studi Lanjut',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                metaTag: 'NZ (7.0) & AU (7.5 / 8.0 S&L) • Sertifikasi Bahasa',
+                summary: 'Perbandingan strategis antara tes IELTS Academic dan PTE Academic untuk memenuhi ambang batas profesi guru di Oceania.',
+                functionReqs: 'NZ menerima IELTS Academic (7.0 semua band) dan PTE Academic (65 semua komponen). Australia (AITSL) menerima IELTS Academic (Overall 7.5; S 8.0, L 8.0, R 7.0, W 7.0) serta PTE Academic (dengan persyaratan skor tinggi per komponen sesuai regulasi terbaru).',
+                costTime: 'Biaya: IELTS Academic ± Rp3,2 – 3,5 juta; PTE Academic ± USD $205 (± Rp3,3 juta) per tes.\nWaktu Proses: Hasil PTE keluar dalam 1–2 hari kerja; IELTS 3–13 hari kerja.',
+                challenges: 'Banyak guru Indonesia mendapat nilai 8.0 di Reading/Listening namun tertahan di angka 7.0 atau 7.5 pada Speaking saat mengambil IELTS untuk Australia.',
+                tips: 'Latih kefasihan berbicara spontan dengan struktur argumen akademik (PEEL: Point, Evidence, Explanation, Link) dan manfaatkan aturan penggabungan hasil 2 tes resmi jika hanya satu komponen yang kurang 0,5 poin.'
+            },
+            {
+                id: 'study_pathway_ite',
+                title: '6. Jalur Studi Lanjut: Graduate Diploma & Master of Teaching',
+                category: 'Bahasa & Studi Lanjut',
+                badgeColor: 'bg-amber-100 text-amber-950',
+                metaTag: 'Solusi S1 Non-Pendidikan & Jalur IELTS Waiver',
+                summary: 'Jalur kuliah profesi guru di universitas NZ (1 tahun) atau Australia (2 tahun) yang membuka pintu registrasi guru, Post-Study Work Visa, dan bebas tes IELTS 8.0.',
+                functionReqs: 'Diperuntukkan bagi lulusan S1 Non-Pendidikan (S.Si., S.T., S.E., dll.) maupun lulusan S1 Pendidikan yang ingin mendapatkan kualifikasi lokal serta penempatan magang (Practicum) langsung di sekolah-sekolah NZ/AU. Syarat masuk umumnya IPK ≥2.75–3.0 dan IELTS Academic 6.5–7.0.',
+                costTime: 'Biaya Kuliah: NZD $32.000 – $38.000 (1 thn Graduate Diploma di NZ) atau AUD $34.000 – $44.000/tahun (2 thn Master of Teaching di AU). Dapat didukung beasiswa seperti LPDP atau Manaaki NZ Scholarships.\nWaktu Proses: 1 tahun (NZ) atau 2 tahun (AU).',
+                challenges: 'Biaya kuliah internasional dan biaya hidup cukup besar jika tanpa beasiswa, meskipun mahasiswa S2/GradDip diizinkan bekerja paruh waktu hingga 20–24 jam/minggu (48 jam/2 minggu di AU).',
+                tips: 'Jika Anda lulusan S1 Non-Pendidikan dan beranggaran terbatas namun ingin cepat bekerja, program 1-year Graduate Diploma in Teaching di New Zealand adalah jalur tercepat dan paling hemat biaya.'
+            },
+            {
+                id: 'nz_green_list',
+                title: '7. New Zealand Green List (Straight to Residence — Tier 1)',
+                category: 'Visa & Imigrasi',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                metaTag: 'New Zealand • Jalur Residen Permanen Tercepat',
+                summary: 'Kebijakan imigrasi unggulan Selandia Baru yang menempatkan profesi guru pada daftar prioritas tertinggi untuk langsung menjadi residen.',
+                functionReqs: 'Guru Sekolah Menengah (Secondary), Guru Sekolah Dasar (Primary), dan Guru PAUD (ECE) tercantum dalam Green List Tier 1. Syarat utamanya: memiliki registrasi Teaching Council NZ aktif dan tawaran pekerjaan penuh waktu dari sekolah yang berstatus Accredited Employer.',
+                costTime: 'Biaya Visa: Resident Visa sekitar NZD $6.450 (atau AEWV Work Visa sekitar NZD $1.540).\nWaktu Proses: 2 – 5 bulan pemrosesan prioritas.',
+                challenges: 'Anda harus mendapatkan tawaran pekerjaan (Job Offer) dari sekolah di NZ terlebih dahulu sebelum mengajukan Straight to Residence Visa.',
+                tips: 'Selesaikan NZQA IQA dan registrasi Teaching Council NZ dari Indonesia terlebih dahulu—sekolah di NZ jauh lebih berani mewawancarai dan menawarkan kontrak kepada kandidat yang sudah mengantongi Practising Certificate.'
+            },
+            {
+                id: 'au_skilled_visas',
+                title: '8. Visa Skilled Migration Australia (Subclass 189, 190, 491 & 482)',
+                category: 'Visa & Imigrasi',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                metaTag: 'Australia • Jalur Mandiri, Nominasi Negara Bagian, & Sponsor',
+                summary: 'Empat pilihan visa kerja dan residen permanen (PR) bagi guru yang telah mengantongi hasil positif AITSL Skills Assessment.',
+                functionReqs: '• Subclass 189 (Skilled Independent): PR langsung tanpa sponsor negara bagian/majikan (berbasis poin SkillSelect).\n• Subclass 190 (Skilled Nominated): PR langsung dengan tambahan +5 poin dari pemerintah negara bagian.\n• Subclass 491 (Skilled Work Regional): Visa 5 tahun di wilayah regional (+15 poin) menuju PR Subclass 191.\n• Subclass 482 (Skills in Demand): Visa sponsor langsung oleh sekolah/dinas pendidikan negara bagian.',
+                costTime: 'Biaya Visa Utama: AUD $4.770 (± Rp50 juta) untuk Subclass 189/190/491; AUD $3.115 untuk Subclass 482.\nWaktu Proses: 3 – 8 bulan.',
+                challenges: 'Batas usia maksimal untuk visa Skilled Migration (189/190/491) adalah di bawah 45 tahun pada saat menerima undangan (ITA).',
+                tips: 'Jika usia Anda mendekati 40–44 tahun atau poin belum tinggi, incar nominasi negara bagian (190/491) atau program rekrutmen guru internasional resmi pemerintah negara bagian (seperti NSW atau Victoria).'
+            },
+            {
+                id: 'police_safeguarding',
+                title: '9. Police Clearance (SKCK Mabes Polri) & Child Safeguarding',
+                category: 'Visa & Imigrasi',
+                badgeColor: 'bg-emerald-100 text-emerald-900',
+                metaTag: 'Wajib Mutlak • Perlindungan & Keselamatan Anak',
+                summary: 'Protokol pemeriksaan latar belakang kriminal dan sertifikasi perlindungan anak yang menjadi syarat mutlak bekerja di lingkungan sekolah.',
+                functionReqs: 'Anda wajib menyerahkan SKCK tingkat Mabes Polri (dwibahasa Inggris–Indonesia) untuk registrasi guru maupun visa, serta mengurus Working With Children Check (WWCC) atau Blue Card setelah tiba di negara bagian Australia tujuan.',
+                costTime: 'Biaya: SKCK Mabes Polri Rp30.000 (ditambah biaya sidik jari/transportasi); WWCC Australia sekitar AUD $100 – $135.\nWaktu Proses: SKCK Mabes 1–3 hari kerja; WWCC 2–4 minggu.',
+                challenges: 'SKCK tingkat Polsek/Polres/Polda tidak diterima untuk keperluan registrasi guru luar negeri maupun imigrasi NZ/Australia.',
+                tips: 'Pastikan Anda mengurus SKCK langsung di Baintelkam Mabes Polri (Jakarta) atau secara daring melalui aplikasi Super App Polri dengan memilih keperluan "Pindah/Bekerja di Luar Negeri".'
+            },
+            {
+                id: 'nz_curriculum_culture',
+                title: '10. Kurikulum & Budaya Sekolah NZ (NZC, NCEA, & Te Tiriti)',
+                category: 'Karier & Budaya Sekolah',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                metaTag: 'New Zealand • Pedagogi Inklusif & Nilai Lokal Māori',
+                summary: 'Pemahaman terhadap kerangka kurikulum Selandia Baru dan nilai budaya lokal yang selalu diuji saat wawancara kepala sekolah.',
+                functionReqs: 'Guru wajib memahami The New Zealand Curriculum (NZC) atau Te Whāriki (untuk PAUD), sistem kualifikasi SMA NCEA (National Certificate of Educational Achievement Level 1–3), serta komitmen terhadap prinsip Te Tiriti o Waitangi (kemitraan budaya Māori) dan nilai Manaakitanga (kepedulian & keramahan).',
+                costTime: 'Biaya: Gratis (seluruh dokumen kurikulum tersedia terbuka di situs Tāhūrangi / Ministry of Education NZ).\nWaktu Pelajaran Mandiri: 2 – 3 minggu sebelum wawancara.',
+                challenges: 'Guru dari Indonesia sering kali belum familiar dengan istilah-istilah bahasa Māori (Te Reo Māori) yang lumrah digunakan di kelas sehari-hari seperti kia ora, tamariki (anak-anak), kaiako (guru), dan whānau (keluarga).',
+                tips: 'Pelajari 15 kosakata dasar Te Reo Māori kelas dan jelaskan dalam wawancara bagaimana Anda menciptakan kelas yang hangat secara kultural (culturally responsive pedagogy).'
+            },
+            {
+                id: 'au_curriculum_apst',
+                title: '11. Kurikulum & Standar Guru Australia (ACARA v9.0 & APST)',
+                category: 'Karier & Budaya Sekolah',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                metaTag: 'Australia • Australian Curriculum & 7 Standar Profesi',
+                summary: 'Kerangka kurikulum nasional Australia dan 7 Standar Profesional Guru (APST) yang menjadi acuan evaluasi kinerja dan wawancara.',
+                functionReqs: 'Menguasai Australian Curriculum versi 9.0 (ACARA) hingga kelas 10 serta sertifikat senior negara bagian (seperti HSC di NSW, VCE di Victoria, QCE di Queensland), asesmen nasional NAPLAN, serta 7 Australian Professional Standards for Teachers (APST).',
+                costTime: 'Biaya: Gratis melalui situs australiancurriculum.edu.au dan aitsl.edu.au.\nWaktu Pelajaran Mandiri: 2 – 3 minggu.',
+                challenges: 'Sistem pendidikan Australia sangat menekankan pada diferensiasi terdokumentasi (Individual Education Plans / IEP) bagi siswa beragam kemampuan dan kepatuhan ketat terhadap Child Safe Standards.',
+                tips: 'Susun jawaban wawancara Anda menggunakan kerangka STAR (Situation, Task, Action, Result) yang dikaitkan langsung dengan Standar APST 1–7.'
+            },
+            {
+                id: 'anz_job_interview',
+                title: '12. Strategi Melamar Kerja, CV Gaya ANZ, & Wawancara Sekolah',
+                category: 'Karier & Budaya Sekolah',
+                badgeColor: 'bg-purple-100 text-purple-900',
+                metaTag: 'Rekrutmen Sekolah • Education Gazette & Portal Negara Bagian',
+                summary: 'Teknik menyusun lamaran kerja, Cover Letter berbasis kriteria seleksi, dan menghadapi panel wawancara sekolah di NZ & AU.',
+                functionReqs: 'Lamaran guru di NZ/AU wajib menyertakan: (1) Cover Letter 1–2 halaman yang menjawab langsung kriteria lowongan, (2) CV profesional bergaya ANZ (tanpa foto, tanggal lahir, agama, atau status pernikahan), dan (3) daftar 2–3 Referee (atasan langsung yang bersedia dihubungi melalui telepon/email).',
+                costTime: 'Biaya: Gratis melamar langsung melalui portal resmi sekolah/pemerintah.\nWaktu Proses: 2 – 6 minggu dari pengiriman lamaran hingga penawaran kontrak.',
+                challenges: 'Banyak pelamar Indonesia mengirim CV bergaya lokal (memuat foto, biodata pribadi, dan hanya mendaftar tugas administratif) tanpa menonjolkan dampak pedagogis pada siswa.',
+                tips: 'Pantau lowongan puncak pada bulan Juli–November (untuk tahun ajaran baru yang dimulai akhir Januari/awal Februari di NZ dan Australia) dan hubungi kepala sekolah via email untuk memperkenalkan kualifikasi registrasi Anda.'
+            }
+        ];
+
+        // Dataset Matriks Komparasi (Tab 3 — 7 Parameter Kunci)
+        const COMPARE_PATHS_DATA = {
+            nz_direct: {
+                id: 'nz_direct',
+                title: 'New Zealand (Jalur Langsung / IQA)',
+                badge: 'IELTS 7.0 • Green List PR',
+                headerBg: 'bg-pounamuTeal-800',
+                params: [
+                    '1. Syarat Skor Bahasa Inggris',
+                    '2. Penyetaraan Ijazah S1 Indonesia',
+                    '3. Kebutuhan Pengalaman Mengajar',
+                    '4. Jalur Visa & Permanent Residency (PR)',
+                    '5. Estimasi Biaya Awal',
+                    '6. Kisaran Gaji Awal Guru',
+                    '7. Fokus Kekurangan Guru (Shortage)'
+                ],
+                values: [
+                    'IELTS Academic Overall 7.0 (min. 7.0 semua komponen) atau PTE Academic min. 65 di setiap komponen.',
+                    'Melalui NZQA IQA (NZQF Level 7/8). Wajib S1 Pendidikan + min. 45 hari praktik mengajar (Practicum).',
+                    'Bisa melamar mulai 0–2 tahun pengalaman, namun 2–5 tahun pengalaman sangat membantu mendapat tawaran kontrak & menaikkan tangga gaji.',
+                    'Green List Tier 1 (Straight to Residence): Langsung dapat mengajukan Resident Visa begitu memperoleh tawaran kontrak kerja dari sekolah terakreditasi.',
+                    '± Rp45 – 75 juta (IELTS, NZQA IQA NZD $746, Teaching Council NZD $514, Visa Kerja/Residen, & Tiket).',
+                    'NZD $61.329 – $103.086 / tahun (± Rp585 juta – Rp980 juta/tahun, diakui sesuai masa kerja di Indonesia).',
+                    'Secondary (Matematika, Sains, Teknologi), Early Childhood Education (ECE), serta Primary di berbagai wilayah.'
+                ]
+            },
+            au_direct: {
+                id: 'au_direct',
+                title: 'Australia (Jalur Langsung / AITSL)',
+                badge: 'IELTS 7.5/8.0 • Gaji Tertinggi',
+                headerBg: 'bg-aussieBlue-900',
+                params: [
+                    '1. Syarat Skor Bahasa Inggris',
+                    '2. Penyetaraan Ijazah S1 Indonesia',
+                    '3. Kebutuhan Pengalaman Mengajar',
+                    '4. Jalur Visa & Permanent Residency (PR)',
+                    '5. Estimasi Biaya Awal',
+                    '6. Kisaran Gaji Awal Guru',
+                    '7. Fokus Kekurangan Guru (Shortage)'
+                ],
+                values: [
+                    'IELTS Academic Overall 7.5 (min. Speaking 8.0, Listening 8.0, Reading 7.0, Writing 7.0) atau PTE Academic setara.',
+                    'Melalui AITSL Skills Assessment. Wajib min. 4 tahun studi tinggi termasuk min. 1 tahun ITE + 45 hari Supervised Practicum.',
+                    'Bisa mengajukan AITSL sejak lulus S1 Pendidikan, namun 3–5+ tahun pengalaman memberikan tambahan poin berharga pada sistem EOI SkillSelect.',
+                    'Skilled Independent (189), State Nominated (190), Regional (491), atau Employer Sponsored (482) — diproses prioritas untuk profesi guru.',
+                    '± Rp75 – 115 juta (IELTS, AITSL AUD $1.050, Registrasi Negara Bagian, Visa PR Subclass 189/190 AUD $4.770, & Tiket).',
+                    'AUD $80.000 – $122.000+ / tahun (± Rp830 juta – Rp1,27 miliar/tahun + Superannuation pensiun 11,5%–12%).',
+                    'Secondary STEM, Special Education, Early Childhood (ECE), serta guru regional di NSW, Victoria, Queensland, & WA.'
+                ]
+            },
+            study_ite: {
+                id: 'study_ite',
+                title: 'Jalur Studi (GradDip / Master of Teaching)',
+                badge: 'Solusi Non-Pendidikan • IELTS Waiver',
+                headerBg: 'bg-southernGold-600',
+                params: [
+                    '1. Syarat Skor Bahasa Inggris',
+                    '2. Penyetaraan Ijazah S1 Indonesia',
+                    '3. Kebutuhan Pengalaman Mengajar',
+                    '4. Jalur Visa & Permanent Residency (PR)',
+                    '5. Estimasi Biaya Awal',
+                    '6. Kisaran Gaji Awal Guru',
+                    '7. Fokus Kekurangan Guru (Shortage)'
+                ],
+                values: [
+                    'Syarat masuk kuliah lebih rendah (IELTS 6.5–7.0); setelah lulus kuliah di NZ/AU otomatis dibebaskan dari syarat IELTS 7.5/8.0 registrasi guru!',
+                    'Terbuka lebar bagi lulusan S1 Non-Pendidikan (S.Si., S.T., S.E., S.Hum.) maupun S1 Pendidikan yang ingin mendapat gelar lokal.',
+                    'Tidak diwajibkan memiliki pengalaman mengajar sebelumnya (0 tahun bisa mendaftar).',
+                    'Student Visa → Post-Study Work Visa (hingga 3 tahun) → Registrasi Guru Lokal → Green List PR (NZ) atau Skilled Visa 189/190 (AU).',
+                    '± Rp350 – 850 juta (biaya kuliah 1 thn GradDip NZ atau 2 thn Master AU + biaya hidup; dapat dibiayai beasiswa LPDP / Manaaki NZ).',
+                    'Sama dengan lulusan lokal: mulai NZD $64.000+ (NZ) atau AUD $82.000+ (AU) begitu lulus dan terakreditasi.',
+                    'Sangat diminati sekolah untuk lulusan S1 Sains/Teknik/IT/Bisnis yang mengambil spesialisasi mengajar Secondary STEM.'
+                ]
+            },
+            graddip_nz: {
+                id: 'graddip_nz',
+                title: 'Graduate Diploma in Teaching NZ (1 Tahun)',
+                badge: 'Cepat 1 Tahun • Hemat Biaya',
+                headerBg: 'bg-pounamuTeal-700',
+                params: [
+                    '1. Syarat Skor Bahasa Inggris',
+                    '2. Penyetaraan Ijazah S1 Indonesia',
+                    '3. Kebutuhan Pengalaman Mengajar',
+                    '4. Jalur Visa & Permanent Residency (PR)',
+                    '5. Estimasi Biaya Awal',
+                    '6. Kisaran Gaji Awal Guru',
+                    '7. Fokus Kekurangan Guru (Shortage)'
+                ],
+                values: [
+                    'IELTS Academic 7.0 untuk masuk program; bebas tes ulang setelah lulus karena kualifikasi ITE diperoleh di Selandia Baru.',
+                    'Menerima ijazah S1 berbagai jurusan (selama relevan dengan subjek ajar Secondary atau minat ECE) melalui penilaian NZQA.',
+                    'Tidak wajib memiliki pengalaman mengajar formal sebelumnya; praktik mengajar langsung difasilitasi kampus di sekolah NZ.',
+                    'Lulus 1 tahun → Post-Study Work Visa → Registrasi Teaching Council NZ → Langsung memenuhi syarat Green List Straight to Residence.',
+                    '± NZD $32.000 – $38.000 biaya kuliah (1 tahun penuh) + bukti dana hidup NZD $20.000.',
+                    'NZD $64.083+ / tahun pada tahun pertama setelah lulus.',
+                    'Secondary Teaching (Matematika, Sains, Bahasa, Teknologi) & Early Childhood Education.'
+                ]
+            },
+            master_au: {
+                id: 'master_au',
+                title: 'Master of Teaching Australia (2 Tahun)',
+                badge: 'Gelar S2 • Hak Kerja 2–3 Thn',
+                headerBg: 'bg-aussieBlue-800',
+                params: [
+                    '1. Syarat Skor Bahasa Inggris',
+                    '2. Penyetaraan Ijazah S1 Indonesia',
+                    '3. Kebutuhan Pengalaman Mengajar',
+                    '4. Jalur Visa & Permanent Residency (PR)',
+                    '5. Estimasi Biaya Awal',
+                    '6. Kisaran Gaji Awal Guru',
+                    '7. Fokus Kekurangan Guru (Shortage)'
+                ],
+                values: [
+                    'IELTS Academic 7.0 (beberapa kampus 7.5) untuk masuk kuliah; saat lulus langsung mendapat IELTS Waiver untuk VIT/NESA/QCT & AITSL!',
+                    'Menerima S1 Non-Pendidikan (dengan studi relevan untuk Secondary) atau S1 semua jurusan (untuk Primary/ECE).',
+                    'Tidak diwajibkan; mencakup minimal 60 hari penempatan praktik mengajar terbimbing di sekolah Australia.',
+                    'Lulus S2 → Temporary Graduate Visa (Subclass 485) → Registrasi Guru Negara Bagian → Skilled Migration 189/190/491.',
+                    '± AUD $68.000 – $88.000 total biaya kuliah 2 tahun (dapat didanai penuh oleh Beasiswa LPDP Reguler/PTUD).',
+                    'AUD $82.000 – $86.000 / tahun pada tingkat Graduate Teacher.',
+                    'Secondary STEM, Special & Inclusive Education, serta Early Childhood.'
+                ]
+            }
+        };
+
+        // 6 Soal Kuis Studi Kasus Guru Indonesia ke NZ/AU (Tab 5)
+        const QUIZ_QUESTIONS = [
+            {
+                q: "1. Ibu Rina adalah lulusan S1 Pendidikan Bahasa Inggris dari universitas di Indonesia dan telah mengajar penuh waktu selama 3 tahun di sekolah nasional. Ia baru saja meraih skor IELTS Academic Overall 7.0 (Listening 7.5, Reading 7.0, Writing 7.0, Speaking 7.0). Negara mana yang sudah dapat langsung ia tuju melalui jalur penyetaraan kualifikasi tanpa harus mengulang tes IELTS?",
+                options: [
+                    "Australia (melalui AITSL), karena skor minimal Speaking dan Listening Australia adalah 7.0",
+                    "New Zealand (melalui NZQA IQA & Teaching Council NZ), karena ambang batas resmi New Zealand adalah IELTS Academic 7.0 di seluruh komponen, sedangkan Australia mewajibkan Speaking & Listening minimal 8.0",
+                    "Keduanya belum bisa karena wajib mengambil kuliah S2 terlebih dahulu",
+                    "Tidak ada yang bisa karena gelar S1 Pendidikan Indonesia tidak diakui di Oceania"
+                ],
+                answer: 1,
+                explain: "Teaching Council of Aotearoa New Zealand mensyaratkan IELTS Academic Overall 7.0 dengan minimal 7.0 pada keempat komponen. Sebaliknya, AITSL dan otoritas negara bagian Australia mensyaratkan IELTS Academic Overall 7.5 dengan minimal 8.0 pada Speaking dan Listening."
+            },
+            {
+                q: "2. Pak Dimas adalah lulusan S1 Kimia Murni (S.Si. — Non-Kependidikan) yang telah bekerja sebagai guru Kimia di sebuah SMA swasta di Jakarta selama 4 tahun. Ia ingin menjadi guru SMA resmi di Selandia Baru atau Australia. Mengapa ia tidak bisa langsung lolos penyetaraan registrasi guru hanya dengan ijazah S.Si. dan surat pengalaman kerja?",
+                options: [
+                    "Karena mata pelajaran Kimia tidak diajarkan di SMA New Zealand dan Australia",
+                    "Karena baik NZQA/Teaching Council NZ maupun AITSL Australia mewajibkan kualifikasi pendidikan guru formal (Initial Teacher Education / ITE) yang mencakup minimal 45 hari praktik mengajar terbimbing di bawah supervisi universitas. Solusinya adalah mengambil Graduate Diploma in Teaching (1 tahun di NZ) atau Master of Teaching (2 tahun di AU)",
+                    "Karena usianya sudah di atas 25 tahun",
+                    "Karena guru Sains di NZ/AU wajib memiliki gelar Doktor (Ph.D.)"
+                ],
+                answer: 1,
+                explain: "Pengalaman mengajar tanpa gelar/sertifikat pendidikan guru formal (ITE) tidak menggantikan syarat kualifikasi akademik. Bagi lulusan S1 Non-Pendidikan, jalur yang tepat dan tercepat adalah mengambil Graduate Diploma in Teaching (1 tahun di NZ) atau Master of Teaching (2 tahun di AU), yang sekaligus memberikan hak kerja pasca-studi dan pembebasan syarat IELTS 8.0."
+            },
+            {
+                q: "3. Seorang guru Matematika dari Surabaya memperoleh skor IELTS Academic tes pertama: Overall 7.5 (Listening 8.0, Reading 7.5, Writing 7.0, Speaking 7.5). Ia kurang 0,5 poin pada komponen Speaking untuk memenuhi syarat AITSL Australia (Speaking 8.0). Apa langkah paling efisien yang diizinkan regulasi?",
+                options: [
+                    "Mengajukan banding tanpa bukti atau memalsukan angka di sertifikat",
+                    "Mengambil tes IELTS kedua dalam rentang waktu 6 bulan (atau memanfaatkan One Skill Retake jika diterima otoritas tujuan) untuk mengejar Speaking 8.0, lalu menggabungkan hasil kedua tes tersebut selama skor keseluruhan tetap ≥7.5 dan tidak ada komponen di bawah 7.0",
+                    "Menyerah pada profesi guru dan pindah ke bidang perhotelan",
+                    "Mengirimkan sertifikat TOEFL ITP sebagai pengganti"
+                ],
+                answer: 1,
+                explain: "AITSL Australia mengizinkan pemohon menggabungkan hasil dari maksimal 2 kali tes IELTS Academic dalam periode 6 bulan (selama kedua tes mencapai Overall ≥7.5 dan seluruh komponen ≥7.0). Selain itu, banyak otoritas kini juga menerima IELTS One Skill Retake."
+            },
+            {
+                q: "4. Setelah lolos registrasi di Teaching Council New Zealand dan mendapatkan tawaran kontrak mengajar di sebuah sekolah negeri di Auckland, seorang guru Indonesia menerima surat penawaran gaji awal (Step 1 — lulusan baru), padahal ia memiliki 6 tahun pengalaman mengajar penuh waktu di sekolah formal di Indonesia. Dokumen apa yang harus ia ajukan untuk menaikkan posisi tangga gajinya?",
+                options: [
+                    "Foto kegiatan mengajar di media sosial",
+                    "Pengajuan Salary Assessment kepada Kementerian Pendidikan NZ (atau departemen pendidikan negara bagian AU) dengan melampirkan Statement of Service resmi dari sekolah-sekolah di Indonesia yang mencantumkan tanggal kerja, status full-time, dan rincian tugas mengajar",
+                    "Surat keterangan kelakuan baik dari RT/RW setempat",
+                    "Tangga gaji di NZ dan AU mutlak dimulai dari Step 1 bagi seluruh guru pendatang"
+                ],
+                answer: 1,
+                explain: "Melalui proses Salary Assessment resmi, pengalaman mengajar penuh waktu yang relevan di sekolah formal di Indonesia diakui untuk menempatkan guru pada tangga gaji (Salary Step) yang sesuai—sering kali meningkatkan gaji tahunan sebesar NZD $15.000 – $30.000 lebih tinggi dibandingkan tingkat lulusan baru."
+            },
+            {
+                q: "5. Apa perbedaan mendasar antara sistem pendaftaran izin praktik mengajar di New Zealand dibandingkan dengan di Australia?",
+                options: [
+                    "Di New Zealand izin mengajar bersifat terpusat secara nasional melalui Teaching Council of Aotearoa New Zealand (berlaku untuk seluruh negara), sedangkan di Australia izin mengajar diatur secara terpisah oleh masing-masing otoritas negara bagian (seperti VIT di Victoria, NESA di NSW, QCT di Queensland, dan TRBWA di Western Australia)",
+                    "Di Australia tidak diperlukan registrasi profesi guru sama sekali",
+                    "Di New Zealand guru mendaftar ke setiap kota satu per satu",
+                    "Keduanya dikelola oleh Kementerian Pendidikan Indonesia"
+                ],
+                answer: 0,
+                explain: "New Zealand memiliki satu sistem registrasi terpusat (Teaching Council NZ) yang berlaku nasional. Sebaliknya, karena Australia berbentuk negara federasi, setiap negara bagian dan teritori memiliki badan regulator profesi guru sendiri yang terpisah dari penilaian imigrasi AITSL."
+            },
+            {
+                q: "6. Dalam sesi wawancara daring dengan Kepala Sekolah di Melbourne (Australia) atau Wellington (New Zealand), panelis menanyakan: 'Bagaimana Anda menangani siswa yang sering mengganggu kelas dan tertinggal secara akademik?' Pendekatan mana yang paling sesuai dengan standar budaya sekolah Oceania?",
+                options: [
+                    "Menghukum siswa berdiri di depan kelas dan menurunkan nilai akademiknya sebagai efek jera",
+                    "Menerapkan pendekatan restoratif dan suportif: berbicara secara empatik secara pribadi untuk memahami akar masalah, menerapkan diferensiasi materi/scaffolding sesuai kebutuhan belajarnya, serta berkolaborasi dengan orang tua dan koordinator kesejahteraan siswa (Pastoral Care / Learning Support)",
+                    "Mengeluarkan siswa tersebut dari kelas setiap kali ia bertanya",
+                    "Mengabaikan siswa tersebut dan hanya fokus mengajar siswa yang pintar"
+                ],
+                answer: 1,
+                explain: "Sekolah di New Zealand dan Australia sangat menjunjung tinggi kesejahteraan siswa (student wellbeing), pendekatan disiplin restoratif (restorative practice), diferensiasi inklusif, dan protokol Child Safeguarding. Jawaban yang menunjukkan empati, strategi diferensiasi konkret, dan kerja tim lintas staf selalu mendapat penilaian tertinggi."
+            }
+        ];
+
+        /* -------------------------------------------------------------------
+         * 2. STATE APLIKASI & SISTEM PELACAKAN AKTIVITAS (LOCALSTORAGE)
+         * ------------------------------------------------------------------- */
+        const STORAGE_KEY = 'anzacteach_activity_log';
+        let activityLog = [];
+        let compareColumnCount = 3;
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let analyticsChartInstance = null;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadActivityLog();
+            renderCatalog12Grid();
+            initCompareDropdowns();
+            applyComparePreset('default_3', false);
+            runEligibilitySimulator(false);
+            renderQuiz();
+            refreshAllBadgesAndAnalytics();
+        });
+
+        function loadActivityLog() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) activityLog = parsed;
+                }
+            } catch (e) {
+                activityLog = [];
+            }
+        }
+
+        function saveActivityLog() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+            } catch (e) {
+                console.warn('Gagal menyimpan log:', e);
+            }
+        }
+
+        function trackActivity(itemName, categoryName, pulseBadgeId = null) {
+            const nowStr = new Date().toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+
+            let entry = activityLog.find(item => item.name === itemName);
+            if (entry) {
+                entry.count += 1;
+                entry.lastTime = nowStr;
+            } else {
+                entry = {
+                    name: itemName,
+                    category: categoryName,
+                    count: 1,
+                    lastTime: nowStr
+                };
+                activityLog.push(entry);
+            }
+
+            saveActivityLog();
+            refreshAllBadgesAndAnalytics();
+            showToast(`Tercatat: ${itemName} (+1)`);
+
+            if (pulseBadgeId) {
+                const badgeEl = document.getElementById(pulseBadgeId);
+                if (badgeEl) {
+                    badgeEl.classList.remove('counter-pulse');
+                    void badgeEl.offsetWidth;
+                    badgeEl.classList.add('counter-pulse');
+                }
+            }
+        }
+
+        function getCount(itemName) {
+            const found = activityLog.find(i => i.name === itemName);
+            return found ? found.count : 0;
+        }
+
+        /* -------------------------------------------------------------------
+         * 3. PEMBARUAN BADGE REAL-TIME & MODAL ANALITIK
+         * ------------------------------------------------------------------- */
+        function refreshAllBadgesAndAnalytics() {
+            // 1. Update Nav Tab Counters (Desktop & Mobile)
+            const navMap = [
+                { key: 'Tab 1: Beranda & Peta Jalur', desk: 'nav-count-beranda', mob: 'mob-count-beranda' },
+                { key: 'Tab 2: 12 Persyaratan & Lembaga', desk: 'nav-count-katalog', mob: 'mob-count-katalog' },
+                { key: 'Tab 3: Komparasi NZ vs AU', desk: 'nav-count-komparasi', mob: 'mob-count-komparasi' },
+                { key: 'Tab 4: Simulator Kelayakan & Biaya', desk: 'nav-count-simulator', mob: 'mob-count-simulator' },
+                { key: 'Tab 5: Kuis Studi Kasus', desk: 'nav-count-kuis', mob: 'mob-count-kuis' }
+            ];
+            navMap.forEach(n => {
+                const c = getCount(n.key);
+                const dEl = document.getElementById(n.desk);
+                const mEl = document.getElementById(n.mob);
+                if (dEl) dEl.innerText = c;
+                if (mEl) mEl.innerText = c;
+            });
+
+            // 2. Update 6 Tahap Roadmap & 4 Pilar Badges
+            let totalRoadmapClicks = 0;
+            ROADMAP_6_STEPS.forEach((step, idx) => {
+                const c = getCount(step.trackName);
+                totalRoadmapClicks += c;
+                const el = document.getElementById(`badge-step-${idx}`);
+                if (el) el.innerText = `👁️ ${c}x`;
+            });
+            const roadmapBadge = document.getElementById('badge-roadmap-clicks');
+            if (roadmapBadge) roadmapBadge.innerText = `👁️ ${totalRoadmapClicks}x tahap alur dipelajari`;
+
+            Object.values(PILAR_DETAILS).forEach(p => {
+                const el = document.getElementById(p.badgeId);
+                if (el) el.innerText = `👁️ ${getCount(p.trackName)}x dipelajari`;
+            });
+
+            // 3. Update 12 Panduan Badges
+            CATALOG_12_GUIDES.forEach(item => {
+                const el = document.getElementById(`badge-guide-${item.id}`);
+                if (el) el.innerText = `👁️ ${getCount(`Panduan NZ/AU: ${item.title}`)}x dipelajari`;
+            });
+
+            // 4. Update Komparasi, Simulator & Kuis Badges
+            const compBadge = document.getElementById('badge-compare-view');
+            if (compBadge) compBadge.innerText = `👁️ ${getCount('Komparasi: Bandingkan NZ vs AU')}x komparasi dianalisis`;
+
+            const simBadge = document.getElementById('badge-sim-run');
+            if (simBadge) simBadge.innerText = `👁️ ${getCount('Simulator: Kelayakan & Biaya NZ/AU')}x simulasi dijalankan`;
+
+            const quizBadge = document.getElementById('badge-quiz-count');
+            if (quizBadge) quizBadge.innerText = `👁️ ${getCount('Kuis: Jawab Studi Kasus NZ/AU')}x soal dijawab`;
+
+            // 5. Total Klik Global
+            const totalAll = activityLog.reduce((sum, item) => sum + item.count, 0);
+            document.getElementById('header-total-clicks').innerText = `${totalAll} Klik`;
+            document.getElementById('fab-total-clicks').innerText = `${totalAll} Interaksi`;
+            document.getElementById('modal-total-clicks').innerText = totalAll;
+
+            // 6. Kategori Teraktif
+            const catTotals = {};
+            activityLog.forEach(item => {
+                catTotals[item.category] = (catTotals[item.category] || 0) + item.count;
+            });
+            let topCat = '-';
+            let maxVal = 0;
+            Object.entries(catTotals).forEach(([cat, val]) => {
+                if (val > maxVal) {
+                    maxVal = val;
+                    topCat = cat;
+                }
+            });
+            document.getElementById('modal-top-category').innerText = topCat;
+
+            // 7. Persentase Cakupan Materi (12 Panduan NZ/AU)
+            const targetKeys = new Set(CATALOG_12_GUIDES.map(m => `Panduan NZ/AU: ${m.title}`));
+            const exploredCount = activityLog.filter(item => targetKeys.has(item.name)).length;
+            const totalModules = targetKeys.size; // 12
+            const pct = Math.min(100, Math.round((exploredCount / totalModules) * 100));
+
+            document.getElementById('modal-progress-bar').style.width = `${pct}%`;
+            document.getElementById('modal-progress-percent').innerText = `${pct}%`;
+            document.getElementById('modal-coverage-detail').innerText = `${exploredCount} dari ${totalModules} panduan dipelajari`;
+
+            // 8. Top 5 Materi Terpopuler
+            const top5 = [...activityLog].sort((a, b) => b.count - a.count).slice(0, 5);
+            const top5El = document.getElementById('top-5-list');
+            if (top5.length === 0) {
+                top5El.innerHTML = `<p class="text-slate-400 italic py-4 text-center">Belum ada interaksi tercatat. Klik tahap alur, pilar, atau salah satu dari 12 Panduan NZ/AU untuk mulai belajar!</p>`;
+            } else {
+                top5El.innerHTML = top5.map((item, idx) => `
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="truncate pr-2 font-semibold text-slate-700">
+                            <span class="inline-block w-5 text-pounamuTeal-700 font-extrabold">#${idx + 1}</span> ${item.name}
+                        </span>
+                        <span class="bg-southernGold-100 text-southernGold-700 px-2 py-0.5 rounded-md font-mono font-extrabold shrink-0">${item.count}x</span>
+                    </div>
+                `).join('');
+            }
+
+            // 9. Tabel Log Interaksi
+            const tbody = document.getElementById('analytics-log-tbody');
+            if (activityLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 italic">Belum ada data aktivitas belajar.</td></tr>`;
+            } else {
+                const reversed = [...activityLog].reverse();
+                tbody.innerHTML = reversed.map(item => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-2.5 font-semibold text-slate-800">${item.name}</td>
+                        <td class="p-2.5 text-slate-500">${item.category}</td>
+                        <td class="p-2.5 text-center font-extrabold text-pounamuTeal-700 font-mono">${item.count}</td>
+                        <td class="p-2.5 text-right text-slate-400 text-[11px] font-mono">${item.lastTime}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // 10. Chart.js Doughnut
+            renderDoughnutChart(catTotals);
+        }
+
+        function renderDoughnutChart(catTotals) {
+            const canvas = document.getElementById('analyticsChart');
+            const emptyMsg = document.getElementById('chart-empty-msg');
+            if (!canvas) return;
+
+            const labels = Object.keys(catTotals);
+            const values = Object.values(catTotals);
+
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+                analyticsChartInstance = null;
+            }
+
+            if (labels.length === 0) {
+                canvas.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            analyticsChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            '#0f766e', // Pounamu Deep Teal
+                            '#1e3a8a', // Australian Navy/Blue
+                            '#f59e0b', // Southern Cross Gold
+                            '#0f172a', // Oceania Navy
+                            '#14b8a6', // Teal 500
+                            '#2563eb', // Blue 600
+                            '#d97706'  // Amber 600
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ` ${ctx.label}: ${ctx.parsed} klik`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            while (container.children.length >= 3) {
+                container.removeChild(container.firstChild);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = "bg-oceaniaNavy-950/95 text-white border border-southernGold-500/70 text-xs px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center space-x-2.5 transition-all duration-300 transform translate-x-4 opacity-0";
+            toast.innerHTML = `
+                <span class="w-5 h-5 rounded-full bg-pounamuTeal-700 text-southernGold-400 flex items-center justify-center text-[10px] shrink-0">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="truncate font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 2200);
+        }
+
+        /* -------------------------------------------------------------------
+         * 4. NAVIGASI ANTAR TAB
+         * ------------------------------------------------------------------- */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`sec-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-pounamuTeal-700', 'text-white', 'shadow', 'border', 'border-southernGold-400/50');
+                btn.classList.add('text-slate-300');
+            });
+            const activeDesk = document.getElementById(`nav-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('bg-pounamuTeal-700', 'text-white', 'shadow', 'border', 'border-southernGold-400/50');
+                activeDesk.classList.remove('text-slate-300');
+            }
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-pounamuTeal-700', 'text-white');
+                btn.classList.add('bg-white/10', 'text-slate-300');
+            });
+            const activeMob = document.getElementById(`mob-nav-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('bg-pounamuTeal-700', 'text-white');
+                activeMob.classList.remove('bg-white/10', 'text-slate-300');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* -------------------------------------------------------------------
+         * 5. MODAL DETAIL 6 TAHAP ROADMAP & 4 PILAR (TAB 1)
+         * ------------------------------------------------------------------- */
+        function openRoadmapStepModal(stepIdx) {
+            const step = ROADMAP_6_STEPS[stepIdx];
+            if (!step) return;
+
+            trackActivity(step.trackName, 'Beranda & Peta Jalur', `badge-step-${stepIdx}`);
+            const mainBadge = document.getElementById('badge-roadmap-clicks');
+            if (mainBadge) {
+                mainBadge.classList.remove('counter-pulse');
+                void mainBadge.offsetWidth;
+                mainBadge.classList.add('counter-pulse');
+            }
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-southernGold-500/20 text-southernGold-400 border border-southernGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Panduan Langkah Demi Langkah
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${step.stepTitle}</h3>
+                <p class="text-xs text-slate-300 font-mono mt-0.5">${step.duration}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-southernGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(step.trackName)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <p class="text-slate-700 leading-relaxed font-medium">${step.overview}</p>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                    <h4 class="font-extrabold text-oceaniaNavy-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-list-check text-pounamuTeal-700"></i>
+                        <span>Checklist Dokumen & Aksi yang Harus Disiapkan:</span>
+                    </h4>
+                    <ul class="space-y-1.5">
+                        ${step.checklist.map(c => `
+                            <li class="flex items-start space-x-2 text-slate-700">
+                                <i class="fa-solid fa-circle-check text-pounamuTeal-600 mt-0.5 shrink-0"></i>
+                                <span>${c}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                <div class="bg-aussieBlue-50 p-4 rounded-2xl border border-aussieBlue-200 space-y-1.5">
+                    <h4 class="font-extrabold text-aussieBlue-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-scale-balanced text-aussieBlue-700"></i>
+                        <span>Perbandingan Teknis New Zealand vs Australia:</span>
+                    </h4>
+                    <p class="text-aussieBlue-950 leading-relaxed whitespace-pre-line">${step.nzVsAuNote}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function openPilarModal(pilarKey) {
+            const data = PILAR_DETAILS[pilarKey];
+            if (!data) return;
+
+            trackActivity(data.trackName, 'Beranda & Peta Jalur', data.badgeId);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-southernGold-500/20 text-southernGold-400 border border-southernGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    Pilar Krusial Guru Indonesia ke NZ & AU
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${data.title}</h3>
+                <p class="text-xs text-slate-300 mt-1">${data.subtitle}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-southernGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(data.trackName)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-oceaniaNavy-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-book-open text-pounamuTeal-700"></i>
+                        <span>${data.section1Title}</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed whitespace-pre-line">${data.section1Body}</p>
+                </div>
+
+                <div class="bg-pounamuTeal-50 p-4 rounded-2xl border border-pounamuTeal-200 space-y-1.5">
+                    <h4 class="font-extrabold text-pounamuTeal-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-lightbulb text-southernGold-600"></i>
+                        <span>${data.section2Title}</span>
+                    </h4>
+                    <p class="text-pounamuTeal-950 leading-relaxed whitespace-pre-line">${data.section2Body}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('modal-detail').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 6. TAB 2: KATALOG 12 PERSYARATAN, LEMBAGA, & JALUR STRATEGIS
+         * ------------------------------------------------------------------- */
+        function renderCatalog12Grid() {
+            const container = document.getElementById('catalog-12-grid');
+            if (!container) return;
+
+            const catFilter = document.getElementById('katalog-cat-filter').value;
+            const query = (document.getElementById('katalog-search').value || '').toLowerCase();
+
+            const filtered = CATALOG_12_GUIDES.filter(item => {
+                const matchCat = catFilter === 'Semua' || item.category === catFilter;
+                const matchQuery = item.title.toLowerCase().includes(query) ||
+                    item.summary.toLowerCase().includes(query) ||
+                    item.metaTag.toLowerCase().includes(query) ||
+                    item.functionReqs.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+                        <i class="fa-solid fa-passport text-3xl text-slate-300"></i>
+                        <p class="text-sm font-bold text-slate-600">Tidak ada panduan yang cocok dengan filter atau kata kunci Anda.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const count = getCount(`Panduan NZ/AU: ${item.title}`);
+                return `
+                    <div onclick="openGuideDetailModal('${item.id}')" class="bg-white rounded-2xl border-2 border-slate-200/90 hover:border-pounamuTeal-600 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col justify-between p-5 space-y-4 group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.badgeColor}">
+                                    ${item.category}
+                                </span>
+                                <span id="badge-guide-${item.id}" class="counter-badge bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-200 shrink-0">
+                                    👁️ ${count}x dipelajari
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-base group-hover:text-pounamuTeal-800 transition leading-snug">${item.title}</h4>
+                                <span class="text-[11px] font-mono text-aussieBlue-800 font-bold block mt-0.5">${item.metaTag}</span>
+                                <p class="text-xs text-slate-600 leading-relaxed mt-2">${item.summary}</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-pounamuTeal-700 group-hover:underline">
+                            <span>Bedah 4 Aspek: Syarat, Biaya & Tips</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openGuideDetailModal(guideId) {
+            const item = CATALOG_12_GUIDES.find(m => m.id === guideId);
+            if (!item) return;
+
+            trackActivity(`Panduan NZ/AU: ${item.title}`, '12 Panduan', `badge-guide-${item.id}`);
+
+            const header = document.getElementById('detail-modal-header');
+            header.innerHTML = `
+                <button onclick="closeDetailModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="bg-southernGold-500/20 text-southernGold-400 border border-southernGold-500/40 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                    ${item.category}
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1.5 text-white">${item.title}</h3>
+                <p class="text-xs text-slate-300 font-mono mt-0.5">${item.metaTag}</p>
+                <div class="mt-2.5 inline-flex items-center space-x-2 bg-black/30 px-3 py-1 rounded-lg text-xs font-mono text-southernGold-400">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Telah Anda pelajari sebanyak <strong>${getCount(`Panduan NZ/AU: ${item.title}`)} kali</strong></span>
+                </div>
+            `;
+
+            const body = document.getElementById('detail-modal-body');
+            body.innerHTML = `
+                <!-- Aspek 1: Fungsi & Persyaratan Utama -->
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                    <h4 class="font-extrabold text-oceaniaNavy-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-file-shield text-pounamuTeal-700"></i>
+                        <span>1. Fungsi & Persyaratan Utama</span>
+                    </h4>
+                    <p class="text-slate-700 leading-relaxed">${item.functionReqs}</p>
+                </div>
+
+                <!-- Aspek 2: Biaya & Estimasi Waktu -->
+                <div class="bg-aussieBlue-50 p-4 rounded-2xl border border-aussieBlue-200 space-y-1.5">
+                    <h4 class="font-extrabold text-aussieBlue-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-coins text-aussieBlue-700"></i>
+                        <span>2. Biaya & Estimasi Waktu</span>
+                    </h4>
+                    <p class="text-aussieBlue-950 leading-relaxed whitespace-pre-line">${item.costTime}</p>
+                </div>
+
+                <!-- Aspek 3: Tantangan Umum Guru Indonesia -->
+                <div class="bg-rose-50 p-4 rounded-2xl border border-rose-200 space-y-1.5">
+                    <h4 class="font-extrabold text-rose-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-700"></i>
+                        <span>3. Tantangan Umum Guru Indonesia</span>
+                    </h4>
+                    <p class="text-rose-950 leading-relaxed">${item.challenges}</p>
+                </div>
+
+                <!-- Aspek 4: Tips Strategis Lolos -->
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 space-y-1.5">
+                    <h4 class="font-extrabold text-amber-950 text-sm flex items-center space-x-2">
+                        <i class="fa-solid fa-lightbulb text-southernGold-600"></i>
+                        <span>4. Tips Strategis Lolos</span>
+                    </h4>
+                    <p class="text-amber-950 leading-relaxed">${item.tips}</p>
+                </div>
+            `;
+
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+         * 7. TAB 3: MATRIKS KOMPARASI NEW ZEALAND VS AUSTRALIA (7 PARAMETER)
+         * ------------------------------------------------------------------- */
+        function initCompareDropdowns() {
+            const allItems = Object.values(COMPARE_PATHS_DATA);
+            [1, 2, 3].forEach(col => {
+                const sel = document.getElementById(`comp-dim-${col}`);
+                if (!sel) return;
+                sel.innerHTML = allItems.map(d => `<option value="${d.id}">${d.title}</option>`).join('');
+            });
+        }
+
+        function applyComparePreset(presetKey, shouldTrack = true) {
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.className = "preset-btn px-3.5 py-2 rounded-xl bg-white text-slate-700 border border-slate-300 hover:border-pounamuTeal-600 transition";
+            });
+            const activeBtn = document.getElementById(`preset-btn-${presetKey}`);
+            if (activeBtn) {
+                activeBtn.className = "preset-btn px-3.5 py-2 rounded-xl bg-oceaniaNavy-900 text-southernGold-400 shadow transition";
+            }
+
+            if (presetKey === 'default_3') {
+                setCompareColumnCount(3, false);
+                document.getElementById('comp-dim-1').value = 'nz_direct';
+                document.getElementById('comp-dim-2').value = 'au_direct';
+                document.getElementById('comp-dim-3').value = 'study_ite';
+            } else if (presetKey === 'nz_vs_au_direct') {
+                setCompareColumnCount(2, false);
+                document.getElementById('comp-dim-1').value = 'nz_direct';
+                document.getElementById('comp-dim-2').value = 'au_direct';
+            } else if (presetKey === 'study_nz_vs_au') {
+                setCompareColumnCount(2, false);
+                document.getElementById('comp-dim-1').value = 'graddip_nz';
+                document.getElementById('comp-dim-2').value = 'master_au';
+            }
+
+            if (shouldTrack) {
+                trackActivity('Komparasi: Bandingkan NZ vs AU', 'NZ vs AU', 'badge-compare-view');
+                trackActivity(`Preset Komparasi: ${presetKey.replace(/_/g, ' ').toUpperCase()}`, 'NZ vs AU');
+            }
+
+            renderCompareTable();
+        }
+
+        function setCompareColumnCount(count, shouldTrack = true) {
+            compareColumnCount = count;
+            const btn2 = document.getElementById('btn-col-2');
+            const btn3 = document.getElementById('btn-col-3');
+            const box3 = document.getElementById('comp-dim-box-3');
+            const grid = document.getElementById('compare-dropdowns-grid');
+
+            if (count === 2) {
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-pounamuTeal-700 text-white transition";
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.add('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-4";
+            } else {
+                btn3.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-pounamuTeal-700 text-white transition";
+                btn2.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                box3.classList.remove('hidden');
+                grid.className = "grid grid-cols-1 md:grid-cols-3 gap-4";
+            }
+
+            if (shouldTrack) {
+                trackActivity(`Mode Komparasi ${count} Kolom`, 'NZ vs AU');
+            }
+            renderCompareTable();
+        }
+
+        function handleCompareDropdownChange(colNum) {
+            const sel = document.getElementById(`comp-dim-${colNum}`);
+            const chosen = COMPARE_PATHS_DATA[sel.value];
+            trackActivity('Komparasi: Bandingkan NZ vs AU', 'NZ vs AU', 'badge-compare-view');
+            if (chosen) {
+                trackActivity(`Pilih Komparasi: ${chosen.title}`, 'NZ vs AU');
+            }
+            renderCompareTable();
+        }
+
+        function renderCompareTable() {
+            const table = document.getElementById('compare-matrix-table');
+            if (!table) return;
+
+            const d1 = COMPARE_PATHS_DATA[document.getElementById('comp-dim-1').value] || COMPARE_PATHS_DATA.nz_direct;
+            const d2 = COMPARE_PATHS_DATA[document.getElementById('comp-dim-2').value] || COMPARE_PATHS_DATA.au_direct;
+            const d3 = compareColumnCount === 3 ? (COMPARE_PATHS_DATA[document.getElementById('comp-dim-3').value] || COMPARE_PATHS_DATA.study_ite) : null;
+
+            const selected = d3 ? [d1, d2, d3] : [d1, d2];
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-oceaniaNavy-950 text-white">
+                        <th class="p-4 font-extrabold w-48">7 Parameter Kunci</th>
+                        ${selected.map(dim => `
+                            <th class="p-4 font-extrabold ${dim.headerBg}">
+                                <span class="block text-[10px] font-mono uppercase tracking-wider text-southernGold-300 mb-0.5">${dim.badge}</span>
+                                <span class="text-sm">${dim.title}</span>
+                            </th>
+                        `).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                    ${d1.params.map((paramLabel, rowIdx) => `
+                        <tr class="hover:bg-slate-50 transition">
+                            <td class="p-4 font-bold text-slate-800 bg-slate-50">${paramLabel}</td>
+                            ${selected.map((dim, colIdx) => `
+                                <td class="p-4 text-slate-700 leading-relaxed ${colIdx === 1 ? 'bg-aussieBlue-50/25' : (colIdx === 2 ? 'bg-amber-50/25' : '')}">
+                                    ${dim.values[rowIdx] || '-'}
+                                </td>
+                            `).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+        }
+
+        /* -------------------------------------------------------------------
+         * 8. TAB 4: SIMULATOR KELAYAKAN & ESTIMASI BIAYA/WAKTU (NZ VS AU)
+         * ------------------------------------------------------------------- */
+        function runEligibilitySimulator(shouldTrack = true) {
+            if (shouldTrack) {
+                trackActivity('Simulator: Kelayakan & Biaya NZ/AU', 'Simulator', 'badge-sim-run');
+            }
+
+            const country = document.getElementById('sim-country').value;
+            const edu = document.getElementById('sim-education').value;
+            const subject = document.getElementById('sim-subject').value;
+            const ielts = parseFloat(document.getElementById('sim-ielts').value);
+            const exp = parseInt(document.getElementById('sim-exp').value, 10);
+
+            document.getElementById('val-sim-ielts').innerText = `IELTS ${ielts.toFixed(1)}`;
+            document.getElementById('val-sim-exp').innerText = `${exp} Tahun`;
+
+            // Hitung Skor Kesiapan (%)
+            let score = 35;
+
+            // Faktor Pendidikan
+            if (edu === 'spdp_ppg') score += 28;
+            else if (edu === 'spd_only') score += 22;
+            else score += 10; // Non-pendidikan memerlukan studi bridging
+
+            // Faktor Bidang Mengajar (Shortage bonus)
+            if (subject === 'stem' || subject === 'ece' || subject === 'special') score += 14;
+            else score += 8;
+
+            // Faktor Skor IELTS
+            if (country === 'au') {
+                if (ielts >= 8.0) score += 22;
+                else if (ielts >= 7.5) score += 18;
+                else if (ielts >= 7.0) score += 10;
+                else score += 3;
+            } else {
+                // NZ atau Bandingkan Keduanya
+                if (ielts >= 7.5) score += 22;
+                else if (ielts >= 7.0) score += 19;
+                else if (ielts >= 6.5) score += 11;
+                else score += 4;
+            }
+
+            // Faktor Pengalaman Mengajar
+            score += Math.min(12, exp * 2);
+            score = Math.min(99, Math.max(20, score));
+
+            // Tentukan Jalur Paling Realistis, Estimasi Biaya, Timeline, & Checklist
+            let badgeText = '';
+            let badgeClass = '';
+            let scoreSub = '';
+            let costIdr = '';
+            let costFx = '';
+            let timeline = '';
+            let timelineSub = '';
+            let recPath = '';
+            let pathDesc = '';
+            let checklist = [];
+
+            const isNonEd = edu === 'non_ed';
+
+            if (isNonEd) {
+                badgeText = 'Jalur Studi Bridging (ITE)';
+                badgeClass = 'text-[10px] font-extrabold px-3 py-1 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/50';
+                scoreSub = 'Wajib Ambil GradDip / Master';
+
+                if (country === 'au') {
+                    costIdr = 'Rp 680 – 850 Juta';
+                    costFx = '~AUD $68.000 (2 Thn Master)';
+                    timeline = '26 – 30 Bln';
+                    timelineSub = 'Kuliah 2 Thn + Registrasi';
+                    recPath = 'Master of Teaching (2 Tahun) di Australia + Post-Study Work Visa (485)';
+                    pathDesc = 'Karena latar belakang S1 Anda Non-Pendidikan, Australia mewajibkan gelar Master of Teaching (2 tahun). Keuntungannya, setelah lulus Anda otomatis mendapat pembebasan syarat IELTS 8.0 (IELTS Waiver) untuk mendaftar ke VIT/NESA/QCT dan memperoleh hak kerja pasca-studi.';
+                    checklist = [
+                        'Siapkan transkrip S1 dan targetkan skor masuk kuliah IELTS Academic 7.0 (atau 6.5 sesuai syarat universitas).',
+                        'Pertimbangkan pendaftaran Beasiswa LPDP (Reguler/PTUD) untuk menanggung penuh biaya kuliah S2 Master of Teaching di Australia.',
+                        'Pilih universitas terakreditasi AITSL yang menyediakan minimal 60 hari penempatan praktik mengajar di sekolah Australia.'
+                    ];
+                } else {
+                    costIdr = 'Rp 360 – 450 Juta';
+                    costFx = '~NZD $36.000 (1 Thn GradDip)';
+                    timeline = '14 – 18 Bln';
+                    timelineSub = 'Kuliah 1 Thn + Green List';
+                    recPath = 'Graduate Diploma in Teaching (1 Tahun) di New Zealand + Green List Straight to Residence';
+                    pathDesc = 'Bagi lulusan S1 Non-Pendidikan, program 1-year Graduate Diploma in Teaching di New Zealand adalah jalur paling cepat dan hemat biaya. Setelah lulus 1 tahun, Anda langsung memenuhi syarat registrasi Teaching Council NZ (bebas tes IELTS ulang) dan masuk jalur Green List PR!';
+                    checklist = [
+                        'Ajukan NZQA IQA untuk menilai kesetaraan gelar S1 Anda sebagai syarat masuk Graduate Diploma in Teaching.',
+                        'Capai skor IELTS Academic 7.0 (atau PTE 65) untuk memenuhi syarat masuk program pendidikan guru di universitas NZ.',
+                        'Siapkan bukti dana hidup (NZD $20.000) atau ajukan beasiswa Manaaki New Zealand Scholarships.'
+                    ];
+                }
+            } else {
+                // Lulusan S1 Pendidikan (dengan atau tanpa PPG)
+                if (country === 'au') {
+                    const meetsAuEnglish = ielts >= 7.5;
+                    badgeText = meetsAuEnglish ? 'Siap Registrasi Langsung AU' : 'Perlu Penguatan IELTS 7.5/8.0';
+                    badgeClass = meetsAuEnglish
+                        ? 'text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50'
+                        : 'text-[10px] font-extrabold px-3 py-1 rounded-full bg-sky-500/25 text-sky-200 border border-sky-400/50';
+                    scoreSub = meetsAuEnglish ? 'Memenuhi Syarat AITSL' : 'Fokus Target Speaking/Listening 8.0';
+                    costIdr = 'Rp 82 – 110 Juta';
+                    costFx = '~AUD $8.500 – $11.000';
+                    timeline = meetsAuEnglish ? '8 – 12 Bln' : '11 – 16 Bln';
+                    timelineSub = 'AITSL + State Board + Visa';
+                    recPath = 'Jalur Langsung Australia: AITSL Skills Assessment → Registrasi VIT/NESA/QCT → Visa 189/190/482';
+                    pathDesc = meetsAuEnglish
+                        ? 'Profil akademik dan bahasa Inggris Anda memenuhi kriteria AITSL Australia. Anda dapat langsung menyetarakan ijazah S1 Pendidikan Indonesia, mendaftar izin mengajar negara bagian, dan mengajukan visa Skilled Migration atau sponsor sekolah.'
+                        : 'Ijazah S1 Pendidikan Anda memenuhi syarat akademik AITSL, namun skor bahasa Inggris Anda perlu ditingkatkan hingga IELTS 7.5 (Speaking & Listening 8.0) agar lolos asesmen langsung Australia, atau pertimbangkan New Zealand (syarat IELTS 7.0) sebagai alternatif cepat.';
+                    checklist = [
+                        'Minta kampus menerbitkan surat bukti praktik mengajar terbimbing (Practicum) minimal 45 hari dalam bahasa Inggris.',
+                        'Fokuskan latihan IELTS Academic pada Speaking & Listening hingga mencapai 8.0 (atau manfaatkan penggabungan maksimal 2 tes dalam 6 bulan).',
+                        'Kumpulkan Statement of Service dari seluruh sekolah tempat Anda mengajar di Indonesia untuk klaim tangga gaji tertinggi.'
+                    ];
+                } else if (country === 'nz') {
+                    const meetsNzEnglish = ielts >= 7.0;
+                    badgeText = meetsNzEnglish ? 'Siap Registrasi Langsung NZ' : 'Targetkan IELTS 7.0 Semua Band';
+                    badgeClass = meetsNzEnglish
+                        ? 'text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50'
+                        : 'text-[10px] font-extrabold px-3 py-1 rounded-full bg-sky-500/25 text-sky-200 border border-sky-400/50';
+                    scoreSub = meetsNzEnglish ? 'Memenuhi Syarat Teaching Council' : 'Kurang ' + (7.0 - ielts).toFixed(1) + ' Poin IELTS';
+                    costIdr = 'Rp 52 – 72 Juta';
+                    costFx = '~NZD $5.500 – $7.500';
+                    timeline = meetsNzEnglish ? '6 – 9 Bln' : '9 – 13 Bln';
+                    timelineSub = 'NZQA + Registrasi + Green List';
+                    recPath = 'Jalur Langsung New Zealand: NZQA IQA → Teaching Council NZ → Green List Straight to Residence';
+                    pathDesc = meetsNzEnglish
+                        ? 'Kualifikasi S1 Pendidikan dan skor IELTS ≥7.0 Anda sudah memenuhi gerbang utama New Zealand. Setelah dokumen NZQA IQA dan Practising Certificate terbit, Anda dapat melamar langsung di Education Gazette NZ dan langsung mengajukan Resident Visa begitu dikontrak sekolah.'
+                        : 'Kualifikasi S1 Pendidikan Anda sudah selaras dengan jalur NZQA IQA. Fokus utama Anda saat ini adalah meningkatkan skor IELTS Academic hingga 7.0 di seluruh komponen (atau PTE Academic 65) sebelum mengirim aplikasi registrasi.';
+                    checklist = [
+                        'Siapkan ijazah S1/PPG, transkrip bahasa Inggris, silabus mata kuliah kependidikan, dan bukti PPL ≥45 hari untuk NZQA IQA.',
+                        'Urus SKCK tingkat Mabes Polri (berbahasa Inggris) serta kumpulkan 2–3 kontak referee kepala sekolah.',
+                        'Pelajari kerangka The New Zealand Curriculum (NZC) dan mulai pantau lowongan sekolah di Education Gazette NZ.'
+                    ];
+                } else {
+                    // Bandingkan Keduanya
+                    badgeText = ielts >= 7.5 ? 'Layak Langsung NZ & AU' : (ielts >= 7.0 ? 'Siap NZ / Bridging AU' : 'Penguatan Bahasa Dulu');
+                    badgeClass = 'text-[10px] font-extrabold px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50';
+                    scoreSub = ielts >= 7.5 ? 'Opsi Terbuka di Kedua Negara' : 'NZ Lebih Cepat Ditembus';
+                    costIdr = 'Rp 55 – 105 Juta';
+                    costFx = 'NZ ~$6.500 | AU ~$9.500';
+                    timeline = '6 – 12 Bln';
+                    timelineSub = 'NZ Lebih Cepat 2–3 Bulan';
+                    recPath = ielts >= 7.5
+                        ? 'Anda Memenuhi Syarat Langsung Keduanya: NZ Unggul Kecepatan PR, AU Unggul Besaran Gaji'
+                        : 'Prioritaskan New Zealand (IELTS 7.0 Terpenuhi) Sembari Menyiapkan Opsi Australia (Target 7.5/8.0)';
+                    pathDesc = 'Dengan ijazah S1 Pendidikan Indonesia, New Zealand menawarkan biaya awal lebih terjangkau (± Rp55–72 juta) dan jalur Green List PR tanpa sistem kuota poin; sementara Australia menawarkan gaji awal lebih tinggi (AUD $80.000+) namun menuntut skor Speaking & Listening IELTS 8.0.';
+                    checklist = [
+                        'Kumpulkan dokumen inti yang berlaku untuk keduanya: Ijazah & Transkrip Inggris, Bukti PPL ≥45 hari, dan Statement of Service pengalaman mengajar.',
+                        'Jika skor IELTS Anda 7.0, segera jalankan proses NZQA IQA agar cepat mengamankan kontrak mengajar di New Zealand.',
+                        'Jika skor Speaking & Listening Anda sudah 8.0 (Overall 7.5), Anda bebas memilih antara NZ maupun Australia.'
+                    ];
+                }
+            }
+
+            document.getElementById('out-readiness-badge').className = badgeClass;
+            document.getElementById('out-readiness-badge').innerText = badgeText;
+            document.getElementById('out-readiness-score').innerText = `${score}%`;
+            document.getElementById('out-readiness-sub').innerText = scoreSub;
+            document.getElementById('out-cost-idr').innerText = costIdr;
+            document.getElementById('out-cost-fx').innerText = costFx;
+            document.getElementById('out-timeline').innerText = timeline;
+            document.getElementById('out-timeline-sub').innerText = timelineSub;
+            document.getElementById('out-recommended-path').innerText = recPath;
+            document.getElementById('out-path-desc').innerText = pathDesc;
+
+            const listEl = document.getElementById('out-priority-checklist');
+            listEl.innerHTML = checklist.map(item => `
+                <li class="flex items-start space-x-2">
+                    <i class="fa-solid fa-circle-check text-southernGold-400 mt-0.5 shrink-0"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+        }
+
+        /* -------------------------------------------------------------------
+         * 9. TAB 5: KUIS EVALUASI 6 STUDI KASUS GURU INDONESIA KE NZ/AU
+         * ------------------------------------------------------------------- */
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-5">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 border-b border-slate-200 pb-3">
+                        <span class="bg-oceaniaNavy-900 text-southernGold-400 px-3 py-1 rounded-full">Studi Kasus Guru ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}</span>
+                        <span>Benar: <strong class="text-pounamuTeal-700 font-mono text-sm">${quizScore} / ${QUIZ_QUESTIONS.length}</strong></span>
+                    </div>
+
+                    <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-relaxed">${q.q}</h4>
+
+                    <div class="space-y-2.5">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="handleQuizAnswer(${idx})" class="w-full text-left bg-white hover:bg-pounamuTeal-50 border border-slate-200 hover:border-pounamuTeal-600 p-4 rounded-xl text-xs font-semibold text-slate-700 transition flex items-center justify-between group">
+                                <span class="pr-3"><strong class="text-pounamuTeal-700 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+                                <i class="fa-solid fa-arrow-right text-slate-300 group-hover:text-pounamuTeal-600 transition shrink-0"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleQuizAnswer(selectedIdx) {
+            trackActivity('Kuis: Jawab Studi Kasus NZ/AU', 'Kuis Kasus', 'badge-quiz-count');
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIdx === q.answer;
+            if (isCorrect) quizScore += 1;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                    <div class="p-4 rounded-xl ${isCorrect ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-xs font-extrabold flex items-center space-x-2.5">
+                        <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-xmark text-rose-600'} text-xl"></i>
+                        <span>${isCorrect ? 'Tepat Sekali! Keputusan Anda Sesuai Regulasi NZ & Australia!' : `Kurang Tepat. Jawaban yang benar adalah ${String.fromCharCode(65 + q.answer)}`}</span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed space-y-1">
+                        <strong class="text-oceaniaNavy-950 block">Pembahasan Regulasi & Praktik Oceania:</strong>
+                        <p>${q.explain}</p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="advanceQuiz()" class="bg-pounamuTeal-700 hover:bg-pounamuTeal-800 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs transition shadow">
+                            ${currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Kasus Berikutnya →' : 'Lihat Hasil Akhir Evaluasi'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuiz();
+            } else {
+                const container = document.getElementById('quiz-container');
+                const finalPercent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                let predicate = 'Terus Pelajari 12 Panduan & Matriks Komparasi NZ vs AU!';
+                if (quizScore === QUIZ_QUESTIONS.length) predicate = 'Anzac Global Educator! Skor Sempurna (100%)';
+                else if (quizScore >= 4) predicate = 'Sangat Siap! Anda Memahami Strategi Migrasi & Registrasi Guru NZ/AU';
+                else if (quizScore >= 3) predicate = 'Cukup Baik! Dalami Kembali Syarat Bahasa Inggris & Penyetaraan Ijazah';
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-br from-oceaniaNavy-950 via-pounamuTeal-900 to-aussieBlue-900 text-white p-8 rounded-3xl text-center space-y-4 shadow-xl border border-southernGold-500/50">
+                        <div class="w-16 h-16 rounded-2xl bg-southernGold-500/20 text-southernGold-400 border border-southernGold-500/40 flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-earth-oceania"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-southernGold-400 block">${predicate}</span>
+                        <h4 class="font-extrabold text-2xl">Evaluasi Studi Kasus Selesai!</h4>
+                        <div class="py-2">
+                            <span class="text-xs text-slate-300 block">Skor Akhir Anda (${quizScore} dari ${QUIZ_QUESTIONS.length} Studi Kasus Benar):</span>
+                            <strong class="text-4xl font-mono font-extrabold text-southernGold-400">${finalPercent} / 100</strong>
+                        </div>
+                        <button onclick="restartQuiz()" class="bg-southernGold-500 hover:bg-southernGold-400 text-oceaniaNavy-950 font-extrabold px-6 py-2.5 rounded-xl text-xs transition shadow-lg">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Ulangi Studi Kasus
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            trackActivity('Kuis: Ulangi Studi Kasus NZ/AU', 'Kuis Kasus');
+            renderQuiz();
+        }
+
+        /* -------------------------------------------------------------------
+         * 10. MODAL ANALITIK, RESET INLINE & EKSPOR JSON
+         * ------------------------------------------------------------------- */
+        function openAnalyticsModal() {
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            document.getElementById('modal-analytics').classList.remove('hidden');
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('modal-analytics').classList.add('hidden');
+        }
+
+        function toggleResetConfirm(show) {
+            const box = document.getElementById('reset-confirm-box');
+            if (!box) return;
+            if (show) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function executeClearAnalytics() {
+            activityLog = [];
+            localStorage.removeItem(STORAGE_KEY);
+            toggleResetConfirm(false);
+            refreshAllBadgesAndAnalytics();
+            showToast('Seluruh riwayat aktivitas belajar AnzacTeach Hub telah dihapus.');
+        }
+
+        function exportAnalyticsJSON() {
+            const payload = {
+                aplikasi: 'AnzacTeach Hub — Panduan Menjadi Guru di New Zealand & Australia bagi Guru Indonesia',
+                waktuEkspor: new Date().toISOString(),
+                totalInteraksi: activityLog.reduce((s, i) => s + i.count, 0),
+                riwayatAktivitas: activityLog
+            };
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `Analitik_AnzacTeach_Hub_${Date.now()}.json`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            showToast('Data analitik berhasil diekspor ke JSON.');
+        }
+    </script>
+</body>
+</html>
