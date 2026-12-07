@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPP UoA Hub — Panduan Interaktif S2 Kebijakan Publik &amp; Master of Public Policy University of Auckland</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            uoaNavy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#070b14',
+            },
+            uoaBlue: {
+              700: '#00467f',
+              800: '#1e3a8a',
+              900: '#172554',
+            },
+            pounamu: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#0d9488',
+              700: '#0f766e',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .uoa-hero-bg {
+      background: linear-gradient(135deg, #070b14 0%, #00467f 52%, #0f766e 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .badge-pulse {
+      animation: pulsePop 0.4s ease-out;
+    }
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500 selection:text-uoaNavy-950">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Statistik Belajar -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 gold-gradient hover:opacity-95 text-uoaNavy-950 font-extrabold px-4 py-3 rounded-full shadow-2xl shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer border border-amber-300/60">
+    <span class="text-base">📊</span>
+    <span class="text-xs sm:text-sm">Statistik Belajar</span>
+    <span id="fab-counter" class="bg-uoaNavy-950 text-gold-400 text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- ==================== 1. HEADER STICKY & NAVIGASI 5 TAB ==================== -->
+  <header class="sticky top-0 z-30 bg-uoaNavy-950/92 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Identity -->
+        <div onclick="switchTab('beranda')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-uoaBlue-700 via-pounamu-600 to-gold-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md border border-gold-400/50 group-hover:scale-105 transition">
+            🏛️
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                MPP UoA <span class="text-gold-400">Hub</span>
+              </h1>
+              <span class="hidden md:inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-uoaBlue-700/40 border border-sky-400/30 text-sky-200">
+                Waipapa Taumata Rau • Auckland
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">S2 Kebijakan Publik &amp; Master of Public Policy — University of Auckland</p>
+          </div>
+        </div>
+
+        <!-- Header Button Statistik Belajar -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-uoaNavy-900 hover:bg-uoaNavy-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            <span>📈 Statistik Belajar</span>
+            <span id="header-total-clicks" class="bg-gold-500/20 text-gold-400 border border-gold-500/35 px-2 py-0.5 rounded-full font-mono text-xs">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Navigasi 5 Tab">
+        <button onclick="switchTab('beranda')" id="tab-btn-beranda" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-gold-500 text-uoaNavy-950">
+          <span>🏛️ Arsitektur MPP UoA</span>
+          <span id="badge-tab-beranda" class="bg-uoaNavy-950/20 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-uoaNavy-900 text-slate-300 hover:bg-uoaNavy-800">
+          <span>📚 12 Konsep &amp; Matkul UoA</span>
+          <span id="badge-tab-katalog" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-uoaNavy-900 text-slate-300 hover:bg-uoaNavy-800">
+          <span>⚖️ Matriks Komparasi</span>
+          <span id="badge-tab-komparasi" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-uoaNavy-900 text-slate-300 hover:bg-uoaNavy-800">
+          <span>🎛️ Policy Lab &amp; Studi UoA</span>
+          <span id="badge-tab-simulator" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-uoaNavy-900 text-slate-300 hover:bg-uoaNavy-800">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: BERANDA & ARSITEKTUR MPP UoA ==================== -->
+    <section id="tab-beranda" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl uoa-hero-bg border border-sky-500/30 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-uoaNavy-950/70 border border-gold-400/50 text-gold-400">
+              🇳🇿 University of Auckland • Faculty of Arts (City Campus &amp; Online)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-pounamu-600/30 border border-pounamu-400/40 text-emerald-200">
+              QS Top ~65 Dunia (#1 di Selandia Baru)
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Merancang Kebijakan Publik Berbasis Bukti: <span class="text-gold-400">Master of Public Policy (MPP)</span> di University of Auckland
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Studi S2 Kebijakan Publik (<em>Master of Public Policy / MPP</em>) menjembatani ketajaman analisis ekonomi, metode kuantitatif, dan pemahaman mesin birokrasi untuk memecahkan persoalan publik yang kompleks—mulai dari ketimpangan, transisi energi, pendidikan, hingga anggaran kesehatan. Melalui kurikulum resmi <strong>University of Auckland (POLICY 740–796)</strong>, Anda belajar langsung di salah satu negara dengan tata kelola pemerintahan paling transparan dan inovatif di dunia (pelopor <em>Wellbeing Budget</em> &amp; <em>Regulatory Impact Analysis</em>).
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('katalog')" class="gold-gradient text-uoaNavy-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition cursor-pointer">
+              Bedah 12 Konsep &amp; Matkul UoA →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-uoaNavy-950/80 hover:bg-uoaNavy-900 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              Simulasi Policy Lab &amp; Jalur Studi UoA
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilar Utama Studi S2 Public Policy (Terhubung ke Mata Kuliah Inti UoA) -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Arsitektur Kurikulum Pascasarjana</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">4 Pilar Utama S2 Kebijakan Publik &amp; Koneksi Kurikulum UoA</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Klik setiap kartu pilar untuk membedah konsep akademik S2, silabus mata kuliah inti University of Auckland, dan relevansinya dengan latar belakang keilmuan Anda.</p>
+        </div>
+        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Peta Struktur Gelar MPP University of Auckland (4 Jalur Resmi & Syarat Masuk) -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-pounamu-400">Struktur Gelar &amp; Admisi Resmi UoA</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Peta 4 Jalur Gelar MPP University of Auckland &amp; Persyaratan Masuk</h3>
+            <p class="text-xs text-slate-400 mt-1">Pilih jalur yang paling sesuai dengan kualifikasi akademik Anda (lulusan S1 reguler masuk ke jalur 180-point; lulusan S1 Honours/PGDip masuk ke jalur 120-point).</p>
+          </div>
+          <!-- Ringkasan Syarat Masuk & Biaya Resmi -->
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1.5 rounded-xl bg-uoaBlue-800/40 border border-sky-400/30 text-sky-200">
+              🎓 GPE Min: <strong>5.0 / 9.0</strong> (~IPK ≥ 3.0)
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-pounamu-700/30 border border-pounamu-400/30 text-emerald-200">
+              🗣️ IELTS: <strong>6.5</strong> (min. 6.0)
+            </span>
+            <span class="px-3 py-1.5 rounded-xl bg-gold-500/20 border border-gold-400/40 text-gold-300">
+              💰 Tuition: <strong>~NZ$47,218/thn</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Jalur Resmi UoA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="uoa-tracks-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 12 KONSEP INTI MPP & MATA KULIAH UoA ==================== -->
+    <section id="tab-katalog" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Silabus Inti &amp; Perangkat Analitis Kebijakan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Katalog 12 Konsep Inti MPP &amp; Mata Kuliah University of Auckland</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Filter berdasarkan kategori atau cari kata kunci (misal POLICY 740, CBA, Wellbeing Budget, DiD, Te Tiriti), lalu klik kartu untuk membedah 4 aspek lengkap.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="katalog-search" oninput="renderCatalog12()" placeholder="Cari POLICY 740, CBA, Kingdon, DiD..." class="w-full bg-uoaNavy-900 border border-slate-700 focus:border-gold-500 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter 4 Kategori + Semua -->
+      <div class="flex flex-wrap gap-2" id="katalog-filters">
+        <button onclick="setCatalogFilter('Semua')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-uoaNavy-950 cursor-pointer">Semua (12)</button>
+        <button onclick="setCatalogFilter('Analisis & Desain Kebijakan')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-900 text-slate-300 border border-slate-700 hover:bg-uoaNavy-800 cursor-pointer">Analisis &amp; Desain Kebijakan (3)</button>
+        <button onclick="setCatalogFilter('Ekonomi & Anggaran Publik')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-900 text-slate-300 border border-slate-700 hover:bg-uoaNavy-800 cursor-pointer">Ekonomi &amp; Anggaran Publik (3)</button>
+        <button onclick="setCatalogFilter('Metode Kuantitatif & Evaluasi')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-900 text-slate-300 border border-slate-700 hover:bg-uoaNavy-800 cursor-pointer">Metode Kuantitatif &amp; Evaluasi (2)</button>
+        <button onclick="setCatalogFilter('Tata Kelola & Mata Kuliah UoA')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-900 text-slate-300 border border-slate-700 hover:bg-uoaNavy-800 cursor-pointer">Tata Kelola &amp; Mata Kuliah UoA (4)</button>
+      </div>
+
+      <!-- Grid 12 Kartu -->
+      <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI (6 PARAMETER KUNCI) ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pounamu-400">Analisis Perbandingan Strategis</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Matriks Komparasi Kerangka &amp; Jalur MPP (6 Parameter Kunci)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Bandingkan 2 hingga 3 jalur studi UoA, metode evaluasi ekonomi kebijakan, atau perbandingan gelar pascasarjana sektor publik secara berdampingan.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Analisis Matriks Komparasi MPP">👁️ 0x dianalisis</span>
+      </div>
+
+      <!-- 3 Preset Cepat + Toggle 2/3 Kolom -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-uoaNavy-900/80 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyComparePreset('jalur_uoa')" id="preset-btn-jalur_uoa" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-uoaNavy-950 shadow cursor-pointer">
+            Preset 1: Jalur MPP UoA (Taught 180pt vs Research 180pt vs Taught 120pt)
+          </button>
+          <button onclick="applyComparePreset('alat_analisis')" id="preset-btn-alat_analisis" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-950 text-slate-300 border border-slate-700 hover:border-pounamu-500 cursor-pointer">
+            Preset 2: Alat Analisis (CBA vs CEA vs MCA)
+          </button>
+          <button onclick="applyComparePreset('gelar_publik')" id="preset-btn-gelar_publik" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-950 text-slate-300 border border-slate-700 hover:border-pounamu-500 cursor-pointer">
+            Preset 3: Gelar Sektor Publik (MPP vs MPA vs MEcon)
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-uoaNavy-950 p-1 rounded-xl border border-slate-800 self-start lg:self-auto">
+          <button onclick="setCompareCols(2)" id="btn-cols-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">2 Kolom</button>
+          <button onclick="setCompareCols(3)" id="btn-cols-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-pounamu-600 text-white cursor-pointer">3 Kolom</button>
+        </div>
+      </div>
+
+      <!-- Dropdown Pemilih Kolom -->
+      <div id="compare-dropdowns-wrap" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-sky-300 mb-1.5">Item Pembanding 1</label>
+          <select id="cmp-sel-1" onchange="renderCompareTable(true)" class="w-full bg-uoaNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-pounamu-400 mb-1.5">Item Pembanding 2</label>
+          <select id="cmp-sel-2" onchange="renderCompareTable(true)" class="w-full bg-uoaNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div id="cmp-box-3">
+          <label class="block text-xs font-bold text-gold-400 mb-1.5">Item Pembanding 3</label>
+          <select id="cmp-sel-3" onchange="renderCompareTable(true)" class="w-full bg-uoaNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Tabel Matriks 6 Parameter -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-left border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR POLICY LAB & PERENCANAAN STUDI UoA ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Laboratorium Kebijakan &amp; Admisi Pascasarjana</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Policy Lab Simulator &amp; Perencanaan Studi MPP University of Auckland</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Gunakan dua modul interaktif di bawah: (A) uji rancangan kebijakan publik Anda layaknya mahasiswa POLICY 740/743, dan (B) hitung kesiapan masuk serta anggaran studi MPP UoA.</p>
+        </div>
+        <!-- Sub-mode Switcher -->
+        <div class="flex items-center gap-2 bg-uoaNavy-900 p-1.5 rounded-2xl border border-slate-800 self-start md:self-auto">
+          <button onclick="switchSimSubMode('policylab')" id="sim-mode-btn-policylab" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-uoaNavy-950 transition cursor-pointer">
+            A. Policy Design Lab
+          </button>
+          <button onclick="switchSimSubMode('uoa_plan')" id="sim-mode-btn-uoa_plan" class="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition cursor-pointer">
+            B. Kalkulator Studi MPP UoA
+          </button>
+        </div>
+      </div>
+
+      <!-- BAGIAN A: POLICY DESIGN LAB SIMULATOR -->
+      <div id="sim-panel-policylab" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 5 Tuas Kebijakan (6 Cols) -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="font-extrabold text-white text-base">5 Tuas Rancangan Kebijakan Publik</h3>
+            <button onclick="resetPolicyLab()" class="text-xs font-bold text-gold-400 hover:underline cursor-pointer">↺ Reset</button>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">1. Alokasi Anggaran Berbasis Bukti &amp; CBA (POLICY 743)</span>
+              <span id="val-pl-cba" class="text-gold-400 font-mono">70 / 100</span>
+            </div>
+            <input type="range" id="pl-cba" min="10" max="100" step="5" value="70" oninput="runPolicyLab(true)" class="w-full accent-amber-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Seberapa ketat proposal program diuji menggunakan Cost-Benefit Analysis sebelum didanai.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">2. Intensitas Konsultasi Publik &amp; Co-Design (POLICY 740)</span>
+              <span id="val-pl-codesign" class="text-pounamu-400 font-mono">65 / 100</span>
+            </div>
+            <input type="range" id="pl-codesign" min="10" max="100" step="5" value="65" oninput="runPolicyLab(true)" class="w-full accent-emerald-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Pelibatan warga terdampak, komunitas lokal, dan pemangku kepentingan sejak tahap desain.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">3. Kapasitas Birokrasi Pelaksana / Street-Level</span>
+              <span id="val-pl-bureau" class="text-sky-400 font-mono">60 / 100</span>
+            </div>
+            <input type="range" id="pl-bureau" min="10" max="100" step="5" value="60" oninput="runPolicyLab(true)" class="w-full accent-sky-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Kesiapan SDM aparatur lapangan, SOP digital, dan koordinasi lintas kementerian/daerah.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">4. Keseimbangan Insentif Ekonomi vs Regulasi Keras</span>
+              <span id="val-pl-instrument" class="text-purple-400 font-mono">55 (Seimbang)</span>
+            </div>
+            <input type="range" id="pl-instrument" min="10" max="100" step="5" value="55" oninput="runPolicyLab(true)" class="w-full accent-purple-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">10 = dominan sanksi/larangan kaku; 50–65 = bauran insentif-regulasi; 100 = murni subsidi/pasar.</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">5. Mekanisme Monitoring &amp; Evaluasi Kuantitatif (RCT/DiD)</span>
+              <span id="val-pl-eval" class="text-rose-400 font-mono">65 / 100</span>
+            </div>
+            <input type="range" id="pl-eval" min="10" max="100" step="5" value="65" oninput="runPolicyLab(true)" class="w-full accent-rose-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Uji coba pilot (Randomized Controlled Trial) dan pelacakan indikator dampak riil.</p>
+          </div>
+        </div>
+
+        <!-- Output Policy Lab (6 Cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <span class="text-xs font-bold text-slate-400">Efektivitas Kebijakan</span>
+              <div id="out-pl-effect" class="text-2xl sm:text-3xl font-extrabold text-pounamu-400 font-mono mt-1">68%</div>
+              <span id="out-pl-effect-note" class="text-[11px] text-slate-400">Dampak terukur pada masalah publik</span>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <span class="text-xs font-bold text-slate-400">Legitimasi &amp; Dukungan Sosial</span>
+              <div id="out-pl-legit" class="text-2xl sm:text-3xl font-extrabold text-sky-400 font-mono mt-1">66%</div>
+              <span id="out-pl-legit-note" class="text-[11px] text-slate-400">Penerimaan publik &amp; pemangku kepentingan</span>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <span class="text-xs font-bold text-slate-400">Efisiensi Anggaran (Value for Money)</span>
+              <div id="out-pl-budget" class="text-2xl sm:text-3xl font-extrabold text-gold-400 font-mono mt-1">71%</div>
+              <span id="out-pl-budget-note" class="text-[11px] text-slate-400">Rasio manfaat terhadap biaya fiskal</span>
+            </div>
+            <div class="glass-card rounded-2xl p-4 sm:p-5">
+              <span class="text-xs font-bold text-slate-400">Risiko Kegagalan Implementasi</span>
+              <div id="out-pl-risk" class="text-2xl sm:text-3xl font-extrabold text-rose-400 font-mono mt-1">31%</div>
+              <span id="out-pl-risk-note" class="text-[11px] text-slate-400">Potensi implementation gap di lapangan</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3 border-l-4 border-gold-500">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-white text-sm sm:text-base">📝 Memo Analisis Kebijakan (Gaya Cabinet Paper NZ)</h4>
+              <span class="text-xs font-mono text-slate-400" data-count-key="Simulasi Policy Design Lab">👁️ 0x simulasi</span>
+            </div>
+            <p id="out-pl-memo" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            <div id="out-pl-rekom" class="p-3.5 rounded-xl bg-uoaNavy-950/90 border border-slate-800 text-xs text-gold-300 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN B: KALKULATOR KESIAPAN & JALUR STUDI MPP UoA -->
+      <div id="sim-panel-uoa_plan" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Profil Pelamar (5 Cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-extrabold text-white text-base border-b border-slate-800 pb-3">Profil Akademik &amp; Rencana Studi UoA</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Kualifikasi Akademik Terakhir</label>
+            <select id="uoa-sim-degree" onchange="runUoaPlanner(true)" class="w-full bg-uoaNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="s1_reg">Sarjana (S1) Reguler — Semua Bidang Ilmu (Ekonomi, Pendidikan, Sosial, STEM, dll.)</option>
+              <option value="s1_honours">Sarjana (S1) Honours / Postgraduate Diploma (PGDip) Relevan</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Fokus Orientasi Karier Pascasarjana</label>
+            <select id="uoa-sim-focus" onchange="runUoaPlanner(true)" class="w-full bg-uoaNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="taught">Praktisi Kebijakan / Analis / ASN / Konsultan (Jalur Taught + Policy Internship)</option>
+              <option value="research">Peneliti / Dosen / Lanjut PhD (Jalur Research + Tesis 90 Poin)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-300">3. Estimasi IPK S1 (Skala 4.0)</span>
+              <span id="val-uoa-gpa" class="text-gold-400 font-mono">IPK 3.35</span>
+            </div>
+            <input type="range" id="uoa-sim-gpa" min="2.50" max="4.00" step="0.05" value="3.35" oninput="runUoaPlanner(true)" class="w-full accent-amber-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+              <span>2.50</span>
+              <span>3.00 (Syarat GPE 5.0 UoA)</span>
+              <span>4.00</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-300">4. Skor IELTS Academic Saat Ini</span>
+              <span id="val-uoa-ielts" class="text-pounamu-400 font-mono">IELTS 6.5</span>
+            </div>
+            <input type="range" id="uoa-sim-ielts" min="5.5" max="8.5" step="0.5" value="6.5" oninput="runUoaPlanner(true)" class="w-full accent-emerald-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+              <span>5.5</span>
+              <span>6.5 (Syarat Resmi MPP UoA)</span>
+              <span>8.5</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">5. Skema Pendanaan Studi</label>
+            <select id="uoa-sim-funding" onchange="runUoaPlanner(true)" class="w-full bg-uoaNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="manaaki">Beasiswa Manaaki New Zealand Scholarships (Fully Funded)</option>
+              <option value="lpdp">Beasiswa LPDP Kementerian Keuangan RI (Fully Funded)</option>
+              <option value="mandiri">Mandiri / Beasiswa Parsial UoA</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Kalkulator UoA (7 Cols) -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-5 border border-sky-500/30">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-[11px] font-mono uppercase text-gold-400 font-bold">Proyeksi Admisi &amp; Anggaran UoA</span>
+              <h3 id="out-uoa-track-title" class="text-lg sm:text-xl font-extrabold text-white">MPP 180-Point Taught Masters (3 Semester / 1,5 Tahun)</h3>
+            </div>
+            <span id="out-uoa-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 self-start sm:self-auto">
+              Memenuhi Syarat GPE &amp; IELTS
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-uoaNavy-950/85 p-4 rounded-2xl border border-slate-800">
+              <span class="text-[11px] text-slate-400 block">Estimasi Tuition Fee</span>
+              <strong id="out-uoa-tuition" class="text-base sm:text-lg font-mono font-extrabold text-gold-400 block mt-0.5">~NZ$70.827</strong>
+              <span id="out-uoa-tuition-sub" class="text-[10px] text-slate-400">Total 180 poin (± Rp672 Jt)</span>
+            </div>
+            <div class="bg-uoaNavy-950/85 p-4 rounded-2xl border border-slate-800">
+              <span class="text-[11px] text-slate-400 block">Living Cost Auckland</span>
+              <strong id="out-uoa-living" class="text-base sm:text-lg font-mono font-extrabold text-sky-300 block mt-0.5">~NZ$37.500</strong>
+              <span id="out-uoa-living-sub" class="text-[10px] text-slate-400">1,5 tahun (± Rp356 Jt)</span>
+            </div>
+            <div class="bg-uoaNavy-950/85 p-4 rounded-2xl border border-slate-800">
+              <span class="text-[11px] text-slate-400 block">Tanggungan Pribadi</span>
+              <strong id="out-uoa-personal" class="text-base sm:text-lg font-mono font-extrabold text-pounamu-400 block mt-0.5">Rp 0 (100% Covered)</strong>
+              <span id="out-uoa-personal-sub" class="text-[10px] text-slate-400">Ditanggung Beasiswa Penuh</span>
+            </div>
+          </div>
+
+          <div class="bg-uoaNavy-950/85 p-4 rounded-2xl border border-slate-800 space-y-2 text-xs sm:text-sm">
+            <h4 class="font-extrabold text-gold-400">🎯 Strategi Lolos Admisi &amp; Esai Rencana Studi UoA:</h4>
+            <p id="out-uoa-strategy" class="text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS STUDI KASUS S2 PUBLIC POLICY & MPP UoA ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pounamu-400">Evaluasi Analisis Kebijakan &amp; Kurikulum UoA</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kuis Studi Kasus S2 Public Policy &amp; MPP University of Auckland (6 Soal)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji pemahaman Anda terhadap Cost-Benefit Analysis (CBA), Model Kingdon, kegagalan implementasi birokrasi, metode evaluasi DiD, Wellbeing Budget NZ, serta struktur jalur MPP UoA.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-uoaNavy-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold text-gold-400 font-mono">
+            Skor: <span id="quiz-score">0</span> / 6
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-uoaNavy-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-uoaNavy-950 border-t border-slate-800/80 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-bold text-slate-200">MPP UoA Hub • Panduan Interaktif S2 Kebijakan Publik &amp; Master of Public Policy University of Auckland</span>
+      <span class="text-slate-500">Referensi: University of Auckland Faculty of Arts (MPP Handbook), NZ Treasury Wellbeing Budget, &amp; Policy Project NZ.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL 4-ASPEK ==================== -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-uoaNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-uoaNavy-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-400 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+          <p id="modal-subtitle" class="text-xs text-sky-300 font-mono mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400 font-mono"></span>
+        <button onclick="closeDetailModal()" class="gold-gradient text-uoaNavy-950 font-extrabold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Tutup Materi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ANALITIK BELAJAR ==================== -->
+  <div id="analytics-modal" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-uoaNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-uoaNavy-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white">📊 Panel Analitik Aktivitas Belajar MPP UoA Hub</h3>
+          <p class="text-xs text-slate-400">Riwayat belajar kurikulum S2 Public Policy &amp; University of Auckland tersimpan otomatis di browser Anda.</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Kartu Ringkasan -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Interaksi Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-gold-400 font-mono mt-1">0</div>
+        </div>
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-base font-extrabold text-pounamu-400 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 12 Konsep MPP UoA</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-sky-400 font-mono mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Doughnut Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Distribusi Interaksi per Kategori</h4>
+          <div class="w-52 h-52">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">🏆 Top 5 Konsep / Matkul Terpopuler</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Tabel Log Interaksi -->
+      <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">Log Riwayat Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Waktu</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Materi / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer Modal & Konfirmasi Reset Inline -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-pounamu-600 hover:bg-pounamu-500 text-white text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Statistik
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/90 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Yakin hapus semua log?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /* -------------------------------------------------------------------
+     * 1. DATASET LENGKAP MPP UoA HUB
+     * ------------------------------------------------------------------- */
+    const STORAGE_KEY = 'mpp_uoa_activity_log';
+
+    // 4 Pilar Utama S2 Public Policy (Terhubung ke Kurikulum Inti UoA)
+    const MPP_PILLARS = [
+      {
+        id: 'pilar-design',
+        title: '1. Policy Design, Co-Design & Institutional Machinery',
+        courseBadge: 'Terhubung: POLICY 740 & POLICY 741 (UoA)',
+        icon: '🧭',
+        summary: 'Membedah bagaimana masalah sosial dirumuskan menjadi opsi kebijakan yang layak secara politik, administratif, dan partisipatif melalui co-design bersama warga.',
+        conceptS2: 'Di jenjang S2 Public Policy, Anda melampaui sekadar "apa yang diinginkan pemerintah" menuju arsitektur instrumen kebijakan (regulasi, insentif pajak, nudges, penyediaan layanan langsung) serta bagaimana mesin kabinet dan parlemen memproses keputusan.',
+        uoaConnection: 'Pada mata kuliah wajib POLICY 740 (Policy Design, Analysis and Implementation), mahasiswa University of Auckland berlatih menyusun Cabinet Paper dan Regulatory Impact Statement (RIS) sesuai standar Policy Project Selandia Baru, termasuk metode co-design bersama komunitas.',
+        practicalSkill: 'Kemampuan merancang intervensi kebijakan dari hulu ke hilir, memetakan aktor pemangku kepentingan, dan mencegah kegagalan implementasi di tingkat pelaksana.'
+      },
+      {
+        id: 'pilar-econ',
+        title: '2. Economics of Public Policy, Budgets & Bureaucracy',
+        courseBadge: 'Terhubung: POLICY 743 (UoA)',
+        icon: '💰',
+        summary: 'Menerapkan logika ekonomi mikro dan keuangan publik untuk membedah kegagalan pasar, alokasi anggaran negara, dan insentif perilaku birokrat.',
+        conceptS2: 'Ekonomi adalah tulang punggung analisis kebijakan publik: kapan negara harus campur tangan (eksternalitas, barang publik, asimetri informasi), bagaimana mengukur efisiensi lewat Cost-Benefit Analysis (CBA), dan bagaimana teori Public Choice menjelaskan perilaku politisi serta birokrat.',
+        uoaConnection: 'Mata kuliah inti POLICY 743 (Economics, Budgets and Bureaucrats) di UoA dirancang ramah bagi mahasiswa dari berbagai latar belakang (termasuk non-ekonomi seperti pendidikan, hukum, maupun sains) sekaligus tajam dalam mengupas proses penyusunan anggaran negara dan Reformasi Sektor Publik NZ.',
+        practicalSkill: 'Menyusun argumen efisiensi fiskal, mengevaluasi kelayakan program berbasis nilai uang (value for money), dan membaca dinamika politik anggaran.'
+      },
+      {
+        id: 'pilar-quant',
+        title: '3. Evidence-Based Policy, Statistics & Quantitative Evaluation',
+        courseBadge: 'Terhubung: POLICY 742 & POLICY 703 (UoA)',
+        icon: '📐',
+        summary: 'Menguasai statistika terapan dan desain evaluasi dampak untuk membuktikan secara ilmiah apakah suatu kebijakan benar-benar berhasil atau sekadar korelasi.',
+        conceptS2: 'Kebijakan berbasis bukti (Evidence-Based Policy) menuntut kemampuan membaca data survei, regresi, serta desain evaluasi kuasi-eksperimental (Difference-in-Differences, Randomized Controlled Trials) agar pembuat keputusan tidak terjebak klaim keberhasilan semu.',
+        uoaConnection: 'University of Auckland membekali mahasiswa melalui POLICY 742 (Statistics for Policy) bagi yang membutuhkan fondasi kuantitatif dari dasar, serta POLICY 703 (Quantitative Methods for Policy) untuk analisis data lanjutan menggunakan perangkat statistik modern.',
+        practicalSkill: 'Mampu mengaudit laporan riset kebijakan, merancang indikator kinerja utama (KPI) program publik, dan menerjemahkan temuan statistik kompleks ke bahasa pengambil keputusan.'
+      },
+      {
+        id: 'pilar-comp',
+        title: '4. Comparative Governance, Aotearoa NZ Model & Policy Transfer',
+        courseBadge: 'Terhubung: POLICY 741 & Praktik Tata Kelola NZ',
+        icon: '🌏',
+        summary: 'Membandingkan sistem tata kelola Selandia Baru dengan negara lain serta mempelajari inovasi kebijakan NZ seperti Wellbeing Budget dan kemitraan Te Tiriti o Waitangi.',
+        conceptS2: 'Studi komparatif melatih kepekaan bahwa kebijakan yang sukses di satu negara tidak bisa disalin mentah-mentah tanpa menyesuaikan konteks kelembagaan, budaya, dan kapasitas fiskal negara tujuan (policy transfer & adaptation).',
+        uoaConnection: 'Dalam POLICY 741 (Government and Policy: New Zealand Compared), mahasiswa mengkaji bagaimana Selandia Baru (sistem parlementer unicameral MMP) menerapkan Wellbeing Budget (Living Standards Framework), kemitraan Te Tiriti o Waitangi, dan perbandingan langsung dengan negara-negara OECD maupun Asia-Pasifik.',
+        practicalSkill: 'Keahlian melakukan studi banding kebijakan internasional secara kritis dan merumuskan adaptasi kebijakan yang kontekstual untuk Indonesia.'
+      }
+    ];
+
+    // 4 Jalur Resmi MPP University of Auckland
+    const UOA_DEGREE_TRACKS = [
+      {
+        id: 'track-taught-180',
+        badge: 'Paling Populer untuk Lulusan S1',
+        title: 'MPP 180-Point Taught Masters',
+        duration: '3 Semester (1,5 Tahun Penuh Waktu)',
+        credits: '180 Poin (4 Matkul Inti 60pt + Pilihan 75pt + Capstone/Internship 45pt)',
+        entryReq: 'Lulusan S1 (Bachelor’s degree) dari bidang ilmu apa pun dengan GPE min. 5.0/9.0 (~IPK ≥ 3.0) & IELTS 6.5 (min. 6.0).',
+        highlight: 'Sangat ideal bagi praktisi, guru, ASN, maupun lulusan S1 yang ingin kombinasi kuliah terapan + Policy Internship (POLICY 795) atau Dissertation (POLICY 796).'
+      },
+      {
+        id: 'track-research-180',
+        badge: 'Jalur Riset Mendalam / Menuju PhD',
+        title: 'MPP 180-Point Research Masters',
+        duration: '3 Semester (1,5 Tahun Penuh Waktu)',
+        credits: '180 Poin (90 Poin Coursework + 90 Poin Tesis Master / POLICY 797)',
+        entryReq: 'Lulusan S1 dengan GPE min. 5.0/9.0 serta persetujuan topik & pembimbing tesis (supervisor) dari Faculty of Arts.',
+        highlight: 'Memberikan pengalaman riset empiris berskala penuh (tesis ~25.000–30.000 kata) yang memenuhi syarat langsung untuk mendaftar program Doktor (PhD).'
+      },
+      {
+        id: 'track-taught-120',
+        badge: 'Jalur Akselerasi 1 Tahun',
+        title: 'MPP 120-Point Taught Masters',
+        duration: '2 Semester (1 Tahun Penuh Waktu)',
+        credits: '120 Poin (75 Poin Mata Kuliah Lanjutan + 45 Poin Dissertation/Internship)',
+        entryReq: 'Lulusan Bachelor (Honours) atau Postgraduate Diploma (PGDip) di bidang relevan dengan GPE min. 5.0/9.0.',
+        highlight: 'Menyelesaikan gelar S2 dalam waktu singkat 12 bulan dengan fokus langsung pada pendalaman analisis kebijakan dan proyek akhir.'
+      },
+      {
+        id: 'track-research-120',
+        badge: 'Riset 1 Tahun (Honours/PGDip)',
+        title: 'MPP 120-Point Research Masters',
+        duration: '2 Semester (1 Tahun Penuh Waktu)',
+        credits: '120 Poin (30 Poin Coursework + 90 Poin Tesis Master / POLICY 797)',
+        entryReq: 'Lulusan Bachelor (Honours) atau PGDip relevan dengan GPE min. 5.0/9.0 dan proposal riset yang disetujui.',
+        highlight: 'Dirancang khusus bagi lulusan program Honours/PGDip yang ingin fokus penuh menulis tesis kebijakan publik dalam 1 tahun.'
+      }
+    ];
+
+    // 12 Konsep Inti MPP & Mata Kuliah UoA (Modal 4 Aspek)
+    const CATALOG_12_MPP = [
+      {
+        id: 'kingdon-streams',
+        title: '1. Siklus Kebijakan & Agenda Setting (Kingdon Multiple Streams)',
+        category: 'Analisis & Desain Kebijakan',
+        tag: 'Teori Klasik Kebijakan • Agenda Setting',
+        summary: 'Bagaimana ribuan masalah publik tersaring hingga hanya segelintir isu yang masuk agenda resmi pemerintah dan disahkan menjadi undang-undang.',
+        conceptS2: 'Kerangka Multiple Streams Framework (John Kingdon) menjelaskan bahwa perubahan kebijakan besar terjadi ketika tiga arus bertemu secara bersamaan: Problem Stream (indikator krisis/fokus perhatian), Policy Stream (solusi teknis yang sudah matang), dan Politics Stream (perubahan kabinet/opini publik), menciptakan "Policy Window" yang dimanfaatkan oleh Policy Entrepreneur.',
+        uoaConnection: 'Dibahas mendalam pada awal POLICY 740 dan POLICY 741 di University of Auckland untuk menganalisis mengapa reformasi tertentu di Selandia Baru (seperti undang-undang pengendalian senjata 2019 atau reformasi iklim) bisa disahkan dalam hitungan minggu.',
+        realCase: 'Di Indonesia, terbukanya Policy Window pasca-pandemi COVID-19 mendorong percepatan digitalisasi layanan kesehatan (SatuSehat) dan reformasi sistem perlindungan sosial yang sebelumnya tertahan bertahun-tahun.',
+        practicalSkill: 'Mampu membaca momentum politik dan mengemas rekomendasi kebijakan pada saat jendela kebijakan terbuka.'
+      },
+      {
+        id: 'cba-ria',
+        title: '2. Cost-Benefit Analysis (CBA) & Regulatory Impact Analysis (RIA)',
+        category: 'Ekonomi & Anggaran Publik',
+        tag: 'Evaluasi Ekonomi • Standar Kabinet NZ',
+        summary: 'Metode kuantitatif untuk menimbang seluruh manfaat dan biaya sosial-ekonomi suatu regulasi atau proyek publik dalam satuan nilai moneter.',
+        conceptS2: 'CBA menghitung Net Present Value (NPV) sosial dengan memperhitungkan tingkat diskonto sosial (social discount rate), manfaat tak berwujud (seperti penghematan waktu perjalanan atau penurunan emisi), serta dampak distribusi antar-kelompok. RIA adalah dokumen wajib yang menyertai usulan regulasi baru kepada kabinet.',
+        uoaConnection: 'Menjadi inti latihan praktis di POLICY 743 dan POLICY 740 UoA. Selandia Baru memiliki CBAx Tool resmi dari NZ Treasury yang dipakai mahasiswa untuk memodelkan nilai dampak kebijakan secara transparan.',
+        realCase: 'Dalam proyek kereta cepat atau subsidi kendaraan listrik, CBA menguji apakah penghematan waktu dan penurunan polusi udara (manfaat sosial) melampaui biaya konstruksi dan subsidi fiskal (biaya sosial).',
+        practicalSkill: 'Menyusun dokumen Regulatory Impact Statement (RIS) dan menghitung kelayakan sosial proyek publik.'
+      },
+      {
+        id: 'market-failure',
+        title: '3. Kegagalan Pasar & Alasan Intervensi Pemerintah',
+        category: 'Ekonomi & Anggaran Publik',
+        tag: 'Mikroekonomi Publik • Welfare Economics',
+        summary: 'Kerangka ekonomi untuk menjawab pertanyaan mendasar: kapan pemerintah harus turun tangan dan kapan pasar sebaiknya dibiarkan bekerja?',
+        conceptS2: 'Dalam ekonomi kesejahteraan (Welfare Economics), intervensi negara dibenarkan secara teoretis ketika terjadi kegagalan pasar: (1) Barang Publik (non-rival & non-excludable), (2) Eksternalitas (polusi, kemacetan, imunisasi), (3) Kekuatan Monopoli, dan (4) Asimetri Informasi, serta tujuan pemerataan (equity). Namun analis juga wajib mewaspadai Government Failure.',
+        uoaConnection: 'Merupakan fondasi teoretis utama pada mata kuliah POLICY 743 (Economics, Budgets and Bureaucrats) di University of Auckland.',
+        realCase: 'Pendidikan dasar dan menengah didanai penuh oleh negara di Selandia Baru maupun Indonesia karena menghasilkan eksternalitas positif yang besar bagi produktivitas nasional dan mobilitas sosial.',
+        practicalSkill: 'Mendiagnosis akar masalah kebijakan secara tajam sebelum memilih instrumen pajak, subsidi, atau regulasi.'
+      },
+      {
+        id: 'wellbeing-budget',
+        title: '4. Anggaran Publik & Wellbeing Budget Selandia Baru',
+        category: 'Ekonomi & Anggaran Publik',
+        tag: 'Keuangan Negara • Inovasi NZ Treasury',
+        summary: 'Terobosan Selandia Baru yang menggeser ukuran keberhasilan APBN dari sekadar pertumbuhan PDB menuju peningkatan kesejahteraan antargenerasi.',
+        conceptS2: 'Melalui Living Standards Framework (LSF), Kementerian Keuangan NZ menilai setiap usulan anggaran kementerian berdasarkan dampaknya terhadap empat modal: Modal Manusia, Modal Sosial, Modal Alam (Lingkungan), dan Modal Finansial/Fisik, serta prinsip He Ara Waiora.',
+        uoaConnection: 'Dikaji secara langsung sebagai studi kasus unggulan di POLICY 741 dan POLICY 743 UoA karena banyak dosen dan peneliti UoA terlibat dalam pengembangan kerangka kebijakan publik Selandia Baru.',
+        realCase: 'Dalam Wellbeing Budget NZ, alokasi anggaran lintas kementerian diprioritaskan secara khusus untuk kesehatan mental remaja, pengurangan kemiskinan anak (child poverty), dan transisi rendah emisi.',
+        practicalSkill: 'Merancang indikator kinerja anggaran berbasis dampak kesejahteraan warga, bukan sekadar serapan anggaran.'
+      },
+      {
+        id: 'policy-740',
+        title: '5. POLICY 740: Policy Design, Analysis and Implementation',
+        category: 'Tata Kelola & Mata Kuliah UoA',
+        tag: 'Mata Kuliah Wajib UoA (15 Poin)',
+        summary: 'Mata kuliah inti pertama MPP University of Auckland yang melatih seluruh siklus perumusan, analisis opsi, dan strategi implementasi kebijakan.',
+        conceptS2: 'Memadukan kerangka klasik analisis kebijakan (seperti langkah-langkah Bardach) dengan tantangan tata kelola modern: bagaimana mendefinisikan masalah tanpa bias, merumuskan kriteria evaluasi (efektivitas, efisiensi, ekuitas, kelayakan politik), serta merancang rencana implementasi.',
+        uoaConnection: 'Mata kuliah wajib 15 poin bagi seluruh mahasiswa MPP UoA. Penilaiannya berfokus pada tugas terapan seperti Policy Problem Definition Paper dan Cabinet Policy Briefing.',
+        realCase: 'Mahasiswa menganalisis studi kasus nyata seperti kebijakan perumahan terjangkau di Auckland atau reformasi kurikulum sekolah menengah (NCEA).',
+        practicalSkill: 'Menulis dokumen analisis kebijakan ringkas, tajam, dan siap digunakan oleh menteri atau direktur jenderal.'
+      },
+      {
+        id: 'policy-741',
+        title: '6. POLICY 741: Government and Policy: New Zealand Compared',
+        category: 'Tata Kelola & Mata Kuliah UoA',
+        tag: 'Mata Kuliah Wajib UoA (15 Poin)',
+        summary: 'Membedah sistem pemerintahan Selandia Baru, peran kabinet, parlemen MMP, serta perbandingannya dengan sistem politik internasional.',
+        conceptS2: 'Menganalisis hubungan antara eksekutif (menteri), pegawai negeri sipil yang netral secara politik (public service neutrality), kelompok kepentingan, dan media dalam memengaruhi kualitas kebijakan publik.',
+        uoaConnection: 'Mata kuliah wajib 15 poin di UoA yang memberikan pemahaman mendalam tentang konteks kelembagaan Aotearoa New Zealand sekaligus perspektif komparatif dengan negara demokrasi lainnya.',
+        realCase: 'Membandingkan bagaimana sistem pemilu proporsional MMP (Mixed-Member Proportional) di NZ mendorong pemerintahan koalisi yang konsensual dibandingkan sistem presidensial.',
+        practicalSkill: 'Mampu memetakan dinamika kelembagaan dan negosiasi politik dalam perumusan kebijakan.'
+      },
+      {
+        id: 'policy-742-703',
+        title: '7. POLICY 742 & 703: Statistics & Quantitative Methods for Policy',
+        category: 'Metode Kuantitatif & Evaluasi',
+        tag: 'Mata Kuliah Wajib UoA (15 Poin)',
+        summary: 'Jalur metode kuantitatif wajib di MPP UoA yang disesuaikan dengan tingkat kesiapan statistik masing-masing mahasiswa.',
+        conceptS2: 'Mahasiswa MPP wajib menempuh 15 poin metode kuantitatif: memilih POLICY 742 (Statistics for Policy) jika membutuhkan penguatan dasar membaca dan mengolah data statistik kebijakan, atau POLICY 703 (Quantitative Methods for Policy) jika sudah memiliki latar belakang statistika/ekonometrika yang kuat.',
+        uoaConnection: 'Fleksibilitas ini membuat lulusan non-kuantitatif (seperti guru, sarjana humaniora, atau hukum) tetap dapat menguasai literasi data kebijakan dengan percaya diri di UoA.',
+        realCase: 'Mengolah data survei rumah tangga untuk mengidentifikasi kelompok masyarakat yang paling rentan terhadap kenaikan biaya sewa rumah atau inflasi pangan.',
+        practicalSkill: 'Menginterpretasi output regresi, menguji signifikansi statistik, dan menghindari kesalahan pembacaan data publik.'
+      },
+      {
+        id: 'policy-743',
+        title: '8. POLICY 743: Economics, Budgets and Bureaucrats',
+        category: 'Tata Kelola & Mata Kuliah UoA',
+        tag: 'Mata Kuliah Wajib UoA (15 Poin)',
+        summary: 'Mata kuliah inti yang menghubungkan teori ekonomi sektor publik, disiplin anggaran negara, dan perilaku organisasi birokrasi.',
+        conceptS2: 'Mengulas bagaimana insentif finansial dan struktural memengaruhi kinerja instansi pemerintah, mengapa anggaran sering bersifat inkremental, dan bagaimana reformasi New Public Management (NPM) di Selandia Baru mengubah wajah administrasi publik modern.',
+        uoaConnection: 'Mata kuliah wajib 15 poin dalam kelompok inti 60 poin MPP UoA.',
+        realCase: 'Mengevaluasi mengapa pemisahan fungsi pembuat kebijakan (policy ministry) dan pelaksana layanan (delivery agency) di NZ meningkatkan akuntabilitas sekaligus menimbulkan tantangan koordinasi.',
+        practicalSkill: 'Menganalisis insentif kelembagaan di balik keberhasilan maupun kemacetan program pemerintah.'
+      },
+      {
+        id: 'impact-eval',
+        title: '9. Evaluasi Dampak Kebijakan (RCT, DiD, & Theory of Change)',
+        category: 'Metode Kuantitatif & Evaluasi',
+        tag: 'Kausalitas Empiris • Evaluasi Program',
+        summary: 'Bagaimana membuktikan bahwa perubahan di masyarakat benar-benar disebabkan oleh intervensi kebijakan (kontrafaktual), bukan faktor lain?',
+        conceptS2: 'Evaluasi dampak membangun "kontrafaktual" (apa yang terjadi seandainya program tidak ada). Instrumen utamanya meliputi Theory of Change (rantai input → output → outcome → impact), Randomized Controlled Trials (RCT), dan Difference-in-Differences (DiD).',
+        uoaConnection: 'Dipelajari pada mata kuliah metode riset dan evaluasi kebijakan pilihan di UoA sebagai bekal menyusun disertasi (POLICY 796) atau tesis (POLICY 797).',
+        realCase: 'Mengukur efektivitas program beasiswa atau tunjangan guru daerah terpencil dengan membandingkan sekolah penerima program dan sekolah pembanding sebelum dan sesudah intervensi (DiD).',
+        practicalSkill: 'Merancang kerangka evaluasi program publik yang kredibel dan bebas bias seleksi.'
+      },
+      {
+        id: 'street-level',
+        title: '10. Street-Level Bureaucracy & Tantangan Implementasi',
+        category: 'Analisis & Desain Kebijakan',
+        tag: 'Michael Lipsky • Implementation Gap',
+        summary: 'Mengapa kebijakan yang dirancang sempurna di atas kertas sering berubah wujud saat dijalankan oleh guru, dokter, polisi, dan petugas lapangan?',
+        conceptS2: 'Teori Street-Level Bureaucracy (Michael Lipsky) menunjukkan bahwa petugas garis depan memiliki diskresi besar dan menghadapi keterbatasan waktu serta sumber daya, sehingga kebijakan sesungguhnya tercipta dari keputusan rutin mereka di lapangan.',
+        uoaConnection: 'Menjadi topik kunci dalam diskusi implementasi pada POLICY 740 UoA—sangat relevan bagi peserta didik berlatar belakang guru, tenaga kesehatan, atau aparatur pelayanan publik.',
+        realCase: 'Perubahan kurikulum pendidikan nasional sering terhambat bukan karena konsepnya keliru, melainkan karena beban administratif guru di kelas dan minimnya pendampingan praktis.',
+        practicalSkill: 'Merancang kebijakan yang ramah bagi pelaksana lapangan (user-centered implementation).'
+      },
+      {
+        id: 'codesign-tetiriti',
+        title: '11. Co-Design & Partisipasi Publik (Te Tiriti o Waitangi)',
+        category: 'Analisis & Desain Kebijakan',
+        tag: 'Tata Kelola Inklusif • Aotearoa NZ',
+        summary: 'Pendekatan kolaboratif dalam merancang layanan publik bersama masyarakat adat dan warga pengguna layanan.',
+        conceptS2: 'Alih-alih merancang kebijakan secara top-down di ruang rapat tertutup, Co-Design melibatkan warga sejak tahap pendefinisian masalah hingga pengujian prototipe layanan. Di Selandia Baru, setiap proses kebijakan publik wajib menghormati prinsip kemitraan, partisipasi, dan perlindungan dalam Te Tiriti o Waitangi.',
+        uoaConnection: 'UoA (Waipapa Taumata Rau) menempatkan perspektif Māori, Pasifika, dan co-design kebijakan sebagai keunggulan khas yang membedakan studi MPP di Selandia Baru dari negara lain.',
+        realCase: 'Program layanan kesehatan keluarga (Whānau Ora) di NZ menyerahkan desain dukungan sosial langsung kepada komunitas agar sesuai dengan kebutuhan riil keluarga.',
+        practicalSkill: 'Memfasilitasi konsultasi publik yang inklusif dan membangun legitimasi sosial kebijakan.'
+      },
+      {
+        id: 'internship-dissertation',
+        title: '12. Policy Brief & Policy Internship / Dissertation (POLICY 795/796)',
+        category: 'Tata Kelola & Mata Kuliah UoA',
+        tag: 'Capstone Proyek Akhir UoA (45 Poin)',
+        summary: 'Tahap puncak program MPP Taught di University of Auckland yang menghubungkan mahasiswa langsung dengan dunia kerja kebijakan.',
+        conceptS2: 'Menulis Policy Brief yang efektif menuntut kemampuan meringkas riset mendalam menjadi rekomendasi konkret 2–4 halaman bagi pengambil keputusan yang sibuk.',
+        uoaConnection: 'Pada akhir program MPP Taught UoA, mahasiswa memilih antara POLICY 795 (Policy Internship — penempatan magang riset kebijakan di instansi pemerintah, dewan kota Auckland, atau LSM) atau POLICY 796 (Dissertation — riset kebijakan independen 45 poin).',
+        realCase: 'Mahasiswa MPP UoA mengerjakan proyek nyata untuk Auckland Council atau kementerian NZ, menghasilkan laporan rekomendasi kebijakan yang langsung dipresentasikan kepada pimpinan instansi.',
+        practicalSkill: 'Portofolio pengalaman kerja kebijakan internasional dan keterampilan komunikasi eksekutif.'
+      }
+    ];
+
+    // Dataset Matriks Komparasi (Tab 3 — 6 Parameter Kunci)
+    const COMPARE_ITEMS_DATA = {
+      uoa_taught_180: {
+        id: 'uoa_taught_180',
+        title: 'MPP UoA: Taught 180-Point',
+        badge: '3 Semester • Praktis & Internship',
+        headerBg: 'bg-uoaBlue-800',
+        values: [
+          'Lulusan Sarjana (S1) dari berbagai disiplin ilmu dengan GPE min. 5.0/9.0 (~IPK ≥ 3.0) & IELTS 6.5 (min. 6.0).',
+          '3 Semester penuh waktu (1,5 tahun / 180 poin) di City Campus UoA atau opsi daring.',
+          '60 poin mata kuliah inti (POLICY 740, 741, 742/703, 743) + 75 poin mata kuliah pilihan + 45 poin Capstone.',
+          'Memilih POLICY 795 (Policy Internship di instansi publik/LSM) atau POLICY 796 (Dissertation 45 poin).',
+          '~NZ$47.218 per tahun (~NZ$70.827 total 180 poin untuk mahasiswa internasional).',
+          'Sangat cocok untuk praktisi, guru, ASN, analis kebijakan, dan lulusan S1 yang ingin terjun ke karier kebijakan.'
+        ]
+      },
+      uoa_research_180: {
+        id: 'uoa_research_180',
+        title: 'MPP UoA: Research 180-Point',
+        badge: '3 Semester • Tesis 90 Poin',
+        headerBg: 'bg-pounamu-700',
+        values: [
+          'Lulusan Sarjana (S1) dengan GPE min. 5.0/9.0 + persetujuan proposal riset & pembimbing tesis.',
+          '3 Semester penuh waktu (1,5 tahun / 180 poin).',
+          '90 poin mata kuliah coursework (termasuk inti POLICY 740–743 & metode) + 90 poin riset penuh.',
+          'Tesis Master 90 poin (POLICY 797 — karya ilmiah mendalam ~25.000–30.000 kata).',
+          '~NZ$47.218 per tahun (~NZ$70.827 total 180 poin).',
+          'Ideal bagi dosen, peneliti lembaga riset, dan kandidat yang berencana melanjutkan studi Doktor (PhD).'
+        ]
+      },
+      uoa_taught_120: {
+        id: 'uoa_taught_120',
+        title: 'MPP UoA: Taught 120-Point',
+        badge: '2 Semester (1 Thn) • Akselerasi',
+        headerBg: 'bg-gold-600',
+        values: [
+          'Lulusan Bachelor (Honours) atau Postgraduate Diploma (PGDip) di bidang relevan dengan GPE min. 5.0/9.0.',
+          '2 Semester penuh waktu (1 tahun / 120 poin).',
+          '75 poin mata kuliah kebijakan lanjutan + 45 poin proyek akhir.',
+          'Memilih POLICY 795 (Policy Internship) atau POLICY 796 (Dissertation 45 poin).',
+          '~NZ$47.218 total untuk keseluruhan program 1 tahun (120 poin).',
+          'Sangat efisien waktu dan biaya bagi pelamar yang sudah memiliki kualifikasi setara Honours/PGDip.'
+        ]
+      },
+      tool_cba: {
+        id: 'tool_cba',
+        title: 'Cost-Benefit Analysis (CBA)',
+        badge: 'Monetisasi Manfaat & Biaya',
+        headerBg: 'bg-uoaBlue-800',
+        values: [
+          'Menilai apakah total manfaat sosial suatu kebijakan melebihi total biayanya (NPV > 0).',
+          'Seluruh dampak positif dan negatif dikonversi ke dalam satuan nilai uang (moneter).',
+          'Memperhitungkan nilai waktu uang (Social Discount Rate) dan dampak eksternalitas.',
+          'Menghasilkan angka Net Present Value (NPV) dan Benefit-Cost Ratio (BCR) yang objektif.',
+          'Sulit mengonversi nilai non-pasar seperti nyawa manusia, keanekaragaman hayati, atau keadilan sosial ke rupiah/dolar.',
+          'Evaluasi proyek infrastruktur transportasi, subsidi energi, dan Regulatory Impact Statement (RIA).'
+        ]
+      },
+      tool_cea: {
+        id: 'tool_cea',
+        title: 'Cost-Effectiveness Analysis (CEA)',
+        badge: 'Biaya per Unit Dampak',
+        headerBg: 'bg-pounamu-700',
+        values: [
+          'Membandingkan berbagai opsi program yang memiliki satu tujuan hasil (outcome) fisik yang sama.',
+          'Biaya dihitung dalam uang, sedangkan hasil tetap diukur dalam unit fisik alami (misal skor literasi atau nyawa terselamatkan).',
+          'Tidak perlu memaksakan konversi manfaat sosial menjadi nilai uang.',
+          'Sangat praktis untuk memilih intervensi paling hemat biaya guna mencapai target tertentu.',
+          'Tidak dapat menjawab apakah tujuan program tersebut secara keseluruhan layak didanai dibanding sektor lain.',
+          'Kebijakan kesehatan (biaya per QALY) dan pendidikan (biaya per kenaikan poin tes siswa).'
+        ]
+      },
+      tool_mca: {
+        id: 'tool_mca',
+        title: 'Multi-Criteria Analysis (MCA)',
+        badge: 'Penilaian Lintas Kriteria',
+        headerBg: 'bg-gold-600',
+        values: [
+          'Mengevaluasi alternatif kebijakan berdasarkan berbagai kriteria kuantitatif maupun kualitatif sekaligus.',
+          'Menggunakan matriks pembobotan (scoring & weighting) untuk efisiensi, ekuitas, kelayakan politik, dan lingkungan.',
+          'Mampu mengakomodasi nilai-nilai yang sulit dimonetisasi (seperti prinsip Te Tiriti atau inklusi sosial).',
+          'Transparan dalam memperlihatkan trade-off antartujuan kebijakan kepada pemangku kepentingan.',
+          'Penentuan bobot antarkriteria mengandung unsur penilaian subjektif pembuat keputusan.',
+          'Pemilihan lokasi fasilitas publik, reformasi tata kelola, dan perumusan opsi Cabinet Paper.'
+        ]
+      },
+      deg_mpp: {
+        id: 'deg_mpp',
+        title: 'MPP (Master of Public Policy)',
+        badge: 'Fokus Desain & Analisis Kebijakan',
+        headerBg: 'bg-uoaBlue-800',
+        values: [
+          'Merumuskan, menganalisis, dan mengevaluasi "kebijakan apa yang seharusnya diambil" (policy formulation & analysis).',
+          'Ekonomi kebijakan, metode kuantitatif/statistik, desain regulasi, CBA, dan evaluasi dampak.',
+          'Berpikir seperti Policy Analyst / Advisor yang menyusun opsi bagi menteri atau pimpinan.',
+          'Mencakup Policy Internship (POLICY 795) atau Disertasi/Tesis kebijakan.',
+          '~1 hingga 1,5 tahun di University of Auckland.',
+          'Analis Kebijakan, Peneliti Think-Tank, Perencana Bappenas/Kementerian, Konsultan Sektor Publik.'
+        ]
+      },
+      deg_mpa: {
+        id: 'deg_mpa',
+        title: 'MPA (Master of Public Administration)',
+        badge: 'Fokus Manajemen & Eksekusi Birokrasi',
+        headerBg: 'bg-pounamu-700',
+        values: [
+          'Mengelola organisasi publik, SDM aparatur, anggaran operasional, dan eksekusi layanan (policy implementation & management).',
+          'Manajemen sektor publik, kepemimpinan birokrasi, tata kelola keuangan daerah, dan manajemen proyek.',
+          'Berpikir seperti Public Manager / Direktur Eksekutif yang memimpin instansi pemerintahan.',
+          'Fokus pada studi kasus manajemen organisasi dan kepemimpinan publik.',
+          'Umumnya 1,5 hingga 2 tahun.',
+          'Manajer Sektor Publik, Pimpinan Dinas/BUMN, Eksekutif NGO Internasional.'
+        ]
+      },
+      deg_mecon: {
+        id: 'deg_mecon',
+        title: 'MCom / MEcon (Master of Economics)',
+        badge: 'Fokus Teori Ekonomi & Ekonometrika',
+        headerBg: 'bg-gold-600',
+        values: [
+          'Memodelkan perilaku pasar, kebijakan moneter-fiskal, dan pengujian ekonometrika tingkat lanjut.',
+          'Mikroekonomi lanjutan, Makroekonomi dinamis, Ekonometrika Time-Series/Panel, dan Keuangan.',
+          'Berpikir seperti Ekonom Riset yang membangun model matematis dan proyeksi makro.',
+          'Tesis riset kuantitatif atau disertasi ekonomi empiris.',
+          '1 hingga 2 tahun (umumnya mensyaratkan latar belakang S1 Ekonomi/Matematika).',
+          'Ekonom Bank Sentral (BI), Analis Pasar Keuangan, Peneliti Ekonomi Makro, Dosen Ekonomi.'
+        ]
+      }
+    };
+
+    const COMPARE_PARAM_LABELS = [
+      '1. Fokus & Syarat Masuk Utama',
+      '2. Durasi & Struktur Beban Studi',
+      '3. Komponen Kurikulum / Metode Inti',
+      '4. Proyek Akhir / Keunggulan Utama',
+      '5. Estimasi Biaya / Keterbatasan',
+      '6. Profil Lulusan & Penerapan Ideal'
+    ];
+
+    // 6 Soal Kuis Studi Kasus S2 Public Policy & MPP UoA
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. Pemerintah kota berencana membangun jalur transportasi bus cepat (BRT) baru. Tim analis menyusun Cost-Benefit Analysis (CBA) yang memperhitungkan biaya konstruksi, biaya operasional, penghematan waktu perjalanan warga, dan penurunan emisi karbon selama 20 tahun dengan tingkat diskonto sosial 5%, menghasilkan Net Present Value (NPV) positif sebesar +NZ$140 juta. Apa makna keputusan berdasarkan kaidah CBA?',
+        options: [
+          'Proyek tersebut layak secara ekonomi karena total manfaat sosial yang didiskontokan melampaui seluruh biaya sosialnya',
+          'Proyek tersebut pasti menghasilkan keuntungan kas langsung bagi APBD pada tahun pertama',
+          'Proyek tersebut harus ditolak karena memiliki dampak lingkungan',
+          'CBA hanya boleh digunakan untuk perusahaan swasta dan dilarang dalam sektor publik'
+        ],
+        answer: 0,
+        explanation: 'Dalam Cost-Benefit Analysis (POLICY 743 UoA), proyek publik dinilai meningkatkan kesejahteraan sosial secara bersih apabila Social Net Present Value (NPV) > 0 (atau Benefit-Cost Ratio > 1) setelah seluruh manfaat dan biaya sosial dihitung.'
+      },
+      {
+        q: '2. Menurut kerangka Multiple Streams Framework dari John Kingdon, mengapa sebuah rekomendasi kebijakan pendidikan yang sudah lama disusun oleh para akademisi tiba-tiba diadopsi oleh pemerintah setelah terjadinya perubahan kabinet dan publikasi laporan penurunan skor literasi nasional?',
+        options: [
+          'Karena terjadi pertemuan antara Problem Stream (laporan penurunan literasi), Policy Stream (solusi akademisi yang sudah siap), dan Politics Stream (kabinet baru), sehingga membuka "Policy Window"',
+          'Karena pemerintah dilarang melakukan konsultasi publik sebelum mengesahkan kebijakan',
+          'Karena seluruh masalah publik otomatis selesai tanpa perlu aktor penggerak (policy entrepreneur)',
+          'Karena analisis kebijakan hanya berlaku pada masa krisis moneter'
+        ],
+        answer: 0,
+        explanation: 'Kerangka Kingdon menjelaskan bahwa perubahan kebijakan besar muncul saat tiga arus (Problem, Policy, Politics) bertemu dan dimanfaatkan oleh Policy Entrepreneur ketika jendela kebijakan (Policy Window) terbuka.'
+      },
+      {
+        q: '3. Seorang guru lulusan S1 Pendidikan dari Indonesia ingin menempuh studi Master of Public Policy (MPP) di University of Auckland, namun ia merasa latar belakang statistikanya masih dasar. Bagaimana struktur kurikulum resmi MPP UoA memfasilitasi mahasiswa dengan latar belakang tersebut?',
+        options: [
+          'UoA menyediakan jalur kuantitatif berjenjang: mahasiswa tanpa latar belakang statistik kuat dapat mengambil POLICY 742 (Statistics for Policy), sementara yang sudah mahir mengambil POLICY 703 (Quantitative Methods for Policy), ditambah mata kuliah inti POLICY 740, 741, dan 743',
+          'UoA menolak seluruh pelamar S1 Pendidikan dan hanya menerima lulusan S1 Matematika',
+          'Mahasiswa MPP UoA tidak mempelajari metode kuantitatif sama sekali',
+          'Pelamar wajib mengulang kuliah S1 Ekonomi selama 4 tahun di Selandia Baru'
+        ],
+        answer: 0,
+        explanation: 'Kurikulum MPP University of Auckland dirancang terbuka bagi lulusan S1 dari berbagai disiplin ilmu (dengan GPE min. 5.0 dan IELTS 6.5) serta menyediakan opsi POLICY 742 bagi pemula statistik maupun POLICY 703 bagi mahasiswa yang sudah memiliki fondasi kuantitatif.'
+      },
+      {
+        q: '4. Kementerian Pendidikan meluncurkan program pelatihan intensif guru di Provinsi A, sementara Provinsi B yang memiliki karakteristik serupa tidak menerima program tersebut pada tahun pertama. Peneliti kebijakan membandingkan selisih perubahan skor siswa sebelum dan sesudah program antara Provinsi A dan Provinsi B. Metode evaluasi dampak apa yang digunakan?',
+        options: [
+          'Difference-in-Differences (DiD), karena mengisolasi dampak kausal program dengan membandingkan perubahan sebelum–sesudah pada kelompok perlakuan terhadap kelompok pembanding (kontrafaktual)',
+          'Korelasi sederhana satu waktu tanpa data sebelum program',
+          'Wawancara opini tanpa kelompok pembanding',
+          'Perhitungan bunga majemuk perbankan'
+        ],
+        answer: 0,
+        explanation: 'Difference-in-Differences (DiD) adalah salah satu metode evaluasi dampak kuasi-eksperimental paling fundamental dalam studi S2 Public Policy untuk membangun kontrafaktual yang kredibel.'
+      },
+      {
+        q: '5. Apa inovasi utama dari "Wellbeing Budget" yang diperkenalkan Pemerintah Selandia Baru dan dikaji dalam mata kuliah POLICY 741 & POLICY 743 di University of Auckland?',
+        options: [
+          'Menilai usulan anggaran lintas kementerian berdasarkan dampaknya terhadap empat modal kesejahteraan antargenerasi (Modal Manusia, Sosial, Alam, dan Finansial/Fisik) melalui Living Standards Framework, bukan sekadar pertumbuhan PDB',
+          'Menghapus seluruh anggaran pendidikan dan kesehatan dari APBN',
+          'Melarang kementerian bekerja sama dalam menyelesaikan masalah kemiskinan anak',
+          'Menetapkan anggaran negara tanpa melalui persetujuan parlemen'
+        ],
+        answer: 0,
+        explanation: 'Wellbeing Budget NZ menggunakan Living Standards Framework (LSF) untuk memastikan belanja publik mendorong kesejahteraan jangka panjang masyarakat dan kelestarian lingkungan secara lintas sektor.'
+      },
+      {
+        q: '6. Seorang pelamar lulusan S1 Reguler (bukan Honours/PGDip) dari Indonesia ingin menempuh MPP di University of Auckland dan berharap mendapatkan pengalaman kerja langsung di instansi pemerintah atau dewan kota di Auckland sebelum lulus. Jalur dan mata kuliah apa yang paling tepat ia pilih?',
+        options: [
+          'MPP 180-Point Taught Masters (3 semester / 1,5 tahun) dengan memilih mata kuliah Capstone POLICY 795 (Policy Internship)',
+          'MPP 120-Point Research Masters dengan tesis 90 poin tanpa magang',
+          'Program Sarjana (Bachelor of Arts) selama 3 tahun dari awal',
+          'Kursus bahasa Inggris umum selama 2 minggu'
+        ],
+        answer: 0,
+        explanation: 'Lulusan S1 reguler masuk melalui jalur MPP 180-Point (3 semester). Dalam jalur Taught, mahasiswa dapat mengambil POLICY 795 (Policy Internship — 45 poin) untuk mengerjakan proyek kebijakan nyata di instansi pemerintah, Auckland Council, atau organisasi kebijakan.'
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+     * 2. STATE & PELACAKAN AKTIVITAS BELAJAR (LOCALSTORAGE)
+     * ------------------------------------------------------------------- */
+    let activityLog = [];
+    let currentCatalogFilter = 'Semua';
+    let compareColCount = 3;
+    let quizAnswers = {};
+    let analyticsChart = null;
+
+    function loadActivityLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) activityLog = parsed;
+        }
+      } catch (e) {
+        activityLog = [];
+      }
+    }
+
+    function saveActivityLog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      } catch (e) {
+        console.warn('Gagal menyimpan log:', e);
+      }
+      refreshCountersAndAnalytics();
+    }
+
+    function trackActivity(category, label, showToastNotification = true, pulseEl = null) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 250) activityLog.pop();
+      saveActivityLog();
+      if (showToastNotification) showToast(`Tercatat: ${label}`);
+      if (pulseEl) {
+        pulseEl.classList.remove('badge-pulse');
+        void pulseEl.offsetWidth;
+        pulseEl.classList.add('badge-pulse');
+      }
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(item => item.label === label).length;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 3) container.removeChild(container.firstChild);
+
+      const toast = document.createElement('div');
+      toast.className = 'bg-uoaNavy-950/95 border border-gold-500/50 text-slate-100 text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-2xl transition-all duration-300';
+      toast.textContent = `✓ ${msg}`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 1900);
+    }
+
+    function refreshCountersAndAnalytics() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      const tabMap = {
+        beranda: 'Tab: Arsitektur MPP UoA',
+        katalog: 'Tab: 12 Konsep & Matkul UoA',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Policy Lab & Studi UoA',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([key, lbl]) => {
+        const b = document.getElementById(`badge-tab-${key}`);
+        if (b) b.textContent = getCountByLabel(lbl);
+      });
+
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        const c = getCountByLabel(key);
+        el.textContent = `👁️ ${c}x dipelajari`;
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * 3. NAVIGASI 5 TAB
+     * ------------------------------------------------------------------- */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-gold-500', 'text-uoaNavy-950');
+        btn.classList.add('bg-uoaNavy-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-uoaNavy-900', 'text-slate-300');
+        activeBtn.classList.add('bg-gold-500', 'text-uoaNavy-950');
+      }
+
+      const tabLabels = {
+        beranda: 'Tab: Arsitektur MPP UoA',
+        katalog: 'Tab: 12 Konsep & Matkul UoA',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Policy Lab & Studi UoA',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackActivity('Navigasi', tabLabels[tabId], false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------
+     * 4. TAB 1: RENDER 4 PILAR & 4 JALUR RESMI UoA
+     * ------------------------------------------------------------------- */
+    function renderPillars() {
+      const grid = document.getElementById('pillars-grid');
+      grid.innerHTML = MPP_PILLARS.map(p => `
+        <div onclick="openPillarModal('${p.id}')" class="glass-card hover:border-gold-500/60 rounded-2xl p-5 transition cursor-pointer group flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-2.5">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-uoaBlue-800/50 border border-sky-400/25 group-hover:bg-gold-500/20 flex items-center justify-center text-2xl transition shrink-0">${p.icon}</div>
+                <div>
+                  <span class="text-[11px] font-mono font-bold text-pounamu-400 block">${p.courseBadge}</span>
+                  <h4 class="font-extrabold text-white text-base group-hover:text-gold-400 transition">${p.title}</h4>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-slate-400 whitespace-nowrap" data-count-key="${p.title}">👁️ ${getCountByLabel(p.title)}x dipelajari</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="text-xs font-bold text-gold-400 group-hover:underline pt-1">
+            Bedah konsep S2 &amp; silabus UoA →
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPillarModal(id) {
+      const p = MPP_PILLARS.find(item => item.id === id);
+      if (!p) return;
+      trackActivity('Pilar Kurikulum MPP', p.title);
+
+      document.getElementById('modal-category').textContent = p.courseBadge;
+      document.getElementById('modal-title').textContent = `${p.icon} ${p.title}`;
+      document.getElementById('modal-subtitle').textContent = 'Master of Public Policy (MPP) — University of Auckland';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold-400">1. Konsep Akademik Pascasarjana (S2 Public Policy)</h4>
+          <p class="text-slate-200">${p.conceptS2}</p>
+        </div>
+        <div class="bg-uoaBlue-900/35 border border-sky-500/30 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">2. Koneksi Langsung dengan Mata Kuliah University of Auckland</h4>
+          <p class="text-slate-200">${p.uoaConnection}</p>
+        </div>
+        <div class="bg-pounamu-700/20 border border-pounamu-500/30 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-pounamu-400">3. Keterampilan Praktis Lulusan</h4>
+          <p class="text-slate-200">${p.practicalSkill}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(p.title)} kali`;
+      openDetailModal();
+    }
+
+    function renderUoaTracks() {
+      const grid = document.getElementById('uoa-tracks-grid');
+      grid.innerHTML = UOA_DEGREE_TRACKS.map(t => `
+        <div onclick="trackActivity('Jalur Gelar UoA', '${t.title}')" class="bg-uoaNavy-950/85 border border-slate-800 hover:border-pounamu-500/60 rounded-2xl p-4 flex flex-col justify-between space-y-3 transition cursor-pointer">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-uoaBlue-800/50 text-sky-200 border border-sky-400/25">${t.badge}</span>
+              <span class="text-[10px] font-mono text-slate-400" data-count-key="${t.title}">👁️ ${getCountByLabel(t.title)}x dipelajari</span>
+            </div>
+            <h4 class="font-extrabold text-white text-sm sm:text-base">${t.title}</h4>
+            <p class="text-xs font-mono text-gold-400">⏱️ ${t.duration}</p>
+            <p class="text-xs text-slate-300 leading-relaxed"><strong>Struktur Poin:</strong> ${t.credits}</p>
+            <p class="text-xs text-slate-400 leading-relaxed"><strong>Syarat Masuk:</strong> ${t.entryReq}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-800/80 text-[11px] text-pounamu-400 leading-relaxed">
+            ${t.highlight}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* -------------------------------------------------------------------
+     * 5. TAB 2: KATALOG 12 KONSEP INTI MPP & MATA KULIAH UoA
+     * ------------------------------------------------------------------- */
+    function setCatalogFilter(cat) {
+      currentCatalogFilter = cat;
+      document.querySelectorAll('.kat-filter-btn').forEach(btn => {
+        btn.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-900 text-slate-300 border border-slate-700 hover:bg-uoaNavy-800 cursor-pointer';
+      });
+      event.target.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-uoaNavy-950 cursor-pointer';
+      renderCatalog12();
+    }
+
+    function renderCatalog12() {
+      const q = (document.getElementById('katalog-search').value || '').toLowerCase();
+      const filtered = CATALOG_12_MPP.filter(item => {
+        const matchCat = currentCatalogFilter === 'Semua' || item.category === currentCatalogFilter;
+        const matchQ =
+          item.title.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.uoaConnection.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('catalog-12-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada konsep atau mata kuliah UoA yang sesuai dengan kata kunci pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openConceptModal('${item.id}')" class="glass-card hover:border-gold-500/60 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-uoaBlue-800/50 text-sky-200 border border-sky-400/25">${item.category}</span>
+              <span class="text-[11px] font-mono text-slate-400" data-count-key="${item.title}">👁️ ${getCountByLabel(item.title)}x dipelajari</span>
+            </div>
+            <h3 class="font-extrabold text-white text-base group-hover:text-gold-400 transition">${item.title}</h3>
+            <span class="text-[11px] font-mono text-pounamu-400 block mt-0.5 mb-2">${item.tag}</span>
+            <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-400">4 Aspek Lengkap</span>
+            <span class="text-gold-400 font-extrabold group-hover:underline">Bedah Materi →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openConceptModal(id) {
+      const item = CATALOG_12_MPP.find(m => m.id === id);
+      if (!item) return;
+      trackActivity('Konsep & Matkul MPP UoA', item.title);
+
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = item.tag;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold-400">1. Konsep Akademik S2 Public Policy</h4>
+          <p class="text-slate-200">${item.conceptS2}</p>
+        </div>
+        <div class="bg-uoaBlue-900/35 border border-sky-500/30 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">2. Koneksi Mata Kuliah University of Auckland</h4>
+          <p class="text-slate-200">${item.uoaConnection}</p>
+        </div>
+        <div class="bg-uoaNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">3. Contoh Kasus Nyata (Indonesia vs New Zealand)</h4>
+          <p class="text-slate-200">${item.realCase}</p>
+        </div>
+        <div class="bg-pounamu-700/20 border border-pounamu-500/30 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-pounamu-400">4. Keterampilan Praktis Lulusan</h4>
+          <p class="text-slate-200">${item.practicalSkill}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(item.title)} kali`;
+      openDetailModal();
+    }
+
+    function openDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* -------------------------------------------------------------------
+     * 6. TAB 3: MATRIKS KOMPARASI (6 PARAMETER KUNCI)
+     * ------------------------------------------------------------------- */
+    function initCompareDropdowns() {
+      const items = Object.values(COMPARE_ITEMS_DATA);
+      [1, 2, 3].forEach(col => {
+        const sel = document.getElementById(`cmp-sel-${col}`);
+        sel.innerHTML = items.map(it => `<option value="${it.id}">${it.title}</option>`).join('');
+      });
+      applyComparePreset('jalur_uoa', false);
+    }
+
+    function setCompareCols(count) {
+      compareColCount = count;
+      const b2 = document.getElementById('btn-cols-2');
+      const b3 = document.getElementById('btn-cols-3');
+      const box3 = document.getElementById('cmp-box-3');
+      const wrap = document.getElementById('compare-dropdowns-wrap');
+
+      if (count === 2) {
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-pounamu-600 text-white cursor-pointer';
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.add('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      } else {
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-pounamu-600 text-white cursor-pointer';
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.remove('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      }
+      renderCompareTable(true);
+    }
+
+    function applyComparePreset(presetKey, shouldTrack = true) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-uoaNavy-950 text-slate-300 border border-slate-700 hover:border-pounamu-500 cursor-pointer';
+      });
+      const active = document.getElementById(`preset-btn-${presetKey}`);
+      if (active) {
+        active.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-500 text-uoaNavy-950 shadow cursor-pointer';
+      }
+
+      if (presetKey === 'jalur_uoa') {
+        document.getElementById('cmp-sel-1').value = 'uoa_taught_180';
+        document.getElementById('cmp-sel-2').value = 'uoa_research_180';
+        document.getElementById('cmp-sel-3').value = 'uoa_taught_120';
+      } else if (presetKey === 'alat_analisis') {
+        document.getElementById('cmp-sel-1').value = 'tool_cba';
+        document.getElementById('cmp-sel-2').value = 'tool_cea';
+        document.getElementById('cmp-sel-3').value = 'tool_mca';
+      } else if (presetKey === 'gelar_publik') {
+        document.getElementById('cmp-sel-1').value = 'deg_mpp';
+        document.getElementById('cmp-sel-2').value = 'deg_mpa';
+        document.getElementById('cmp-sel-3').value = 'deg_mecon';
+      }
+
+      if (shouldTrack) {
+        trackActivity('Matriks Komparasi', 'Analisis Matriks Komparasi MPP');
+      }
+      renderCompareTable(false);
+    }
+
+    function renderCompareTable(shouldTrack = false) {
+      const d1 = COMPARE_ITEMS_DATA[document.getElementById('cmp-sel-1').value];
+      const d2 = COMPARE_ITEMS_DATA[document.getElementById('cmp-sel-2').value];
+      const d3 = compareColCount === 3 ? COMPARE_ITEMS_DATA[document.getElementById('cmp-sel-3').value] : null;
+      const cols = [d1, d2, d3].filter(Boolean);
+
+      if (shouldTrack) {
+        trackActivity('Matriks Komparasi', 'Analisis Matriks Komparasi MPP');
+      }
+
+      const table = document.getElementById('compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-uoaNavy-950 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-52">6 Parameter Kunci</th>
+            ${cols.map(c => `
+              <th class="p-4 ${c.headerBg} text-white">
+                <span class="block text-[10px] font-mono uppercase text-gold-300 mb-0.5">${c.badge}</span>
+                <span class="text-sm font-extrabold">${c.title}</span>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+          ${COMPARE_PARAM_LABELS.map((pLabel, rIdx) => `
+            <tr class="hover:bg-uoaNavy-900/50">
+              <td class="p-4 font-bold text-slate-200 bg-uoaNavy-950/60">${pLabel}</td>
+              ${cols.map(c => `<td class="p-4 text-slate-200 leading-relaxed">${c.values[rIdx] || '-'}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    /* -------------------------------------------------------------------
+     * 7. TAB 4: POLICY LAB SIMULATOR & KALKULATOR STUDI MPP UoA
+     * ------------------------------------------------------------------- */
+    function switchSimSubMode(mode) {
+      const pLab = document.getElementById('sim-panel-policylab');
+      const pUoa = document.getElementById('sim-panel-uoa_plan');
+      const bLab = document.getElementById('sim-mode-btn-policylab');
+      const bUoa = document.getElementById('sim-mode-btn-uoa_plan');
+
+      if (mode === 'policylab') {
+        pLab.classList.remove('hidden');
+        pUoa.classList.add('hidden');
+        bLab.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-uoaNavy-950 transition cursor-pointer';
+        bUoa.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition cursor-pointer';
+      } else {
+        pUoa.classList.remove('hidden');
+        pLab.classList.add('hidden');
+        bUoa.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-uoaNavy-950 transition cursor-pointer';
+        bLab.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition cursor-pointer';
+        runUoaPlanner(true);
+      }
+    }
+
+    function runPolicyLab(shouldTrack = true) {
+      const cba = parseInt(document.getElementById('pl-cba').value, 10);
+      const codesign = parseInt(document.getElementById('pl-codesign').value, 10);
+      const bureau = parseInt(document.getElementById('pl-bureau').value, 10);
+      const inst = parseInt(document.getElementById('pl-instrument').value, 10);
+      const evalScore = parseInt(document.getElementById('pl-eval').value, 10);
+
+      document.getElementById('val-pl-cba').textContent = `${cba} / 100`;
+      document.getElementById('val-pl-codesign').textContent = `${codesign} / 100`;
+      document.getElementById('val-pl-bureau').textContent = `${bureau} / 100`;
+      document.getElementById('val-pl-instrument').textContent =
+        inst <= 30 ? `${inst} (Dominan Regulasi Keras)` :
+        inst >= 75 ? `${inst} (Dominan Subsidi/Pasar)` :
+        `${inst} (Bauran Seimbang)`;
+      document.getElementById('val-pl-eval').textContent = `${evalScore} / 100`;
+
+      // Formula analitis kebijakan
+      const balanceBonus = 10 - Math.abs(inst - 55) * 0.18;
+      const effectiveness = Math.min(98, Math.max(18, Math.round(0.30 * cba + 0.25 * bureau + 0.25 * evalScore + 0.20 * codesign + balanceBonus)));
+      const legitimacy = Math.min(98, Math.max(15, Math.round(0.55 * codesign + 0.20 * evalScore + 0.15 * cba + balanceBonus)));
+      const budgetEfficiency = Math.min(98, Math.max(15, Math.round(0.55 * cba + 0.25 * evalScore + 0.20 * (100 - Math.max(0, inst - 60) * 1.4))));
+      const implRisk = Math.min(92, Math.max(8, Math.round(100 - (0.45 * bureau + 0.30 * codesign + 0.25 * evalScore))));
+
+      document.getElementById('out-pl-effect').textContent = `${effectiveness}%`;
+      document.getElementById('out-pl-legit').textContent = `${legitimacy}%`;
+      document.getElementById('out-pl-budget').textContent = `${budgetEfficiency}%`;
+      document.getElementById('out-pl-risk').textContent = `${implRisk}%`;
+
+      let memo = '';
+      let rekom = '';
+      if (cba >= 75 && bureau < 45) {
+        memo = 'Analisis Ekonomi (POLICY 743) sangat kuat dengan uji CBA ketat, namun kapasitas birokrasi pelaksana di lapangan (Street-Level Bureaucracy) masih lemah. Kebijakan berisiko tinggi mengalami implementation gap meskipun desain di atas kertas efisien.';
+        rekom = 'Rekomendasi Cabinet Paper: Alokasikan 15% anggaran awal untuk pelatihan pelaksana lapangan, penyederhanaan SOP, dan uji coba pilot bertahap sebelum peluncuran nasional.';
+      } else if (codesign >= 75 && cba < 45) {
+        memo = 'Legitimasi sosial dan partisipasi warga (Co-Design) sangat tinggi, tetapi lemahnya uji kelayakan ekonomi (CBA) berpotensi membebani keberlanjutan fiskal jangka menengah.';
+        rekom = 'Rekomendasi Cabinet Paper: Gunakan NZ Treasury CBAx Tool untuk menyaring opsi program agar selaras dengan pagu anggaran tanpa mengorbankan aspirasi komunitas.';
+      } else if (effectiveness >= 75 && implRisk <= 28) {
+        memo = 'Rancangan kebijakan mencapai keseimbangan optimal antara ketajaman bukti ekonomi (CBA), keterlibatan pemangku kepentingan (Co-Design), kesiapan birokrasi pelaksana, dan kerangka evaluasi kausal (RCT/DiD).';
+        rekom = 'Rekomendasi Cabinet Paper: Siap diajukan ke Komite Kabinet disertai Regulatory Impact Statement (RIS) dan jadwal evaluasi dampak 12 bulan pasca-implementasi.';
+      } else {
+        memo = 'Rancangan kebijakan berada pada tingkat moderat. Peningkatan pada uji bukti kuantitatif (CBA & evaluasi DiD) serta penguatan koordinasi pelaksana lapangan akan mendongkrak dampak riil kebijakan.';
+        rekom = 'Rekomendasi Cabinet Paper: Perkuat indikator baseline sebelum intervensi dimulai dan seimbangkan instrumen insentif ekonomi dengan penegakan regulasi yang proporsional.';
+      }
+
+      document.getElementById('out-pl-memo').textContent = memo;
+      document.getElementById('out-pl-rekom').textContent = rekom;
+
+      if (shouldTrack) {
+        trackActivity('Policy Lab', 'Simulasi Policy Design Lab', false);
+      }
+    }
+
+    function resetPolicyLab() {
+      document.getElementById('pl-cba').value = 70;
+      document.getElementById('pl-codesign').value = 65;
+      document.getElementById('pl-bureau').value = 60;
+      document.getElementById('pl-instrument').value = 55;
+      document.getElementById('pl-eval').value = 65;
+      runPolicyLab(true);
+      showToast('Parameter Policy Lab dikembalikan ke baseline');
+    }
+
+    function runUoaPlanner(shouldTrack = true) {
+      const deg = document.getElementById('uoa-sim-degree').value;
+      const focus = document.getElementById('uoa-sim-focus').value;
+      const gpa = parseFloat(document.getElementById('uoa-sim-gpa').value);
+      const ielts = parseFloat(document.getElementById('uoa-sim-ielts').value);
+      const funding = document.getElementById('uoa-sim-funding').value;
+
+      document.getElementById('val-uoa-gpa').textContent = `IPK ${gpa.toFixed(2)}`;
+      document.getElementById('val-uoa-ielts').textContent = `IELTS ${ielts.toFixed(1)}`;
+
+      const is120 = deg === 's1_honours';
+      const isResearch = focus === 'research';
+      const years = is120 ? 1.0 : 1.5;
+
+      const trackTitle = `MPP ${is120 ? '120-Point' : '180-Point'} ${isResearch ? 'Research Masters (Tesis 90pt)' : 'Taught Masters (Internship/Dissertation)'} — ${is120 ? '2 Semester (1 Thn)' : '3 Semester (1,5 Thn)'}`;
+      document.getElementById('out-uoa-track-title').textContent = trackTitle;
+
+      const meetsGpa = gpa >= 3.0;
+      const meetsIelts = ielts >= 6.5;
+      const badge = document.getElementById('out-uoa-status-badge');
+      if (meetsGpa && meetsIelts) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 self-start sm:self-auto';
+        badge.textContent = '✓ Memenuhi Syarat GPE & IELTS UoA';
+      } else if (meetsGpa && !meetsIelts) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40 self-start sm:self-auto';
+        badge.textContent = '⚠️ IPK Masuk, Perlu IELTS 6.5';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/40 self-start sm:self-auto';
+        badge.textContent = 'ℹ️ Pertimbangkan Jalur PGDip / Pengalaman Kerja';
+      }
+
+      const tuitionNzd = Math.round(47218 * years);
+      const livingNzd = Math.round(25000 * years);
+      const tuitionIdr = Math.round((tuitionNzd * 9500) / 1000000);
+      const livingIdr = Math.round((livingNzd * 9500) / 1000000);
+
+      document.getElementById('out-uoa-tuition').textContent = `~NZ$${tuitionNzd.toLocaleString('en-US')}`;
+      document.getElementById('out-uoa-tuition-sub').textContent = `Total ${is120 ? '120' : '180'} poin (± Rp${tuitionIdr} Jt)`;
+      document.getElementById('out-uoa-living').textContent = `~NZ$${livingNzd.toLocaleString('en-US')}`;
+      document.getElementById('out-uoa-living-sub').textContent = `${years} tahun di Auckland (± Rp${livingIdr} Jt)`;
+
+      if (funding === 'manaaki' || funding === 'lpdp') {
+        document.getElementById('out-uoa-personal').textContent = 'Rp 0 (100% Covered)';
+        document.getElementById('out-uoa-personal-sub').textContent = funding === 'manaaki' ? 'Beasiswa Penuh Manaaki NZ' : 'Beasiswa Penuh LPDP RI';
+      } else {
+        document.getElementById('out-uoa-personal').textContent = `± Rp${tuitionIdr + livingIdr} Jt`;
+        document.getElementById('out-uoa-personal-sub').textContent = 'Dapat diimbangi kerja part-time 20 jam/mgg';
+      }
+
+      let strat = '';
+      if (funding === 'manaaki') {
+        strat = 'Manaaki New Zealand Scholarships memprioritaskan kandidat dari Indonesia yang memiliki pengalaman kerja relevan di sektor publik, pendidikan, pembangunan, atau tata kelola. Kaitkan esai Anda langsung dengan mata kuliah POLICY 740, POLICY 743, dan pelajaran dari Wellbeing Budget NZ untuk menjawab tantangan kebijakan di Indonesia.';
+      } else if (funding === 'lpdp') {
+        strat = 'University of Auckland termasuk dalam daftar universitas tujuan resmi Beasiswa LPDP. Jika Anda sudah mengantongi Letter of Acceptance (LoA) Unconditional untuk MPP UoA (syarat GPE 5.0 / IPK ≥3.0 dan IELTS 6.5 min. 6.0), Anda dapat mendaftar melalui Jalur LoA Unconditional LPDP.';
+      } else {
+        strat = 'Untuk jalur mandiri, ajukan pendaftaran minimal 5–6 bulan sebelum intake Februari atau Juli agar berkesempatan meraih University of Auckland International Student Excellence Scholarship (potongan biaya kuliah hingga NZ$10.000) serta memanfaatkan izin kerja paruh waktu 20 jam/minggu di Auckland.';
+      }
+      document.getElementById('out-uoa-strategy').textContent = strat;
+
+      if (shouldTrack) {
+        trackActivity('Kalkulator Studi UoA', 'Simulasi Perencanaan Studi MPP UoA', false);
+      }
+    }
+
+    /* -------------------------------------------------------------------
+     * 8. TAB 5: KUIS STUDI KASUS S2 PUBLIC POLICY & MPP UoA
+     * ------------------------------------------------------------------- */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-uoaNavy-900/95 hover:bg-uoaNavy-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  else if (oIdx === userAns) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  else cls = 'bg-uoaNavy-950/60 border-slate-800 text-slate-500';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-uoaNavy-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-pounamu-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_QUESTIONS[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackActivity('Kuis Studi Kasus', `Menjawab Soal Kuis MPP #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    /* -------------------------------------------------------------------
+     * 9. MODAL ANALITIK BELAJAR & EKSPOR JSON
+     * ------------------------------------------------------------------- */
+    function openAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalyticsPanel();
+    }
+
+    function closeAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveActivityLog();
+      toggleResetConfirm(false);
+      renderAnalyticsPanel();
+      showToast('Statistik belajar MPP UoA Hub telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const payload = {
+        aplikasi: 'MPP UoA Hub — Panduan Interaktif S2 Kebijakan Publik & Master of Public Policy University of Auckland',
+        waktuEkspor: new Date().toISOString(),
+        totalInteraksi: activityLog.length,
+        riwayat: activityLog
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MPP_UoA_Hub_Analytics_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data analitik diekspor ke JSON');
+    }
+
+    function renderAnalyticsPanel() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      const explored = CATALOG_12_MPP.filter(m => (labelCounts[m.title] || 0) > 0).length;
+      const pct = Math.round((explored / CATALOG_12_MPP.length) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${explored}/12)`;
+
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500 italic">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-uoaNavy-900 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-gold-400 font-mono font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.length === 0
+        ? '<tr><td colspan="3" class="py-4 text-center text-slate-500 italic">Belum ada riwayat interaksi.</td></tr>'
+        : activityLog.slice(0, 25).map(row => `
+            <tr>
+              <td class="py-2 text-slate-400 font-mono">${row.time}</td>
+              <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300">${row.category}</span></td>
+              <td class="py-2 text-slate-200">${row.label}</td>
+            </tr>
+          `).join('');
+
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#00467f', '#0d9488', '#f59e0b', '#38bdf8', '#10b981', '#8b5cf6']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * 10. INITIALIZE ON PAGE LOAD
+     * ------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadActivityLog();
+      renderPillars();
+      renderUoaTracks();
+      renderCatalog12();
+      initCompareDropdowns();
+      runPolicyLab(false);
+      runUoaPlanner(false);
+      renderQuiz();
+      refreshCountersAndAnalytics();
+    });
+  </script>
+</body>
+</html>
