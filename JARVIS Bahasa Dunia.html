@@ -79,7 +79,7 @@ const F=[
 ['Indo-Eropa: Slavik','🇷🇺🇺🇦🇵🇱🇨🇿🇷🇸🇧🇬🇭🇷','Rusia, Ukraina, Polandia, Ceko, Serbia, Bulgaria, Kroasia','Banyak kata dasar yang masih mirip.','"air": voda / woda'],
 ['Indo-Eropa: Indo-Arya','🇮🇳🇵🇰🇧🇩🇳🇵🇱🇰','Hindi, Urdu, Bengali, Nepali, Sinhala','Terkait dengan Sanskerta. Hindi dan Urdu lisan saling dipahami.','"nama": nām (Hindi, Urdu, Bengali)'],
 ['Indo-Eropa: Iran','🇮🇷🇦🇫🇹🇯','Persia, Dari, Tajik, Pashto, Kurdi','Persia, Dari, dan Tajik sangat dekat.','"ibu": mādar (Persia), modar (Tajik)'],
-['Indo-Eropa: Keltik','🇮🇪🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇫🇷','Irlandia, Welsh, Gaelik Skotlandia, Breton','Kini penuturnya terutama di tepi barat Eropa.','"laut": muir (Irlandia), môr (Welsh)'],
+['Indo-Eropa: Keltik','🇮🇪🏴\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}🇫🇷','Irlandia, Welsh, Gaelik Skotlandia, Breton','Kini penuturnya terutama di tepi barat Eropa.','"laut": muir (Irlandia), môr (Welsh)'],
 ['Afro-Asia: Semit','🇸🇦🇪🇬🇮🇶🇮🇱🇪🇹🇲🇹','Arab, Ibrani, Amhar, Malta','Kata dibentuk dari akar konsonan.','"damai": salām (Arab), shalom (Ibrani)'],
 ['Sino-Tibet','🇨🇳🇹🇼🇸🇬🇲🇲🇧🇹','Mandarin, Kanton, Hokkien, Tibet, Burma','Banyak di antaranya bernada.','"tiga": sān (Mandarin), sum (Tibet)'],
 ['Turkik','🇹🇷🇦🇿🇺🇿🇰🇿🇹🇲🇰🇬','Turki, Azeri, Uzbek, Kazakh, Turkmen, Kirgiz','Imbuhan ditempel berderet (aglutinatif).','"air": su (Turki, Azeri), suv (Uzbek)'],
@@ -115,8 +115,25 @@ rows.forEach(o=>{const r=tb.insertRow();if(talk){const w=el('td',o.pembicara||'-
 S.sel.forEach(c=>{const d=el('td',o[c]||'-');d.dir='auto';if(o[c]){const b=el('button','🔊');b.title='Dengarkan';b.onclick=()=>speak(o[c],c);d.append(' ',b)}r.append(d)})});
 t.replaceChildren(tb);if(!rows.length)t.append(el('p','Tidak ada data. Ubah pencarian atau impor data baru.'));
 }
-function speak(x,c){if(!window.speechSynthesis){$('#stat').textContent='Browser ini belum mendukung suara.';return}
-const u=new SpeechSynthesisUtterance(x.replace(/\(.*?\)/g,''));u.lang=info(c)[2];speechSynthesis.cancel();speechSynthesis.speak(u)}
+const synth=window.speechSynthesis;
+let voices=[],utter,timer;
+const loadVoices=()=>{if(synth)voices=synth.getVoices()};
+loadVoices();if(synth)synth.onvoiceschanged=loadVoices;
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','alert');t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:12px;background:#06192a;border:1px solid #ffc65c;color:#ffc65c;z-index:9';document.body.append(t)}
+t.textContent=m;t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,7000)}
+function speak(x,c){
+if(!synth||!window.SpeechSynthesisUtterance){toast('Browser ini tidak mendukung suara. Coba buka di Chrome, Edge, atau Safari.');return}
+loadVoices();
+const want=info(c)[2].toLowerCase(),base=want.split('-')[0],norm=v=>v.lang.toLowerCase().replace('_','-').replace(/^in\b/,'id');
+const voice=voices.find(v=>norm(v)==want)||voices.find(v=>norm(v).split('-')[0]==base);
+if(voices.length&&!voice){toast('Suara bahasa '+info(c)[1]+' belum terpasang di perangkat ini. Tambahkan lewat pengaturan teks-ke-ucapan (Text-to-speech), lalu buka ulang browser.');return}
+utter=new SpeechSynthesisUtterance(x.replace(/\(.*?\)/g,'').trim());
+utter.lang=voice?voice.lang:info(c)[2];if(voice)utter.voice=voice;utter.rate=.9;
+let started=false;utter.onstart=()=>started=true;
+utter.onerror=e=>{if(e.error!='canceled'&&e.error!='interrupted')toast('Suara gagal diputar ('+e.error+'). Coba buka berkas langsung di Chrome atau Edge.')};
+if(synth.speaking||synth.pending)synth.cancel();
+synth.resume();synth.speak(utter);
+const u=utter;setTimeout(()=>{if(!started&&u===utter)toast('Suara tidak keluar. Cek volume, atau buka di Chrome/Edge (bukan browser di dalam aplikasi lain).')},3000)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.tab){tab=b.dataset.tab;q='';draw()}
 else if(b.dataset.lang){const c=b.dataset.lang;S.sel=S.sel.includes(c)?S.sel.filter(x=>x!=c):[...S.sel,c];save();draw()}
