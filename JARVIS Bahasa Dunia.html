@@ -139,9 +139,13 @@ if(!synth||!window.SpeechSynthesisUtterance){toast('Browser ini tidak mendukung 
 loadVoices();
 const want=info(c)[2].toLowerCase(),base=want.split('-')[0],norm=v=>v.lang.toLowerCase().replace('_','-').replace(/^in\b/,'id');
 const voice=voices.find(v=>norm(v)==want)||voices.find(v=>norm(v).split('-')[0]==base);
-if(voices.length&&!voice){toast('Suara bahasa '+info(c)[1]+' belum terpasang di perangkat ini. Tambahkan lewat pengaturan teks-ke-ucapan (Text-to-speech), lalu buka ulang browser.');return}
-utter=new SpeechSynthesisUtterance(x.replace(/\(.*?\)/g,'').trim());
-utter.lang=voice?voice.lang:info(c)[2];if(voice)utter.voice=voice;utter.rate=.9;
+let alt,say=x.replace(/\(.*?\)/g,'').trim();
+if(!voice&&['mi','haw','sm'].includes(c)){for(const k of ['id','in','ms','es','it']){alt=voices.find(v=>norm(v).split('-')[0]==k);if(alt)break}
+if(alt){say=say.normalize('NFD').replace(/([aeiou])\u0304/gi,'$1$1').replace(/\u02bb/g,"'");if(c=='mi')say=say.replace(/wh/gi,'f');toast('Suara '+info(c)[1]+' tidak tersedia. Ini pelafalan perkiraan memakai suara '+alt.name+'.')}}
+const use=voice||alt;
+if(voices.length&&!use){toast('Suara bahasa '+info(c)[1]+' belum terpasang di perangkat ini. Tambahkan lewat pengaturan teks-ke-ucapan (Text-to-speech), lalu buka ulang browser.');return}
+utter=new SpeechSynthesisUtterance(say);
+utter.lang=use?use.lang:info(c)[2];if(use)utter.voice=use;utter.rate=.9;
 let started=false;utter.onstart=()=>started=true;
 utter.onerror=e=>{if(e.error!='canceled'&&e.error!='interrupted')toast('Suara gagal diputar ('+e.error+'). Coba buka berkas langsung di Chrome atau Edge.')};
 if(synth.speaking||synth.pending)synth.cancel();
