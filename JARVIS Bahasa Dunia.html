@@ -48,7 +48,7 @@ textarea{width:100%;min-height:140px}
 </main>
 <script>
 const $=s=>document.querySelector(s);
-const L={id:['🇮🇩','Indonesia','id-ID'],ms:['🇲🇾','Melayu','ms-MY'],en:['🇬🇧','Inggris','en-GB'],nl:['🇳🇱','Belanda','nl-NL'],de:['🇩🇪','Jerman','de-DE'],es:['🇪🇸','Spanyol','es-ES'],fr:['🇫🇷','Prancis','fr-FR'],it:['🇮🇹','Italia','it-IT'],pt:['🇵🇹','Portugis','pt-PT'],ru:['🇷🇺','Rusia','ru-RU'],tr:['🇹🇷','Turki','tr-TR'],ar:['🇸🇦','Arab','ar-SA'],hi:['🇮🇳','Hindi','hi-IN'],zh:['🇨🇳','Mandarin','zh-CN'],ja:['🇯🇵','Jepang','ja-JP'],ko:['🇰🇷','Korea','ko-KR'],th:['🇹🇭','Thai','th-TH'],vi:['🇻🇳','Vietnam','vi-VN']};
+const L={id:['🇮🇩','Indonesia','id-ID'],ms:['🇲🇾','Melayu','ms-MY'],en:['🇬🇧','Inggris','en-GB'],nl:['🇳🇱','Belanda','nl-NL'],de:['🇩🇪','Jerman','de-DE'],es:['🇪🇸','Spanyol','es-ES'],fr:['🇫🇷','Prancis','fr-FR'],it:['🇮🇹','Italia','it-IT'],pt:['🇵🇹','Portugis','pt-PT'],ru:['🇷🇺','Rusia','ru-RU'],tr:['🇹🇷','Turki','tr-TR'],ar:['🇸🇦','Arab','ar-SA'],hi:['🇮🇳','Hindi','hi-IN'],zh:['🇨🇳','Mandarin','zh-CN'],ja:['🇯🇵','Jepang','ja-JP'],ko:['🇰🇷','Korea','ko-KR'],th:['🇹🇭','Thai','th-TH'],vi:['🇻🇳','Vietnam','vi-VN'],mi:['🇳🇿','Māori','mi-NZ'],haw:['🇺🇸','Hawaiʻi','haw-US'],jv:['🇮🇩','Jawa','jv-ID'],su:['🇮🇩','Sunda','su-ID'],tl:['🇵🇭','Tagalog','fil-PH'],sm:['🇼🇸','Samoa','sm-WS'],mg:['🇲🇬','Malagasi','mg-MG'],sv:['🇸🇪','Swedia','sv-SE'],pl:['🇵🇱','Polandia','pl-PL'],el:['🇬🇷','Yunani','el-GR'],fi:['🇫🇮','Finlandia','fi-FI'],he:['🇮🇱','Ibrani','he-IL'],fa:['🇮🇷','Persia','fa-IR'],ur:['🇵🇰','Urdu','ur-PK'],bn:['🇧🇩','Bengali','bn-BD'],ta:['🇮🇳','Tamil','ta-IN'],sw:['🇹🇿','Swahili','sw-TZ']};
 const info=c=>L[c]||['🏳️',c.toUpperCase(),c];
 const parse=(t)=>{const rows=t.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);if(rows.length<2)return null;
 const d=rows[0].includes('|')?'|':rows[0].includes('\t')?'\t':';';
@@ -71,6 +71,19 @@ const TYPES={kosakata:'Kosakata',frasa:'Frasa',percakapan:'Percakapan'};
 const fresh=()=>({data:Object.fromEntries(Object.keys(TYPES).map(k=>[k,parse(seed[k])])),sel:['id','en','es']});
 let S=fresh(),tab='kosakata',q='';
 try{const s=JSON.parse(localStorage.getItem('jarvis'));if(s&&s.data&&s.sel)S=s}catch(e){}
+const MI={'air':'wai','rumah':'whare','mata':'mata','lima':'rima','Terima kasih':'Ngā mihi','Selamat pagi':'Mōrena','Berapa harganya?':'He aha te utu?','Apa kabar?':'Kei te pēhea koe?','Baik, terima kasih.':'Kei te pai, ngā mihi.','Sampai jumpa.':'Ka kite anō.'};
+const HAW={'air':'wai','rumah':'hale','mata':'maka','lima':'lima','Terima kasih':'Mahalo','Selamat pagi':'Aloha kakahiaka','Berapa harganya?':'ʻEhia ke kumukūʻai?','Apa kabar?':'Pehea ʻoe?','Baik, terima kasih.':'Maikaʻi, mahalo.','Sampai jumpa.':'A hui hou.'};
+const fill=()=>Object.values(S.data).flat().forEach(o=>{[['mi',MI],['haw',HAW]].forEach(([c,m])=>{if(!o[c]&&Object.hasOwn(m,o.id))o[c]=m[o.id]})});
+fill();
+function helper(){
+const box=document.createElement('div');box.className='box';
+box.innerHTML=`<h2>Template prompt untuk AI</h2><p>Pilih jenis data, isi topik, salin, lalu tempel ke AI. Bahasanya mengikuti yang sedang disandingkan.</p><div class="chips" id="langs"></div><div class="chips"><select id="pt" aria-label="Jenis"><option value="kosakata">Kosakata</option><option value="frasa">Frasa</option><option value="percakapan">Percakapan</option></select><input id="topic" aria-label="Topik" value="di restoran"><input id="num" type="number" min="1" value="15" aria-label="Jumlah baris" style="width:90px"></div><textarea id="prompt" readonly aria-label="Prompt" style="min-height:230px"></textarea><div class="chips"><button id="copy" class="on">Salin prompt</button></div><h2>Daftar bahasa dan kode</h2><div class="scroll"><table><tr><th>Bahasa</th><th>Kode</th></tr>${Object.entries(L).map(([c,v])=>`<tr><td>${v[0]} ${v[1]}</td><td>${c}</td></tr>`).join('')}</table></div>`;
+$('#view').append(box);
+const make=()=>{const codes=['id',...S.sel.filter(c=>c!='id')],k=$('#pt').value,talk=k=='percakapan',head=(talk?['pembicara',...codes]:codes).join('|');
+$('#prompt').value=`Buatkan data ${k} bertema "${$('#topic').value}" sebanyak ${$('#num').value} baris.\nBahasa: ${codes.map(c=>info(c)[1]+' ('+c+')').join(', ')}.\n\nAturan format:\n1. Baris pertama persis: ${head}\n2. Satu baris untuk satu ${talk?'ucapan, kolom pembicara diisi A atau B':'entri'}.\n3. Pisahkan kolom dengan | dan jangan pakai | di dalam isi.\n4. Urutan kolom sama dengan baris pertama, tanpa kolom kosong.\n5. Tanpa nomor, tanpa penjelasan, tanpa tabel Markdown. Keluarkan dalam satu blok kode.\n6. Gunakan aksara asli tiap bahasa. Jika ragu pada suatu terjemahan, tulis (?) di belakangnya.`};
+['pt','topic','num'].forEach(i=>$('#'+i).oninput=make);make();
+$('#copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('#prompt').value);b.textContent='Tersalin'}catch(x){$('#prompt').select();b.textContent='Teks terpilih, salin manual'}};
+}
 const save=()=>{try{localStorage.setItem('jarvis',JSON.stringify(S))}catch(e){$('#stat').textContent='Data tidak bisa disimpan di browser ini.'}};
 const F=[
 ['Austronesia','🇮🇩🇲🇾🇧🇳🇵🇭🇹🇱🇲🇬🇳🇿🇫🇯','Indonesia, Melayu, Jawa, Sunda, Lampung, Tagalog, Malagasi, Māori','Menyebar dari Taiwan sampai Madagaskar dan Pasifik.','"lima": Indonesia lima, Tagalog lima, Hawaii lima'],
@@ -99,10 +112,10 @@ $('#chips').replaceChildren(...[...codes].map(c=>{const b=document.createElement
 $('#stat').textContent='Sistem aktif. '+Object.entries(TYPES).map(([k,v])=>S.data[k].length+' '+v.toLowerCase()).join(', ')+'.';
 const V=$('#view');
 if(TYPES[tab]){V.innerHTML=`<div class="box"><input id="q" placeholder="Cari di ${TYPES[tab].toLowerCase()}" aria-label="Cari"><div class="scroll" id="tbl"></div></div>`;$('#q').value=q;table()}
-else if(tab=='impor')V.innerHTML=`<div class="box"><h2>Impor data</h2><p>Baris pertama berisi kode bahasa, dipisah dengan | atau ; atau tab. Untuk percakapan, tambahkan kolom "pembicara". Kode: ${Object.keys(L).join(', ')}. Kode lain juga diterima.</p>
+else if(tab=='impor')V.innerHTML=`<div class="box"><h2>Impor data</h2><p>Baris pertama berisi kode bahasa, dipisah dengan | atau ; atau tab. Untuk percakapan, tambahkan kolom "pembicara". Daftar kode ada di bawah. Kode lain juga diterima. Jika hasil AI dibungkus tanda blok kode (tiga backtick), jangan ikut ditempel.</p>
 <div class="chips"><select id="type" aria-label="Jenis data">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input type="file" id="file" accept=".txt,.csv,.tsv" aria-label="Pilih berkas"></div>
 <textarea id="txt" aria-label="Data impor" placeholder="id|en|ko&#10;buku|book|책&#10;teman|friend|친구"></textarea>
-<div class="chips"><button id="add" class="on">Impor</button><button id="reset">Kembalikan data awal</button></div><p id="msg" role="status"></p></div>`;
+<div class="chips"><button id="add" class="on">Impor</button><button id="reset">Kembalikan data awal</button></div><p id="msg" role="status"></p></div>`,helper();
 else V.innerHTML=`<div class="box"><h2>Cara membaca peta rumpun</h2><p>Rumpun adalah kelompok bahasa yang berasal dari satu leluhur. Makin dekat cabangnya, makin banyak kata dan pola yang mirip. Kemiripan karena serapan (misalnya kata Arab dalam bahasa Indonesia) tidak berarti serumpun.</p><p>Bendera menunjukkan contoh negara tempat rumpun itu dituturkan, bukan seluruhnya.</p></div><div class="fam">${F.map(f=>`<article class="box"><h2>${f[0]}</h2><div class="flags">${f[1]}</div><p>${f[2]}</p><p>${f[3]}</p><p class="ex">${f[4]}</p></article>`).join('')}</div>`;
 }
 function table(){
@@ -140,7 +153,7 @@ else if(b.dataset.lang){const c=b.dataset.lang;S.sel=S.sel.includes(c)?S.sel.fil
 else if(b.id=='add'){const k=$('#type').value,rows=parse($('#txt').value);
 if(!rows||!rows.length){$('#msg').textContent='Gagal: isi baris kode bahasa dan minimal satu baris data.';return}
 S.data[k].push(...rows);save();draw();$('#msg').textContent=rows.length+' baris diimpor ke '+TYPES[k]+'.'}
-else if(b.id=='reset'){if(b.dataset.ok){S=fresh();save();draw()}else{b.dataset.ok=1;b.textContent='Klik lagi untuk menghapus data impor'}}});
+else if(b.id=='reset'){if(b.dataset.ok){S=fresh();fill();save();draw()}else{b.dataset.ok=1;b.textContent='Klik lagi untuk menghapus data impor'}}});
 document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;table()}});
 document.addEventListener('change',e=>{if(e.target.id=='file'&&e.target.files[0])e.target.files[0].text().then(x=>$('#txt').value=x.replace(/^\uFEFF/,''))});
 draw();
