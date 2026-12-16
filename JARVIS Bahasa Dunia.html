@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JARVIS Bahasa Dunia</title>
+<meta name="claude:search" content="Aplikasi belajar bahasa dunia bergaya antarmuka JARVIS. Pengguna mengimpor kosakata, frasa, dan percakapan, menyandingkan beberapa bahasa, mendengar pelafalan, dan menjelajahi rumpun bahasa dengan bendera negara.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04101c;--panel:#08203399;--line:#1c6e8c;--cy:#4fe3ff;--tx:#d8f6ff;--mut:#83b4c6;--gold:#ffc65c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#0c3350,transparent 60%),repeating-linear-gradient(0deg,transparent 0 31px,#4fe3ff0d 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#4fe3ff0d 31px 32px),var(--bg);color:var(--tx);font:16px/1.5 'Chakra Petch','Noto Color Emoji',system-ui,sans-serif;min-height:100vh}
+main{max-width:1000px;margin:auto;padding:16px}
+header{display:flex;gap:16px;align-items:center}
+h1{margin:0;font-size:1.6rem;color:var(--cy);text-shadow:0 0 12px var(--cy)}
+h2{font-size:1.1rem;color:var(--cy);margin:0 0 8px}
+p{margin:4px 0;color:var(--mut)}
+.core{width:76px;height:76px;flex:none;border-radius:50%;border:3px dashed var(--cy);display:grid;place-items:center;animation:spin 20s linear infinite}
+.core:after{content:"";width:40px;height:40px;border-radius:50%;background:radial-gradient(#fff,var(--cy) 40%,transparent 72%);box-shadow:0 0 28px var(--cy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.core{animation:none}}
+nav,.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,input,textarea,select{font:inherit;color:var(--tx);background:#06192a;border:1px solid var(--line);border-radius:4px;padding:6px 12px}
+button{cursor:pointer}
+button.on{background:var(--cy);color:#02121c;border-color:var(--cy);box-shadow:0 0 12px #4fe3ff88}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.box{background:var(--panel);border:1px solid var(--line);padding:14px;margin:12px 0;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #1c6e8c88;padding:8px;text-align:left;vertical-align:top;min-width:130px}
+th{color:var(--gold);font-weight:600}
+td button{padding:0 6px;border:0;background:none}
+.who{color:var(--gold);min-width:60px}
+textarea{width:100%;min-height:140px}
+.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.fam .box{margin:0}
+.flags{font-size:1.5rem;font-family:'Noto Color Emoji',sans-serif}
+.ex{color:var(--gold)}
+#msg{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<header><div class="core" aria-hidden="true"></div><div><h1>J.A.R.V.I.S. Bahasa Dunia</h1><p id="stat" role="status"></p></div></header>
+<nav id="tabs"></nav>
+<section id="pick" class="box"><h2>Bahasa yang disandingkan</h2><div class="chips" id="chips"></div></section>
+<section id="view"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const L={id:['🇮🇩','Indonesia','id-ID'],ms:['🇲🇾','Melayu','ms-MY'],en:['🇬🇧','Inggris','en-GB'],nl:['🇳🇱','Belanda','nl-NL'],de:['🇩🇪','Jerman','de-DE'],es:['🇪🇸','Spanyol','es-ES'],fr:['🇫🇷','Prancis','fr-FR'],it:['🇮🇹','Italia','it-IT'],pt:['🇵🇹','Portugis','pt-PT'],ru:['🇷🇺','Rusia','ru-RU'],tr:['🇹🇷','Turki','tr-TR'],ar:['🇸🇦','Arab','ar-SA'],hi:['🇮🇳','Hindi','hi-IN'],zh:['🇨🇳','Mandarin','zh-CN'],ja:['🇯🇵','Jepang','ja-JP'],ko:['🇰🇷','Korea','ko-KR'],th:['🇹🇭','Thai','th-TH'],vi:['🇻🇳','Vietnam','vi-VN']};
+const info=c=>L[c]||['🏳️',c.toUpperCase(),c];
+const parse=(t)=>{const rows=t.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);if(rows.length<2)return null;
+const d=rows[0].includes('|')?'|':rows[0].includes('\t')?'\t':';';
+const h=rows[0].split(d).map(x=>x.trim().toLowerCase());
+return rows.slice(1).map(r=>{const c=r.split(d),o={};h.forEach((k,i)=>{if(k&&c[i]&&c[i].trim())o[k]=c[i].trim()});return o}).filter(o=>Object.keys(o).some(k=>k!='pembicara'))};
+const seed={kosakata:`id|ms|en|de|es|fr|ja|ar
+air|air|water|Wasser|agua|eau|水 (mizu)|ماء (mā')
+rumah|rumah|house|Haus|casa|maison|家 (ie)|بيت (bayt)
+mata|mata|eye|Auge|ojo|œil|目 (me)|عين (ʿayn)
+lima|lima|five|fünf|cinco|cinq|五 (go)|خمسة (khamsa)`,
+frasa:`id|ms|en|de|es|fr|ja|ar
+Terima kasih|Terima kasih|Thank you|Danke|Gracias|Merci|ありがとう|شكرا
+Selamat pagi|Selamat pagi|Good morning|Guten Morgen|Buenos días|Bonjour|おはようございます|صباح الخير
+Berapa harganya?|Berapa harganya?|How much is it?|Was kostet das?|¿Cuánto cuesta?|C'est combien ?|いくらですか|بكم هذا؟`,
+percakapan:`pembicara|id|ms|en|de|es|fr|ja|ar
+A|Apa kabar?|Apa khabar?|How are you?|Wie geht's?|¿Cómo estás?|Comment ça va ?|お元気ですか|كيف حالك؟
+B|Baik, terima kasih.|Khabar baik, terima kasih.|Fine, thank you.|Gut, danke.|Bien, gracias.|Bien, merci.|元気です、ありがとう。|بخير، شكرا
+A|Sampai jumpa.|Jumpa lagi.|See you.|Bis bald.|Hasta luego.|À bientôt.|またね。|إلى اللقاء`};
+const TYPES={kosakata:'Kosakata',frasa:'Frasa',percakapan:'Percakapan'};
+const fresh=()=>({data:Object.fromEntries(Object.keys(TYPES).map(k=>[k,parse(seed[k])])),sel:['id','en','es']});
+let S=fresh(),tab='kosakata',q='';
+try{const s=JSON.parse(localStorage.getItem('jarvis'));if(s&&s.data&&s.sel)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem('jarvis',JSON.stringify(S))}catch(e){$('#stat').textContent='Data tidak bisa disimpan di browser ini.'}};
+const F=[
+['Austronesia','🇮🇩🇲🇾🇧🇳🇵🇭🇹🇱🇲🇬🇳🇿🇫🇯','Indonesia, Melayu, Jawa, Sunda, Lampung, Tagalog, Malagasi, Māori','Menyebar dari Taiwan sampai Madagaskar dan Pasifik.','"lima": Indonesia lima, Tagalog lima, Hawaii lima'],
+['Indo-Eropa: Roman','🇪🇸🇫🇷🇮🇹🇵🇹🇷🇴🇲🇽🇧🇷','Spanyol, Prancis, Italia, Portugis, Rumania','Keturunan bahasa Latin.','"malam": noche, nuit, notte, noite'],
+['Indo-Eropa: Jermanik','🇬🇧🇺🇸🇩🇪🇳🇱🇸🇪🇳🇴🇩🇰🇮🇸','Inggris, Jerman, Belanda, Swedia, Norwegia, Denmark, Islandia','Berakar pada Proto-Jermanik.','"air": water, Wasser, water, vatten'],
+['Indo-Eropa: Slavik','🇷🇺🇺🇦🇵🇱🇨🇿🇷🇸🇧🇬🇭🇷','Rusia, Ukraina, Polandia, Ceko, Serbia, Bulgaria, Kroasia','Banyak kata dasar yang masih mirip.','"air": voda / woda'],
+['Indo-Eropa: Indo-Arya','🇮🇳🇵🇰🇧🇩🇳🇵🇱🇰','Hindi, Urdu, Bengali, Nepali, Sinhala','Terkait dengan Sanskerta. Hindi dan Urdu lisan saling dipahami.','"nama": nām (Hindi, Urdu, Bengali)'],
+['Indo-Eropa: Iran','🇮🇷🇦🇫🇹🇯','Persia, Dari, Tajik, Pashto, Kurdi','Persia, Dari, dan Tajik sangat dekat.','"ibu": mādar (Persia), modar (Tajik)'],
+['Indo-Eropa: Keltik','🇮🇪🏴󠁧󠁢󠁷󠁬󠁳󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🇫🇷','Irlandia, Welsh, Gaelik Skotlandia, Breton','Kini penuturnya terutama di tepi barat Eropa.','"laut": muir (Irlandia), môr (Welsh)'],
+['Afro-Asia: Semit','🇸🇦🇪🇬🇮🇶🇮🇱🇪🇹🇲🇹','Arab, Ibrani, Amhar, Malta','Kata dibentuk dari akar konsonan.','"damai": salām (Arab), shalom (Ibrani)'],
+['Sino-Tibet','🇨🇳🇹🇼🇸🇬🇲🇲🇧🇹','Mandarin, Kanton, Hokkien, Tibet, Burma','Banyak di antaranya bernada.','"tiga": sān (Mandarin), sum (Tibet)'],
+['Turkik','🇹🇷🇦🇿🇺🇿🇰🇿🇹🇲🇰🇬','Turki, Azeri, Uzbek, Kazakh, Turkmen, Kirgiz','Imbuhan ditempel berderet (aglutinatif).','"air": su (Turki, Azeri), suv (Uzbek)'],
+['Ural','🇫🇮🇪🇪🇭🇺','Finlandia, Estonia, Hungaria','Berbeda rumpun dari tetangga Indo-Eropanya.','"tangan": käsi, käsi, kéz'],
+['Dravida','🇮🇳🇱🇰🇸🇬🇲🇾','Tamil, Telugu, Kannada, Malayalam','Berpusat di India Selatan dan Sri Lanka.','"air": nīr (Tamil), nīru (Kannada)'],
+['Tai-Kadai','🇹🇭🇱🇦🇨🇳','Thai, Lao, Zhuang','Bahasa bernada; Thai dan Lao sangat dekat.','"air": nam (Thai, Lao)'],
+['Austroasia','🇻🇳🇰🇭🇮🇳','Vietnam, Khmer, Mon, Santali','Tersebar di Asia Tenggara dan India timur.','"satu": một (Vietnam), muəy (Khmer)'],
+['Niger-Kongo: Bantu','🇹🇿🇰🇪🇿🇦🇺🇬🇨🇩🇿🇼','Swahili, Zulu, Xhosa, Shona, Luganda','Kata benda dikelompokkan lewat awalan.','"orang": mtu (Swahili), umuntu (Zulu)'],
+['Japonik','🇯🇵','Jepang, bahasa-bahasa Ryukyu','Rumpun kecil; hubungan dengan Korea belum terbukti.','"air": mizu (Jepang), miji (Okinawa)'],
+['Koreanik','🇰🇷🇰🇵','Korea, Jeju','Rumpun kecil yang berdiri sendiri.','"air": mul (Korea)']];
+
+function draw(){
+$('#tabs').innerHTML=Object.entries({...TYPES,impor:'Impor data',rumpun:'Rumpun bahasa'}).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?'on':''}">${v}</button>`).join('');
+$('#pick').hidden=!TYPES[tab];
+const codes=new Set(Object.keys(L));Object.values(S.data).flat().forEach(o=>Object.keys(o).forEach(k=>k!='pembicara'&&codes.add(k)));
+$('#chips').replaceChildren(...[...codes].map(c=>{const b=document.createElement('button');b.dataset.lang=c;b.className=S.sel.includes(c)?'on':'';b.setAttribute('aria-pressed',S.sel.includes(c));b.textContent=info(c)[0]+' '+info(c)[1];return b}));
+$('#stat').textContent='Sistem aktif. '+Object.entries(TYPES).map(([k,v])=>S.data[k].length+' '+v.toLowerCase()).join(', ')+'.';
+const V=$('#view');
+if(TYPES[tab]){V.innerHTML=`<div class="box"><input id="q" placeholder="Cari di ${TYPES[tab].toLowerCase()}" aria-label="Cari"><div class="scroll" id="tbl"></div></div>`;$('#q').value=q;table()}
+else if(tab=='impor')V.innerHTML=`<div class="box"><h2>Impor data</h2><p>Baris pertama berisi kode bahasa, dipisah dengan | atau ; atau tab. Untuk percakapan, tambahkan kolom "pembicara". Kode: ${Object.keys(L).join(', ')}. Kode lain juga diterima.</p>
+<div class="chips"><select id="type" aria-label="Jenis data">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input type="file" id="file" accept=".txt,.csv,.tsv" aria-label="Pilih berkas"></div>
+<textarea id="txt" aria-label="Data impor" placeholder="id|en|ko&#10;buku|book|책&#10;teman|friend|친구"></textarea>
+<div class="chips"><button id="add" class="on">Impor</button><button id="reset">Kembalikan data awal</button></div><p id="msg" role="status"></p></div>`;
+else V.innerHTML=`<div class="box"><h2>Cara membaca peta rumpun</h2><p>Rumpun adalah kelompok bahasa yang berasal dari satu leluhur. Makin dekat cabangnya, makin banyak kata dan pola yang mirip. Kemiripan karena serapan (misalnya kata Arab dalam bahasa Indonesia) tidak berarti serumpun.</p><p>Bendera menunjukkan contoh negara tempat rumpun itu dituturkan, bukan seluruhnya.</p></div><div class="fam">${F.map(f=>`<article class="box"><h2>${f[0]}</h2><div class="flags">${f[1]}</div><p>${f[2]}</p><p>${f[3]}</p><p class="ex">${f[4]}</p></article>`).join('')}</div>`;
+}
+function table(){
+const t=$('#tbl'),rows=S.data[tab].filter(o=>Object.values(o).join(' ').toLowerCase().includes(q.toLowerCase()));
+if(!S.sel.length){t.innerHTML='<p>Pilih minimal satu bahasa di atas.</p>';return}
+const talk=tab=='percakapan',el=(n,x)=>{const e=document.createElement(n);if(x!=null)e.textContent=x;return e};
+const tb=el('table'),hr=tb.insertRow();if(talk)hr.append(el('th','Siapa'));
+S.sel.forEach(c=>hr.append(el('th',info(c)[0]+' '+info(c)[1])));
+rows.forEach(o=>{const r=tb.insertRow();if(talk){const w=el('td',o.pembicara||'-');w.className='who';r.append(w)}
+S.sel.forEach(c=>{const d=el('td',o[c]||'-');d.dir='auto';if(o[c]){const b=el('button','🔊');b.title='Dengarkan';b.onclick=()=>speak(o[c],c);d.append(' ',b)}r.append(d)})});
+t.replaceChildren(tb);if(!rows.length)t.append(el('p','Tidak ada data. Ubah pencarian atau impor data baru.'));
+}
+function speak(x,c){if(!window.speechSynthesis){$('#stat').textContent='Browser ini belum mendukung suara.';return}
+const u=new SpeechSynthesisUtterance(x.replace(/\(.*?\)/g,''));u.lang=info(c)[2];speechSynthesis.cancel();speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.tab){tab=b.dataset.tab;q='';draw()}
+else if(b.dataset.lang){const c=b.dataset.lang;S.sel=S.sel.includes(c)?S.sel.filter(x=>x!=c):[...S.sel,c];save();draw()}
+else if(b.id=='add'){const k=$('#type').value,rows=parse($('#txt').value);
+if(!rows||!rows.length){$('#msg').textContent='Gagal: isi baris kode bahasa dan minimal satu baris data.';return}
+S.data[k].push(...rows);save();draw();$('#msg').textContent=rows.length+' baris diimpor ke '+TYPES[k]+'.'}
+else if(b.id=='reset'){if(b.dataset.ok){S=fresh();save();draw()}else{b.dataset.ok=1;b.textContent='Klik lagi untuk menghapus data impor'}}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;table()}});
+document.addEventListener('change',e=>{if(e.target.id=='file'&&e.target.files[0])e.target.files[0].text().then(x=>$('#txt').value=x.replace(/^\uFEFF/,''))});
+draw();
+</script>
+</body>
+</html>
