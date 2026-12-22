@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IzinUsaha Hub — Panduan Interaktif Perizinan Usaha Berbasis Risiko (OSS-RBA) di Indonesia</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            emeraldTrust: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+            },
+            amberGold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 48%, #047857 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amberGold-500 selection:text-navy-950">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Statistik Belajar -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 gold-gradient hover:opacity-95 text-navy-950 font-extrabold px-4 py-3 rounded-full shadow-2xl shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer border border-amber-300/60">
+    <span class="text-base">📊</span>
+    <span class="text-xs sm:text-sm">Statistik Belajar</span>
+    <span id="fab-counter" class="bg-navy-950 text-amberGold-400 text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- ==================== 1. HEADER STICKY & NAVIGASI 5 TAB ==================== -->
+  <header class="sticky top-0 z-30 bg-navy-950/92 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div onclick="switchTab('beranda')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldTrust-600 via-emeraldTrust-500 to-amberGold-500 flex items-center justify-center text-navy-950 font-extrabold text-lg shadow-md border border-emerald-300/40 group-hover:scale-105 transition">
+            ⚖️
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                IzinUsaha <span class="text-emeraldTrust-400">Hub</span>
+              </h1>
+              <span class="hidden md:inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emeraldTrust-600/20 border border-emeraldTrust-500/40 text-emeraldTrust-400">
+                OSS-RBA • PP 5/2021
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Panduan Interaktif Perizinan Usaha Berbasis Risiko di Indonesia</p>
+          </div>
+        </div>
+
+        <!-- Header Action -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-navy-900 hover:bg-navy-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            <span>📈 Statistik Belajar</span>
+            <span id="header-total-clicks" class="bg-emeraldTrust-500/20 text-emeraldTrust-400 border border-emeraldTrust-500/35 px-2 py-0.5 rounded-full font-mono text-xs">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Navigasi Utama">
+        <button onclick="switchTab('beranda')" id="tab-btn-beranda" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-emeraldTrust-500 text-navy-950">
+          <span>🏛️ Arsitektur OSS-RBA</span>
+          <span id="badge-tab-beranda" class="bg-navy-950/20 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-navy-900 text-slate-300 hover:bg-navy-800">
+          <span>📋 12 Komponen Izin</span>
+          <span id="badge-tab-katalog" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-navy-900 text-slate-300 hover:bg-navy-800">
+          <span>⚖️ Matriks Komparasi</span>
+          <span id="badge-tab-komparasi" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-navy-900 text-slate-300 hover:bg-navy-800">
+          <span>🧭 Simulator Risiko &amp; Izin</span>
+          <span id="badge-tab-simulator" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-navy-900 text-slate-300 hover:bg-navy-800">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: BERANDA & ARSITEKTUR OSS-RBA ==================== -->
+    <section id="tab-beranda" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl hero-gradient border border-emeraldTrust-500/30 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-navy-950/80 border border-emeraldTrust-400/50 text-emeraldTrust-400">
+              🇮🇩 Transformasi UU Cipta Kerja • PP No. 5 Tahun 2021
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amberGold-500/20 border border-amberGold-400/40 text-amberGold-400">
+              Kementerian Investasi / BKPM • OSS-RBA
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Memahami Perizinan Usaha Modern: <span class="text-emeraldTrust-400">OSS Berbasis Risiko (OSS-RBA)</span> di Indonesia
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Pasca lahirnya <strong>Undang-Undang Cipta Kerja</strong> dan peraturan pelaksananya (<strong>PP No. 5 Tahun 2021</strong> serta pembaruan regulasi OSS-RBA), Indonesia menggeser paradigma perizinan dari <em>izin di muka yang rumit (SIUP/TDP)</em> menjadi <strong>Perizinan Berusaha Berbasis Risiko</strong>. Semakin tinggi potensi risiko usaha terhadap keselamatan, kesehatan, lingkungan, dan sumber daya, semakin ketat pula verifikasi izin yang wajib dipenuhi.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('katalog')" class="emerald-gradient text-navy-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-emerald-500/20 hover:opacity-95 transition cursor-pointer">
+              Bedah 12 Komponen &amp; Dokumen Izin →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-navy-950/85 hover:bg-navy-900 text-white border border-amberGold-500/50 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              Cek Tingkat Risiko Usaha Anda
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilar Perizinan Usaha Berbasis Risiko -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberGold-400">Klasifikasi Tingkat Risiko Usaha</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">4 Pilar Perizinan Usaha Berbasis Risiko (OSS-RBA)</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Klik setiap kartu tingkat risiko untuk melihat detail persyaratan, dokumen legalitas yang terbit, contoh bidang usaha, dan kewajiban pelaporan LKPM.</p>
+        </div>
+        <div id="risk-pillars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Alur Interaktif 5 Tahap Mendirikan & Mengurus Izin Usaha -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emeraldTrust-400">Peta Jalan Pendirian Usaha</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Alur Interaktif 5 Tahap Mendirikan &amp; Mengurus Izin Usaha</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Klik setiap tahap di bawah untuk mempelajari dokumen yang disiapkan, sistem yang digunakan, dan tips menghindari penolakan verifikasi.</p>
+          </div>
+          <span class="text-xs font-mono text-slate-400" data-count-key="Alur 5 Tahap Perizinan">👁️ 0x dipelajari</span>
+        </div>
+
+        <!-- Stepper Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="flow-step-buttons"></div>
+
+        <!-- Step Detail Panel -->
+        <div id="flow-step-detail" class="bg-navy-950/90 border border-slate-800 rounded-2xl p-5 sm:p-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 12 KOMPONEN, DOKUMEN & LEMBAGA ==================== -->
+    <section id="tab-katalog" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberGold-400">Direktori Legalitas &amp; Regulasi</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Katalog 12 Komponen, Dokumen, &amp; Lembaga Perizinan Usaha</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Filter berdasarkan kategori atau cari kata kunci (NIB, KBLI, KKPR, AMDAL, BPOM, Halal, LKPM). Klik kartu untuk membedah 4 aspek lengkap.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="katalog-search" oninput="renderCatalog12()" placeholder="Cari NIB, KBLI, PBG, Halal..." class="w-full bg-navy-900 border border-slate-700 focus:border-emeraldTrust-500 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="katalog-filters">
+        <button onclick="setCatalogFilter('Semua')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emeraldTrust-500 text-navy-950 cursor-pointer">Semua (12)</button>
+        <button onclick="setCatalogFilter('Dasar & Legalitas')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-slate-700 hover:bg-navy-800 cursor-pointer">Dasar &amp; Legalitas (4)</button>
+        <button onclick="setCatalogFilter('Tata Ruang & Lingkungan')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-slate-700 hover:bg-navy-800 cursor-pointer">Tata Ruang &amp; Lingkungan (3)</button>
+        <button onclick="setCatalogFilter('Sektoral & Standar')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-slate-700 hover:bg-navy-800 cursor-pointer">Sektoral &amp; Standar (4)</button>
+        <button onclick="setCatalogFilter('Pasca-Izin & Pengawasan')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-slate-700 hover:bg-navy-800 cursor-pointer">Pasca-Izin &amp; Pengawasan (1)</button>
+      </div>
+
+      <!-- Grid 12 Kartu -->
+      <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldTrust-400">Perbandingan Berdampingan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Matriks Komparasi Badan Usaha &amp; Tingkat Risiko (6 Parameter Kunci)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Pilih 2 atau 3 kolom untuk membandingkan bentuk badan usaha, kategori risiko OSS-RBA, atau izin edar produk pangan.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Analisis Matriks Komparasi">👁️ 0x dianalisis</span>
+      </div>
+
+      <!-- 3 Quick Presets + Column Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-navy-900/80 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyComparePreset('badan_usaha')" id="preset-btn-badan_usaha" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emeraldTrust-500 text-navy-950 shadow cursor-pointer">
+            Preset 1: PT Perorangan vs PT Biasa vs CV
+          </button>
+          <button onclick="applyComparePreset('tingkat_risiko')" id="preset-btn-tingkat_risiko" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-slate-700 hover:border-amberGold-500 cursor-pointer">
+            Preset 2: Risiko Rendah vs Menengah Tinggi vs Tinggi
+          </button>
+          <button onclick="applyComparePreset('izin_produk')" id="preset-btn-izin_produk" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-slate-700 hover:border-amberGold-500 cursor-pointer">
+            Preset 3: SPP-IRT vs BPOM vs Halal
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-navy-950 p-1 rounded-xl border border-slate-800 self-start lg:self-auto">
+          <button onclick="setCompareCols(2)" id="btn-cols-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">2 Kolom</button>
+          <button onclick="setCompareCols(3)" id="btn-cols-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amberGold-500 text-navy-950 cursor-pointer">3 Kolom</button>
+        </div>
+      </div>
+
+      <!-- Dropdown Selectors -->
+      <div id="compare-dropdowns-wrap" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-emeraldTrust-400 mb-1.5">Kolom Pembanding 1</label>
+          <select id="cmp-sel-1" onchange="renderCompareTable(true)" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sky-400 mb-1.5">Kolom Pembanding 2</label>
+          <select id="cmp-sel-2" onchange="renderCompareTable(true)" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div id="cmp-box-3">
+          <label class="block text-xs font-bold text-amberGold-400 mb-1.5">Kolom Pembanding 3</label>
+          <select id="cmp-sel-3" onchange="renderCompareTable(true)" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-left border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR PENENTUAN RISIKO & KESIAPAN IZIN ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberGold-400">Asesmen Mandiri Berbasis Regulasi</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Simulator Penentuan Risiko, Skala Usaha &amp; Estimasi Kesiapan Izin</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Pilih profil usaha Anda untuk mendapatkan proyeksi tingkat risiko OSS-RBA, checklist dokumen wajib interaktif, kebutuhan tata ruang/lingkungan, serta rekomendasi badan usaha.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Simulasi Risiko Usaha">👁️ 0x simulasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Controls (5 Cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
+          <h3 class="font-extrabold text-white text-base border-b border-slate-800 pb-3">Profil Rencana Usaha Anda</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Skala Usaha (Berdasarkan Modal di Luar Tanah &amp; Bangunan)</label>
+            <select id="sim-scale" onchange="runRiskSimulator(true)" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="mikro">Mikro (Modal ≤ Rp1 Miliar)</option>
+              <option value="kecil">Kecil (Modal > Rp1 Miliar s.d. Rp5 Miliar)</option>
+              <option value="menengah">Menengah (Modal > Rp5 Miliar s.d. Rp10 Miliar)</option>
+              <option value="besar">Besar (Modal > Rp10 Miliar)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Sektor / Aktivitas Usaha Utama</label>
+            <select id="sim-sector" onchange="runRiskSimulator(true)" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="fnb">F&amp;B / Kafe / Restoran / Katering</option>
+              <option value="ritel">Ritel / Toko Online / Perdagangan Umum</option>
+              <option value="jasa">Jasa Konsultan / Digital / Agensi</option>
+              <option value="manufaktur">Manufaktur / Pabrik / Pengolahan Industri</option>
+              <option value="klinik">Klinik Kesehatan / Apotek / Farmasi</option>
+              <option value="hotel">Pariwisata / Hotel / Penginapan</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">3. Status Lokasi &amp; Bangunan Usaha</label>
+            <select id="sim-location" onchange="runRiskSimulator(true)" class="w-full bg-navy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="rumah">Rumah Tinggal / Virtual Office</option>
+              <option value="ruko">Ruko / Gedung Komersial / Pusat Perbelanjaan</option>
+              <option value="industri">Kawasan Industri / Lahan Khusus Komersial</option>
+            </select>
+          </div>
+
+          <div class="bg-navy-950/85 p-4 rounded-xl border border-slate-800 space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-300">Progress Checklist Kesiapan Izin Anda:</span>
+              <span id="sim-check-pct" class="text-emeraldTrust-400 font-mono">0%</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div id="sim-check-bar" class="emerald-gradient h-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <p class="text-[11px] text-slate-400 pt-1">Centang dokumen yang sudah Anda miliki di panel sebelah kanan untuk mengukur kesiapan legalitas usaha.</p>
+          </div>
+        </div>
+
+        <!-- Output Panel (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="glass-card rounded-2xl p-6 space-y-4 border-t-4 border-emeraldTrust-500">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <span class="text-[11px] font-mono uppercase text-amberGold-400 font-bold">Hasil Analisis OSS-RBA</span>
+                <h3 id="sim-out-risk-title" class="text-lg sm:text-xl font-extrabold text-white">Risiko Menengah Rendah (MR)</h3>
+              </div>
+              <span id="sim-out-risk-badge" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold self-start sm:self-auto">NIB + Sertifikat Standar (Self-Declare)</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="bg-navy-950/85 border border-slate-800 rounded-xl p-4">
+                <span class="text-[11px] text-slate-400 uppercase font-bold block mb-1">Tata Ruang &amp; Lingkungan</span>
+                <strong id="sim-out-env" class="text-emeraldTrust-400 block">KKPR Konfirmasi + SPPL</strong>
+                <span id="sim-out-env-note" class="text-xs text-slate-300 mt-1 block">Pernyataan mandiri kesanggupan pengelolaan lingkungan.</span>
+              </div>
+              <div class="bg-navy-950/85 border border-slate-800 rounded-xl p-4">
+                <span class="text-[11px] text-slate-400 uppercase font-bold block mb-1">Rekomendasi Badan Usaha</span>
+                <strong id="sim-out-entity" class="text-amberGold-400 block">PT Perorangan / CV</strong>
+                <span id="sim-out-entity-note" class="text-xs text-slate-300 mt-1 block">Pemisahan harta pribadi dengan biaya pendirian efisien.</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <h4 class="text-xs sm:text-sm font-extrabold text-white">✅ Checklist Interaktif Izin &amp; Dokumen Wajib:</h4>
+              <div id="sim-checklist-container" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-amberGold-500">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amberGold-400 mb-1">⚠️ Catatan Penting &amp; Kepatuhan Lokasi</h4>
+            <p id="sim-out-warning" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS STUDI KASUS (6 SOAL) ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emeraldTrust-400">Evaluasi Pemahaman Hukum &amp; Praktis</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kuis Evaluasi 6 Studi Kasus Perizinan Usaha (OSS-RBA)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji kemampuan Anda menganalisis skenario nyata terkait NIB, KBLI, PT Perorangan, tata ruang/lingkungan, izin edar BPOM/SPP-IRT, dan pelaporan LKPM.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-navy-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold text-amberGold-400 font-mono">
+            Skor: <span id="quiz-score">0</span> / 6
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 border-t border-slate-800/80 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-bold text-slate-200">IzinUsaha Hub • Panduan Interaktif Perizinan Usaha Berbasis Risiko (OSS-RBA)</span>
+      <span class="text-slate-500">Edukasi Hukum Bisnis Indonesia • Referensi: UU Cipta Kerja, PP No. 5/2021, &amp; Kementerian Investasi / BKPM.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL (4 ASPEK & PILAR RISIKO) ==================== -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-navy-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emeraldTrust-500/20 text-emeraldTrust-400 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+          <p id="modal-subtitle" class="text-xs text-amberGold-400 font-mono mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400 font-mono"></span>
+        <button onclick="closeDetailModal()" class="emerald-gradient text-navy-950 font-extrabold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Tutup Panduan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ANALITIK BELAJAR ==================== -->
+  <div id="analytics-modal" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-navy-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white">📊 Analitik Aktivitas Belajar IzinUsaha Hub</h3>
+          <p class="text-xs text-slate-400">Riwayat belajar perizinan usaha OSS-RBA tersimpan otomatis di peramban Anda.</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Interaksi Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-emeraldTrust-400 font-mono mt-1">0</div>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-base font-extrabold text-amberGold-400 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 12 Komponen Izin</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-sky-400 font-mono mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Doughnut Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Distribusi Interaksi per Kategori</h4>
+          <div class="w-52 h-52">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">🏆 Top 5 Materi Terpopuler</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Riwayat Log -->
+      <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">Log Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Waktu</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Materi / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer Actions & Inline Reset Confirmation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-emeraldTrust-600 hover:bg-emeraldTrust-500 text-white text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Data
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/90 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Yakin hapus semua log?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'izin_usaha_activity_log';
+
+    // 4 Pilar Tingkat Risiko OSS-RBA (Tab 1)
+    const RISK_PILLARS = [
+      {
+        id: 'risiko-rendah',
+        level: 'Risiko Rendah (R)',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        borderClass: 'hover:border-emerald-500/70',
+        icon: '🟢',
+        docShort: 'Cukup NIB',
+        summary: 'Usaha dengan potensi dampak sangat kecil terhadap keselamatan, kesehatan, dan lingkungan hidup.',
+        syarat: 'Registrasi akun OSS, data identitas/badan usaha, pemilihan kode KBLI yang tepat, serta konfirmasi pernyataan mandiri (K3L & SPPL).',
+        dokumen: 'Nomor Induk Berusaha (NIB) yang sekaligus berlaku sebagai identitas usaha, SNI mandiri (bila ada), dan pernyataan jaminan halal mandiri (untuk UMK kriteria tertentu).',
+        contoh: 'Toko kelontong, pedagang eceran pakaian/toko online (KBLI 47911/47711), jasa desain grafis, penjahit, warung makan skala mikro tertentu.',
+        lkpm: 'Pelaku usaha Mikro wajib menyampaikan LKPM secara berkala setiap 6 bulan (semesteran) atau sesuai ketentuan skala usaha pada portal OSS.'
+      },
+      {
+        id: 'risiko-mr',
+        level: 'Risiko Menengah Rendah (MR)',
+        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+        borderClass: 'hover:border-sky-500/70',
+        icon: '🔵',
+        docShort: 'NIB + SS (Self-Declare)',
+        summary: 'Usaha yang membutuhkan standar teknis operasional namun tidak memerlukan verifikasi fisik terlebih dahulu sebelum mulai beroperasi.',
+        syarat: 'Memenuhi data OSS, kesesuaian tata ruang (KKPR), serta menandatangani pernyataan kesanggupan memenuhi standar pelaksanaan kegiatan usaha secara elektronik.',
+        dokumen: 'Nomor Induk Berusaha (NIB) + Sertifikat Standar (SS) berupa pernyataan mandiri yang terbit otomatis dari sistem OSS.',
+        contoh: 'Jasa konsultan manajemen, barbershop/salon kecantikan tertentu, kafe/restoran skala kecil-menengah tertentu, usaha laundry.',
+        lkpm: 'Usaha Kecil wajib melaporkan LKPM setiap 6 bulan (Semester I & II); Usaha Menengah/Besar wajib melaporkan setiap 3 bulan (triwulanan).'
+      },
+      {
+        id: 'risiko-mt',
+        level: 'Risiko Menengah Tinggi (MT)',
+        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        borderClass: 'hover:border-amber-500/70',
+        icon: '🟠',
+        docShort: 'NIB + SS Terverifikasi',
+        summary: 'Usaha yang memiliki standar ketat dan wajib diverifikasi oleh pemerintah daerah atau kementerian/lembaga sebelum dapat beroperasi komersial penuh.',
+        syarat: 'Menyiapkan dokumen pemenuhan standar teknis (seperti UKL-UPL, sertifikat laik fungsi/higiene, atau persyaratan profesi) untuk diunggah dan diperiksa di OSS.',
+        dokumen: 'NIB + Sertifikat Standar (SS) yang awalnya berstatus "Belum Terverifikasi" (hanya untuk tahap persiapan), lalu berubah menjadi "Terverifikasi" setelah disetujui dinas/K/L.',
+        contoh: 'Hotel/penginapan bintang, klinik pratama/apotek, jasa konstruksi, beberapa industri makanan & minuman skala menengah.',
+        lkpm: 'Wajib menyampaikan LKPM secara berkala (triwulanan untuk Menengah/Besar atau semesteran untuk Kecil) dan siap menerima pengawasan lapangan.'
+      },
+      {
+        id: 'risiko-t',
+        level: 'Risiko Tinggi (T)',
+        badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        borderClass: 'hover:border-rose-500/70',
+        icon: '🔴',
+        docShort: 'NIB + Izin Resmi',
+        summary: 'Usaha berskala atau berdampak besar terhadap kesehatan masyarakat, keselamatan kerja, sumber daya alam, atau lingkungan hidup.',
+        syarat: 'Wajib melalui proses persetujuan ketat, inspeksi lapangan, kajian AMDAL/UKL-UPL, izin teknis kementerian terkait, dan pemenuhan standar keselamatan tinggi.',
+        dokumen: 'NIB (untuk persiapan usaha) + Izin resmi yang wajib diterbitkan oleh Pemerintah Pusat/Daerah atau Kementerian/Lembaga sebelum beroperasi secara komersial.',
+        contoh: 'Rumah sakit, pabrik farmasi/kimia, pertambangan mineral & batubara, industri manufaktur besar berdampak penting, kilang energi.',
+        lkpm: 'Wajib melaporkan LKPM secara ketat setiap triwulan (4 kali setahun) beserta pemantauan berkala pemenuhan kewajiban lingkungan (RKL-RPL).'
+      }
+    ];
+
+    // Alur Interaktif 5 Tahap Mendirikan & Mengurus Izin Usaha (Tab 1)
+    const FLOW_STEPS = [
+      {
+        step: 1,
+        title: 'Penentuan KBLI',
+        subtitle: 'Klasifikasi Baku Lapangan Usaha Indonesia',
+        desc: 'Tentukan kode KBLI 5 digit yang paling akurat menggambarkan aktivitas bisnis Anda. Kode KBLI inilah yang menentukan tingkat risiko usaha (R/MR/MT/T), apakah terbuka bagi investasi asing, serta izin sektoral apa saja yang otomatis diminta oleh sistem OSS.',
+        checklist: ['Cari kecocokan deskripsi KBLI di portal oss.go.id', 'Pastikan aktivitas utama dan pendukung dipisahkan dengan benar', 'Cek apakah lokasi usaha sesuai dengan zonasi KBLI tersebut']
+      },
+      {
+        step: 2,
+        title: 'Akta & Badan Usaha',
+        subtitle: 'Pengesahan Legalitas Entitas (SABH / Kemenkumham)',
+        desc: 'Pilih bentuk usaha sesuai skala dan kebutuhan permodalan: Usaha Perorangan, PT Perorangan (cukup 1 pendiri UMK tanpa akta notaris), CV, atau PT Biasa (minimal 2 pendiri dengan Akta Notaris dan SK Pengesahan Kemenkumham).',
+        checklist: ['Tentukan nama entitas usaha dan susunan pemegang saham/pengurus', 'Daftarkan melalui Notaris (PT Biasa/CV) atau portal AHU (PT Perorangan)', 'Terbitkan NPWP Badan atas nama entitas usaha']
+      },
+      {
+        step: 3,
+        title: 'Registrasi OSS & NIB',
+        subtitle: 'Penerbitan Nomor Induk Berusaha (oss.go.id)',
+        desc: 'Daftar akun di sistem Online Single Submission (OSS) menggunakan NIK/NPWP dan data pengesahan badan usaha. Masukkan kode KBLI, alamat lokasi usaha, serta nilai investasi modal untuk menerbitkan NIB secara elektronik.',
+        checklist: ['Siapkan email aktif dan nomor WhatsApp penanggung jawab', 'Input data modal usaha di luar tanah & bangunan', 'Unduh NIB (berlaku selama menjalankan kegiatan usaha)']
+      },
+      {
+        step: 4,
+        title: 'Sertifikat Standar & Izin',
+        subtitle: 'Pemenuhan Tata Ruang, Lingkungan & Sektoral',
+        desc: 'Bagi usaha Risiko Menengah Tinggi dan Tinggi, NIB saja belum cukup untuk beroperasi komersial. Anda harus memenuhi KKPR (tata ruang), Persetujuan Lingkungan (SPPL/UKL-UPL/AMDAL), PBG/SLF bangunan, serta izin sektoral (misal BPOM, Halal, Izin Operasional Klinik).',
+        checklist: ['Pastikan terbitnya KKPR (Konfirmasi/Persetujuan Tata Ruang)', 'Selesaikan dokumen SPPL, UKL-UPL, atau AMDAL sesuai skala dampak', 'Tunggu verifikasi Sertifikat Standar / Izin dari Dinas atau K/L']
+      },
+      {
+        step: 5,
+        title: 'Pelaporan LKPM & Pengawasan',
+        subtitle: 'Kepatuhan Pasca-Izin & Perpanjangan',
+        desc: 'Setelah izin terbit, pelaku usaha wajib menjaga kepatuhan dengan melaporkan realisasi investasi, penyerapan tenaga kerja, dan kendala usaha melalui LKPM (Laporan Kegiatan Penanaman Modal) secara berkala serta bersiap menerima pengawasan rutin pemerintah.',
+        checklist: ['Jadwalkan pengingat pelaporan LKPM (Semesteran / Triwulanan)', 'Perbarui data jika ada penambahan cabang, KBLI, atau perubahan modal', 'Perpanjang sertifikat produk (mis. izin edar BPOM/SNI) tepat waktu']
+      }
+    ];
+
+    // Katalog 12 Komponen, Dokumen & Lembaga Perizinan Usaha (Tab 2)
+    const CATALOG_12 = [
+      {
+        id: 'nib',
+        title: '1. NIB (Nomor Induk Berusaha)',
+        category: 'Dasar & Legalitas',
+        agency: 'Kementerian Investasi / BKPM (OSS)',
+        summary: 'Identitas resmi tunggal pelaku usaha berupa 13 digit angka yang menggantikan TDP, API, dan hak akses kepabeanan.',
+        aspek1: 'NIB adalah bukti registrasi resmi pelaku usaha untuk menjalankan kegiatan usaha berdasarkan PP No. 5 Tahun 2021. NIB berlaku selama pelaku usaha menjalankan kegiatannya dan sekaligus berfungsi sebagai Angka Pengenal Importir (API) serta akses kepabeanan.',
+        aspek2: 'Wajib dimiliki oleh seluruh pelaku usaha di Indonesia—mulai dari usaha perorangan mikro, UMKM, CV, PT Perorangan, hingga PT Besar dan PMA.',
+        aspek3: 'Daftar akun di oss.go.id → Lengkapi profil & KBLI → Isi nilai modal & lokasi → Tandatangani pernyataan mandiri → NIB terbit elektronik secara gratis dalam hitungan menit.',
+        aspek4: 'Menganggap NIB sebagai satu-satunya izin final untuk semua jenis usaha (padahal usaha Risiko MT & T tetap wajib mengantongi verifikasi Sertifikat Standar / Izin resmi).'
+      },
+      {
+        id: 'kbli',
+        title: '2. KBLI 2020 / Terbaru',
+        category: 'Dasar & Legalitas',
+        agency: 'BPS & Kementerian Investasi / BKPM',
+        summary: 'Kode klasifikasi 5 digit standar yang mengategorikan aktivitas ekonomi dan menentukan tingkat risiko di sistem OSS.',
+        aspek1: 'Klasifikasi Baku Lapangan Usaha Indonesia (KBLI) yang disusun oleh BPS dan diintegrasikan ke dalam PP No. 5/2021 sebagai kunci penentuan tingkat risiko, kewenangan verifikasi (Pemda vs Pusat), serta syarat izin sektoral.',
+        aspek2: 'Wajib dipilih dengan tepat oleh setiap badan usaha dan dicantumkan dalam Akta Pendirian (maksud & tujuan) serta profil OSS.',
+        aspek3: 'Cek deskripsi KBLI 5 digit di portal OSS → Cocokkan ruang lingkup bisnis utama & pendukung → Cantumkan kode yang sesuai di Akta dan input OSS.',
+        aspek4: 'Memasukkan terlalu banyak kode KBLI yang tidak relevan ke dalam Akta/OSS sehingga memicu munculnya kewajiban izin berat, atau salah memilih kode yang menyebabkan izin ditolak saat verifikasi lapangan.'
+      },
+      {
+        id: 'akta-sk',
+        title: '3. Akta Pendirian & SK Kemenkumham',
+        category: 'Dasar & Legalitas',
+        agency: 'Notaris & Ditjen AHU Kemenkumham',
+        summary: 'Dokumen kelahiran resmi badan hukum (PT / PT Perorangan) atau badan usaha (CV) beserta pengesahan negara.',
+        aspek1: 'Berdasarkan UU Perseroan Terbatas (diubah UU Cipta Kerja), PT Biasa memerlukan Akta Notaris & SK Pengesahan Kemenkumham; CV memerlukan Akta Notaris & Surat Keterangan Terdaftar (SKT); PT Perorangan cukup melalui Pernyataan Pendirian elektronik di ahu.go.id.',
+        aspek2: 'Wajib bagi pelaku usaha yang memilih bentuk entitas berbadan hukum (PT / PT Perorangan) atau persekutuan (CV / Firma).',
+        aspek3: 'Cek & pesan nama entitas → Susun modal & pengurus → Tandatangani akta (Notaris) atau registrasi mandiri (PT Perorangan) → Terbit SK/Sertifikat Kemenkumham.',
+        aspek4: 'Tidak segera melakukan perubahan Akta & data Kemenkumham saat terjadi pergantian direksi, alamat, atau penambahan KBLI baru.'
+      },
+      {
+        id: 'npwp-pkp',
+        title: '4. NPWP Badan & PKP',
+        category: 'Dasar & Legalitas',
+        agency: 'Direktorat Jenderal Pajak (DJP)',
+        summary: 'Nomor identitas perpajakan badan usaha dan status Pengusaha Kena Pajak untuk memungut PPN.',
+        aspek1: 'NPWP Badan wajib sesuai UU KUP sebagai syarat administrasi bank, tender, dan OSS. Status PKP (Pengusaha Kena Pajak) wajib dikukuhkan apabila omzet bruto usaha telah melebihi Rp4,8 miliar dalam satu tahun buku.',
+        aspek2: 'Semua badan usaha (PT, PT Perorangan, CV) wajib memiliki NPWP Badan; pengukuhan PKP wajib bagi usaha beromzet > Rp4,8 miliar/tahun (atau opsional bila bertransaksi dengan instansi/korporasi besar).',
+        aspek3: 'Pendaftaran NPWP Badan terintegrasi saat pengesahan AHU atau via KPP/Coretax DJP → Pengajuan PKP disertai verifikasi alamat usaha & faktur pajak elektronik.',
+        aspek4: 'Terlambat mendaftarkan diri sebagai PKP saat omzet sudah melewati ambang Rp4,8 miliar sehingga berpotensi terkena sanksi administrasi perpajakan.'
+      },
+      {
+        id: 'kkpr',
+        title: '5. KKPR (Kesesuaian Kegiatan Pemanfaatan Ruang)',
+        category: 'Tata Ruang & Lingkungan',
+        agency: 'Kementerian ATR/BPN & Pemda',
+        summary: 'Pengganti izin lokasi yang memastikan rencana bisnis Anda sesuai dengan rencana tata ruang wilayah (RDTR/RTRW).',
+        aspek1: 'Diatur dalam UU Cipta Kerja & PP No. 21/2021. Terdiri atas Konfirmasi KKPR (otomatis jika daerah sudah punya RDTR terintegrasi OSS), Persetujuan KKPR (kajian Pemda/ATR/BPN), atau Rekomendasi KKPR. Pelaku UMK cukup mengisi Pernyataan Mandiri KKPR.',
+        aspek2: 'Wajib bagi setiap pelaku usaha yang memanfaatkan ruang darat/laut untuk lokasi kegiatan usaha fisik.',
+        aspek3: 'Input koordinat poligon lokasi usaha di OSS → Sistem mencocokkan dengan peta RDTR → Terbit Konfirmasi/Persetujuan KKPR.',
+        aspek4: 'Menyewa ruko atau membeli lahan di zona perumahan murni (bukan zona perdagangan/jasa atau industri) tanpa mengecek peta tata ruang terlebih dahulu.'
+      },
+      {
+        id: 'lingkungan',
+        title: '6. Persetujuan Lingkungan (SPPL / UKL-UPL / AMDAL)',
+        category: 'Tata Ruang & Lingkungan',
+        agency: 'KLHK & Dinas Lingkungan Hidup (DLH)',
+        summary: 'Dokumen pengelolaan dampak lingkungan sesuai skala risiko: SPPL (kecil), UKL-UPL (menengah), atau AMDAL (dampak penting).',
+        aspek1: 'Diatur dalam PP No. 22/2021 tentang Penyelenggaraan Perlindungan dan Pengelolaan Lingkungan Hidup. Menggantikan Izin Lingkungan lama menjadi Persetujuan Lingkungan (SKKL atau PKPLH) serta SPPL yang terintegrasi ke NIB.',
+        aspek2: 'SPPL untuk usaha tidak wajib AMDAL/UKL-UPL (umumnya Risiko R/MR); UKL-UPL untuk dampak sedang; AMDAL wajib untuk kegiatan berdampak penting (umumnya pabrik besar, tambang, RS besar).',
+        aspek3: 'Sistem OSS menapis skala usaha → Jika SPPL, terbit otomatis di OSS; jika UKL-UPL/AMDAL, proses kajian diajukan melalui sistem AMDALNET dan dinilai tim teknis DLH/KLHK.',
+        aspek4: 'Mengabaikan pengelolaan limbah B3, limbah cair domestik/dapur restoran (grease trap), atau polusi suara yang sering memicu keluhan warga dan penghentian sementara usaha.'
+      },
+      {
+        id: 'pbg-slf',
+        title: '7. PBG & SLF (Bangunan Gedung)',
+        category: 'Tata Ruang & Lingkungan',
+        agency: 'Kementerian PUPR (SIMBG) & Pemda',
+        summary: 'Persetujuan Bangunan Gedung (pengganti IMB) dan Sertifikat Laik Fungsi sebagai bukti bangunan aman beroperasi.',
+        aspek1: 'Diatur dalam PP No. 16/2021. PBG adalah izin teknis untuk mendirikan, mengubah, atau memperluas bangunan sesuai standar teknis. SLF adalah sertifikat kelaikan fungsi bangunan sebelum bangunan dimanfaatkan untuk operasional usaha.',
+        aspek2: 'Wajib bagi pemilik atau pengguna gedung fisik untuk kegiatan komersial, pabrik, gudang, klinik, hotel, dan restoran.',
+        aspek3: 'Registrasi di portal simbg.pu.go.id → Unggah dokumen rencana arsitektur, struktur, & MEP → Penilaian teknis TPA/TPT Pemda → Retribusi → Terbit PBG/SLF.',
+        aspek4: 'Merrenovasi rumah tinggal menjadi kafe atau gudang industri tanpa mengurus perubahan fungsi bangunan pada PBG/SLF.'
+      },
+      {
+        id: 'ss',
+        title: '8. Sertifikat Standar (SS)',
+        category: 'Sektoral & Standar',
+        agency: 'Pemda / Kementerian Teknis terkait',
+        summary: 'Dokumen legalitas utama bagi usaha Risiko Menengah Rendah (self-declare) dan Menengah Tinggi (terverifikasi).',
+        aspek1: 'Berdasarkan PP No. 5/2021, Sertifikat Standar adalah pernyataan dan/atau bukti pemenuhan standar pelaksanaan kegiatan usaha. Untuk Risiko MR terbit otomatis; untuk Risiko MT wajib diverifikasi sebelum beroperasi penuh.',
+        aspek2: 'Wajib bagi seluruh usaha yang kode KBLI-nya masuk kategori Risiko Menengah Rendah (MR) maupun Menengah Tinggi (MT).',
+        aspek3: 'Untuk Risiko MT: NIB terbit dengan SS berstatus "Belum Terverifikasi" → Unggah dokumen persyaratan standar di menu Pemenuhan Persyaratan OSS → Verifikasi oleh dinas/K/L → Status berubah "Terverifikasi".',
+        aspek4: 'Sudah membuka operasional komersial penuh padahal Sertifikat Standar (Risiko MT) masih berstatus "Belum Terverifikasi".'
+      },
+      {
+        id: 'halal',
+        title: '9. Sertifikasi Halal (BPJPH)',
+        category: 'Sektoral & Standar',
+        agency: 'BPJPH (Kemenag) & LPH / MUI',
+        summary: 'Pengakuan resmi kehalalan suatu produk makanan, minuman, kosmetik, dan barang gunaan di Indonesia.',
+        aspek1: 'Diatur dalam UU Jaminan Produk Halal (UU No. 33/2014 & perubahannya). Tersedia jalur Self-Declare (gratis untuk UMK kriteria bahan pasti halal & proses sederhana) serta jalur Reguler melalui Lembaga Pemeriksa Halal (LPH).',
+        aspek2: 'Wajib secara bertahap bagi produk makanan, minuman, jasa penyembelihan, serta obat-obatan/kosmetik yang beredar di Indonesia.',
+        aspek3: 'Buat akun di SIHALAL (ptsp.halal.go.id) → Masukkan NIB & daftar bahan/produk → Pendampingan PPH (Self-Declare) atau audit LPH (Reguler) → Sidang fatwa → Terbit Sertifikat Halal.',
+        aspek4: 'Tidak memperbarui daftar bahan baku di sistem halal ketika mengganti pemasok (supplier) bahan tambahan makanan.'
+      },
+      {
+        id: 'bpom-sppirt',
+        title: '10. Izin Edar BPOM & SPP-IRT',
+        category: 'Sektoral & Standar',
+        agency: 'BPOM & Dinas Kesehatan Kab/Kota',
+        summary: 'Persetujuan keamanan pangan sebelum produk makanan/minuman kemasan atau kosmetik dipasarkan secara luas.',
+        aspek1: 'SPP-IRT diperuntukkan bagi pangan olahan skala industri rumah tangga dengan masa simpan >7 hari yang tidak memerlukan penyimpanan dingin/beku. Izin Edar BPOM (MD/ML) wajib bagi produk berisiko lebih tinggi, skala pabrik, minuman beralkohol, pangan bayi, serta kosmetik/obat.',
+        aspek2: 'Produsen makanan/minuman kemasan, suplemen, obat tradisional, dan kosmetik.',
+        aspek3: 'SPP-IRT diajukan terintegrasi melalui OSS & aplikasi sppirt.pom.go.id; BPOM (MD) diajukan melalui e-reg.pom.go.id dengan pemeriksaan CPPOB / sanitasi produksi.',
+        aspek4: 'Menggunakan klaim khasiat medis berlebihan pada label makanan atau mendaftarkan produk beku (frozen food) menggunakan SPP-IRT (seharusnya wajib izin edar BPOM).'
+      },
+      {
+        id: 'sni-hki',
+        title: '11. SNI & HKI / Merek (DJKI)',
+        category: 'Sektoral & Standar',
+        agency: 'BSN (SNI) & DJKI Kemenkumham (Merek)',
+        summary: 'Standar Nasional Indonesia (kualitas/keselamatan produk) serta perlindungan hukum atas nama merek dagang/jasa.',
+        aspek1: 'SNI wajib diterapkan pada produk yang menyangkut keselamatan/keamanan (mis. helm, kabel, mainan anak, air minum dalam kemasan). Pendaftaran Merek di DJKI memberikan hak eksklusif penggunaan nama/logo usaha selama 10 tahun (sistem first-to-file).',
+        aspek2: 'SNI wajib untuk produsen barang kategori SNI wajib; Merek (HKI) sangat disarankan bagi seluruh bisnis agar nama dagangnya tidak diklaim pihak lain.',
+        aspek3: 'Merek: Cek ketersediaan nama di pdki-indonesia.dgip.go.id → Ajukan permohonan online (tersedia tarif khusus UMK dengan surat rekomendasi dinas). SNI: Uji laboratorium & sertifikasi LSPro.',
+        aspek4: 'Membangun branding & kemasan besar-besaran sebelum mengecek apakah nama merek tersebut sudah terdaftar atas nama pihak lain di DJKI.'
+      },
+      {
+        id: 'lkpm',
+        title: '12. LKPM (Laporan Kegiatan Penanaman Modal)',
+        category: 'Pasca-Izin & Pengawasan',
+        agency: 'Kementerian Investasi / BKPM & DPMPTSP',
+        summary: 'Laporan berkala wajib mengenai realisasi modal, tenaga kerja, produksi, dan kendala usaha melalui portal OSS.',
+        aspek1: 'Diatur dalam Peraturan BKPM No. 5 Tahun 2021 tentang Pedoman dan Tata Cara Pengawasan Perizinan Berusaha Berbasis Risiko. Merupakan instrumen utama pemerintah memantau perkembangan realisasi investasi dan kendala di lapangan.',
+        aspek2: 'Wajib bagi seluruh pelaku usaha skala Kecil (semesteran) serta Menengah dan Besar (triwulanan), baik pada tahap konstruksi maupun tahap produksi/komersial.',
+        aspek3: 'Login OSS-RBA → Pilih menu Pelaporan → Laporan LKPM → Isi realisasi nilai investasi tambahan, jumlah tenaga kerja Indonesia/asing, dan kendala (jika ada) → Kirim.',
+        aspek4: 'Mengabaikan pelaporan LKPM berturut-turut sehingga menerima surat peringatan administratif hingga pembekuan sementara izin usaha di sistem OSS.'
+      }
+    ];
+
+    // Dataset Matriks Komparasi (Tab 3 — 6 Parameter Kunci)
+    const COMPARE_DATA = {
+      pt_perorangan: {
+        id: 'pt_perorangan',
+        title: 'PT Perorangan (UMK)',
+        badge: 'Badan Hukum • 1 Pendiri',
+        headerBg: 'bg-emeraldTrust-700',
+        values: [
+          '1 orang WNI saja (minimal usia 17 tahun), khusus untuk kriteria Usaha Mikro & Kecil (modal ≤ Rp5 Miliar).',
+          'Cukup mengisi Pernyataan Pendirian secara elektronik di portal AHU (tanpa wajib Akta Notaris).',
+          'Berbadan hukum — terdapat pemisahan tegas antara harta kekayaan pribadi dan aset perusahaan.',
+          'Tanggung jawab pemilik terbatas sebesar modal yang ditempatkan (sama seperti PT Biasa).',
+          'Biaya PNBP sangat terjangkau (mulai Rp50.000) tanpa jasa notaris wajib.',
+          'Solo founder, UMKM naik kelas, pekerja lepas/konsultan, toko online mandiri.'
+        ]
+      },
+      pt_biasa: {
+        id: 'pt_biasa',
+        title: 'PT Biasa (Persekutuan Modal)',
+        badge: 'Badan Hukum • Min. 2 Pendiri',
+        headerBg: 'bg-navy-800',
+        values: [
+          'Minimal 2 pendiri/pemegang saham (WNI/WNA untuk PMA), bebas semua skala usaha (Kecil, Menengah, Besar).',
+          'Wajib menggunakan Akta Notaris berbahasa Indonesia dan SK Pengesahan Kemenkumham.',
+          'Berbadan hukum — harta pribadi pemegang saham & direksi terpisah dari aset perusahaan.',
+          'Terbatas pada nilai saham yang dimiliki (kecuali terjadi pelanggaran/perbuatan melawan hukum).',
+          'Biaya jasa notaris & PNBP lebih tinggi; wajib menyelenggarakan RUPS tahunan.',
+          'Startup dengan co-founder/investor, tender pemerintah/BUMN besar, bisnis skala menengah-besar.'
+        ]
+      },
+      cv: {
+        id: 'cv',
+        title: 'CV (Persekutuan Komanditer)',
+        badge: 'Bukan Badan Hukum • Min. 2 Sekutu',
+        headerBg: 'bg-amberGold-600',
+        values: [
+          'Minimal 2 orang WNI (1 Sekutu Aktif/Komplementer yang mengelola, 1 Sekutu Pasif/Komanditer yang menyetor modal).',
+          'Menggunakan Akta Notaris & didaftarkan melalui SABU Kemenkumham (terbit SKT).',
+          'Bukan badan hukum — tidak ada pemisahan penuh antara aset pribadi sekutu aktif dan aset CV.',
+          'Sekutu Aktif bertanggung jawab tidak terbatas hingga harta pribadi; Sekutu Pasif terbatas pada modal.',
+          'Biaya pendirian relatif moderat dan aturan tata kelola internal (RUPS) lebih fleksibel dibanding PT.',
+          'Usaha keluarga, kontraktor lokal skala kecil, perdagangan umum tanpa rencana menarik investor ventura.'
+        ]
+      },
+      r_rendah: {
+        id: 'r_rendah',
+        title: 'Risiko Rendah (R)',
+        badge: 'PP 5/2021 • Otomatis',
+        headerBg: 'bg-emeraldTrust-700',
+        values: [
+          'Dampak terhadap K3L (Kesehatan, Keselamatan, Lingkungan) sangat minimal.',
+          'Cukup Nomor Induk Berusaha (NIB) yang terbit otomatis dari OSS.',
+          'Tidak diperlukan verifikasi lapangan sebelum mulai beroperasi.',
+          'SPPL & pernyataan K3L mandiri terintegrasi otomatis saat cetak NIB.',
+          'Sangat cepat (dapat terbit dalam hitungan menit/jam).',
+          'Toko eceran mikro, jasa desain grafis, penjahit, warung kecil.'
+        ]
+      },
+      r_mt: {
+        id: 'r_mt',
+        title: 'Risiko Menengah Tinggi (MT)',
+        badge: 'PP 5/2021 • Verifikasi Standar',
+        headerBg: 'bg-amberGold-600',
+        values: [
+          'Dampak sedang-tinggi sehingga pemenuhan standar teknis wajib diawasi.',
+          'NIB + Sertifikat Standar (SS) yang wajib TERVERIFIKASI.',
+          'Wajib melalui pemeriksaan dokumen standar oleh Pemda / Kementerian sebelum beroperasi komersial penuh.',
+          'Umumnya memerlukan UKL-UPL atau pemenuhan standar laik fungsi/higiene.',
+          'Sedang (berkisar beberapa hari hingga minggu tergantung kelengkapan dokumen teknis).',
+          'Hotel berbintang, klinik pratama, apotek, jasa konstruksi menengah.'
+        ]
+      },
+      r_tinggi: {
+        id: 'r_tinggi',
+        title: 'Risiko Tinggi (T)',
+        badge: 'PP 5/2021 • Wajib Izin Resmi',
+        headerBg: 'bg-rose-700',
+        values: [
+          'Dampak besar terhadap keselamatan publik, kesehatan, atau kelestarian lingkungan.',
+          'NIB (tahap persiapan) + IZIN resmi yang disetujui Pemerintah.',
+          'Wajib memenuhi seluruh persyaratan izin teknis, inspeksi fisik, dan kajian mendalam.',
+          'Umumnya memerlukan AMDAL / UKL-UPL ketat dan pengelolaan limbah B3 resmi.',
+          'Lebih lama (dapat memakan waktu beberapa bulan termasuk proses kajian lingkungan).',
+          'Rumah sakit, pabrik kimia/farmasi, pertambangan, industri manufaktur besar.'
+        ]
+      },
+      p_sppirt: {
+        id: 'p_sppirt',
+        title: 'SPP-IRT',
+        badge: 'Dinas Kesehatan Kab/Kota',
+        headerBg: 'bg-emeraldTrust-700',
+        values: [
+          'Pangan olahan kering/tahan lama buatan skala Industri Rumah Tangga (bukan produk dingin/beku).',
+          'Dinas Kesehatan Kabupaten/Kota (terintegrasi melalui OSS & sppirt.pom.go.id).',
+          'Wajib memiliki NIB, mengikuti penyuluhan keamanan pangan (PKP), & komitmen sanitasi.',
+          'Umumnya 1–7 hari kerja untuk penerbitan nomor P-IRT terintegrasi.',
+          'Gratis / sangat terjangkau sesuai layanan dinas setempat.',
+          'Keripik rumahan, kue kering kemasan, sambal kering, kopi bubuk UMKM.'
+        ]
+      },
+      p_bpom: {
+        id: 'p_bpom',
+        title: 'Izin Edar BPOM (MD)',
+        badge: 'Badan POM RI',
+        headerBg: 'bg-navy-800',
+        values: [
+          'Produk pangan olahan risiko sedang-tinggi, makanan beku (frozen food), minuman kaleng/botol, kosmetik, obat.',
+          'Badan Pengawas Obat dan Makanan (BPOM RI).',
+          'Audit fasilitas produksi (CPPOB/Cara Produksi Pangan Olahan yang Baik), uji lab lengkap, & desain label.',
+          'Lebih panjang (berkisar 1–3 bulan termasuk verifikasi sarana & evaluasi keamanan).',
+          'Berbayar (PNBP resmi sesuai jenis produk & skala usaha; tersedia diskon UMK).',
+          'Minuman susu/botolan, frozen food, bumbu pasta industri, suplemen & skincare.'
+        ]
+      },
+      p_halal: {
+        id: 'p_halal',
+        title: 'Sertifikasi Halal (BPJPH)',
+        badge: 'Kementerian Agama RI',
+        headerBg: 'bg-amberGold-600',
+        values: [
+          'Jaminan kehalalan bahan baku, fasilitas, dan proses produksi (makanan, minuman, kosmetik, obat).',
+          'BPJPH (Kementerian Agama) bersama Pendamping PPH / LPH & MUI.',
+          'Jalur Self-Declare (bahan pasti halal & UMK) atau jalur Reguler (audit LPH).',
+          'Self-Declare ± 2–4 minggu; jalur Reguler ± 1–2 bulan.',
+          'Gratis melalui program SEHATI (Self-Declare UMK); berbayar untuk jalur Reguler.',
+          'Restoran, kafe, katering, produsen pangan kemasan, dan produk kecantikan.'
+        ]
+      }
+    };
+
+    const COMPARE_PARAM_LABELS = [
+      '1. Kriteria & Ruang Lingkup',
+      '2. Prosedur / Lembaga Penerbit',
+      '3. Dokumen & Pemisahan Aset',
+      '4. Verifikasi / Tanggung Jawab',
+      '5. Estimasi Waktu / Biaya',
+      '6. Contoh Penerapan Ideal'
+    ];
+
+    // 6 Soal Kuis Studi Kasus (Tab 5)
+    const QUIZ_CASES = [
+      {
+        q: '1. Budi ingin mendirikan toko online menjual pakaian jadi dari rumah dengan modal awal Rp50 juta. Ia adalah satu-satunya pemilik dan ingin harta pribadinya tetap terpisah secara hukum tanpa biaya notaris mahal. Kombinasi legalitas terbaik apa yang harus dipilih Budi?',
+        options: [
+          'Mendirikan PT Perorangan secara online di portal AHU (biaya PNBP terjangkau & pemisahan aset), lalu mengurus NIB di OSS-RBA (Risiko Rendah cukup NIB)',
+          'Mendirikan PT Biasa dengan minimal 2 pemegang saham dan menyewa kawasan industri',
+          'Tidak perlu mengurus NIB karena berjualan di media sosial bebas dari hukum Indonesia',
+          'Mengurus Izin Edar BPOM terlebih dahulu sebelum menjual pakaian'
+        ],
+        answer: 0,
+        explain: 'Berdasarkan UU Cipta Kerja & PP 5/2021, usaha Mikro/Kecil 1 pendiri dapat memilih PT Perorangan (berbadan hukum dengan pemisahan aset). Perdagangan eceran pakaian umumnya masuk Risiko Rendah sehingga cukup mengantongi NIB.'
+      },
+      {
+        q: '2. Sebuah usaha pabrik pengolahan kimia berskala besar (Risiko Tinggi) telah mendaftar di OSS dan baru saja mendapatkan Nomor Induk Berusaha (NIB). Bolehkah pabrik tersebut langsung memproduksi dan menjual barang ke pasar secara komersial?',
+        options: [
+          'Belum boleh; untuk Risiko Tinggi, NIB hanya berlaku sebagai legalitas tahap persiapan, sehingga pabrik wajib mengantongi persetujuan AMDAL dan Izin resmi dari kementerian/lembaga terkait sebelum beroperasi komersial',
+          'Boleh langsung beroperasi penuh selama sudah membayar tagihan listrik',
+          'Boleh asalkan mengganti nama merek setiap bulan',
+          'Cukup membuat surat keterangan RT/RW setempat'
+        ],
+        answer: 0,
+        explain: 'Pada kategori Risiko Tinggi (T), PP No. 5 Tahun 2021 menegaskan bahwa NIB digunakan untuk persiapan usaha. Kegiatan operasional/komersial baru sah dijalankan setelah Izin resmi dan Persetujuan Lingkungan (AMDAL/UKL-UPL) diterbitkan.'
+      },
+      {
+        q: '3. Ibu Ani memproduksi bakso sapi beku (frozen food) dalam kemasan plastik di dapurnya untuk dikirim ke luar kota. Ia berencana mendaftarkan produknya menggunakan SPP-IRT agar cepat dan gratis. Apakah langkah tersebut tepat secara regulasi?',
+        options: [
+          'Tidak tepat; produk pangan beku (frozen food) dan produk olahan daging yang wajib disimpan dingin tidak memenuhi syarat SPP-IRT dan wajib mengurus Izin Edar BPOM (MD) serta Sertifikat Halal',
+          'Sangat tepat karena semua makanan buatan rumah otomatis cukup SPP-IRT',
+          'Tidak perlu izin apa pun selama rasanya enak',
+          'Cukup mengurus PBG (Persetujuan Bangunan Gedung)'
+        ],
+        answer: 0,
+        explain: 'SPP-IRT hanya diperuntukkan bagi pangan olahan kering/tahan lama (>7 hari pada suhu ruang). Produk daging olahan beku (frozen food) termasuk risiko tinggi yang wajib melalui audit CPPOB dan Izin Edar BPOM (MD).'
+      },
+      {
+        q: '4. Mengapa seorang pengusaha restoran atau klinik kesehatan wajib mengecek Kesesuaian Kegiatan Pemanfaatan Ruang (KKPR) sebelum menandatangani kontrak sewa ruko selama 3 tahun?',
+        options: [
+          'Agar dipastikan lokasi ruko berada di zona perdagangan/jasa yang diizinkan oleh tata ruang (RDTR/RTRW), sehingga izin operasional OSS tidak ditolak saat verifikasi lokasi',
+          'Agar harga sewa ruko otomatis didiskon 50% oleh pemerintah',
+          'Karena KKPR adalah pengganti NPWP Badan usaha',
+          'KKPR hanya berlaku untuk usaha penjualan online tanpa kantor fisik'
+        ],
+        answer: 0,
+        explain: 'KKPR adalah persyaratan dasar wajib dalam OSS-RBA. Jika ruko berada di zona hunian murni yang melarang aktivitas komersial/klinik, maka proses Sertifikat Standar/Izin dan PBG akan tertolak.'
+      },
+      {
+        q: '5. Pak Hendra memiliki usaha konstruksi & perdagangan berskala Menengah dengan modal Rp7 miliar yang sudah berjalan aktif selama 1 tahun. Namun ia belum pernah mengisi LKPM (Laporan Kegiatan Penanaman Modal) di sistem OSS. Risiko administratif apa yang mengancam usahanya?',
+        options: [
+          'Usahanya dianggap tidak patuh terhadap pengawasan pasca-izin sehingga berisiko menerima surat peringatan tertulis hingga sanksi pembekuan sementara/pencabutan perizinan berusaha di sistem OSS',
+          'Tidak ada risiko apa pun karena LKPM hanya bersifat sukarela bagi PT asing',
+          'Pemerintah akan otomatis menaikkan modal usahanya menjadi Rp20 miliar',
+          'NIB akan berubah warna menjadi hijau'
+        ],
+        answer: 0,
+        explain: 'Berdasarkan Peraturan BKPM No. 5/2021, pelaku usaha skala Menengah dan Besar wajib melaporkan LKPM setiap triwulan (4 kali setahun). Kelalaian pelaporan dapat berujung pada sanksi administratif bertahap di OSS.'
+      },
+      {
+        q: '6. Apa perbedaan mendasar antara PT Biasa dan CV (Persekutuan Komanditer) dari sisi perlindungan aset pribadi pendirinya?',
+        options: [
+          'PT Biasa berbadan hukum sehingga terdapat pemisahan aset antara perusahaan dan harta pribadi pemegang saham; sedangkan CV bukan badan hukum sehingga sekutu aktif bertanggung jawab hingga harta pribadi apabila perusahaan pailit/berutang',
+          'CV berbadan hukum dan PT Biasa bukan badan hukum',
+          'Keduanya melarang memiliki lebih dari satu orang pendiri',
+          'PT Biasa tidak wajib memiliki NPWP Badan'
+        ],
+        answer: 0,
+        explain: 'PT (termasuk PT Perorangan) adalah entitas badan hukum yang memberikan perlindungan tanggung jawab terbatas (limited liability). Sebaliknya, CV bukan badan hukum sehingga sekutu aktif menanggung risiko kewajiban usaha hingga harta pribadi.'
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+     * STATE & ANALYTICS (LOCALSTORAGE)
+     * ------------------------------------------------------------------- */
+    let activityLog = [];
+    let currentCatalogFilter = 'Semua';
+    let compareColCount = 3;
+    let quizAnswers = {};
+    let analyticsChart = null;
+    let checklistState = {};
+
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) activityLog = parsed;
+        }
+      } catch (e) {
+        activityLog = [];
+      }
+    }
+
+    function saveLog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      } catch (e) {
+        console.warn('Gagal menyimpan log:', e);
+      }
+      updateAllCounters();
+    }
+
+    function trackEvent(category, label, showToastMsg = true) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 250) activityLog.pop();
+      saveLog();
+      if (showToastMsg) showToast(`Tercatat: ${label}`);
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(i => i.label === label).length;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 3) container.removeChild(container.firstChild);
+
+      const el = document.createElement('div');
+      el.className = 'bg-navy-950/95 border border-emeraldTrust-500/50 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xl transition-all duration-300';
+      el.textContent = `✓ ${msg}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 1800);
+    }
+
+    function updateAllCounters() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      const tabMap = {
+        beranda: 'Tab: Arsitektur OSS-RBA',
+        katalog: 'Tab: 12 Komponen Izin',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Risiko & Izin',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([id, lbl]) => {
+        const badge = document.getElementById(`badge-tab-${id}`);
+        if (badge) badge.textContent = getCountByLabel(lbl);
+      });
+
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        const c = getCountByLabel(key);
+        el.textContent = `👁️ ${c}x dipelajari`;
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB NAVIGATION
+     * ------------------------------------------------------------------- */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-emeraldTrust-500', 'text-navy-950');
+        btn.classList.add('bg-navy-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-navy-900', 'text-slate-300');
+        activeBtn.classList.add('bg-emeraldTrust-500', 'text-navy-950');
+      }
+
+      const tabNames = {
+        beranda: 'Tab: Arsitektur OSS-RBA',
+        katalog: 'Tab: 12 Komponen Izin',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Risiko & Izin',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackEvent('Navigasi', tabNames[tabId], false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 1: 4 PILAR RISIKO & ALUR 5 TAHAP
+     * ------------------------------------------------------------------- */
+    function renderRiskPillars() {
+      const grid = document.getElementById('risk-pillars-grid');
+      grid.innerHTML = RISK_PILLARS.map(p => `
+        <div onclick="openRiskPillarModal('${p.id}')" class="glass-card ${p.borderClass} rounded-2xl p-5 flex flex-col justify-between space-y-3 transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-2xl">${p.icon}</span>
+              <span class="text-[10px] font-mono text-slate-400" data-count-key="${p.level}">👁️ ${getCountByLabel(p.level)}x dipelajari</span>
+            </div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${p.badgeClass} mb-2">${p.docShort}</span>
+            <h4 class="font-extrabold text-white text-base group-hover:text-emeraldTrust-400 transition">${p.level}</h4>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="text-xs font-bold text-amberGold-400 group-hover:underline pt-1">
+            Lihat syarat &amp; contoh usaha →
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRiskPillarModal(id) {
+      const p = RISK_PILLARS.find(item => item.id === id);
+      if (!p) return;
+      trackEvent('Pilar Risiko OSS-RBA', p.level);
+      document.getElementById('modal-category').textContent = `Kategori: ${p.docShort}`;
+      document.getElementById('modal-title').textContent = `${p.icon} ${p.level}`;
+      document.getElementById('modal-subtitle').textContent = 'Perizinan Berusaha Berbasis Risiko — PP No. 5 Tahun 2021';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emeraldTrust-400">1. Persyaratan Pemenuhan</h4>
+          <p class="text-slate-200">${p.syarat}</p>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-400">2. Dokumen Legalitas yang Terbit</h4>
+          <p class="text-slate-200">${p.dokumen}</p>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amberGold-400">3. Contoh Bidang Usaha</h4>
+          <p class="text-slate-200">${p.contoh}</p>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-400">4. Kewajiban Pelaporan LKPM</h4>
+          <p class="text-slate-200">${p.lkpm}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(p.level)} kali`;
+      openDetailModal();
+    }
+
+    function selectFlowStep(stepNum, shouldTrack = true) {
+      const buttonsWrap = document.getElementById('flow-step-buttons');
+      buttonsWrap.innerHTML = FLOW_STEPS.map(s => {
+        const isActive = s.step === stepNum;
+        return `
+          <button onclick="selectFlowStep(${s.step}, true)" class="px-3 py-2.5 rounded-xl text-left border transition cursor-pointer ${isActive ? 'bg-emeraldTrust-500 text-navy-950 border-emeraldTrust-400 font-extrabold shadow' : 'bg-navy-900 text-slate-300 border-slate-800 hover:bg-navy-800'}">
+            <span class="block text-[10px] font-mono ${isActive ? 'text-navy-900' : 'text-amberGold-400'}">TAHAP ${s.step}</span>
+            <span class="text-xs sm:text-sm">${s.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const active = FLOW_STEPS.find(s => s.step === stepNum);
+      if (!active) return;
+      document.getElementById('flow-step-detail').innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="text-xs font-mono font-bold text-amberGold-400">TAHAP ${active.step} DARI 5</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-white">${active.title} — ${active.subtitle}</h4>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${active.desc}</p>
+          <div class="pt-1">
+            <span class="text-xs font-bold text-emeraldTrust-400 block mb-2">Checklist Praktis Tahap ${active.step}:</span>
+            <ul class="space-y-1.5 text-xs text-slate-300">
+              ${active.checklist.map(c => `<li class="flex items-start gap-2"><span class="text-emeraldTrust-400 font-bold">✓</span><span>${c}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      if (shouldTrack) {
+        trackEvent('Alur Perizinan', 'Alur 5 Tahap Perizinan');
+      }
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 2: KATALOG 12 KOMPONEN & DOKUMEN IZIN
+     * ------------------------------------------------------------------- */
+    function setCatalogFilter(cat) {
+      currentCatalogFilter = cat;
+      document.querySelectorAll('.kat-filter-btn').forEach(btn => {
+        btn.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-slate-300 border border-slate-700 hover:bg-navy-800 cursor-pointer';
+      });
+      event.target.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emeraldTrust-500 text-navy-950 cursor-pointer';
+      renderCatalog12();
+    }
+
+    function renderCatalog12() {
+      const q = (document.getElementById('katalog-search').value || '').toLowerCase();
+      const filtered = CATALOG_12.filter(item => {
+        const matchCat = currentCatalogFilter === 'Semua' || item.category === currentCatalogFilter;
+        const matchQ =
+          item.title.toLowerCase().includes(q) ||
+          item.agency.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('catalog-12-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada komponen perizinan yang cocok dengan kata kunci pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openCatalogModal('${item.id}')" class="glass-card hover:border-emeraldTrust-500/60 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emeraldTrust-500/15 text-emeraldTrust-400 border border-emeraldTrust-500/30">${item.category}</span>
+              <span class="text-[11px] font-mono text-slate-400" data-count-key="${item.title}">👁️ ${getCountByLabel(item.title)}x dipelajari</span>
+            </div>
+            <h3 class="font-extrabold text-white text-base group-hover:text-emeraldTrust-400 transition">${item.title}</h3>
+            <span class="text-[11px] font-mono text-amberGold-400 block mt-0.5 mb-2">🏛️ ${item.agency}</span>
+            <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-400">4 Aspek Hukum</span>
+            <span class="text-amberGold-400 font-extrabold group-hover:underline">Bedah Dokumen →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCatalogModal(id) {
+      const item = CATALOG_12.find(m => m.id === id);
+      if (!item) return;
+      trackEvent('Komponen Izin', item.title);
+
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = `Instansi Penerbit: ${item.agency}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emeraldTrust-400">1. Fungsi &amp; Dasar Hukum</h4>
+          <p class="text-slate-200">${item.aspek1}</p>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-400">2. Siapa yang Wajib Memiliki</h4>
+          <p class="text-slate-200">${item.aspek2}</p>
+        </div>
+        <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amberGold-400">3. Estimasi Alur / Dokumen Syarat</h4>
+          <p class="text-slate-200">${item.aspek3}</p>
+        </div>
+        <div class="bg-rose-950/35 border border-rose-500/30 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-400">4. Kesalahan Umum Pelaku Usaha</h4>
+          <p class="text-rose-100/90">${item.aspek4}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(item.title)} kali`;
+      openDetailModal();
+    }
+
+    function openDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 3: MATRIKS KOMPARASI
+     * ------------------------------------------------------------------- */
+    function initCompareDropdowns() {
+      const items = Object.values(COMPARE_DATA);
+      [1, 2, 3].forEach(col => {
+        const sel = document.getElementById(`cmp-sel-${col}`);
+        sel.innerHTML = items.map(it => `<option value="${it.id}">${it.title}</option>`).join('');
+      });
+      applyComparePreset('badan_usaha', false);
+    }
+
+    function setCompareCols(count) {
+      compareColCount = count;
+      const b2 = document.getElementById('btn-cols-2');
+      const b3 = document.getElementById('btn-cols-3');
+      const box3 = document.getElementById('cmp-box-3');
+      const wrap = document.getElementById('compare-dropdowns-wrap');
+
+      if (count === 2) {
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amberGold-500 text-navy-950 cursor-pointer';
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.add('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      } else {
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amberGold-500 text-navy-950 cursor-pointer';
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.remove('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      }
+      renderCompareTable(true);
+    }
+
+    function applyComparePreset(preset, shouldTrack = true) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-slate-700 hover:border-amberGold-500 cursor-pointer';
+      });
+      const active = document.getElementById(`preset-btn-${preset}`);
+      if (active) active.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emeraldTrust-500 text-navy-950 shadow cursor-pointer';
+
+      if (preset === 'badan_usaha') {
+        document.getElementById('cmp-sel-1').value = 'pt_perorangan';
+        document.getElementById('cmp-sel-2').value = 'pt_biasa';
+        document.getElementById('cmp-sel-3').value = 'cv';
+      } else if (preset === 'tingkat_risiko') {
+        document.getElementById('cmp-sel-1').value = 'r_rendah';
+        document.getElementById('cmp-sel-2').value = 'r_mt';
+        document.getElementById('cmp-sel-3').value = 'r_tinggi';
+      } else if (preset === 'izin_produk') {
+        document.getElementById('cmp-sel-1').value = 'p_sppirt';
+        document.getElementById('cmp-sel-2').value = 'p_bpom';
+        document.getElementById('cmp-sel-3').value = 'p_halal';
+      }
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+      renderCompareTable(false);
+    }
+
+    function renderCompareTable(shouldTrack = false) {
+      const d1 = COMPARE_DATA[document.getElementById('cmp-sel-1').value];
+      const d2 = COMPARE_DATA[document.getElementById('cmp-sel-2').value];
+      const d3 = compareColCount === 3 ? COMPARE_DATA[document.getElementById('cmp-sel-3').value] : null;
+      const cols = [d1, d2, d3].filter(Boolean);
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+
+      const table = document.getElementById('compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-navy-950 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-52">6 Parameter Kunci</th>
+            ${cols.map(c => `
+              <th class="p-4 ${c.headerBg} text-white">
+                <span class="block text-[10px] font-mono uppercase text-amber-200 mb-0.5">${c.badge}</span>
+                <span class="text-sm font-extrabold">${c.title}</span>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+          ${COMPARE_PARAM_LABELS.map((pLabel, rIdx) => `
+            <tr class="hover:bg-navy-900/50">
+              <td class="p-4 font-bold text-slate-200 bg-navy-950/60">${pLabel}</td>
+              ${cols.map(c => `<td class="p-4 text-slate-200 leading-relaxed">${c.values[rIdx] || '-'}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 4: SIMULATOR RISIKO, SKALA USAHA & CHECKLIST IZIN
+     * ------------------------------------------------------------------- */
+    function runRiskSimulator(shouldTrack = true) {
+      const scale = document.getElementById('sim-scale').value;
+      const sector = document.getElementById('sim-sector').value;
+      const location = document.getElementById('sim-location').value;
+
+      let risk = 'R';
+      let riskTitle = 'Risiko Rendah (R)';
+      let riskBadge = 'Cukup NIB';
+      let badgeCls = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      let env = 'KKPR Pernyataan Mandiri + SPPL';
+      let envNote = 'Otomatis terintegrasi saat mencetak NIB di OSS.';
+      let docs = ['Nomor Induk Berusaha (NIB)', 'Pemilihan Kode KBLI 5 Digit', 'NPWP Pribadi / Badan'];
+      let warning = 'Pastikan lokasi usaha tidak melanggar ketentuan RT/RW atau tata ruang setempat.';
+
+      if (sector === 'ritel' || sector === 'jasa') {
+        if (scale === 'mikro' || scale === 'kecil') {
+          risk = 'R';
+          riskTitle = 'Risiko Rendah (R)';
+          riskBadge = 'NIB (Berlaku Otomatis)';
+          badgeCls = 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          docs.push('Pernyataan Mandiri K3L & SPPL', 'Pendaftaran Merek Dagang (Opsional - DJKI)');
+        } else {
+          risk = 'MR';
+          riskTitle = 'Risiko Menengah Rendah (MR)';
+          riskBadge = 'NIB + Sertifikat Standar (Self-Declare)';
+          badgeCls = 'bg-sky-500/20 text-sky-300 border border-sky-500/40';
+          env = 'KKPR Konfirmasi + SPPL';
+          docs.push('Sertifikat Standar (Self-Declare)', 'Pengukuhan PKP (bila omzet > Rp4,8 M/thn)', 'Pelaporan LKPM Triwulanan');
+        }
+      } else if (sector === 'fnb') {
+        if (scale === 'mikro') {
+          risk = 'MR';
+          riskTitle = 'Risiko Menengah Rendah (MR)';
+          riskBadge = 'NIB + Sertifikat Standar (Self-Declare)';
+          badgeCls = 'bg-sky-500/20 text-sky-300 border border-sky-500/40';
+          env = 'KKPR Konfirmasi + SPPL';
+          docs.push('Sertifikat Standar (Self-Declare)', 'Sertifikat Halal (Jalur Self-Declare UMK)', 'SPP-IRT / Laik Higiene Sanitasi');
+        } else {
+          risk = 'MT';
+          riskTitle = 'Risiko Menengah Tinggi (MT)';
+          riskBadge = 'NIB + SS Terverifikasi';
+          badgeCls = 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          env = 'KKPR + SPPL / UKL-UPL';
+          envNote = 'Diperlukan penyesuaian pengelolaan limbah lemak dapur (grease trap).';
+          docs.push('Sertifikat Standar Terverifikasi Dinas', 'Sertifikat Laik Higiene Sanitasi (SLHS)', 'Sertifikasi Halal BPJPH', 'PBG / SLF Bangunan');
+        }
+      } else if (sector === 'hotel') {
+        risk = scale === 'besar' ? 'T' : 'MT';
+        riskTitle = scale === 'besar' ? 'Risiko Tinggi (T)' : 'Risiko Menengah Tinggi (MT)';
+        riskBadge = scale === 'besar' ? 'NIB + Izin Resmi' : 'NIB + SS Terverifikasi';
+        badgeCls = scale === 'besar' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        env = scale === 'besar' ? 'Persetujuan Lingkungan (AMDAL)' : 'Persetujuan Lingkungan (UKL-UPL)';
+        envNote = 'Wajib kajian limbah cair domestik dan sanitasi kamar/gedung.';
+        docs.push('Sertifikat Standar Pariwisata (Terverifikasi)', 'PBG & Sertifikat Laik Fungsi (SLF)', 'Sertifikat Laik Sehat Akomodasi', 'Pelaporan LKPM Berkala');
+      } else if (sector === 'klinik' || sector === 'manufaktur') {
+        risk = (sector === 'manufaktur' && (scale === 'menengah' || scale === 'besar')) || sector === 'klinik' ? 'T' : 'MT';
+        riskTitle = risk === 'T' ? 'Risiko Tinggi (T)' : 'Risiko Menengah Tinggi (MT)';
+        riskBadge = risk === 'T' ? 'NIB + Izin Resmi' : 'NIB + SS Terverifikasi';
+        badgeCls = risk === 'T' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        env = risk === 'T' ? 'AMDAL / UKL-UPL Ketat + Izin Limbah B3' : 'UKL-UPL (PKPLH)';
+        envNote = 'Wajib fasilitas pengelolaan limbah medis/industri resmi (berizin KLHK).';
+        docs.push(
+          sector === 'klinik' ? 'Izin Operasional Klinik / Apotek (Dinkes/Kemenkes)' : 'Izin Industri & Standar SNI Wajib',
+          'Persetujuan Lingkungan (UKL-UPL/AMDAL)',
+          'PBG & SLF Bangunan Gedung',
+          'Pelaporan LKPM Triwulanan'
+        );
+      }
+
+      // Entity recommendation based on scale
+      let entity = 'PT Perorangan / CV';
+      let entityNote = 'Biaya efisien dan cukup fleksibel untuk modal usaha mikro/kecil.';
+      if (scale === 'menengah' || scale === 'besar') {
+        entity = 'PT Biasa (Persekutuan Modal)';
+        entityNote = 'Wajib/sangat disarankan untuk pemisahan aset, akses perbankan besar, dan persyaratan tender.';
+      } else if (sector === 'klinik' || sector === 'manufaktur') {
+        entity = 'PT Biasa / PT Perorangan';
+        entityNote = 'Memberikan perlindungan hukum terbatas atas risiko operasional sektor.';
+      }
+
+      // Location warning adjustment
+      if (location === 'rumah' && (sector === 'manufaktur' || sector === 'klinik' || sector === 'hotel')) {
+        warning = 'Peringatan Lokasi: Aktivitas Manufaktur, Klinik, atau Hotel umumnya TIDAK DIIZINKAN pada rumah tinggal di zona hunian murni (konflik RDTR/KKPR). Pastikan Anda memindahkan lokasi ke ruko komersial atau kawasan industri.';
+      } else if (location === 'ruko' && sector === 'manufaktur' && scale !== 'mikro') {
+        warning = 'Peringatan Lokasi: Manufaktur skala kecil-menengah ke atas wajib berada di Kawasan Industri agar izin lingkungan (UKL-UPL/AMDAL) dan PBG disetujui.';
+      } else if (location === 'industri') {
+        warning = 'Lokasi Kawasan Industri: Keuntungan utama berada di kawasan industri adalah kemudahan terbitnya Konfirmasi KKPR dan fasilitas pengelolaan limbah terpadu (IPAL kawasan).';
+      } else {
+        warning = 'Status lokasi relatif selaras. Tetap cek koordinat poligon pada peta RDTR melalui sistem OSS sebelum menandatangani kontrak sewa jangka panjang.';
+      }
+
+      document.getElementById('sim-out-risk-title').textContent = riskTitle;
+      const badgeEl = document.getElementById('sim-out-risk-badge');
+      badgeEl.className = `px-3.5 py-1.5 rounded-full text-xs font-extrabold self-start sm:self-auto ${badgeCls}`;
+      badgeEl.textContent = riskBadge;
+
+      document.getElementById('sim-out-env').textContent = env;
+      document.getElementById('sim-out-env-note').textContent = envNote;
+      document.getElementById('sim-out-entity').textContent = entity;
+      document.getElementById('sim-out-entity-note').textContent = entityNote;
+      document.getElementById('sim-out-warning').textContent = warning;
+
+      checklistState = {};
+      const listEl = document.getElementById('sim-checklist-container');
+      listEl.innerHTML = docs.map((doc, idx) => `
+        <label class="flex items-center gap-3 bg-navy-950/80 hover:bg-navy-900 border border-slate-800 px-3.5 py-2.5 rounded-xl cursor-pointer transition">
+          <input type="checkbox" onchange="toggleChecklistItem(${idx}, ${docs.length})" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+          <span class="text-xs sm:text-sm text-slate-200">${doc}</span>
+        </label>
+      `).join('');
+      updateChecklistProgress(docs.length);
+
+      if (shouldTrack) trackEvent('Simulator Risiko', 'Simulasi Risiko Usaha', false);
+    }
+
+    function toggleChecklistItem(idx, total) {
+      checklistState[idx] = !checklistState[idx];
+      updateChecklistProgress(total);
+    }
+
+    function updateChecklistProgress(total) {
+      const done = Object.values(checklistState).filter(Boolean).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('sim-check-pct').textContent = `${pct}%`;
+      document.getElementById('sim-check-bar').style.width = `${pct}%`;
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 5: KUIS STUDI KASUS (6 SOAL)
+     * ------------------------------------------------------------------- */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_CASES.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-navy-900/95 hover:bg-navy-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  else if (oIdx === userAns) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  else cls = 'bg-navy-950/60 border-slate-800 text-slate-500';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-navy-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-emeraldTrust-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_CASES[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackEvent('Kuis Studi Kasus', `Menjawab Soal Kuis #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    /* -------------------------------------------------------------------
+     * MODAL ANALITIK BELAJAR & EKSPOR JSON
+     * ------------------------------------------------------------------- */
+    function openAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalytics();
+    }
+
+    function closeAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveLog();
+      toggleResetConfirm(false);
+      renderAnalytics();
+      showToast('Statistik belajar IzinUsaha Hub telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const payload = {
+        aplikasi: 'IzinUsaha Hub — Panduan Interaktif Perizinan Usaha Berbasis Risiko (OSS-RBA)',
+        waktuEkspor: new Date().toISOString(),
+        totalInteraksi: activityLog.length,
+        log: activityLog
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `IzinUsaha_Hub_Analytics_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data analitik diekspor ke JSON');
+    }
+
+    function renderAnalytics() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      const explored = CATALOG_12.filter(m => (labelCounts[m.title] || 0) > 0).length;
+      const pct = Math.round((explored / CATALOG_12.length) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${explored}/12)`;
+
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500 italic">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-navy-900 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-amberGold-400 font-mono font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.length === 0
+        ? '<tr><td colspan="3" class="py-4 text-center text-slate-500 italic">Belum ada riwayat interaksi.</td></tr>'
+        : activityLog.slice(0, 25).map(row => `
+            <tr>
+              <td class="py-2 text-slate-400 font-mono">${row.time}</td>
+              <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-emeraldTrust-400">${row.category}</span></td>
+              <td class="py-2 text-slate-200">${row.label}</td>
+            </tr>
+          `).join('');
+
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#10b981', '#f59e0b', '#0ea5e9', '#6366f1', '#ec4899', '#64748b']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * INITIALIZATION
+     * ------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLog();
+      renderRiskPillars();
+      selectFlowStep(1, false);
+      renderCatalog12();
+      initCompareDropdowns();
+      runRiskSimulator(false);
+      renderQuiz();
+      updateAllCounters();
+    });
+  </script>
+</body>
+</html>
