@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KorporaHub — Peta Interaktif &amp; Studi Kasus Perusahaan Dunia dan Indonesia</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            corpNavy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#090d16',
+            },
+            finEmerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            corpAmber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            corpSky: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .hero-corp-bg {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 45%, rgba(2, 132, 199, 0.35) 75%, rgba(5, 150, 105, 0.35) 100%);
+    }
+    .amber-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-corpAmber-500 selection:text-corpNavy-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Statistik Belajar -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 amber-gradient hover:opacity-95 text-corpNavy-950 font-extrabold px-4 py-3 rounded-full shadow-2xl shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer border border-amber-300/60">
+    <span class="text-base">📊</span>
+    <span class="text-xs sm:text-sm">Statistik Belajar</span>
+    <span id="fab-counter" class="bg-corpNavy-950 text-corpAmber-400 text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- ==================== 1. HEADER STICKY & NAVIGASI 5 TAB ==================== -->
+  <header class="sticky top-0 z-30 bg-corpNavy-950/92 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div onclick="switchTab('beranda')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-corpSky-600 via-finEmerald-600 to-corpAmber-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md border border-sky-300/30 group-hover:scale-105 transition">
+            🏢
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                Korpora<span class="text-corpAmber-400">Hub</span>
+              </h1>
+              <span class="hidden md:inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-corpSky-600/20 border border-corpSky-400/35 text-corpSky-400">
+                Global &amp; Indonesia
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Peta Interaktif &amp; Studi Kasus Perusahaan Dunia dan Indonesia</p>
+          </div>
+        </div>
+
+        <!-- Header Button Statistik Belajar -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-corpNavy-900 hover:bg-corpNavy-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            <span>📈 Statistik Belajar</span>
+            <span id="header-total-clicks" class="bg-finEmerald-500/20 text-finEmerald-400 border border-finEmerald-500/35 px-2 py-0.5 rounded-full font-mono text-xs">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Responsive Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Navigasi Utama">
+        <button onclick="switchTab('beranda')" id="tab-btn-beranda" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-corpAmber-500 text-corpNavy-950">
+          <span>🌐 Peta Ekosistem</span>
+          <span id="badge-tab-beranda" class="bg-corpNavy-950/20 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-corpNavy-900 text-slate-300 hover:bg-corpNavy-800">
+          <span>🏢 16 Perusahaan Utama</span>
+          <span id="badge-tab-katalog" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-corpNavy-900 text-slate-300 hover:bg-corpNavy-800">
+          <span>⚖️ Matriks Komparasi</span>
+          <span id="badge-tab-komparasi" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-corpNavy-900 text-slate-300 hover:bg-corpNavy-800">
+          <span>🎛️ Simulator Moat</span>
+          <span id="badge-tab-simulator" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-corpNavy-900 text-slate-300 hover:bg-corpNavy-800">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: BERANDA & PETA EKOSISTEM KORPORASI ==================== -->
+    <section id="tab-beranda" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl hero-corp-bg border border-slate-700/80 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-corpNavy-950/80 border border-corpSky-400/40 text-corpSky-400">
+              🌍 8 Raksasa Global (AS, Timur Tengah, Asia, Eropa)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-finEmerald-600/25 border border-finEmerald-400/40 text-finEmerald-400">
+              🇮🇩 8 Pilar Korporasi Indonesia (BUMN, Big Banks, Konglomerasi, Tech)
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Memahami Mesin Penggerak <span class="text-corpAmber-400">Ekonomi Dunia</span> &amp; <span class="text-finEmerald-400">Indonesia</span>
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Dari desain chip AI di Taiwan hingga pembiayaan mikro di pelosok Nusantara, korporasi modern adalah arsitek utama rantai pasok, inovasi teknologi, penciptaan lapangan kerja, dan pasar modal. Pelajari klasifikasi korporasi, sumber keunggulan kompetitif (<em>Economic Moat</em>), serta bedah 16 studi kasus perusahaan paling berpengaruh secara sistematis.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('katalog')" class="amber-gradient text-corpNavy-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition cursor-pointer">
+              Jelajahi 16 Perusahaan Utama →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-corpNavy-950/85 hover:bg-corpNavy-900 text-white border border-finEmerald-500/50 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              Uji Economic Moat Bisnis
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pilar Klasifikasi Korporasi -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-corpAmber-400">Taksonomi Bisnis Modern</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">4 Pilar Klasifikasi Korporasi</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Klik setiap kartu pilar untuk membedah struktur, contoh nyata dunia &amp; Indonesia, serta implikasi strategisnya.</p>
+        </div>
+        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Ringkasan Ekosistem: Global vs Indonesia -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-corpSky-400">Perbandingan Struktural</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">Peta Ekosistem Korporasi: Global vs Indonesia</h3>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Global -->
+          <div class="bg-corpNavy-950/85 border border-corpSky-500/30 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-corpSky-400 text-base">🌍 Ekosistem Korporasi Global</h4>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-corpSky-600/20 text-corpSky-300">S&amp;P 500 • Fortune Global</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Didominasi oleh perusahaan berbasis <strong>kekayaan intelektual (IP), ekosistem perangkat lunak, semikonduktor, energi skala raksasa, dan merek konsumer global</strong> dengan jangkauan pendapatan lintas benua.</p>
+            <div class="flex flex-wrap gap-2 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">💻 Big Tech (Apple, Microsoft)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">🔬 Semikonduktor (NVIDIA, TSMC)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">⛽ Energi (Saudi Aramco)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">🚗 Manufaktur (Toyota)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">🏦 Investasi &amp; Konsumer (Berkshire, Nestlé)</span>
+            </div>
+          </div>
+
+          <!-- Indonesia -->
+          <div class="bg-corpNavy-950/85 border border-finEmerald-500/30 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-finEmerald-400 text-base">🇮🇩 Ekosistem Korporasi Indonesia</h4>
+              <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-finEmerald-600/20 text-finEmerald-300">IDX30 • BUMN • Konglomerasi</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">Ditopang oleh <strong>perbankan nasional bermargin sehat (Big Banks), BUMN strategis energi &amp; telekomunikasi, grup konglomerasi terdiversifikasi</strong>, serta perusahaan digital yang menggarap pasar domestik 275+ juta jiwa.</p>
+            <div class="flex flex-wrap gap-2 pt-1 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">🏦 Big Banks (BCA, BRI)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">🇮🇩 BUMN Strategis (Telkom, Pertamina)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">🏗️ Konglomerasi (Astra, Indofood)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">⚡ Energi &amp; Petrokimia (Chandra Asri)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200">📱 Ekosistem Digital (GoTo)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 16 PERUSAHAAN UTAMA ==================== -->
+    <section id="tab-katalog" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-corpAmber-400">Direktori Studi Kasus 8 Global + 8 Indonesia</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Katalog 16 Perusahaan Utama Dunia &amp; Indonesia</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Filter berdasarkan wilayah atau sektor, cari nama perusahaan, lalu klik kartu untuk membedah 4 aspek bisnis &amp; pelajaran strategis MBA.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="katalog-search" oninput="renderCatalog16()" placeholder="Cari Apple, NVIDIA, BCA, Astra..." class="w-full bg-corpNavy-900 border border-slate-700 focus:border-corpAmber-500 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="katalog-filters">
+        <button onclick="setCatalogFilter('Semua')" class="kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpAmber-500 text-corpNavy-950 cursor-pointer">Semua (16)</button>
+        <button onclick="setCatalogFilter('Global')" class="kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpNavy-900 text-slate-300 border border-slate-700 hover:bg-corpNavy-800 cursor-pointer">🌍 Global (8)</button>
+        <button onclick="setCatalogFilter('Indonesia')" class="kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpNavy-900 text-slate-300 border border-slate-700 hover:bg-corpNavy-800 cursor-pointer">🇮🇩 Indonesia (8)</button>
+        <button onclick="setCatalogFilter('Teknologi & Digital')" class="kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpNavy-900 text-slate-300 border border-slate-700 hover:bg-corpNavy-800 cursor-pointer">💻 Teknologi &amp; Digital</button>
+        <button onclick="setCatalogFilter('Perbankan & Finansial')" class="kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpNavy-900 text-slate-300 border border-slate-700 hover:bg-corpNavy-800 cursor-pointer">🏦 Perbankan &amp; Finansial</button>
+        <button onclick="setCatalogFilter('Energi & Industri')" class="kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpNavy-900 text-slate-300 border border-slate-700 hover:bg-corpNavy-800 cursor-pointer">⚡ Energi &amp; Industri</button>
+        <button onclick="setCatalogFilter('Konsumer & Konglomerasi')" class="kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpNavy-900 text-slate-300 border border-slate-700 hover:bg-corpNavy-800 cursor-pointer">🛒 Konsumer &amp; Konglomerasi</button>
+      </div>
+
+      <!-- Grid 16 Perusahaan -->
+      <div id="catalog-16-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI KORPORASI ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-corpSky-400">Analisis Strategis Berdampingan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Matriks Komparasi Korporasi (6 Parameter Kunci)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Bandingkan 2 atau 3 perusahaan secara berdampingan menggunakan preset cepat atau pilihan bebas.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Analisis Matriks Komparasi">👁️ 0x dianalisis</span>
+      </div>
+
+      <!-- 3 Preset Cepat + Toggle 2/3 Kolom -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-corpNavy-900/80 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyComparePreset('bigtech')" id="preset-btn-bigtech" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-corpAmber-500 text-corpNavy-950 shadow cursor-pointer">
+            Raksasa Teknologi Global (Apple vs Microsoft vs NVIDIA)
+          </button>
+          <button onclick="applyComparePreset('id_bank_telko')" id="preset-btn-id_bank_telko" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-corpNavy-950 text-slate-300 border border-slate-700 hover:border-finEmerald-500 cursor-pointer">
+            Raja Perbankan &amp; Telko RI (BCA vs BRI vs Telkom)
+          </button>
+          <button onclick="applyComparePreset('konglo_energi')" id="preset-btn-konglo_energi" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-corpNavy-950 text-slate-300 border border-slate-700 hover:border-finEmerald-500 cursor-pointer">
+            Konglomerasi &amp; Energi (Astra vs Pertamina vs Toyota)
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-corpNavy-950 p-1 rounded-xl border border-slate-800 self-start lg:self-auto">
+          <button onclick="setCompareCols(2)" id="btn-cols-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">2 Kolom</button>
+          <button onclick="setCompareCols(3)" id="btn-cols-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-finEmerald-600 text-white cursor-pointer">3 Kolom</button>
+        </div>
+      </div>
+
+      <!-- Dropdown Pemilih -->
+      <div id="compare-dropdowns-wrap" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-corpSky-400 mb-1.5">Perusahaan 1</label>
+          <select id="cmp-sel-1" onchange="renderCompareTable(true)" class="w-full bg-corpNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-finEmerald-400 mb-1.5">Perusahaan 2</label>
+          <select id="cmp-sel-2" onchange="renderCompareTable(true)" class="w-full bg-corpNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div id="cmp-box-3">
+          <label class="block text-xs font-bold text-corpAmber-400 mb-1.5">Perusahaan 3</label>
+          <select id="cmp-sel-3" onchange="renderCompareTable(true)" class="w-full bg-corpNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Tabel Matriks -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-left border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR STRATEGI & ECONOMIC MOAT ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-finEmerald-400">Laboratorium Strategi Korporat</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Simulator Strategi &amp; Economic Moat Bisnis</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Atur 5 tuas strategis di bawah untuk melihat skor ketahanan moat, proyeksi margin operasi, serta arketipe perusahaan yang paling mirip.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Simulasi Economic Moat">👁️ 0x simulasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 5 Sliders (6 Cols) -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="font-extrabold text-white text-base">5 Tuas Keunggulan Kompetitif</h3>
+            <button onclick="resetMoatSim()" class="text-xs font-bold text-corpAmber-400 hover:underline cursor-pointer">↺ Reset</button>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">1. Kekuatan Brand &amp; Pricing Power</span>
+              <span id="val-moat-brand" class="text-corpAmber-400 font-mono">70 / 100</span>
+            </div>
+            <input type="range" id="moat-brand" min="10" max="100" step="5" value="70" oninput="runMoatSim(true)" class="w-full accent-amber-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Kemampuan menaikkan harga tanpa kehilangan pelanggan (contoh: Apple, BCA, Nestlé).</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">2. Efek Jaringan (Network Effect)</span>
+              <span id="val-moat-network" class="text-corpSky-400 font-mono">65 / 100</span>
+            </div>
+            <input type="range" id="moat-network" min="10" max="100" step="5" value="65" oninput="runMoatSim(true)" class="w-full accent-sky-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Nilai layanan meningkat seiring bertambahnya pengguna (contoh: Microsoft, GoTo, BCA).</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">3. Efisiensi Rantai Pasok &amp; Skala</span>
+              <span id="val-moat-scale" class="text-finEmerald-400 font-mono">60 / 100</span>
+            </div>
+            <input type="range" id="moat-scale" min="10" max="100" step="5" value="60" oninput="runMoatSim(true)" class="w-full accent-emerald-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Keunggulan biaya unit lewat skala produksi masif (contoh: Toyota, Indofood, TSMC).</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">4. Disiplin Alokasi Modal (ROIC)</span>
+              <span id="val-moat-roic" class="text-purple-400 font-mono">65 / 100</span>
+            </div>
+            <input type="range" id="moat-roic" min="10" max="100" step="5" value="65" oninput="runMoatSim(true)" class="w-full accent-purple-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Efektivitas manajemen menanamkan laba kembali (contoh: Berkshire Hathaway, Astra).</p>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">5. Kemampuan Inovasi &amp; R&amp;D</span>
+              <span id="val-moat-rnd" class="text-rose-400 font-mono">70 / 100</span>
+            </div>
+            <input type="range" id="moat-rnd" min="10" max="100" step="5" value="70" oninput="runMoatSim(true)" class="w-full accent-rose-500 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-0.5">Keunggulan teknologi mutakhir yang sulit ditiru pesaing (contoh: NVIDIA, TSMC).</p>
+          </div>
+        </div>
+
+        <!-- Real-Time Output (6 Cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-corpAmber-500">
+              <span class="text-xs font-bold text-slate-400 uppercase">Skor Ketahanan Moat</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="out-moat-score" class="text-4xl font-extrabold text-corpAmber-400 font-mono">66</span>
+                <span class="text-sm text-slate-400 font-mono">/ 100</span>
+              </div>
+              <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden mt-3">
+                <div id="out-moat-bar" class="amber-gradient h-full transition-all duration-300" style="width: 66%;"></div>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-finEmerald-500">
+              <span class="text-xs font-bold text-slate-400 uppercase">Proyeksi Margin Operasi</span>
+              <div id="out-moat-margin" class="text-4xl font-extrabold text-finEmerald-400 font-mono mt-1">24.2%</div>
+              <span class="text-[11px] text-slate-400 block mt-2">Estimasi EBIT margin jangka panjang</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3 border-l-4 border-corpSky-500">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase text-corpSky-400 font-bold">Arketipe Korporasi Terdekat</span>
+              <span id="out-moat-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-corpSky-600/25 text-corpSky-300 border border-corpSky-400/35">Wide Moat</span>
+            </div>
+            <h4 id="out-moat-archetype" class="text-lg sm:text-xl font-extrabold text-white">Compounder Kualitas Tinggi</h4>
+            <p id="out-moat-analysis" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            <div id="out-moat-peers" class="text-xs font-mono text-corpAmber-300 bg-corpNavy-950/90 p-3 rounded-xl border border-slate-800"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS STUDI KASUS (6 SOAL) ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-corpAmber-400">Evaluasi Pemahaman Strategi Bisnis</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kuis Studi Kasus Korporasi Dunia &amp; Indonesia (6 Soal)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji wawasan Anda mengenai model bisnis, keunggulan kompetitif (Economic Moat), dan strategi korporasi global maupun nasional.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-corpNavy-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold text-corpAmber-400 font-mono">
+            Skor: <span id="quiz-score">0</span> / 6
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-corpNavy-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-corpNavy-950 border-t border-slate-800/80 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-bold text-slate-200">KorporaHub • Peta Interaktif &amp; Studi Kasus Perusahaan Dunia dan Indonesia</span>
+      <span class="text-slate-500">Edukasi Strategi Korporat, Model Bisnis, &amp; Economic Moat (Global &amp; BEI/IDX).</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL (4 ASPEK & PILAR) ==================== -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-corpNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-corpNavy-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-corpAmber-500/15 text-corpAmber-400 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+          <p id="modal-subtitle" class="text-xs text-corpSky-400 font-mono mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400 font-mono"></span>
+        <button onclick="closeDetailModal()" class="amber-gradient text-corpNavy-950 font-extrabold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Tutup Studi Kasus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ANALITIK BELAJAR ==================== -->
+  <div id="analytics-modal" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-corpNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-corpNavy-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white">📊 Statistik &amp; Analitik Belajar KorporaHub</h3>
+          <p class="text-xs text-slate-400">Riwayat eksplorasi 16 perusahaan dunia &amp; Indonesia tersimpan otomatis di browser Anda.</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Kartu Ringkasan -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Interaksi Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-corpAmber-400 font-mono mt-1">0</div>
+        </div>
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-base font-extrabold text-finEmerald-400 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 16 Perusahaan</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-corpSky-400 font-mono mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Distribusi Interaksi per Kategori</h4>
+          <div class="w-52 h-52">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">🏆 Top 5 Materi / Perusahaan Terpopuler</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Log Table -->
+      <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">Tabel Riwayat Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Waktu</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Materi / Perusahaan</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer Actions & Inline Reset Confirmation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-finEmerald-600 hover:bg-finEmerald-500 text-white text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Data
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/90 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Hapus semua log?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'korporahub_activity_log';
+
+    // 4 Pilar Klasifikasi Korporasi (Tab 1)
+    const CLASSIFICATION_PILLARS = [
+      {
+        id: 'pilar-skala',
+        title: '1. Berdasarkan Wilayah & Skala',
+        badge: 'MNC • BUMN • Konglomerasi • Decacorn',
+        icon: '🌍',
+        summary: 'Bagaimana jangkauan geografis dan skala modal membentuk posisi tawar perusahaan di pasar domestik maupun global.',
+        detail1Title: 'Kategori Skala Utama',
+        detail1: '• Multinational Corporation (MNC): Operasi lintas puluhan negara dengan rantai pasok global (contoh: Apple, Toyota, Nestlé).\n• BUMN (Badan Usaha Milik Negara): Perusahaan milik negara yang menjalankan fungsi komersial sekaligus agen pembangunan (contoh: Pertamina, Telkom, BRI).\n• Konglomerasi Swasta: Grup usaha terdiversifikasi di banyak sektor (contoh: Astra International, Indofood, Berkshire Hathaway).\n• Startup / Decacorn: Perusahaan teknologi pertumbuhan tinggi berbasis platform digital (contoh: GoTo).',
+        detail2Title: 'Implikasi Strategis',
+        detail2: 'Perusahaan berskala MNC dan konglomerasi memiliki keunggulan biaya modal (cost of capital) rendah serta kemampuan menyerap guncangan siklus ekonomi regional lebih baik dibandingkan bisnis tunggal skala kecil.'
+      },
+      {
+        id: 'pilar-model',
+        title: '2. Berdasarkan Model Bisnis',
+        badge: 'Platform • Manufaktur • Finansial • Energi',
+        icon: '⚙️',
+        summary: 'Cara perusahaan menciptakan, menyalurkan, dan menangkap nilai ekonomi dari pelanggan.',
+        detail1Title: '4 Model Bisnis Raksasa',
+        detail1: '• Platform & Tech (Asset-Light): Margin tinggi melalui perangkat lunak, ekosistem digital, atau desain IP (Apple, Microsoft, NVIDIA).\n• Manufaktur & Rantai Pasok: Nilai tambah dari efisiensi pabrik, kualitas produksi, dan distribusi (TSMC, Toyota, Indofood).\n• Finansial & Perbankan: Menghasilkan laba dari selisih bunga (Net Interest Margin), biaya jasa, dan manajemen risiko (BCA, BRI, Berkshire).\n• Komoditas & Energi: Mengolah sumber daya alam dengan belanja modal (CAPEX) besar (Saudi Aramco, Pertamina, Chandra Asri).',
+        detail2Title: 'Perbedaan Profil Keuangan',
+        detail2: 'Model platform cenderung menghasilkan arus kas bebas (free cash flow) tinggi dengan aset fisik kecil, sedangkan manufaktur dan energi membutuhkan investasi CAPEX masif untuk menjaga kapasitas produksi.'
+      },
+      {
+        id: 'pilar-hukum',
+        title: '3. Berdasarkan Bentuk Hukum & Kepemilikan',
+        badge: 'Tbk • Privat • BUMN/SWF • Holding',
+        icon: '🏛️',
+        summary: 'Struktur kepemilikan menentukan transparansi tata kelola (GCG), akses permodalan, dan horizon keputusan manajemen.',
+        detail1Title: 'Ragam Struktur Kepemilikan',
+        detail1: '• Perseroan Terbuka (Tbk / Public Company): Saham diperdagangkan di bursa (IDX/NASDAQ), wajib transparan, dan mudah menghimpun modal publik (BCA, Apple, TSMC).\n• Perusahaan Privat: Dimiliki pendiri/keluarga/investor terbatas sehingga lebih fleksibel mengambil keputusan jangka panjang.\n• BUMN & Sovereign Wealth Fund: Dimiliki negara dengan misi ganda (profitabilitas + layanan publik), seperti Pertamina dan Saudi Aramco.\n• Perusahaan Holding: Induk usaha yang memegang saham mayoritas berbagai anak usaha untuk alokasi modal terpusat (Berkshire Hathaway, Astra).',
+        detail2Title: 'Tata Kelola (GCG)',
+        detail2: 'Perusahaan terbuka dituntut melaporkan kinerja setiap kuartal sehingga menghadapi tekanan ekspektasi pasar jangka pendek, sementara holding/keluarga visioner sering lebih sabar menanam investasi dekade panjang.'
+      },
+      {
+        id: 'pilar-moat',
+        title: '4. Sumber Keunggulan Kompetitif (Economic Moat)',
+        badge: 'Network Effect • Brand • Cost • Switching Cost',
+        icon: '🏰',
+        summary: 'Konsep populer Warren Buffett: benteng pertahanan bisnis yang melindungi laba perusahaan dari serbuan pesaing.',
+        detail1Title: '4 Jenis Economic Moat Utama',
+        detail1: '• Network Effect: Produk makin bernilai jika makin banyak penggunanya (ekosistem GoTo, Microsoft Windows/Office, jaringan pembayaran BCA).\n• Brand & Intangible Assets: Reputasi merek kuat, paten, atau izin eksklusif yang memungkinkan pricing power (Apple, Nestlé).\n• Cost Advantage: Kemampuan memproduksi dengan biaya terendah di dunia lewat skala atau lokasi sumber daya (Saudi Aramco, Indofood, Toyota).\n• Switching Cost: Biaya, waktu, atau kerumitan tinggi bagi pelanggan jika berpindah ke pesaing (Microsoft Azure/Office 365, CUDA milik NVIDIA, TSMC).',
+        detail2Title: 'Mengapa Moat Sangat Krusial?',
+        detail2: 'Tanpa Economic Moat, margin laba tinggi akan cepat menarik pesaing baru hingga harga jatuh mendekati biaya produksi. Perusahaan dengan Wide Moat mampu mempertahankan ROIC di atas biaya modal selama puluhan tahun.'
+      }
+    ];
+
+    // 16 Perusahaan Utama (8 Global + 8 Indonesia)
+    const COMPANIES_16 = [
+      // --- 8 GLOBAL ---
+      {
+        id: 'apple',
+        name: 'Apple Inc.',
+        region: 'Global',
+        country: 'Amerika Serikat',
+        sector: 'Teknologi & Digital',
+        ownership: 'Publik (NASDAQ: AAPL)',
+        scale: 'Pendapatan ~$390B+ | Kapitalisasi $3T+',
+        shortMoat: 'Ekosistem iOS & Brand Loyalty',
+        summary: 'Pemimpin global teknologi konsumen yang memadukan desain perangkat keras premium dengan ekosistem perangkat lunak dan layanan berlangganan.',
+        aspect1: 'Didirikan oleh Steve Jobs, Steve Wozniak, dan Ronald Wayne (1976). Apple mengubah fokus dari sekadar penjual komputer menjadi perusahaan ekosistem terintegrasi di mana perangkat keras (iPhone) menjadi pintu masuk menuju pendapatan berulang (recurring revenue) dari Services.',
+        aspect2: 'Produk utama: iPhone, Mac, iPad, Apple Watch, AirPods, serta segmen Services (App Store, iCloud, Apple Pay, Apple Music) yang memiliki margin laba kotor sangat tinggi (>70%).',
+        aspect3: 'Switching Cost ekstrem (pelanggan terkunci nyaman di ekosistem iCloud/iMessage/AirDrop) + Brand Equity nomor satu dunia yang memberi Pricing Power luar biasa.',
+        aspect4: 'Risiko: Ketergantungan rantai pasok manufaktur di Tiongkok/Asia dan regulasi antitrust terhadap biaya komisi App Store. Pelajaran MBA: Jangan hanya menjual produk sekali putus; bangun ekosistem perangkat lunak yang mengikat pelanggan seumur hidup.'
+      },
+      {
+        id: 'microsoft',
+        name: 'Microsoft Corporation',
+        region: 'Global',
+        country: 'Amerika Serikat',
+        sector: 'Teknologi & Digital',
+        ownership: 'Publik (NASDAQ: MSFT)',
+        scale: 'Pendapatan ~$245B+ | Kapitalisasi $3T+',
+        shortMoat: 'B2B Switching Cost & Cloud Scale',
+        summary: 'Raksasa perangkat lunak korporat, infrastruktur komputasi awan (Azure), dan pelopor integrasi AI enterprise melalui kemitraan strategis.',
+        aspect1: 'Didirikan Bill Gates & Paul Allen (1975). Di bawah kepemimpinan Satya Nadella sejak 2014, Microsoft berhasil melakukan transformasi besar dari penjualan lisensi Windows ke model langganan Cloud (SaaS & IaaS).',
+        aspect2: 'Lini utama: Productivity & Business Processes (Microsoft 365, LinkedIn, Dynamics), Intelligent Cloud (Azure, GitHub, AI Copilot), dan Personal Computing (Windows, Xbox).',
+        aspect3: 'Switching Cost B2B sangat tinggi (hampir seluruh korporasi Fortune 500 bergantung pada Excel/Teams/Active Directory/Azure) dan skala jaringan enterprise global.',
+        aspect4: 'Risiko: Belanja modal (CAPEX) AI/data center yang sangat besar serta persaingan ketat cloud dengan AWS & Google Cloud. Pelajaran MBA: Pembaruan budaya organisasi (growth mindset) mampu menyelamatkan raksasa lama menjadi pemimpin era AI.'
+      },
+      {
+        id: 'nvidia',
+        name: 'NVIDIA Corporation',
+        region: 'Global',
+        country: 'Amerika Serikat',
+        sector: 'Teknologi & Digital',
+        ownership: 'Publik (NASDAQ: NVDA)',
+        scale: 'Pendapatan ~$100B+ | Kapitalisasi $3T+',
+        shortMoat: 'Ekosistem CUDA & Desain Chip AI',
+        summary: 'Perancang chip GPU dan infrastruktur kecerdasan buatan (AI) paling dominan di dunia yang menjadi fondasi pusat data modern.',
+        aspect1: 'Didirikan Jensen Huang, Chris Malachowsky, dan Curtis Priem (1993). Awalnya berfokus pada kartu grafis gim PC, lalu sejak 2006 bertaruh besar membangun platform komputasi paralel CUDA jauh sebelum ledakan AI modern.',
+        aspect2: 'Lini utama: Data Center GPU (seri Hopper/Blackwell untuk pelatihan & inferensi AI), Gaming GeForce, serta solusi otomotif otonom & digital twin (Omniverse).',
+        aspect3: 'Kombinasi perangkat keras tercepat dengan lapisan perangkat lunak CUDA yang dipakai jutaan pengembang AI global menciptakan Switching Cost teknologi yang nyaris tak tertembus.',
+        aspect4: 'Risiko: Ketergantungan produksi chip pada satu mitra utama (TSMC), siklus belanja CAPEX Big Tech, dan pembatasan ekspor geopolitik. Pelajaran MBA: Visi R&D jangka panjang (10–15 tahun lebih awal) menciptakan monopoli de facto ketika pasar akhirnya meledak.'
+      },
+      {
+        id: 'aramco',
+        name: 'Saudi Aramco',
+        region: 'Global',
+        country: 'Arab Saudi',
+        sector: 'Energi & Industri',
+        ownership: ' mayoritas Negara / Publik (Tadawul)',
+        scale: 'Pendapatan ~$490B+ | Produsen Minyak #1 Dunia',
+        shortMoat: 'Biaya Ekstraksi Terendah Dunia',
+        summary: 'Raksasa energi terintegrasi milik Kerajaan Arab Saudi yang memegang cadangan minyak raksasa dengan biaya produksi terendah di planet ini.',
+        aspect1: 'Berakar dari konsesi minyak 1933 dan dinasionalisasi penuh oleh Arab Saudi pada 1980. Mencatatkan IPO terbesar sepanjang sejarah pasar modal dunia pada tahun 2019.',
+        aspect2: 'Lini utama: Eksplorasi & produksi hulu minyak mentah/gas alam (~10+ juta barel/hari) serta pemurnian, petrokimia, dan distribusi hilir global.',
+        aspect3: 'Cost Advantage absolut — biaya ekstraksi per barel sangat rendah (sering di bawah $4–$6/barel) sehingga tetap sangat menguntungkan bahkan saat harga minyak dunia anjlok.',
+        aspect4: 'Risiko: Transisi energi global menuju energi terbarukan dan volatilitas geopolitik Timur Tengah. Pelajaran MBA: Dalam bisnis komoditas di mana Anda tidak bisa mengatur harga jual, menjadi produsen berbiaya terendah adalah benteng terbaik.'
+      },
+      {
+        id: 'toyota',
+        name: 'Toyota Motor Corp.',
+        region: 'Global',
+        country: 'Jepang',
+        sector: 'Energi & Industri',
+        ownership: 'Publik (TYO: 7203 / NYSE: TM)',
+        scale: 'Pendapatan ~$300B+ | 10+ Juta Unit/Thn',
+        shortMoat: 'Toyota Production System (Kaizen)',
+        summary: 'Produsen otomotif terbesar di dunia berdasarkan volume penjualan yang terkenal akan efisiensi manufaktur, keandalan, dan strategi elektrifikasi bertahap.',
+        aspect1: 'Didirikan Kiichiro Toyoda (1937). Toyota merevolusi industri manufaktur dunia lewat konsep Lean Manufacturing, Just-in-Time (JIT), dan Kaizen (perbaikan berkelanjutan).',
+        aspect2: 'Lini utama: Mobil penumpang & komersial (Toyota, Lexus, Daihatsu, Hino), pionir teknologi hybrid (Prius), serta layanan pembiayaan otomotif global.',
+        aspect3: 'Keunggulan efisiensi rantai pasok (Cost & Quality Advantage) serta reputasi keandalan merek global yang menjaga nilai jual kembali tetap tinggi.',
+        aspect4: 'Risiko: Disrupsi cepat kendaraan listrik murni (BEV) dan persaingan harga agresif dari produsen Tiongkok. Pelajaran MBA: Keunggulan operasional yang teruji puluhan tahun tetap membutuhkan ketangkasan menghadapi perubahan teknologi industri.'
+      },
+      {
+        id: 'berkshire',
+        name: 'Berkshire Hathaway',
+        region: 'Global',
+        country: 'Amerika Serikat',
+        sector: 'Perbankan & Finansial',
+        ownership: 'Publik (NYSE: BRK.A / BRK.B)',
+        scale: 'Pendapatan ~$360B+ | Kapitalisasi ~$1T',
+        shortMoat: 'Float Asuransi & Alokasi Modal',
+        summary: 'Perusahaan induk (holding) konglomerasi investasi legendaris yang dibangun oleh Warren Buffett dan mendiang Charlie Munger.',
+        aspect1: 'Berawal dari pabrik tekstil yang terpuruk lalu diambil alih Buffett (1965). Ia menggunakan arus kas tekstil dan premi asuransi untuk membeli perusahaan-perusahaan berkualitas tinggi ber-moat lebar.',
+        aspect2: 'Lini utama: Asuransi/Reasuransi (GEICO, Gen Re), rel kereta api (BNSF), utilitas energi (BHE), manufaktur industri, serta portofolio saham publik raksasa (Apple, American Express, Coca-Cola).',
+        aspect3: 'Akses ke "Insurance Float" berbiaya rendah (bahkan negatif) dalam jumlah puluhan miliar dolar yang dipadukan dengan disiplin alokasi modal jangka panjang.',
+        aspect4: 'Risiko: Tantangan mencari akuisisi besar yang mampu mendongkrak pertumbuhan saat ukuran perusahaan sudah raksasa serta transisi kepemimpinan pasca-Buffett. Pelajaran MBA: Kualitas alokasi modal di tingkat puncak jauh lebih menentukan nilai pemegang saham daripada sekadar ekspansi agresif.'
+      },
+      {
+        id: 'nestle',
+        name: 'Nestlé S.A.',
+        region: 'Global',
+        country: 'Swiss',
+        sector: 'Konsumer & Konglomerasi',
+        ownership: 'Publik (SIX: NESN)',
+        scale: 'Pendapatan ~$100B+ | 180+ Negara',
+        shortMoat: 'Portofolio Merek & Distribusi Global',
+        summary: 'Perusahaan makanan dan minuman terbesar di dunia dengan ribuan merek kebutuhan harian yang hadir di hampir setiap negara.',
+        aspect1: 'Berdiri sejak 1866 di Vevey, Swiss oleh Henri Nestlé. Tumbuh pesat melalui inovasi nutrisi bayi serta rangkaian akuisisi strategis merek makanan global.',
+        aspect2: 'Lini utama: Minuman kopi (Nescafé, Nespresso), nutrisi & susu, perawatan hewan peliharaan (Purina), makanan siap saji (Maggi), serta cokelat (KitKat).',
+        aspect3: 'Portofolio merek ikonik dengan kepercayaan konsumen lintas generasi + kekuatan distribusi ritel global yang memberi posisi tawar rak toko sangat kuat.',
+        aspect4: 'Risiko: Inflasi harga bahan baku komoditas (kopi, kakao, susu) dan pergeseran konsumen ke merek label ritel yang lebih murah. Pelajaran MBA: Diversifikasi kategori produk defensif menciptakan arus kas stabil saat ekonomi global melambat.'
+      },
+      {
+        id: 'tsmc',
+        name: 'TSMC',
+        region: 'Global',
+        country: 'Taiwan',
+        sector: 'Teknologi & Digital',
+        ownership: 'Publik (TWSE: 2330 / NYSE: TSM)',
+        scale: 'Pendapatan ~$85B+ | Penguasa Foundry #1',
+        shortMoat: 'Monopoli Manufaktur Chip Tercanggih',
+        summary: 'Taiwan Semiconductor Manufacturing Company — pabrik semikonduktor kontrak (pure-play foundry) paling krusial bagi peradaban digital modern.',
+        aspect1: 'Didirikan Morris Chang (1987) dengan model bisnis revolusioner: TSMC tidak pernah merancang chip sendiri sehingga tidak pernah bersaing dengan pelanggannya (Apple, NVIDIA, AMD, Qualcomm).',
+        aspect2: 'Lini utama: Manufaktur wafer semikonduktor node tercanggih (3nm, 5nm, hingga riset 2nm) untuk smartphone flagship, server AI, dan otomotif.',
+        aspect3: 'Keunggulan proses manufaktur, tingkat keberhasilan produksi (yield) tertinggi, serta belanja modal (CAPEX) puluhan miliar dolar per tahun yang menciptakan penghalang masuk nyaris mustahil.',
+        aspect4: 'Risiko: Konsentrasi geografis di Taiwan (risiko geopolitik) dan ketergantungan pada mesin litografi EUV dari ASML. Pelajaran MBA: Menjadi "mitra tepercaya tanpa konflik kepentingan" bisa membangun posisi monopoli global.'
+      },
+
+      // --- 8 INDONESIA ---
+      {
+        id: 'bca',
+        name: 'PT Bank Central Asia Tbk (BCA)',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Perbankan & Finansial',
+        ownership: 'Swasta Publik (IDX: BBCA)',
+        scale: 'Bank Swasta Terbesar RI | Kapitalisasi #1 BEI',
+        shortMoat: 'Rasio CASA & Transaksi Digital',
+        summary: 'Bank swasta terbesar di Indonesia yang dikenal sebagai penguasa ekosistem transaksi pembayaran dengan biaya dana (cost of funds) paling efisien.',
+        aspect1: 'Berdiri tahun 1957 dan kini mayoritas sahamnya dikendalikan Grup Djarum melalui PT Dwimuria Investama Andalan. Tumbuh menjadi tolok ukur kualitas perbankan dan layanan nasabah di Indonesia.',
+        aspect2: 'Lini utama: Perbankan transaksional (m-BCA, myBCA, KlikBCA, EDC/QRIS), kredit korporasi, KPR/KKB, serta pembiayaan anak usaha (BCA Syariah, BCA Finance).',
+        aspect3: 'Moat Dana Murah (CASA — tabungan & giro) mencapai >80% dari total dana pihak ketiga karena nasabah menyimpan uang di BCA untuk kebutuhan transaksi harian, menciptakan Network Effect pembayaran yang kuat.',
+        aspect4: 'Risiko: Persaingan ketat bank digital/fintech dan tekanan suku bunga terhadap pertumbuhan kredit. Pelajaran MBA: Dalam perbankan, siapa yang menguasai dana murah (CASA) dan disiplin risiko kredit akan selalu menang dalam jangka panjang.'
+      },
+      {
+        id: 'bri',
+        name: 'PT Bank Rakyat Indonesia Tbk (BRI)',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Perbankan & Finansial',
+        ownership: 'BUMN Publik (IDX: BBRI)',
+        scale: 'Jaringan Mikro & AgenBRILink Terluas RI',
+        shortMoat: 'Skala Distribusi Mikro Pedesaan',
+        summary: 'Bank BUMN terbesar di Indonesia sekaligus salah satu institusi keuangan mikro paling menguntungkan di dunia.',
+        aspect1: 'Didirikan sejak 1895 di Purwokerto oleh Raden Bei Aria Wirjaatmadja. BRI secara konsisten memfokuskan kekuatannya pada pembiayaan segmen Usaha Mikro, Kecil, dan Menengah (UMKM).',
+        aspect2: 'Lini utama: Kredit mikro (Kupedes/KUR), jaringan ribuan unit BRI hingga tingkat desa, super-app BRImo, ekosistem ultra-mikro (Pegadaian & PNM), serta jutaan AgenBRILink.',
+        aspect3: 'Jaringan distribusi fisik dan keagenan yang tak tertandingi hingga pelosok nusantara + kemampuan mengelola kredit mikro dengan Net Interest Margin (NIM) tinggi.',
+        aspect4: 'Risiko: Sensitivitas kualitas aset (NPL/kredit bermasalah) segmen mikro saat daya beli masyarakat menengah-bawah tertekan inflasi. Pelajaran MBA: Fokus pada segmen pasar yang kurang dilayani (underserved) dapat menghasilkan keuntungan kelas dunia jika disertai manajemen risiko tepat.'
+      },
+      {
+        id: 'telkom',
+        name: 'PT Telkom Indonesia (Persero) Tbk',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Teknologi & Digital',
+        ownership: 'BUMN Publik (IDX: TLKM)',
+        scale: 'Penguasa Infrastruktur Telekomunikasi RI',
+        shortMoat: 'Infrastruktur Fiber & Skala Telkomsel',
+        summary: 'BUMN telekomunikasi dan digital terbesar di Indonesia yang menguasai tulang punggung jaringan serat optik dan seluler nasional.',
+        aspect1: 'Berakar dari jawatan pos dan telegraf era kolonial (1856) dan menjadi perusahaan publik pertama Indonesia yang melantai ganda di BEI & NYSE.',
+        aspect2: 'Lini utama: Seluler (Telkomsel), fixed broadband (IndiHome yang kini terintegrasi di Telkomsel), kabel laut & serat optik, satelit, serta menara & data center (Mitratel, NeutraDC).',
+        aspect3: 'Cost Advantage dan penghalang masuk (barrier to entry) tinggi berkat kepemilikan infrastruktur jaringan fisik lintas ribuan pulau di Indonesia.',
+        aspect4: 'Risiko: Kejenuhan pasar layanan suara/SMS/data konvensional serta persaingan harga dengan operator seluler swasta & internet satelit. Pelajaran MBA: Perusahaan infrastruktur wajib terus bertransformasi dari penyedia "pipa data" menjadi penyedia ekosistem B2B/data center.'
+      },
+      {
+        id: 'pertamina',
+        name: 'PT Pertamina (Persero)',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Energi & Industri',
+        ownership: 'BUMN (100% Milik Negara RI)',
+        scale: 'Satu-satunya Perusahaan RI di Fortune Global 500',
+        shortMoat: 'Integrasi Hulu-Hilir & Mandat Energi',
+        summary: 'BUMN energi terintegrasi dari hulu hingga hilir yang menjaga ketahanan energi nasional di seluruh wilayah Indonesia.',
+        aspect1: 'Berasal dari penggabungan Permina dan Pertamin pada tahun 1968. Melakukan restrukturisasi besar membentuk Holding dan 6 Subholding agar lebih lincah.',
+        aspect2: 'Lini utama: Hulu migas (PHE), kilang & petrokimia (KPI), niaga & SPBU (Patra Niaga), gas (PGN), pengapalan (PIS), serta energi baru terbarukan/panas bumi (Pertamina NRE).',
+        aspect3: 'Skala distribusi BBM/LPG nasional dari Sabang sampai Merauke serta kepemilikan aset hulu-hilir strategis dengan mandat negara.',
+        aspect4: 'Risiko: Beban penugasan subsidi energi, fluktuasi harga minyak mentah dunia/kurs Rupiah, serta tuntutan dekarbonisasi. Pelajaran MBA: Pengelolaan holding energi memerlukan keseimbangan ketat antara efisiensi korporat dan misi pelayanan publik.'
+      },
+      {
+        id: 'astra',
+        name: 'PT Astra International Tbk',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Konsumer & Konglomerasi',
+        ownership: 'Swasta Publik (IDX: ASII)',
+        scale: 'Konglomerasi Terbesar Indonesia (7 Pilar)',
+        shortMoat: 'Ekosistem Otomotif & Diversifikasi',
+        summary: 'Konglomerasi ikonik Indonesia yang menguasai lebih dari separuh pangsa pasar otomotif nasional dan beroperasi di 7 lini bisnis strategis.',
+        aspect1: 'Didirikan tahun 1957 di Jakarta sebagai perusahaan perdagangan kecil sebelum berkembang menjadi raksasa industri (mayoritas saham kini dipegang Jardine Cycle & Carriage).',
+        aspect2: 'Lini utama: Otomotif (Toyota, Daihatsu, Honda motor), jasa keuangan (FIF, ACC, TAF), alat berat & tambang (United Tractors), agribisnis (AAL), infrastruktur, TI, dan properti.',
+        aspect3: 'Kekuatan ekosistem terintegrasi (jual mobil → kredit pembiayaan → asuransi → suku cadang → servis) serta disiplin tata kelola dan alokasi modal puluhan tahun.',
+        aspect4: 'Risiko: Disrupsi kendaraan listrik (EV) pendatang baru dan ketergantungan pada siklus harga komoditas batu bara melalui anak usaha United Tractors. Pelajaran MBA: Menggabungkan bisnis inti distribusi dengan layanan pembiayaan menciptakan mesin laba berlipat.'
+      },
+      {
+        id: 'goto',
+        name: 'PT GoTo Gojek Tokopedia Tbk',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Teknologi & Digital',
+        ownership: 'Swasta Publik (IDX: GOTO)',
+        scale: 'Ekosistem Digital Terbesar Indonesia',
+        shortMoat: 'Hyperlocal Network Effect',
+        summary: 'Hasil merger bersejarah dua decacorn Indonesia (Gojek dan Tokopedia) yang menyatukan layanan mobilitas, pesan-antar, e-commerce, dan teknologi finansial.',
+        aspect1: 'Gojek berdiri (2010) dan Tokopedia berdiri (2009), lalu bergabung menjadi Grup GoTo (2021) dan melantai di Bursa Efek Indonesia (2022). Kini bermitra strategis dengan TikTok di lini e-commerce.',
+        aspect2: 'Lini utama: On-Demand Services (GoRide, GoCar, GoFood, GoSend), Financial Technology (GoPay, layanan pinjaman/BNPL), serta ekosistem e-commerce (kemitraan Tokopedia–Shop).',
+        aspect3: 'Two-sided Network Effect berskala raksasa yang menghubungkan jutaan pengemudi, merchant UMKM, dan konsumen di seluruh kota besar Indonesia.',
+        aspect4: 'Risiko: Persaingan bakar uang dengan platform asing serta tantangan menjaga profitabilitas berkelanjutan (unit economics). Pelajaran MBA: Pertumbuhan pengguna yang cepat harus segera diikuti dengan disiplin efisiensi biaya dan profitabilitas positif.'
+      },
+      {
+        id: 'indofood',
+        name: 'PT Indofood Sukses Makmur Tbk',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Konsumer & Konglomerasi',
+        ownership: 'Swasta Publik (IDX: INDF / ICBP)',
+        scale: 'Raksasa FMCG & Mi Instan Dunia',
+        shortMoat: 'Integrasi Vertikal & Merek Ikonik',
+        summary: 'Total Food Solutions company milik Grup Salim yang memproduksi merek legendaris Indomie dan mengendalikan rantai pasok pangan dari tepung hingga distribusi.',
+        aspect1: 'Berakar dari Bogasari dan PT Sanmaru Food (1982), dikonsolidasikan oleh Sudono Salim. Melalui ICBP, Indomie telah diekspor dan diproduksi di lebih dari 100 negara termasuk Afrika dan Timur Tengah.',
+        aspect2: 'Lini utama: Consumer Branded Products (Indomie, Sarimi, Chitato, Indomilk), Bogasari (penggilingan tepung terigu), Agribisnis (sawit), dan Distribusi.',
+        aspect3: 'Integrasi vertikal (dari pabrik gandum Bogasari hingga armada distribusi ritel warung) + penguasaan pangsa pasar dan loyalitas rasa merek Indomie yang luar biasa.',
+        aspect4: 'Risiko: Fluktuasi harga gandum impor, CPO, dan nilai tukar Rupiah terhadap Dolar AS. Pelajaran MBA: Integrasi vertikal yang disiplin pada rantai pasok pangan melindungi margin laba ketika biaya bahan baku bergejolak.'
+      },
+      {
+        id: 'chandra-asri',
+        name: 'PT Chandra Asri Pacific Tbk',
+        region: 'Indonesia',
+        country: 'Indonesia',
+        sector: 'Energi & Industri',
+        ownership: 'Swasta Publik (IDX: TPIA)',
+        scale: 'Pemimpin Petrokimia & Infrastruktur RI',
+        shortMoat: 'Skala Pabrik & Penghalang Masuk',
+        summary: 'Perusahaan solusi energi, kimia, dan infrastruktur terintegrasi terbesar di Indonesia di bawah kendali Barito Group bersama mitra strategis global.',
+        aspect1: 'Didirikan pada 1989 di Cilegon, Banten, dan berkembang pesat bersama Barito Pacific (Prajogo Pangestu) serta mitra strategis Thailand (SCG Chemicals) dan ekspansi akuisisi kilang di Singapura.',
+        aspect2: 'Lini utama: Petrokimia hulu (Ethylene, Propylene, Polyethylene, Polypropylene) yang menjadi bahan baku utama kemasan plastik, otomotif, dan konstruksi nasional, ditambah infrastruktur energi & air.',
+        aspect3: 'Penghalang masuk (Barrier to Entry) sangat tinggi karena pembangunan kompleks petrokimia membutuhkan investasi miliaran dolar, perizinan ketat, dan lokasi pelabuhan terpadu.',
+        aspect4: 'Risiko: Siklus spread harga petrokimia global yang sangat fluktuatif dan biaya bahan baku nafta. Pelajaran MBA: Kemitraan strategis lintas negara dan diversifikasi ke aset infrastruktur membantu menyeimbangkan siklus industri kimia.'
+      }
+    ];
+
+    const COMPARE_PARAM_LABELS = [
+      '1. Asal & Status Kepemilikan',
+      '2. Model Bisnis Utama',
+      '3. Economic Moat Utama',
+      '4. Pendapatan / Skala Pasar',
+      '5. Risiko Kunci',
+      '6. Pelajaran Manajemen (MBA)'
+    ];
+
+    // 6 Soal Kuis Studi Kasus (Tab 5)
+    const QUIZ_CASES = [
+      {
+        q: '1. Mengapa PT Bank Central Asia Tbk (BCA) mampu mempertahankan biaya dana (cost of funds) yang jauh lebih rendah dibandingkan banyak bank pesaingnya di Indonesia?',
+        options: [
+          'Karena rasio dana murah (CASA — tabungan dan giro) BCA sangat tinggi (>80%) berkat penguasaan ekosistem transaksi pembayaran harian (m-BCA, myBCA, QRIS/EDC)',
+          'Karena BCA tidak pernah membuka kantor cabang atau aplikasi mobile banking',
+          'Karena BCA hanya memberikan pinjaman kepada perusahaan luar negeri',
+          'Karena BCA adalah perusahaan manufaktur tepung terigu'
+        ],
+        answer: 0,
+        explain: 'BCA membangun Network Effect di bidang pembayaran sehingga nasabah rela menyimpan uang di tabungan/giro berbunga rendah demi kemudahan transaksi. Dana murah (CASA) inilah moat finansial terbesar BCA.'
+      },
+      {
+        q: '2. Strategi brilian apa yang dilakukan Morris Chang saat mendirikan TSMC (Taiwan Semiconductor Manufacturing Company) pada tahun 1987 sehingga mampu menjadi pabrik chip tercanggih di dunia?',
+        options: [
+          'Menerapkan model bisnis "pure-play foundry" — TSMC hanya memproduksi chip pesanan tanpa pernah merancang merek chip sendiri sehingga tidak bersaing dengan pelanggannya (Apple, NVIDIA, AMD)',
+          'Melarang perusahaan teknologi Amerika memesan chip ke Taiwan',
+          'Menjual produk telepon genggam sendiri untuk bersaing langsung dengan Apple',
+          'Fokus memproduksi bahan bakar fosil berbiaya rendah'
+        ],
+        answer: 0,
+        explain: 'Dengan tidak merancang chip sendiri, TSMC menghilangkan konflik kepentingan dan memperoleh kepercayaan penuh seluruh raksasa teknologi global untuk menyatukan skala produksi di pabriknya.'
+      },
+      {
+        q: '3. Apa alasan utama NVIDIA tetap sangat sulit digeser pesaing dalam pasar chip kecerdasan buatan (AI), meskipun pesaing juga mampu merancang prosesor yang cepat?',
+        options: [
+          'Karena NVIDIA membangun ekosistem perangkat lunak CUDA sejak 2006 yang menciptakan Switching Cost tinggi bagi jutaan pengembang AI di seluruh dunia',
+          'Karena harga chip NVIDIA adalah yang paling murah di pasar',
+          'Karena NVIDIA hanya beroperasi di Indonesia',
+          'Karena NVIDIA menjual lisensi minyak mentah'
+        ],
+        answer: 0,
+        explain: 'Moat terkuat NVIDIA bukan hanya desain silikon GPU, melainkan platform perangkat lunak CUDA yang sudah menjadi standar de facto pelatihan model AI global.'
+      },
+      {
+        q: '4. Dalam industri komoditas minyak dunia di mana perusahaan tidak bisa menentukan harga jual sesuka hati (price taker), keunggulan kompetitif (Economic Moat) apa yang dimiliki Saudi Aramco?',
+        options: [
+          'Cost Advantage absolut berupa biaya ekstraksi minyak per barel yang paling rendah di dunia',
+          'Efek jaringan media sosial antar konsumen',
+          'Pendapatan utama dari langganan perangkat lunak perkantoran',
+          'Ketergantungan penuh pada impor tepung terigu'
+        ],
+        answer: 0,
+        explain: 'Pada bisnis komoditas, produsen dengan biaya produksi terendah (Low-Cost Producer) akan tetap mencetak laba sehat bahkan saat harga komoditas global turun drastis.'
+      },
+      {
+        q: '5. Apa pelajaran strategis utama dari model bisnis PT Indofood Sukses Makmur Tbk yang menguasai Bogasari (pabrik tepung terigu), merek Indomie, hingga jaringan distribusi ritel?',
+        options: [
+          'Integrasi vertikal pada rantai pasok pangan melindungi efisiensi biaya dan ketersediaan bahan baku sekaligus memperkuat dominasi merek di pasar',
+          'Perusahaan makanan sebaiknya menghindari distribusi ke warung-warung kecil',
+          'Mengganti seluruh nama merek produk setiap tahun agar unik',
+          'Berhenti mengekspor produk ke luar negeri'
+        ],
+        answer: 0,
+        explain: 'Integrasi vertikal dari hulu (penggilingan tepung Bogasari) hingga hilir (ICBP & distribusi) memberikan skala ekonomi dan ketahanan margin laba yang sangat kuat.'
+      },
+      {
+        q: '6. Bagaimana Berkshire Hathaway di bawah Warren Buffett mampu mendanai begitu banyak investasi jangka panjang pada perusahaan-perusahaan berkualitas tinggi?',
+        options: [
+          'Dengan memanfaatkan "Insurance Float" (dana premi asuransi yang belum diklaim) berbiaya rendah dari bisnis asuransi seperti GEICO, lalu mengalokasikannya secara disiplin ke bisnis ber-moat lebar',
+          'Dengan memproduksi kendaraan listrik sendiri',
+          'Dengan menerbitkan aplikasi pesan-antar makanan',
+          'Dengan mengandalkan subsidi anggaran pemerintah setiap tahun'
+        ],
+        answer: 0,
+        explain: 'Kombinasi arus kas stabil dari Insurance Float dan disiplin alokasi modal (ROIC) tingkat tinggi menjadikan Berkshire Hathaway salah satu mesin pengganda nilai terbaik sepanjang sejarah.'
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+     * STATE & ANALYTICS (LOCALSTORAGE)
+     * ------------------------------------------------------------------- */
+    let activityLog = [];
+    let currentCatalogFilter = 'Semua';
+    let compareColCount = 3;
+    let quizAnswers = {};
+    let analyticsChart = null;
+
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) activityLog = parsed;
+        }
+      } catch (e) {
+        activityLog = [];
+      }
+    }
+
+    function saveLog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      } catch (e) {
+        console.warn('Gagal menyimpan log:', e);
+      }
+      updateAllCounters();
+    }
+
+    function trackEvent(category, label, showToastMsg = true) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 250) activityLog.pop();
+      saveLog();
+      if (showToastMsg) showToast(`Tercatat: ${label}`);
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(i => i.label === label).length;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 3) container.removeChild(container.firstChild);
+
+      const el = document.createElement('div');
+      el.className = 'bg-corpNavy-950/95 border border-corpAmber-500/50 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xl transition-all duration-300';
+      el.textContent = `✓ ${msg}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 1800);
+    }
+
+    function updateAllCounters() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      const tabMap = {
+        beranda: 'Tab: Peta Ekosistem',
+        katalog: 'Tab: 16 Perusahaan Utama',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Moat',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([id, lbl]) => {
+        const badge = document.getElementById(`badge-tab-${id}`);
+        if (badge) badge.textContent = getCountByLabel(lbl);
+      });
+
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        const c = getCountByLabel(key);
+        el.textContent = `👁️ ${c}x dipelajari`;
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * NAVIGATION
+     * ------------------------------------------------------------------- */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-corpAmber-500', 'text-corpNavy-950');
+        btn.classList.add('bg-corpNavy-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-corpNavy-900', 'text-slate-300');
+        activeBtn.classList.add('bg-corpAmber-500', 'text-corpNavy-950');
+      }
+
+      const tabNames = {
+        beranda: 'Tab: Peta Ekosistem',
+        katalog: 'Tab: 16 Perusahaan Utama',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Moat',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackEvent('Navigasi', tabNames[tabId], false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 1: 4 PILAR KLASIFIKASI
+     * ------------------------------------------------------------------- */
+    function renderPillars() {
+      const grid = document.getElementById('pillars-grid');
+      grid.innerHTML = CLASSIFICATION_PILLARS.map(p => `
+        <div onclick="openPillarModal('${p.id}')" class="glass-card hover:border-corpAmber-500/60 rounded-2xl p-5 flex flex-col justify-between space-y-3 transition cursor-pointer group">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-corpNavy-800 border border-slate-700 group-hover:bg-corpAmber-500/20 flex items-center justify-center text-2xl transition shrink-0">${p.icon}</div>
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-corpSky-400 uppercase tracking-wider block">${p.badge}</span>
+                  <h4 class="font-extrabold text-white text-base group-hover:text-corpAmber-400 transition">${p.title}</h4>
+                </div>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400 whitespace-nowrap" data-count-key="${p.title}">👁️ ${getCountByLabel(p.title)}x dipelajari</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="text-xs font-bold text-finEmerald-400 group-hover:underline pt-1">
+            Klik untuk membedah konsep &amp; contoh →
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPillarModal(id) {
+      const p = CLASSIFICATION_PILLARS.find(item => item.id === id);
+      if (!p) return;
+      trackEvent('Pilar Klasifikasi', p.title);
+      document.getElementById('modal-category').textContent = p.badge;
+      document.getElementById('modal-title').textContent = `${p.icon} ${p.title}`;
+      document.getElementById('modal-subtitle').textContent = 'Taksonomi & Strategi Korporasi Modern';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-corpSky-400">1. ${p.detail1Title}</h4>
+          <p class="whitespace-pre-line text-slate-200">${p.detail1}</p>
+        </div>
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-corpAmber-400">2. ${p.detail2Title}</h4>
+          <p class="whitespace-pre-line text-slate-200">${p.detail2}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(p.title)} kali`;
+      openDetailModal();
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 2: KATALOG 16 PERUSAHAAN
+     * ------------------------------------------------------------------- */
+    function setCatalogFilter(cat) {
+      currentCatalogFilter = cat;
+      document.querySelectorAll('.kat-filter-btn').forEach(btn => {
+        btn.className = 'kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpNavy-900 text-slate-300 border border-slate-700 hover:bg-corpNavy-800 cursor-pointer';
+      });
+      event.target.className = 'kat-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-corpAmber-500 text-corpNavy-950 cursor-pointer';
+      renderCatalog16();
+    }
+
+    function renderCatalog16() {
+      const q = (document.getElementById('katalog-search').value || '').toLowerCase();
+      const filtered = COMPANIES_16.filter(c => {
+        const matchFilter =
+          currentCatalogFilter === 'Semua' ||
+          c.region === currentCatalogFilter ||
+          c.sector === currentCatalogFilter;
+
+        const matchQ =
+          c.name.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q) ||
+          c.sector.toLowerCase().includes(q) ||
+          c.shortMoat.toLowerCase().includes(q) ||
+          c.summary.toLowerCase().includes(q);
+
+        return matchFilter && matchQ;
+      });
+
+      const grid = document.getElementById('catalog-16-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada perusahaan yang sesuai dengan filter atau kata kunci pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const badgeCls = c.region === 'Global'
+          ? 'bg-corpSky-600/20 text-corpSky-300 border border-corpSky-400/35'
+          : 'bg-finEmerald-600/20 text-finEmerald-300 border border-finEmerald-400/35';
+        const flag = c.region === 'Global' ? '🌍 Global' : '🇮🇩 Indonesia';
+        return `
+          <div onclick="openCompanyModal('${c.id}')" class="glass-card hover:border-corpAmber-500/60 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${flag}</span>
+                <span class="text-[10px] font-mono text-slate-400" data-count-key="${c.name}">👁️ ${getCountByLabel(c.name)}x dipelajari</span>
+              </div>
+              <h3 class="font-extrabold text-white text-base group-hover:text-corpAmber-400 transition">${c.name}</h3>
+              <p class="text-[11px] text-slate-400 font-semibold mt-0.5">${c.sector}</p>
+              <p class="text-[11px] font-mono text-corpAmber-300 mt-1 mb-2">🏰 ${c.shortMoat}</p>
+              <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${c.summary}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <span class="text-slate-400 text-[11px]">${c.country}</span>
+              <span class="text-finEmerald-400 font-extrabold group-hover:underline">Bedah 4 Aspek →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCompanyModal(id) {
+      const c = COMPANIES_16.find(item => item.id === id);
+      if (!c) return;
+      trackEvent('Profil Perusahaan', c.name);
+
+      document.getElementById('modal-category').textContent = `${c.region === 'Global' ? '🌍' : '🇮🇩'} ${c.sector} • ${c.country}`;
+      document.getElementById('modal-title').textContent = c.name;
+      document.getElementById('modal-subtitle').textContent = `${c.ownership}  •  ${c.scale}`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-corpSky-400">1. Profil, Sejarah Singkat, &amp; Model Bisnis</h4>
+          <p class="text-slate-200">${c.aspect1}</p>
+        </div>
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-finEmerald-400">2. Produk / Lini Utama &amp; Skala Pasar</h4>
+          <p class="text-slate-200">${c.aspect2}</p>
+        </div>
+        <div class="bg-corpNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-corpAmber-400">3. Sumber Keunggulan Kompetitif (Economic Moat)</h4>
+          <p class="text-slate-200">${c.aspect3}</p>
+        </div>
+        <div class="bg-rose-950/35 border border-rose-500/30 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-400">4. Risiko Utama &amp; Pelajaran Strategis MBA</h4>
+          <p class="text-rose-100/90">${c.aspect4}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(c.name)} kali`;
+      openDetailModal();
+    }
+
+    function openDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 3: MATRIKS KOMPARASI
+     * ------------------------------------------------------------------- */
+    function initCompareDropdowns() {
+      [1, 2, 3].forEach(col => {
+        const sel = document.getElementById(`cmp-sel-${col}`);
+        sel.innerHTML = COMPANIES_16.map(c => `<option value="${c.id}">${c.region === 'Global' ? '🌍' : '🇮🇩'} ${c.name}</option>`).join('');
+      });
+      applyComparePreset('bigtech', false);
+    }
+
+    function setCompareCols(count) {
+      compareColCount = count;
+      const b2 = document.getElementById('btn-cols-2');
+      const b3 = document.getElementById('btn-cols-3');
+      const box3 = document.getElementById('cmp-box-3');
+      const wrap = document.getElementById('compare-dropdowns-wrap');
+
+      if (count === 2) {
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-finEmerald-600 text-white cursor-pointer';
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.add('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      } else {
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-finEmerald-600 text-white cursor-pointer';
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.remove('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      }
+      renderCompareTable(true);
+    }
+
+    function applyComparePreset(preset, shouldTrack = true) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-corpNavy-950 text-slate-300 border border-slate-700 hover:border-finEmerald-500 cursor-pointer';
+      });
+      const active = document.getElementById(`preset-btn-${preset}`);
+      if (active) active.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-corpAmber-500 text-corpNavy-950 shadow cursor-pointer';
+
+      if (preset === 'bigtech') {
+        document.getElementById('cmp-sel-1').value = 'apple';
+        document.getElementById('cmp-sel-2').value = 'microsoft';
+        document.getElementById('cmp-sel-3').value = 'nvidia';
+      } else if (preset === 'id_bank_telko') {
+        document.getElementById('cmp-sel-1').value = 'bca';
+        document.getElementById('cmp-sel-2').value = 'bri';
+        document.getElementById('cmp-sel-3').value = 'telkom';
+      } else if (preset === 'konglo_energi') {
+        document.getElementById('cmp-sel-1').value = 'astra';
+        document.getElementById('cmp-sel-2').value = 'pertamina';
+        document.getElementById('cmp-sel-3').value = 'toyota';
+      }
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+      renderCompareTable(false);
+    }
+
+    function renderCompareTable(shouldTrack = false) {
+      const c1 = COMPANIES_16.find(x => x.id === document.getElementById('cmp-sel-1').value);
+      const c2 = COMPANIES_16.find(x => x.id === document.getElementById('cmp-sel-2').value);
+      const c3 = compareColCount === 3 ? COMPANIES_16.find(x => x.id === document.getElementById('cmp-sel-3').value) : null;
+      const cols = [c1, c2, c3].filter(Boolean);
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+
+      const rowFns = [
+        c => `${c.country} — ${c.ownership}`,
+        c => c.summary,
+        c => `<span class="text-corpAmber-300 font-semibold">${c.shortMoat}</span>`,
+        c => `<span class="font-mono text-xs text-finEmerald-300">${c.scale}</span>`,
+        c => c.aspect4.split('Pelajaran MBA:')[0].replace('Risiko:', '').trim(),
+        c => c.aspect4.split('Pelajaran MBA:')[1]?.trim() || c.aspect4
+      ];
+
+      const table = document.getElementById('compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-corpNavy-950 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-52">6 Parameter Kunci</th>
+            ${cols.map(c => `
+              <th class="p-4 bg-corpNavy-900 text-white border-l border-slate-800">
+                <span class="block text-[10px] font-mono uppercase text-corpSky-400 mb-0.5">${c.region === 'Global' ? '🌍 GLOBAL' : '🇮🇩 INDONESIA'} • ${c.sector}</span>
+                <span class="text-sm font-extrabold text-corpAmber-400">${c.name}</span>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+          ${COMPARE_PARAM_LABELS.map((pLabel, rIdx) => `
+            <tr class="hover:bg-corpNavy-900/50">
+              <td class="p-4 font-bold text-slate-200 bg-corpNavy-950/60">${pLabel}</td>
+              ${cols.map(c => `<td class="p-4 text-slate-200 leading-relaxed border-l border-slate-800/50">${rowFns[rIdx](c)}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 4: SIMULATOR STRATEGI & ECONOMIC MOAT
+     * ------------------------------------------------------------------- */
+    function runMoatSim(shouldTrack = true) {
+      const brand = parseInt(document.getElementById('moat-brand').value, 10);
+      const network = parseInt(document.getElementById('moat-network').value, 10);
+      const scale = parseInt(document.getElementById('moat-scale').value, 10);
+      const roic = parseInt(document.getElementById('moat-roic').value, 10);
+      const rnd = parseInt(document.getElementById('moat-rnd').value, 10);
+
+      document.getElementById('val-moat-brand').textContent = `${brand} / 100`;
+      document.getElementById('val-moat-network').textContent = `${network} / 100`;
+      document.getElementById('val-moat-scale').textContent = `${scale} / 100`;
+      document.getElementById('val-moat-roic').textContent = `${roic} / 100`;
+      document.getElementById('val-moat-rnd').textContent = `${rnd} / 100`;
+
+      const score = Math.round(0.24 * brand + 0.22 * network + 0.18 * scale + 0.18 * roic + 0.18 * rnd);
+      const margin = (5 + (score * 0.42) + (network * 0.06) + (brand * 0.04) - (scale < 40 ? 4 : 0)).toFixed(1);
+
+      document.getElementById('out-moat-score').textContent = score;
+      document.getElementById('out-moat-bar').style.width = `${score}%`;
+      document.getElementById('out-moat-margin').textContent = `${Math.max(4, Math.min(58, parseFloat(margin)))}%`;
+
+      let archetype = '';
+      let badge = '';
+      let analysis = '';
+      let peers = '';
+
+      if (score >= 80 && (network >= 75 || rnd >= 75)) {
+        archetype = 'Tech Monopolist / Wide Moat Super-Compounder';
+        badge = 'WIDE MOAT (Ekstrem)';
+        analysis = 'Kombinasi luar biasa antara inovasi, efek jaringan, dan daya tarik merek. Perusahaan mampu mencetak margin operasi tinggi sekaligus mengunci pelanggan untuk jangka panjang dengan ancaman pesaing sangat minimal.';
+        peers = 'Mirip dengan: Apple Inc., Microsoft, NVIDIA, TSMC, PT Bank Central Asia Tbk (BCA)';
+      } else if (scale >= 75 && brand >= 60 && score >= 62) {
+        archetype = 'Cost & Scale Leader Industri';
+        badge = 'WIDE / NARROW MOAT';
+        analysis = 'Keunggulan utama bertumpu pada efisiensi rantai pasok, skala distribusi masif, dan keandalan merek. Sangat tangguh menghadapi perang harga dan inflasi biaya bahan baku.';
+        peers = 'Mirip dengan: Toyota Motor, Indofood (ICBP), Nestlé, PT Bank Rakyat Indonesia Tbk (BRI), Astra International';
+      } else if (roic >= 75 && score >= 60) {
+        archetype = 'Disiplined Capital Allocator (Holding)';
+        badge = 'COMPOUNDER STABIL';
+        analysis = 'Meskipun tidak selalu mengandalkan R&D teknologi tinggi, disiplin alokasi modal (ROIC) menjaga arus kas bebas tetap kuat dan bertumbuh stabil lintas siklus ekonomi.';
+        peers = 'Mirip dengan: Berkshire Hathaway, Astra International, PT Chandra Asri Pacific Tbk';
+      } else if (score < 45) {
+        archetype = 'Tantangan Komoditas / Moat Tipis';
+        badge = 'NO MOAT (Rentan Persaingan)';
+        analysis = 'Tanpa diferensiasi merek, efek jaringan, maupun keunggulan biaya struktural, bisnis akan sangat rentan terhadap perang harga dan penurunan margin laba. Fokuskan investasi pada satu tuas keunggulan utama.';
+        peers = 'Pelajaran: Hindari ekspansi agresif sebelum menemukan unit economics yang sehat dan switching cost nyata.';
+      } else {
+        archetype = 'Korporasi Kompetitif Transisi';
+        badge = 'NARROW MOAT';
+        analysis = 'Perusahaan sudah memiliki fondasi operasional yang baik dan margin operasi moderat, namun masih memerlukan penguatan pada efek jaringan atau disiplin inovasi agar tidak tergerus pesaing baru.';
+        peers = 'Mirip dengan: Tahap transformasi PT Telkom Indonesia Tbk, PT GoTo Gojek Tokopedia Tbk, atau PT Pertamina (Persero)';
+      }
+
+      document.getElementById('out-moat-archetype').textContent = archetype;
+      document.getElementById('out-moat-badge').textContent = badge;
+      document.getElementById('out-moat-analysis').textContent = analysis;
+      document.getElementById('out-moat-peers').textContent = peers;
+
+      if (shouldTrack) trackEvent('Simulator Moat', 'Simulasi Economic Moat', false);
+    }
+
+    function resetMoatSim() {
+      document.getElementById('moat-brand').value = 70;
+      document.getElementById('moat-network').value = 65;
+      document.getElementById('moat-scale').value = 60;
+      document.getElementById('moat-roic').value = 65;
+      document.getElementById('moat-rnd').value = 70;
+      runMoatSim(true);
+      showToast('Parameter Simulator Moat direset');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 5: KUIS STUDI KASUS
+     * ------------------------------------------------------------------- */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_CASES.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-corpNavy-900/95 hover:bg-corpNavy-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  else if (oIdx === userAns) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  else cls = 'bg-corpNavy-950/60 border-slate-800 text-slate-500';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-corpNavy-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-finEmerald-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_CASES[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackEvent('Kuis Studi Kasus', `Menjawab Soal Kuis #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    /* -------------------------------------------------------------------
+     * MODAL ANALITIK BELAJAR & EKSPOR JSON
+     * ------------------------------------------------------------------- */
+    function openAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalytics();
+    }
+
+    function closeAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveLog();
+      toggleResetConfirm(false);
+      renderAnalytics();
+      showToast('Statistik belajar KorporaHub telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const payload = {
+        aplikasi: 'KorporaHub — Peta Interaktif & Studi Kasus Perusahaan Dunia dan Indonesia',
+        waktuEkspor: new Date().toISOString(),
+        totalInteraksi: activityLog.length,
+        log: activityLog
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `KorporaHub_Analytics_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data analitik diekspor ke JSON');
+    }
+
+    function renderAnalytics() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      const explored = COMPANIES_16.filter(c => (labelCounts[c.name] || 0) > 0).length;
+      const pct = Math.round((explored / COMPANIES_16.length) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${explored}/16)`;
+
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500 italic">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-corpNavy-900 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-corpAmber-400 font-mono font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.length === 0
+        ? '<tr><td colspan="3" class="py-4 text-center text-slate-500 italic">Belum ada riwayat interaksi.</td></tr>'
+        : activityLog.slice(0, 25).map(row => `
+            <tr>
+              <td class="py-2 text-slate-400 font-mono">${row.time}</td>
+              <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-corpSky-400">${row.category}</span></td>
+              <td class="py-2 text-slate-200">${row.label}</td>
+            </tr>
+          `).join('');
+
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#0284c7', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#64748b']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * INITIALIZATION
+     * ------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLog();
+      renderPillars();
+      renderCatalog16();
+      initCompareDropdowns();
+      runMoatSim(false);
+      renderQuiz();
+      updateAllCounters();
+    });
+  </script>
+</body>
+</html>
