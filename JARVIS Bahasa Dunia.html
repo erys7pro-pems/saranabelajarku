@@ -106,7 +106,7 @@ const F=[
 ['Koreanik','🇰🇷🇰🇵','Korea, Jeju','Rumpun kecil yang berdiri sendiri.','"air": mul (Korea)']];
 
 function draw(){
-$('#tabs').innerHTML=Object.entries({...TYPES,impor:'Impor data',rumpun:'Rumpun bahasa'}).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?'on':''}">${v}</button>`).join('');
+$('#tabs').innerHTML=Object.entries({...TYPES,impor:'Impor data',sheets:'Google Sheets',rumpun:'Rumpun bahasa'}).map(([k,v])=>`<button data-tab="${k}" class="${k==tab?'on':''}">${v}</button>`).join('');
 $('#pick').hidden=!TYPES[tab];
 const codes=new Set(Object.keys(L));Object.values(S.data).flat().forEach(o=>Object.keys(o).forEach(k=>k!='pembicara'&&codes.add(k)));
 $('#chips').replaceChildren(...[...codes].map(c=>{const b=document.createElement('button');b.dataset.lang=c;b.className=S.sel.includes(c)?'on':'';b.setAttribute('aria-pressed',S.sel.includes(c));b.textContent=info(c)[0]+' '+info(c)[1];return b}));
@@ -117,7 +117,79 @@ else if(tab=='impor')V.innerHTML=`<div class="box"><h2>Impor data</h2><p>Baris p
 <div class="chips"><select id="type" aria-label="Jenis data">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input type="file" id="file" accept=".txt,.csv,.tsv" aria-label="Pilih berkas"></div>
 <textarea id="txt" aria-label="Data impor" placeholder="id|en|ko&#10;buku|book|책&#10;teman|friend|친구"></textarea>
 <div class="chips"><button id="add" class="on">Impor</button><button id="reset">Kembalikan data awal</button></div><p id="msg" role="status"></p></div>`,helper();
+else if(tab=='sheets')sheetsUI();
 else V.innerHTML=`<div class="box"><h2>Cara membaca peta rumpun</h2><p>Rumpun adalah kelompok bahasa yang berasal dari satu leluhur. Makin dekat cabangnya, makin banyak kata dan pola yang mirip. Kemiripan karena serapan (misalnya kata Arab dalam bahasa Indonesia) tidak berarti serumpun.</p><p>Bendera menunjukkan contoh negara tempat rumpun itu dituturkan, bukan seluruhnya.</p></div><div class="fam">${F.map(f=>`<article class="box"><h2>${f[0]}</h2><div class="flags">${f[1]}</div><p>${f[2]}</p><p>${f[3]}</p><p class="ex">${f[4]}</p></article>`).join('')}</div>`;
+}
+const SC_KEY='jarvis-sheets';
+const scCfg=()=>{try{return JSON.parse(localStorage.getItem(SC_KEY))||{}}catch(e){return {}}};
+const APPS=`const TOKEN = "GANTI_KUNCI_RAHASIA";
+const TYPES = ["kosakata", "frasa", "percakapan"];
+
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    const req = JSON.parse(e.postData.contents);
+    if (req.token !== TOKEN) return out({ ok: false, error: "Kunci rahasia tidak cocok." });
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (req.action === "push") {
+      TYPES.forEach(function (t) {
+        const rows = (req.data && req.data[t]) || [];
+        const sh = ss.getSheetByName(t) || ss.insertSheet(t);
+        sh.clear();
+        const cols = [];
+        rows.forEach(function (o) {
+          Object.keys(o).forEach(function (k) { if (cols.indexOf(k) < 0) cols.push(k); });
+        });
+        if (!cols.length) return;
+        sh.getRange(1, 1, 1, cols.length).setNumberFormat("@").setValues([cols]);
+        sh.getRange(2, 1, rows.length, cols.length).setNumberFormat("@")
+          .setValues(rows.map(function (o) { return cols.map(function (c) { return o[c] || ""; }); }));
+        sh.setFrozenRows(1);
+      });
+      return out({ ok: true });
+    }
+    if (req.action === "pull") {
+      const data = {};
+      TYPES.forEach(function (t) {
+        const sh = ss.getSheetByName(t);
+        const v = sh ? sh.getDataRange().getValues() : [];
+        data[t] = v.length < 2 ? [] : v.slice(1).map(function (r) {
+          const o = {};
+          v[0].forEach(function (h, i) { if (h !== "" && r[i] !== "") o[String(h)] = String(r[i]); });
+          return o;
+        });
+      });
+      return out({ ok: true, data: data });
+    }
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  }
+}`;
+function sheetsUI(){
+const c=scCfg(),box=document.createElement('div');box.className='box';
+box.innerHTML=`<h2>Hubungkan ke Google Sheets</h2><ol><li>Buat Google Sheet kosong, lalu buka <b>Extensions &gt; Apps Script</b>.</li><li>Hapus isi editor, tempel kode di bawah, ganti <b>GANTI_KUNCI_RAHASIA</b> dengan kunci buatan Anda sendiri, lalu simpan.</li><li>Klik <b>Deploy &gt; New deployment</b>, jenis <b>Web app</b>. Isi <b>Execute as: Me</b> dan <b>Who has access: Anyone</b>. Klik Deploy dan setujui izin akses.</li><li>Salin <b>Web app URL</b> (berakhir /exec), tempel di bawah bersama kunci yang sama.</li></ol><p>Jika kode diubah, buat New deployment lagi dan pakai URL barunya.</p><textarea id='code' readonly aria-label='Kode Apps Script' style='min-height:220px'></textarea><div class='chips'><button id='cc' class='on'>Salin kode</button></div><h2>Koneksi</h2><div class='chips'><input id='url' placeholder='URL Web app (berakhir /exec)' aria-label='URL Web app' style='flex:1;min-width:240px'><input id='key' type='password' placeholder='Kunci rahasia' aria-label='Kunci rahasia' autocomplete='off'></div><div class='chips'><button id='t'>Tes koneksi</button><button id='push' class='on'>Simpan ke Sheets</button><button id='pull'>Muat dari Sheets</button></div><p id='scmsg' role='status' style='color:var(--gold)'></p><p>Catatan: URL dan kunci disimpan di browser ini. Siapa pun yang tahu keduanya bisa membaca dan mengubah Sheet Anda, jadi jangan dibagikan dan jangan simpan data rahasia. Fitur ini hanya jalan jika aplikasi dibuka dari GitHub Pages atau berkas di komputer, bukan dari tautan Claude.</p>`;
+$('#view').replaceChildren(box);
+$('#code').value=APPS;$('#url').value=c.url||'';$('#key').value=c.token||'';
+const msg=m=>$('#scmsg').textContent=m;
+const run=async(action,extra)=>{const url=$('#url').value.trim(),token=$('#key').value;
+if(!url.startsWith('https://script.google.com/')||!token)throw new Error('Isi URL (diawali https://script.google.com/) dan kunci rahasia dulu.');
+try{localStorage.setItem(SC_KEY,JSON.stringify({url,token}))}catch(e){}
+let r;try{r=await fetch(url,{method:'POST',body:JSON.stringify({action,token,...extra})})}catch(e){throw new Error('Tidak bisa terhubung. Cek URL berakhir /exec, akses Anyone, dan buka aplikasi dari GitHub Pages.')}
+let j;try{j=await r.json()}catch(e){throw new Error('Balasan tidak valid. Pastikan akses Anyone dan deployment sudah diperbarui setelah kode diubah.')}
+if(!j.ok)throw new Error(j.error||'Gagal.');return j};
+$('#cc').onclick=async e=>{try{await navigator.clipboard.writeText(APPS);e.target.textContent='Tersalin'}catch(x){$('#code').select();e.target.textContent='Teks terpilih, salin manual'}};
+$('#t').onclick=async()=>{msg('Menguji...');try{await run('ping');msg('Terhubung.')}catch(x){msg(x.message)}};
+$('#push').onclick=async()=>{msg('Menyimpan...');try{await run('push',{data:S.data});msg('Data tersimpan ke Google Sheets.')}catch(x){msg(x.message)}};
+let ok=0;$('#pull').onclick=async e=>{const b=e.target;if(!ok){ok=1;b.textContent='Klik lagi: data di browser akan ditimpa';return}
+ok=0;b.textContent='Muat dari Sheets';msg('Memuat...');
+try{const j=await run('pull'),n=Object.keys(TYPES).reduce((a,k)=>a+(j.data[k]||[]).length,0);
+if(!n){msg('Sheet masih kosong. Data di browser tidak diubah.');return}
+Object.keys(TYPES).forEach(k=>{S.data[k]=(j.data[k]||[]).map(o=>{const r={};Object.entries(o).forEach(([h,v])=>{if(typeof v=='string'&&v)r[h.toLowerCase()]=v});return r}).filter(o=>Object.keys(o).length)});
+save();msg(n+' baris dimuat dari Google Sheets.')}catch(x){msg(x.message)}};
 }
 function table(){
 const t=$('#tbl'),rows=S.data[tab].filter(o=>Object.values(o).join(' ').toLowerCase().includes(q.toLowerCase()));
