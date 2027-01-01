@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SydneyExplorer — Peta Interaktif Wilayah Administratif (LGA), Distrik, &amp; Tata Kelola Greater Sydney</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            harbour: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            ocean: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              teal: '#0e7490',
+              cyan: '#0891b2',
+            },
+            sandstone: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            botanical: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .hero-harbour {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 42%, rgba(14, 116, 144, 0.45) 75%, rgba(16, 185, 129, 0.25) 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .ocean-gradient {
+      background: linear-gradient(135deg, #0284c7 0%, #0e7490 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .district-path {
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .district-path:hover {
+      filter: brightness(1.22);
+      stroke: #fbbf24;
+      stroke-width: 2.8;
+    }
+    .district-path.active-district {
+      filter: brightness(1.28);
+      stroke: #fbbf24;
+      stroke-width: 3.2;
+    }
+    .city-marker {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .city-marker:hover {
+      transform: scale(1.18);
+    }
+    @keyframes pulse-ring {
+      0% { r: 6; opacity: 0.9; }
+      100% { r: 16; opacity: 0; }
+    }
+    .marker-pulse {
+      animation: pulse-ring 2.2s infinite ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sandstone-500 selection:text-harbour-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Statistik Belajar -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 gold-gradient hover:opacity-95 text-harbour-950 font-extrabold px-4 py-3 rounded-full shadow-2xl shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer border border-amber-300/60">
+    <span class="text-base">📊</span>
+    <span class="text-xs sm:text-sm">Statistik Belajar</span>
+    <span id="fab-counter" class="bg-harbour-950 text-sandstone-400 text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- ==================== 1. HEADER STICKY & NAVIGASI 5 TAB ==================== -->
+  <header class="sticky top-0 z-30 bg-harbour-950/92 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div onclick="switchTab('peta')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-xl ocean-gradient flex items-center justify-center text-white font-mono font-extrabold text-xs tracking-wider shadow-md border border-sky-300/40 group-hover:scale-105 transition">
+            SYD
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                Sydney<span class="text-ocean-400">Explorer</span>
+              </h1>
+              <span class="hidden md:inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-ocean-600/20 border border-ocean-400/35 text-ocean-400">
+                NSW • Greater Sydney
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Peta Interaktif Wilayah Administratif (LGA), Distrik, &amp; Tata Kelola Greater Sydney</p>
+          </div>
+        </div>
+
+        <!-- Header Action -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-harbour-900 hover:bg-harbour-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            <span>📈 Statistik Belajar</span>
+            <span id="header-total-clicks" class="bg-botanical-500/20 text-botanical-400 border border-botanical-500/35 px-2 py-0.5 rounded-full font-mono text-xs">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Responsive Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Navigasi Utama">
+        <button onclick="switchTab('peta')" id="tab-btn-peta" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-ocean-600 text-white">
+          <span>🗺️ Peta &amp; 5 Distrik</span>
+          <span id="badge-tab-peta" class="bg-harbour-950/30 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('lga')" id="tab-btn-lga" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-harbour-900 text-slate-300 hover:bg-harbour-800">
+          <span>🏛️ 16 LGA Utama</span>
+          <span id="badge-tab-lga" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-harbour-900 text-slate-300 hover:bg-harbour-800">
+          <span>⚖️ Matriks Komparasi</span>
+          <span id="badge-tab-komparasi" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-harbour-900 text-slate-300 hover:bg-harbour-800">
+          <span>🎛️ Simulator Kota</span>
+          <span id="badge-tab-simulator" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-harbour-900 text-slate-300 hover:bg-harbour-800">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: PETA INTERAKTIF & 5 DISTRIK ==================== -->
+    <section id="tab-peta" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl hero-harbour border border-ocean-600/35 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-harbour-950/80 border border-ocean-400/45 text-ocean-400">
+              🇦🇺 New South Wales • 33 Local Government Areas (LGA)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sandstone-500/20 border border-sandstone-400/40 text-sandstone-400">
+              Visi Metropolis “Three Cities”
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Memahami Peta Administratif &amp; Tata Kelola <span class="text-ocean-400">Greater Sydney</span>
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Berbeda dari kota tunggal yang dipimpin satu wali kota, <strong>Greater Sydney</strong> adalah wilayah metropolitan seluas ±12.368 km² yang terbagi atas <strong>5 Distrik Perencanaan</strong> dan puluhan <strong>Local Government Areas (LGA / Council)</strong>. Pemerintah NSW menatanya melalui visi <strong>Three Cities</strong>: <em>Eastern Harbour City</em> (pusat keuangan &amp; global), <em>Central River City</em> (Parramatta sebagai CBD kedua), dan <em>Western Parkland City</em> (pusat aerotropolis masa depan).
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('lga')" class="ocean-gradient text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-sky-600/25 hover:opacity-95 transition cursor-pointer">
+              Bedah 16 LGA Utama →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-harbour-950/85 hover:bg-harbour-900 text-white border border-sandstone-500/50 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              Jalankan Simulator Hunian
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Map + Real-Time Inspector Panel -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sandstone-400">Kartografi Interaktif Distrik Perencanaan</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Peta Skematis 5 Distrik &amp; Titik Strategis Greater Sydney</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Arahkan kursor atau klik salah satu wilayah pada peta SVG / tombol cepat di bawah untuk memeriksa profil distrik secara real-time.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="map-quick-pills">
+            <button onclick="selectDistrict('eastern', true)" data-pill="eastern" class="pill-dist px-3 py-1.5 rounded-xl text-xs font-bold bg-ocean-600 text-white cursor-pointer">Eastern City</button>
+            <button onclick="selectDistrict('north', true)" data-pill="north" class="pill-dist px-3 py-1.5 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">North</button>
+            <button onclick="selectDistrict('central', true)" data-pill="central" class="pill-dist px-3 py-1.5 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">Central City</button>
+            <button onclick="selectDistrict('south', true)" data-pill="south" class="pill-dist px-3 py-1.5 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">South</button>
+            <button onclick="selectDistrict('western', true)" data-pill="western" class="pill-dist px-3 py-1.5 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">Western City</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- SVG Map (7 Cols) -->
+          <div class="lg:col-span-7 bg-[#061325] rounded-2xl border border-ocean-700/40 p-3 sm:p-4 relative overflow-hidden">
+            <div class="absolute top-3 left-3 z-10 flex items-center gap-2 bg-harbour-950/85 border border-slate-700 px-2.5 py-1 rounded-lg text-[10px] font-mono text-ocean-300">
+              <span>N ↑</span>
+              <span class="text-slate-600">|</span>
+              <span>Klik wilayah / titik kota</span>
+            </div>
+
+            <svg id="sydney-svg-map" viewBox="0 0 800 500" class="w-full h-auto select-none">
+              <defs>
+                <linearGradient id="oceanBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#07223a"/>
+                  <stop offset="100%" stop-color="#041527"/>
+                </linearGradient>
+                <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <!-- Pacific Ocean Background -->
+              <rect x="0" y="0" width="800" height="500" fill="url(#oceanBg)" rx="12" />
+              <rect x="0" y="0" width="800" height="500" fill="url(#gridPattern)" rx="12" />
+
+              <!-- Ocean & Bay Labels -->
+              <text x="690" y="140" fill="rgba(56,189,248,0.45)" font-size="13" font-weight="800" font-family="Plus Jakarta Sans" transform="rotate(75, 690, 140)">PACIFIC OCEAN</text>
+              <text x="580" y="218" fill="#7dd3fc" font-size="9" font-weight="700" font-family="JetBrains Mono">Sydney Harbour</text>
+              <text x="572" y="346" fill="#7dd3fc" font-size="9" font-weight="700" font-family="JetBrains Mono">Botany Bay</text>
+
+              <!-- 1. Western City District -->
+              <path id="svg-western"
+                class="district-path"
+                data-district="western"
+                onclick="selectDistrict('western', true)"
+                onmouseenter="previewDistrict('western')"
+                d="M 40,95 L 250,75 L 270,225 L 255,340 L 290,445 L 95,465 L 40,365 L 30,210 Z"
+                fill="rgba(16, 185, 129, 0.32)" stroke="#10b981" stroke-width="2" />
+
+              <!-- 2. Central City District -->
+              <path id="svg-central"
+                class="district-path"
+                data-district="central"
+                onclick="selectDistrict('central', true)"
+                onmouseenter="previewDistrict('central')"
+                d="M 250,75 L 395,125 L 435,215 L 415,280 L 255,305 L 270,225 Z"
+                fill="rgba(245, 158, 11, 0.35)" stroke="#f59e0b" stroke-width="2" />
+
+              <!-- 3. North District -->
+              <path id="svg-north"
+                class="district-path"
+                data-district="north"
+                onclick="selectDistrict('north', true)"
+                onmouseenter="previewDistrict('north')"
+                d="M 395,125 L 555,40 L 635,80 L 605,195 L 435,215 Z"
+                fill="rgba(14, 165, 233, 0.32)" stroke="#38bdf8" stroke-width="2" />
+
+              <!-- 4. Eastern City District -->
+              <path id="svg-eastern"
+                class="district-path active-district"
+                data-district="eastern"
+                onclick="selectDistrict('eastern', true)"
+                onmouseenter="previewDistrict('eastern')"
+                d="M 435,215 L 605,215 L 610,318 L 545,335 L 415,280 Z"
+                fill="rgba(2, 132, 199, 0.48)" stroke="#fbbf24" stroke-width="3" />
+
+              <!-- 5. South District -->
+              <path id="svg-south"
+                class="district-path"
+                data-district="south"
+                onclick="selectDistrict('south', true)"
+                onmouseenter="previewDistrict('south')"
+                d="M 255,305 L 415,280 L 545,335 L 568,425 L 340,460 L 290,445 L 255,340 Z"
+                fill="rgba(8, 145, 178, 0.34)" stroke="#22d3ee" stroke-width="2" />
+
+              <!-- Parramatta River (visual line) -->
+              <path d="M 360,218 Q 440,228 530,212 Q 575,205 605,215" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+              <text x="415" y="207" fill="#bae6fd" font-size="8.5" font-family="JetBrains Mono">Parramatta River</text>
+
+              <!-- Georges River (visual line) -->
+              <path d="M 275,355 Q 375,380 480,368 Q 525,360 555,348" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+              <text x="372" y="388" fill="#bae6fd" font-size="8.5" font-family="JetBrains Mono">Georges River</text>
+
+              <!-- District Watermark Labels -->
+              <text x="115" y="200" fill="#a7f3d0" font-size="13" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">WESTERN</text>
+              <text x="115" y="216" fill="#6ee7b7" font-size="11" font-weight="700" font-family="Plus Jakarta Sans" pointer-events="none">Parkland City</text>
+
+              <text x="305" y="185" fill="#fde68a" font-size="13" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">CENTRAL</text>
+              <text x="305" y="201" fill="#fcd34d" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans" pointer-events="none">River City</text>
+
+              <text x="485" y="118" fill="#bae6fd" font-size="13" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">NORTH</text>
+              <text x="485" y="133" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans" pointer-events="none">District</text>
+
+              <text x="458" y="268" fill="#e0f2fe" font-size="12" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">EASTERN</text>
+              <text x="458" y="282" fill="#bae6fd" font-size="9.5" font-weight="700" font-family="Plus Jakarta Sans" pointer-events="none">Harbour City</text>
+
+              <text x="380" y="335" fill="#cffafe" font-size="12.5" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">SOUTH</text>
+              <text x="380" y="349" fill="#a5f3fc" font-size="10" font-weight="700" font-family="Plus Jakarta Sans" pointer-events="none">District</text>
+
+              <!-- City Markers -->
+              <!-- Sydney CBD -->
+              <g class="city-marker" onclick="selectDistrict('eastern', true)">
+                <circle cx="535" cy="238" r="6" fill="#fbbf24" class="marker-pulse"/>
+                <circle cx="535" cy="238" r="6" fill="#fbbf24" stroke="#020617" stroke-width="2"/>
+                <text x="510" y="255" fill="#ffffff" font-size="9.5" font-weight="800">Sydney CBD</text>
+              </g>
+              <!-- Bondi -->
+              <g class="city-marker" onclick="selectDistrict('eastern', true)">
+                <circle cx="595" cy="260" r="4.5" fill="#38bdf8" stroke="#020617" stroke-width="1.5"/>
+                <text x="572" y="275" fill="#bae6fd" font-size="8.5" font-weight="700">Bondi</text>
+              </g>
+              <!-- Chatswood -->
+              <g class="city-marker" onclick="selectDistrict('north', true)">
+                <circle cx="520" cy="175" r="4.5" fill="#38bdf8" stroke="#020617" stroke-width="1.5"/>
+                <text x="488" y="166" fill="#e0f2fe" font-size="8.5" font-weight="700">Chatswood</text>
+              </g>
+              <!-- Parramatta -->
+              <g class="city-marker" onclick="selectDistrict('central', true)">
+                <circle cx="372" cy="232" r="5.5" fill="#f59e0b" class="marker-pulse"/>
+                <circle cx="372" cy="232" r="5.5" fill="#f59e0b" stroke="#020617" stroke-width="1.8"/>
+                <text x="336" y="249" fill="#fef3c7" font-size="9.5" font-weight="800">Parramatta</text>
+              </g>
+              <!-- Bankstown -->
+              <g class="city-marker" onclick="selectDistrict('south', true)">
+                <circle cx="395" cy="312" r="4.5" fill="#22d3ee" stroke="#020617" stroke-width="1.5"/>
+                <text x="366" y="304" fill="#cffafe" font-size="8.5" font-weight="700">Bankstown</text>
+              </g>
+              <!-- Cronulla -->
+              <g class="city-marker" onclick="selectDistrict('south', true)">
+                <circle cx="545" cy="405" r="4.5" fill="#22d3ee" stroke="#020617" stroke-width="1.5"/>
+                <text x="515" y="422" fill="#cffafe" font-size="8.5" font-weight="700">Cronulla</text>
+              </g>
+              <!-- Liverpool -->
+              <g class="city-marker" onclick="selectDistrict('western', true)">
+                <circle cx="225" cy="340" r="4.5" fill="#10b981" stroke="#020617" stroke-width="1.5"/>
+                <text x="195" y="357" fill="#d1fae5" font-size="8.5" font-weight="700">Liverpool</text>
+              </g>
+              <!-- Penrith -->
+              <g class="city-marker" onclick="selectDistrict('western', true)">
+                <circle cx="115" cy="262" r="5" fill="#10b981" stroke="#020617" stroke-width="1.8"/>
+                <text x="90" y="279" fill="#d1fae5" font-size="9" font-weight="800">Penrith</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Real-Time Inspector Panel (5 Cols) -->
+          <div class="lg:col-span-5 bg-harbour-950/90 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                  <span id="insp-three-city" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-ocean-600/25 text-ocean-300 border border-ocean-400/35 mb-1.5">Eastern Harbour City</span>
+                  <h4 id="insp-name" class="text-xl font-extrabold text-white">Eastern City District</h4>
+                </div>
+                <span id="insp-count" class="text-[11px] font-mono text-slate-400 whitespace-nowrap">👁️ 0x dipelajari</span>
+              </div>
+
+              <p id="insp-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="bg-harbour-900/90 border border-slate-800 rounded-xl p-3">
+                  <span class="text-sandstone-400 font-bold block mb-1">🏛️ LGA Utama di Distrik Ini:</span>
+                  <span id="insp-lgas" class="text-slate-200 leading-relaxed"></span>
+                </div>
+                <div class="bg-harbour-900/90 border border-slate-800 rounded-xl p-3">
+                  <span class="text-ocean-400 font-bold block mb-1">📍 Suburb Ikonik:</span>
+                  <span id="insp-suburbs" class="text-slate-200"></span>
+                </div>
+                <div class="bg-harbour-900/90 border border-slate-800 rounded-xl p-3">
+                  <span class="text-botanical-400 font-bold block mb-1">🚆 Hub Transportasi Utama:</span>
+                  <span id="insp-transport" class="text-slate-200"></span>
+                </div>
+              </div>
+            </div>
+
+            <button id="insp-cta-btn" onclick="jumpToDistrictLGA('Eastern City')" class="w-full ocean-gradient hover:opacity-95 text-white font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-sky-600/20">
+              Lihat Semua LGA di Eastern City →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Planning District Cards Grid -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-400">Ringkasan Tata Kelola Wilayah</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">5 Distrik Perencanaan Greater Sydney</h3>
+        </div>
+        <div id="districts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 16 LGA UTAMA ==================== -->
+    <section id="tab-lga" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sandstone-400">Direktori Pemerintahan Lokal (Councils)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Katalog 16 Local Government Areas (LGA) Utama Sydney</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Filter berdasarkan distrik atau cari suburb, kampus, atau nama council (mis. Bondi, UNSW, Parramatta, Chatswood). Klik kartu untuk membedah 4 aspek lengkap.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="lga-search" oninput="renderLGACatalog()" placeholder="Cari LGA, suburb, atau kampus..." class="w-full bg-harbour-900 border border-slate-700 focus:border-ocean-400 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="lga-filters">
+        <button onclick="setLGAFilter('Semua')" class="lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ocean-600 text-white cursor-pointer">Semua (16)</button>
+        <button onclick="setLGAFilter('Eastern City')" class="lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">Eastern City (6)</button>
+        <button onclick="setLGAFilter('North District')" class="lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">North District (4)</button>
+        <button onclick="setLGAFilter('Central City')" class="lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">Central City (3)</button>
+        <button onclick="setLGAFilter('South District')" class="lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">South District (2)</button>
+        <button onclick="setLGAFilter('Western City')" class="lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer">Western City (1)</button>
+      </div>
+
+      <!-- Grid 16 LGA -->
+      <div id="lga-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-400">Perbandingan Tata Kota Berdampingan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Matriks Komparasi Wilayah &amp; LGA (6 Parameter Kunci)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Bandingkan 2 atau 3 wilayah metropolitan maupun LGA utama berdasarkan visi, ekonomi, biaya hidup, dan akses transportasi.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Analisis Matriks Komparasi">👁️ 0x dianalisis</span>
+      </div>
+
+      <!-- 3 Quick Presets + Col Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-harbour-900/80 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyComparePreset('three_cities')" id="preset-btn-three_cities" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ocean-600 text-white shadow cursor-pointer">
+            Preset 1: Eastern vs Central vs Western City
+          </button>
+          <button onclick="applyComparePreset('cbd_hubs')" id="preset-btn-cbd_hubs" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-950 text-slate-300 border border-slate-700 hover:border-sandstone-500 cursor-pointer">
+            Preset 2: City of Sydney vs Parramatta vs Ryde
+          </button>
+          <button onclick="applyComparePreset('student_life')" id="preset-btn-student_life" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-950 text-slate-300 border border-slate-700 hover:border-sandstone-500 cursor-pointer">
+            Preset 3: Randwick (UNSW) vs Inner West vs Chatswood
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-harbour-950 p-1 rounded-xl border border-slate-800 self-start lg:self-auto">
+          <button onclick="setCompareCols(2)" id="btn-cols-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">2 Kolom</button>
+          <button onclick="setCompareCols(3)" id="btn-cols-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sandstone-500 text-harbour-950 cursor-pointer">3 Kolom</button>
+        </div>
+      </div>
+
+      <!-- Selectors -->
+      <div id="compare-dropdowns-wrap" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-ocean-400 mb-1.5">Wilayah Pembanding 1</label>
+          <select id="cmp-sel-1" onchange="renderCompareTable(true)" class="w-full bg-harbour-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-botanical-400 mb-1.5">Wilayah Pembanding 2</label>
+          <select id="cmp-sel-2" onchange="renderCompareTable(true)" class="w-full bg-harbour-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div id="cmp-box-3">
+          <label class="block text-xs font-bold text-sandstone-400 mb-1.5">Wilayah Pembanding 3</label>
+          <select id="cmp-sel-3" onchange="renderCompareTable(true)" class="w-full bg-harbour-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-left border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR KELAYAKAN HUNIAN & KOTA ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-botanical-400">Rekomendasi Berbasis Preferensi</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Simulator Kelayakan Hunian &amp; Kota Sydney</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Sesuaikan 5 parameter di bawah untuk mendapatkan Top 3 rekomendasi LGA di Sydney beserta estimasi biaya hidup bulanan (AUD &amp; Rupiah).</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Simulasi Hunian Sydney">👁️ 0x simulasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Sliders (5 Cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="font-extrabold text-white text-base">5 Parameter Preferensi Anda</h3>
+            <button onclick="resetSimulator()" class="text-xs font-bold text-sandstone-400 hover:underline cursor-pointer">↺ Reset</button>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">1. Anggaran Sewa Mingguan (Kamar / Unit)</span>
+              <span id="val-sim-rent" class="text-sandstone-400 font-mono">AUD $420 / minggu</span>
+            </div>
+            <input type="range" id="sim-rent" min="250" max="900" step="10" value="420" oninput="runCitySimulator(true)" class="w-full accent-amber-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono"><span>$250 (Hemat)</span><span>$900 (Premium)</span></div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">2. Prioritas Komute Cepat ke Sydney CBD</span>
+              <span id="val-sim-commute" class="text-ocean-400 font-mono">7 / 10</span>
+            </div>
+            <input type="range" id="sim-commute" min="1" max="10" step="1" value="7" oninput="runCitySimulator(true)" class="w-full accent-sky-500 cursor-pointer" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">3. Preferensi Gaya Hidup Utama</label>
+            <select id="sim-lifestyle" onchange="runCitySimulator(true)" class="w-full bg-harbour-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="urban">Urban &amp; Multikultural (Kafe, Bisnis, Nightlife)</option>
+              <option value="beach">Pantai &amp; Pesisir (Surfing, Coastal Walk)</option>
+              <option value="suburban">Suburban Tenang &amp; Ramah Keluarga</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">4. Kebutuhan Akses Kampus / Pusat Kerja</label>
+            <select id="sim-hub" onchange="runCitySimulator(true)" class="w-full bg-harbour-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="cbd">Sydney CBD / USYD / UTS</option>
+              <option value="unsw">UNSW Kensington / Randwick Health</option>
+              <option value="macquarie">Macquarie University / Macquarie Park Tech</option>
+              <option value="west">Parramatta CBD / Western Sydney Univ</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">5. Toleransi Kepadatan Apartemen / Kota</span>
+              <span id="val-sim-density" class="text-botanical-400 font-mono">6 / 10</span>
+            </div>
+            <input type="range" id="sim-density" min="1" max="10" step="1" value="6" oninput="runCitySimulator(true)" class="w-full accent-emerald-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono"><span>1 (Rumah/Taman)</span><span>10 (High-Rise)</span></div>
+          </div>
+        </div>
+
+        <!-- Real-Time Output Panel (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-sandstone-500">
+              <span class="text-[11px] font-bold text-slate-400 uppercase">Estimasi Biaya Hidup / Bulan</span>
+              <div id="sim-out-aud" class="text-2xl sm:text-3xl font-extrabold text-sandstone-400 font-mono mt-1">AUD $2,690</div>
+              <div id="sim-out-idr" class="text-xs text-slate-300 font-mono mt-1">≈ Rp28.245.000 / bulan (kurs Rp10.500)</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-ocean-500">
+              <span class="text-[11px] font-bold text-slate-400 uppercase">Rekomendasi Moda Opal Card</span>
+              <div id="sim-out-transport" class="text-sm sm:text-base font-extrabold text-ocean-400 mt-1.5">Sydney Trains &amp; Metro</div>
+              <div class="text-[11px] text-slate-400 mt-1">Estimasi mingguan ~AUD $40–$50 (cap Opal).</div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <h4 class="text-sm font-extrabold text-white border-b border-slate-800 pb-2">🏆 Top 3 Rekomendasi LGA Paling Cocok</h4>
+            <div id="sim-top3-list" class="space-y-3"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-botanical-500">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-botanical-400 mb-1">💡 Catatan Tata Kota &amp; Strategi Hunian</h4>
+            <p id="sim-out-note" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS STUDI KASUS ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-ocean-400">Evaluasi Pemahaman Geografi &amp; Tata Kota</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kuis Evaluasi 6 Studi Kasus Greater Sydney</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji wawasan Anda tentang sistem LGA, visi Three Cities, peran Parramatta, serta konektivitas transportasi Sydney.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-harbour-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold text-sandstone-400 font-mono">
+            Skor: <span id="quiz-score">0</span> / 6
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-harbour-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-harbour-950 border-t border-slate-800/80 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-bold text-slate-200">SydneyExplorer • Peta Interaktif Wilayah Administratif (LGA), Distrik, &amp; Tata Kelola Greater Sydney</span>
+      <span class="text-slate-500">Edukasi Tata Kota NSW • Visi Three Cities &amp; Sistem Transportasi Opal Card.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL LGA / DISTRIK ==================== -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-harbour-950/85 backdrop-blur-sm p-4">
+    <div class="bg-harbour-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-ocean-600/20 text-ocean-400 border border-ocean-400/35 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+          <p id="modal-subtitle" class="text-xs text-sandstone-400 font-mono mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400 font-mono"></span>
+        <button onclick="closeDetailModal()" class="ocean-gradient text-white font-extrabold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Tutup Profil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ANALITIK BELAJAR ==================== -->
+  <div id="analytics-modal" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-harbour-950/85 backdrop-blur-sm p-4">
+    <div class="bg-harbour-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white">📊 Statistik &amp; Analitik Belajar SydneyExplorer</h3>
+          <p class="text-xs text-slate-400">Riwayat eksplorasi 5 Distrik dan 16 LGA Greater Sydney tersimpan otomatis di peramban Anda.</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Interaksi Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-ocean-400 font-mono mt-1">0</div>
+        </div>
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-base font-extrabold text-sandstone-400 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 21 Target (5D + 16LGA)</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-botanical-400 font-mono mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Distribusi Interaksi per Kategori</h4>
+          <div class="w-52 h-52">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">🏆 Top 5 Materi Terpopuler</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Activity Log Table -->
+      <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">Log Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Waktu</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Wilayah / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer Actions & Inline Reset Confirmation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-botanical-600 hover:bg-botanical-500 text-white text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Data
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/90 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Yakin hapus semua log?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'sydney_explorer_activity_log';
+    const AUD_TO_IDR = 10500;
+
+    // 5 Planning Districts Data
+    const DISTRICTS_DATA = {
+      eastern: {
+        id: 'eastern',
+        filterName: 'Eastern City',
+        name: 'Eastern City District',
+        threeCity: 'Eastern Harbour City',
+        colorClass: 'border-ocean-500',
+        badgeClass: 'bg-ocean-600/25 text-ocean-300 border-ocean-400/35',
+        desc: 'Jantung ekonomi global, keuangan, pariwisata, dan pendidikan tinggi Sydney. Mencakup Sydney CBD, Harbour ikonik, pantai timur (Bondi/Coogee), kawasan kreatif Inner West, hingga gerbang udara internasional (Sydney Airport).',
+        lgas: 'City of Sydney, Waverley, Woollahra, Randwick, Inner West, Bayside, Burwood, Canada Bay, Strathfield.',
+        suburbs: 'Sydney CBD, Bondi, Coogee, Kensington (UNSW), Newtown, Balmain, Mascot, Surry Hills.',
+        transport: 'Central Station, Sydney Metro City, Light Rail L1/L2/L3, Sydney Ferries (Circular Quay), Sydney Airport (T8).'
+      },
+      north: {
+        id: 'north',
+        filterName: 'North District',
+        name: 'North District',
+        threeCity: 'Eastern Harbour City (Koridor Utara)',
+        colorClass: 'border-sky-400',
+        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/35',
+        desc: 'Koridor hijau dan pusat bisnis modern di utara Sydney Harbour Bridge. Terkenal dengan pusat perkantoran North Sydney, kawasan komersial Asia-Pasifik Chatswood, koridor teknologi Macquarie Park, dan pantai utara (Manly).',
+        lgas: 'North Sydney, Willoughby, City of Ryde, Northern Beaches, Lane Cove, Mosman, Ku-ring-gai, Hornsby.',
+        suburbs: 'North Sydney, Chatswood, Macquarie Park, Manly, Dee Why, Lane Cove, Hornsby.',
+        transport: 'Sydney Metro North West & City, T1 North Shore Line, Manly Ferry, B-Line Bus Rapid Transit.'
+      },
+      central: {
+        id: 'central',
+        filterName: 'Central City',
+        name: 'Central City District',
+        threeCity: 'Central River City',
+        colorClass: 'border-sandstone-500',
+        badgeClass: 'bg-sandstone-500/20 text-sandstone-300 border-sandstone-400/35',
+        desc: 'Titik tengah geografis Greater Sydney yang dirancang sebagai CBD kedua (Parramatta). Menjadi magnet utama pertumbuhan penduduk, layanan pemerintahan NSW, kesehatan (Westmead), serta logistik barat.',
+        lgas: 'City of Parramatta, Blacktown City, The Hills Shire, Cumberland City.',
+        suburbs: 'Parramatta, Westmead, Blacktown, Castle Hill, Auburn, Lidcombe, Rhodes/Olympic Park.',
+        transport: 'Parramatta Station (T1/T5), Sydney Metro Northwest, Parramatta Light Rail, F3 Ferry Rivercat.'
+      },
+      south: {
+        id: 'south',
+        filterName: 'South District',
+        name: 'South District',
+        threeCity: 'Eastern Harbour City (Koridor Selatan)',
+        colorClass: 'border-cyan-400',
+        badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/35',
+        desc: 'Wilayah multikultural berdensitas seimbang di selatan Sungai Georges & Botany Bay. Memadukan pusat transportasi Bankstown dengan kawasan pesisir tenang dan taman nasional di Sutherland Shire (Cronulla).',
+        lgas: 'City of Canterbury-Bankstown, Georges River Council, Sutherland Shire Council.',
+        suburbs: 'Bankstown, Campsie, Hurstville, Kogarah, Miranda, Cronulla.',
+        transport: 'T4 Eastern Suburbs & Illawarra Line, T3/Metro Southwest (Bankstown), T8 Airport & South Line.'
+      },
+      western: {
+        id: 'western',
+        filterName: 'Western City',
+        name: 'Western City District',
+        threeCity: 'Western Parkland City',
+        colorClass: 'border-botanical-500',
+        badgeClass: 'bg-botanical-500/20 text-botanical-300 border-botanical-400/35',
+        desc: 'Masa depan ekspansi metropolitan Sydney berbasis Aerotropolis. Menjadi rumah bagi pembangunan Bandara Internasional Western Sydney (Nancy-Bird Walton) di Badgerys Creek serta pintu gerbang menuju pegunungan Blue Mountains.',
+        lgas: 'Liverpool City, Penrith City, Fairfield, Campbelltown, Camden, Blue Mountains, Hawkesbury, Wollondilly.',
+        suburbs: 'Liverpool, Penrith, Cabramatta, Campbelltown, Katoomba (Blue Mountains).',
+        transport: 'Western Sydney Airport Metro (baru), T1 Western Line, T2/T5/T8 South-West Lines, M7/M4 Motorways.'
+      }
+    };
+
+    // 16 Authentic LGAs Catalog
+    const LGA_LIST = [
+      {
+        id: 'city-of-sydney',
+        name: 'City of Sydney',
+        district: 'Eastern City',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Sydney CBD, Surry Hills, Ultimo, Haymarket, Pyrmont, Zetland',
+        uniOrHub: 'UTS, University of Sydney (USYD), Darling Harbour, Opera House',
+        rentWeekly: 580,
+        commuteScore: 10,
+        lifestyle: 'urban',
+        hubTag: 'cbd',
+        density: 10,
+        summary: 'Jantung finansial, bisnis, pariwisata, dan pusat kota utama Australia dengan densitas apartemen tertinggi.',
+        aspek1: 'City of Sydney adalah LGA pusat yang menaungi Sydney CBD, Chinatown (Haymarket), serta inner-city suburbs seperti Surry Hills dan Zetland. Dikenal karena standar tata kota berkelanjutan dan jalur sepeda terlindungi.',
+        aspek2: 'Pusat perbankan Australia, kantor pusat multinasional, ekosistem teknologi Tech Central, serta dua universitas besar: University of Sydney (USYD) dan University of Technology Sydney (UTS).',
+        aspek3: 'Paling terhubung di seluruh NSW: Central Station (hub kereta nasional/regional), Sydney Metro, Light Rail L1/L2/L3, dan dermaga feri ikonik Circular Quay.',
+        aspek4: 'Sangat hidup dan multikultural, namun biaya sewa tertinggi. Sangat populer bagi mahasiswa Indonesia di USYD/UTS dan komunitas Asia Tenggara di kawasan Haymarket & Ultimo.'
+      },
+      {
+        id: 'waverley',
+        name: 'Waverley Council (Bondi)',
+        district: 'Eastern City',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Bondi Beach, Bondi Junction, Bronte, Tamarama',
+        uniOrHub: 'Bondi Beach Coastal Precinct, Westfield Bondi Junction',
+        rentWeekly: 620,
+        commuteScore: 8,
+        lifestyle: 'beach',
+        hubTag: 'cbd',
+        density: 8,
+        summary: 'LGA pesisir paling ikonik di Australia yang terkenal dengan Bondi Beach dan pusat perbelanjaan Bondi Junction.',
+        aspek1: 'Terletak di pinggir Samudra Pasifik di timur Sydney CBD. Waverley memiliki luas wilayah relatif kecil namun sangat padat pengunjung dan wisatawan mancanegara.',
+        aspek2: 'Ekonomi berbasis pariwisata global, hospitality, gaya hidup sehat, ritel premium di Westfield Bondi Junction, serta ekonomi kreatif pesisir.',
+        aspek3: 'Stasiun Bondi Junction menjadi titik akhir jalur kereta T4 Eastern Suburbs; terhubung bus ekspres langsung ke Pantai Bondi dan jalur jalan kaki pesisir Bondi–Coogee.',
+        aspek4: 'Cocok bagi pencinta pantai, surfing, dan gaya hidup aktif luar ruang. Harga sewa termasuk sangat tinggi dan sangat kompetitif.'
+      },
+      {
+        id: 'woollahra',
+        name: 'Woollahra Municipal Council',
+        district: 'Eastern City',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Double Bay, Paddington, Vaucluse, Woollahra, Rose Bay',
+        uniOrHub: 'Double Bay Marina, Heritage Terraces Paddington',
+        rentWeekly: 680,
+        commuteScore: 8,
+        lifestyle: 'beach',
+        hubTag: 'cbd',
+        density: 5,
+        summary: 'Kawasan hunian mewah bersejarah di tepi Sydney Harbour dengan butik, galeri seni, dan teluk tenang.',
+        aspek1: 'Salah satu LGA paling prestisius di Australia dengan arsitektur era Victoria yang dilestarikan ketat, taman tepi teluk, dan pemandangan langsung ke Harbour Bridge.',
+        aspek2: 'Didominasi jasa profesional butik, galeri seni, kuliner kelas atas di Double Bay, serta sektor properti bernilai tinggi.',
+        aspek3: 'Terhubung melalui Stasiun Edgecliff (T4), layanan feri cepat dari Rose Bay & Double Bay ke Circular Quay, serta jalur bus sepanjang New South Head Road.',
+        aspek4: 'Lingkungan sangat tenang, hijau, dan eksklusif. Kurang umum untuk anggaran pelajar, namun populer bagi ekspatriat eksekutif dan keluarga mapan.'
+      },
+      {
+        id: 'randwick',
+        name: 'Randwick City Council',
+        district: 'Eastern City',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Kensington, Randwick, Coogee, Maroubra, Kingsford',
+        uniOrHub: 'UNSW Sydney (Kensington), Prince of Wales Hospital, Coogee Beach',
+        rentWeekly: 460,
+        commuteScore: 8,
+        lifestyle: 'beach',
+        hubTag: 'unsw',
+        density: 7,
+        summary: 'Pusat pendidikan, kesehatan, dan pantai timur yang menjadi salah satu rumah terbesar mahasiswa Indonesia di Sydney.',
+        aspek1: 'Randwick membentang dari batas kota di Kensington hingga garis pantai Coogee dan Maroubra. Menggabungkan suasana kampus internasional dengan pantai timur yang santai.',
+        aspek2: 'Didorong oleh Randwick Health & Innovation Precinct (rumah sakit besar + riset medis) dan kampus utama University of New South Wales (UNSW).',
+        aspek3: 'Sangat terbantu dengan jalur Light Rail L2 (Randwick) dan L3 (Kingsford) yang langsung menghubungkan UNSW ke Central Station dan Circular Quay.',
+        aspek4: 'Kawasan Kingsford & Kensington sangat terkenal dengan banyaknya restoran Indonesia (makanan khas Nusantara & toko Asia). Favorit nomor satu mahasiswa Indonesia di Sydney.'
+      },
+      {
+        id: 'inner-west',
+        name: 'Inner West Council',
+        district: 'Eastern City',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Newtown, Balmain, Marrickville, Leichhardt, Ashfield, Petersham',
+        uniOrHub: 'Distrik Seni Newtown, Little Italy Leichhardt, Brewery Trail Marrickville',
+        rentWeekly: 430,
+        commuteScore: 9,
+        lifestyle: 'urban',
+        hubTag: 'cbd',
+        density: 7,
+        summary: 'Kawasan urban bohemian, seni, musik independen, dan kuliner beragam tepat di barat daya Sydney CBD.',
+        aspek1: 'Dibentuk dari penggabungan council Ashfield, Leichhardt, dan Marrickville. Sangat dihargai karena keragaman budaya dan komunitas kreatifnya.',
+        aspek2: 'Ekonomi kafe independen, produksi makanan/minuman artisanal, industri kreatif, musik, dan ritel vintage di King Street Newtown.',
+        aspek3: 'Dilayani sangat padat oleh kereta jalur T1, T2, T3, Light Rail L1 (Dulwich Hill–Central), serta bus lintas kota sepanjang Parramatta Road.',
+        aspek4: 'Sangat digemari mahasiswa (dekat USYD), seniman, dan pekerja muda karena harga sewa relatif lebih bersahabat dibanding Eastern Suburbs dengan akses super cepat ke CBD.'
+      },
+      {
+        id: 'bayside',
+        name: 'Bayside Council',
+        district: 'Eastern City',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Mascot, Botany, Rockdale, Brighton-Le-Sands, Wolli Creek',
+        uniOrHub: 'Sydney Airport (Internasional & Domestik), Port Botany',
+        rentWeekly: 440,
+        commuteScore: 8,
+        lifestyle: 'urban',
+        hubTag: 'cbd',
+        density: 8,
+        summary: 'Gerbang udara dan laut internasional Sydney yang bertumbuh pesat dengan hunian apartemen modern.',
+        aspek1: 'Meliputi tepian Botany Bay dari Mascot/Botany hingga Brighton-Le-Sands dan Rockdale. Menggabungkan fungsi logistik nasional dengan hunian modern di Wolli Creek & Mascot.',
+        aspek2: 'Pusat aviasi dan kargo terbesar Australia: Bandara Internasional Kingsford Smith dan pelabuhan peti kemas Port Botany.',
+        aspek3: 'Jalur kereta T8 Airport & South Line (ke CBD hanya ~10–15 menit dari Mascot/Wolli Creek) serta jalur T4 dari Rockdale.',
+        aspek4: 'Banyak dipilih pekerja aviasi, pelajar yang ingin apartemen baru dekat bandara dan CBD, serta keluarga dengan akses pantai Botany Bay.'
+      },
+      {
+        id: 'north-sydney',
+        name: 'North Sydney Council',
+        district: 'North District',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'North Sydney, Kirribilli, Milsons Point, Neutral Bay, Crows Nest',
+        uniOrHub: 'North Sydney CBD, Luna Park, North Sydney Oval',
+        rentWeekly: 510,
+        commuteScore: 9,
+        lifestyle: 'urban',
+        hubTag: 'cbd',
+        density: 8,
+        summary: 'Distrik bisnis utama tepat di seberang Sydney Harbour Bridge dengan pemandangan pelabuhan ikonik.',
+        aspek1: 'Terletak tepat di utara jembatan Harbour Bridge. Menggabungkan gedung perkantoran modern dengan suburb tepi laut yang asri dan bersejarah seperti Kirribilli.',
+        aspek2: 'Pusat kantor regional periklanan, teknologi, keuangan, dan asuransi—dikenal sebagai konsentrasi perkantoran terbesar kedua setelah Sydney CBD di masa lalu.',
+        aspek3: 'Terhubung langsung oleh jalur kereta T1 North Shore dan stasiun baru Sydney Metro Victoria Cross & Crows Nest (hanya 3–5 menit ke Barangaroo/CBD).',
+        aspek4: 'Bersih, aman, pemandangan kota sangat indah, dengan biaya sewa menengah-atas yang sedikit lebih tenang dari CBD.'
+      },
+      {
+        id: 'willoughby',
+        name: 'Willoughby City Council (Chatswood)',
+        district: 'North District',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Chatswood, Artarmon, Willoughby, Castlecrag',
+        uniOrHub: 'Chatswood Central Business Hub, The Concourse Arts Centre',
+        rentWeekly: 460,
+        commuteScore: 8,
+        lifestyle: 'urban',
+        hubTag: 'macquarie',
+        density: 8,
+        summary: 'Pusat komersial, kuliner Asia kelas atas, dan simpul transit utama Sydney di kawasan Lower North Shore.',
+        aspek1: 'Pusat administrasinya berada di Chatswood, salah satu town centre paling sibuk dan sukses di Sydney dengan perpaduan apartemen pencakar langit dan rumah taman.',
+        aspek2: 'Ekonomi jasa korporat, pusat perbelanjaan ritel besar (Westfield Chatswood & Chatswood Chase), serta pusat media di Artarmon.',
+        aspek3: 'Simpul emas transportasi: pertemuan antara Sydney Metro North West & City dan jalur kereta T1 North Shore (cepat ke CBD maupun Macquarie Park).',
+        aspek4: 'Sangat ramah keluarga dan sangat populer di kalangan komunitas Asia Timur & Indonesia berkat sekolah unggulan serta pilihan restoran/supermarket Asia terlengkap di utara.'
+      },
+      {
+        id: 'ryde',
+        name: 'City of Ryde',
+        district: 'North District',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Macquarie Park, Ryde, Eastwood, Meadowbank, Gladesville',
+        uniOrHub: 'Macquarie University, Macquarie Park Innovation District (Silicon Valley NSW)',
+        rentWeekly: 410,
+        commuteScore: 7,
+        lifestyle: 'suburban',
+        hubTag: 'macquarie',
+        density: 6,
+        summary: 'Pusat inovasi teknologi, farmasi, dan kampus besar yang dijuluki “Silicon Valley”-nya New South Wales.',
+        aspek1: 'Terletak strategis di tepi utara Sungai Parramatta, menjadi jembatan penghubung antara kawasan utara (Chatswood) dan barat (Parramatta).',
+        aspek2: 'Macquarie Park menampung kantor pusat Microsoft Australia, Optus, Sony, Cochlear, serta berbagai perusahaan farmasi dan riset kesehatan.',
+        aspek3: 'Dilayani 3 stasiun Sydney Metro (Macquarie University, Macquarie Park, North Ryde), jalur kereta T9 (Eastwood/West Ryde), dan feri Meadowbank.',
+        aspek4: 'Pilihan utama mahasiswa Macquarie University dan pekerja IT. Suburb Eastwood juga sangat terkenal sebagai surga kuliner & bahan makanan Asia.'
+      },
+      {
+        id: 'northern-beaches',
+        name: 'Northern Beaches Council',
+        district: 'North District',
+        threeCity: 'Eastern Harbour City',
+        suburbs: 'Manly, Dee Why, Brookvale, Mona Vale, Palm Beach',
+        uniOrHub: 'Manly Beach, Manly Corso, Warringah Mall',
+        rentWeekly: 490,
+        commuteScore: 5,
+        lifestyle: 'beach',
+        hubTag: 'cbd',
+        density: 4,
+        summary: 'Semenanjung pantai panjang nan asri yang menawarkan kualitas hidup santai terbaik di utara Sydney.',
+        aspek1: 'Dibentuk dari penggabungan council Manly, Warringah, dan Pittwater. Membentang lebih dari 30 km garis pantai dari Manly hingga Palm Beach.',
+        aspek2: 'Ekonomi lokal berbasis pariwisata pesisir, ritel regional (Warringah Mall), industri bir kreatif di Brookvale, dan usaha kecil mandiri.',
+        aspek3: 'Tidak dilayani jalur kereta berat; mengandalkan Manly Ferry yang ikonik (30 menit ke Circular Quay) serta bus cepat B-Line (Mona Vale–Wynyard).',
+        aspek4: 'Cocok bagi pencinta alam, olahraga air, dan suasana liburan sepanjang tahun yang tidak terlalu terburu-buru menuju CBD.'
+      },
+      {
+        id: 'parramatta',
+        name: 'City of Parramatta',
+        district: 'Central City',
+        threeCity: 'Central River City',
+        suburbs: 'Parramatta, Westmead, Epping, Wentworth Point, Sydney Olympic Park',
+        uniOrHub: 'Parramatta Square, Western Sydney University, Westmead Health Precinct',
+        rentWeekly: 390,
+        commuteScore: 7,
+        lifestyle: 'urban',
+        hubTag: 'west',
+        density: 8,
+        summary: 'CBD Kedua Sydney (Central River City) yang sedang mengalami lonjakan pembangunan gedung, metro, dan lapangan kerja.',
+        aspek1: 'Merupakan pusat geografis sesungguhnya Greater Sydney dan permukiman tertua kedua di Australia. Kini menjadi titik fokus utama desentralisasi pemerintah NSW.',
+        aspek2: 'Pusat pemerintahan NSW, perbankan & kantor regional, kompleks kesehatan raksasa Westmead, serta hiburan olahraga di Sydney Olympic Park.',
+        aspek3: 'Hub transportasi utama: T1/T5 Trains, layanan Parramatta Light Rail baru, F3 Parramatta Rivercat Ferry, dan proyek Sydney Metro West.',
+        aspek4: 'Biaya sewa jauh lebih terjangkau dari Eastern City dengan kualitas apartemen baru yang modern. Sangat multikultural dan strategis bagi pekerja maupun mahasiswa WSU.'
+      },
+      {
+        id: 'blacktown',
+        name: 'Blacktown City Council',
+        district: 'Central City',
+        threeCity: 'Central River City',
+        suburbs: 'Blacktown, Mount Druitt, Seven Hills, Marsden Park, Rouse Hill (sebagian)',
+        uniOrHub: 'Westpoint Blacktown, Sydney Zoo, Marsden Park Industrial',
+        rentWeekly: 330,
+        commuteScore: 5,
+        lifestyle: 'suburban',
+        hubTag: 'west',
+        density: 4,
+        summary: 'LGA berpenduduk terbesar di NSW dengan lahan perumahan luas dan koridor pertumbuhan logistik barat.',
+        aspek1: 'Salah satu pemerintahan lokal terbesar di Australia dari sisi populasi (±400.000+ jiwa). Didominasi perumahan keluarga tapak dan kawasan pengembangan baru.',
+        aspek2: 'Ritel regional, pergudangan/logistik skala besar di sepanjang jalan tol M7, layanan kesehatan, serta manufaktur ringan.',
+        aspek3: 'Dilayani jalur kereta T1 Western Line dan T5 Cumberland Line, serta akses dekat ke Sydney Metro Northwest (Tallawong/Rouse Hill).',
+        aspek4: 'Salah satu pilihan paling ramah kantong di Central City bagi keluarga besar atau pekerja logistik yang memprioritaskan rumah bertaman.'
+      },
+      {
+        id: 'hills-shire',
+        name: 'The Hills Shire',
+        district: 'Central City',
+        threeCity: 'Central River City',
+        suburbs: 'Castle Hill, Baulkham Hills, Bella Vista, Kellyville, Rouse Hill',
+        uniOrHub: 'Norwest Business Park, Castle Towers',
+        rentWeekly: 390,
+        commuteScore: 5,
+        lifestyle: 'suburban',
+        hubTag: 'macquarie',
+        density: 4,
+        summary: 'Dikenal sebagai “Garden Shire” — kawasan suburban modern, sangat hijau, aman, dan berorientasi keluarga.',
+        aspek1: 'Wilayah perbukitan hijau di barat laut Sydney yang mengalami transformasi besar berkat hadirnya jalur transportasi otomatis Sydney Metro Northwest.',
+        aspek2: 'Didukung oleh kawasan perkantoran modern Norwest Business Park, ritel skala besar (Castle Towers & Rouse Hill Town Centre), serta jasa profesional.',
+        aspek3: 'Dilayani langsung oleh jaringan kereta cepat tanpa masinis Sydney Metro (Bella Vista, Norwest, Castle Hill, Kellyville, Tallawong).',
+        aspek4: 'Sangat diminati keluarga mapan karena lingkungan bersih, sekolah negeri peringkat atas, dan ruang terbuka hijau yang melimpah.'
+      },
+      {
+        id: 'canterbury-bankstown',
+        name: 'City of Canterbury-Bankstown',
+        district: 'South District',
+        threeCity: 'Eastern Harbour City (Koridor Selatan)',
+        suburbs: 'Bankstown, Campsie, Lakemba, Punchbowl, Belmore',
+        uniOrHub: 'Bankstown Airport, WSU Bankstown City Campus',
+        rentWeekly: 340,
+        commuteScore: 6,
+        lifestyle: 'urban',
+        hubTag: 'west',
+        density: 6,
+        summary: 'Salah satu LGA paling multikultural di Australia yang tengah ditingkatkan lewat proyek konversi jalur Metro Southwest.',
+        aspek1: 'LGA hasil merger City of Canterbury dan City of Bankstown dengan populasi besar dan keberagaman lebih dari 120 kebangsaan.',
+        aspek2: 'Penerbangan umum di Bankstown Airport, logistik/manufaktur menengah, perdagangan makanan etnis, serta kampus vertikal baru WSU di Bankstown.',
+        aspek3: 'Sedang menikmati proyek strategis konversi jalur kereta T3 menjadi Sydney Metro Southwest yang akan memangkas waktu tempuh ke CBD secara drastis.',
+        aspek4: 'Biaya sewa sangat terjangkau dengan akses kuliner Timur Tengah & Asia yang terkenal (termasuk makanan halal yang sangat melimpah).'
+      },
+      {
+        id: 'sutherland-shire',
+        name: 'Sutherland Shire Council (Cronulla)',
+        district: 'South District',
+        threeCity: 'Eastern Harbour City (Koridor Selatan)',
+        suburbs: 'Cronulla, Miranda, Sutherland, Caringbah, Kirrawee',
+        uniOrHub: 'Cronulla Beach, Royal National Park, Westfield Miranda',
+        rentWeekly: 410,
+        commuteScore: 5,
+        lifestyle: 'beach',
+        hubTag: 'cbd',
+        density: 4,
+        summary: 'Kawasan pesisir santai dan taman nasional alami di ujung selatan Sydney yang dijuluki “The Shire”.',
+        aspek1: 'Berbatasan langsung dengan Royal National Park (taman nasional tertua kedua di dunia) di selatan dan Samudra Pasifik di timur.',
+        aspek2: 'Didominasi jasa lokal, perdagangan ritel di Westfield Miranda, pariwisata pantai Cronulla, dan industri konstruksi.',
+        aspek3: 'Dilayani secara baik oleh jalur kereta T4 Eastern Suburbs & Illawarra Line yang langsung tembus ke Central, Town Hall, hingga Bondi Junction.',
+        aspek4: 'Lingkungan sangat tenang, berorientasi keluarga dan aktivitas luar ruang (hiking, pantai, bersepeda) dengan harga sewa jauh di bawah Bondi/Manly.'
+      },
+      {
+        id: 'liverpool-penrith',
+        name: 'Liverpool & Penrith City Councils',
+        district: 'Western City',
+        threeCity: 'Western Parkland City',
+        suburbs: 'Liverpool, Badgerys Creek, Penrith, St Marys, Jordan Springs',
+        uniOrHub: 'Western Sydney Airport (Aerotropolis), Nepean River, Blue Mountains Gateway',
+        rentWeekly: 310,
+        commuteScore: 4,
+        lifestyle: 'suburban',
+        hubTag: 'west',
+        density: 3,
+        summary: 'Dua pilar utama Western Parkland City yang menggerakkan proyek Aerotropolis Bandara Western Sydney.',
+        aspek1: 'Mewakili koridor utama pertumbuhan masa depan Sydney Barat: Liverpool (pusat layanan & kesehatan selatan-barat) dan Penrith (pintu gerbang Blue Mountains di kaki bukit barat).',
+        aspek2: 'Proyek infrastruktur terbesar NSW saat ini: Bandara Internasional Western Sydney (Nancy-Bird Walton) di Badgerys Creek, kota baru Bradfield, serta industri logistik & kedirgantaraan.',
+        aspek3: 'Terhubung melalui jalur kereta T1 Western (Penrith), T2/T5 (Liverpool), jalan tol M7/M4, serta proyek jalur kereta Sydney Metro – Western Sydney Airport.',
+        aspek4: 'Paling terjangkau untuk menyewa rumah luas di Greater Sydney dengan potensi pertumbuhan nilai ekonomi dan lapangan kerja jangka panjang yang sangat besar.'
+      }
+    ];
+
+    const COMPARE_DATA = {
+      dist_eastern: {
+        title: 'Eastern City District',
+        badge: 'Three Cities: Harbour',
+        headerBg: 'bg-ocean-700',
+        values: [
+          'Eastern Harbour City (Jantung Metropolitan)',
+          'Keuangan global, teknologi, pariwisata, pendidikan (USYD/UTS/UNSW), bandara internasional.',
+          'Tinggi – Sangat Tinggi (AUD $430–$680+/mgg)',
+          'Terlengkap: Central Station, Metro, Light Rail L1/L2/L3, Ferries, Sydney Airport.',
+          'Paling padat dan dinamis (high-rise & heritage terrace).',
+          'Eksekutif global, mahasiswa kampus utama, pencinta pantai timur & urban.'
+        ]
+      },
+      dist_central: {
+        title: 'Central City District',
+        badge: 'Three Cities: River',
+        headerBg: 'bg-sandstone-600',
+        values: [
+          'Central River City (CBD Kedua Sydney)',
+          'Pemerintahan NSW, kesehatan (Westmead), logistik barat, bisnis regional.',
+          'Menengah (AUD $330–$420/mgg)',
+          'Sangat kuat: Parramatta Station, Light Rail, Rivercat Ferry, Metro NW & Metro West.',
+          'Transisi cepat: high-rise di Parramatta & perumahan keluarga di pinggiran.',
+          'Keluarga, pekerja pemerintahan/kesehatan, mahasiswa WSU, pencari hunian modern.'
+        ]
+      },
+      dist_western: {
+        title: 'Western City District',
+        badge: 'Three Cities: Parkland',
+        headerBg: 'bg-botanical-600',
+        values: [
+          'Western Parkland City (Kota Aerotropolis)',
+          'Bandara Western Sydney, industri maju, logistik, ruang hijau & pariwisata Blue Mountains.',
+          'Terjangkau (AUD $260–$350/mgg)',
+          'Sedang dibangun besar: Metro Bandara Western Sydney, T1/T2/T5/T8 Trains, M4/M7.',
+          'Rendah – Luas (dominasi rumah tapak & lahan hijau).',
+          'Keluarga yang butuh rumah luas, pekerja industri/aviasi, investasi jangka panjang.'
+        ]
+      }
+    };
+
+    // Merge 16 LGAs into COMPARE_DATA
+    LGA_LIST.forEach(lga => {
+      COMPARE_DATA[lga.id] = {
+        title: lga.name,
+        badge: lga.district,
+        headerBg: lga.district === 'Eastern City' ? 'bg-ocean-700' : lga.district === 'Central City' ? 'bg-sandstone-600' : lga.district === 'North District' ? 'bg-sky-700' : lga.district === 'South District' ? 'bg-cyan-700' : 'bg-botanical-600',
+        values: [
+          lga.threeCity,
+          lga.uniOrHub,
+          `± AUD $${lga.rentWeekly} / minggu`,
+          lga.aspek3.split('.')[0] + '.',
+          lga.density >= 8 ? 'Tinggi (Dominasi Apartemen)' : lga.density >= 5 ? 'Sedang (Campuran)' : 'Rendah (Suburban/Pantai)',
+          lga.aspek4.split('.')[0] + '.'
+        ]
+      };
+    });
+
+    const COMPARE_PARAM_LABELS = [
+      '1. Visi Three Cities',
+      '2. Karakter Ekonomi & Landmark',
+      '3. Biaya Sewa Relatif',
+      '4. Akses Transportasi Utama',
+      '5. Populasi & Kepadatan',
+      '6. Cocok Untuk'
+    ];
+
+    // 6 Quiz Questions
+    const QUIZ_CASES = [
+      {
+        q: '1. Bagaimana sistem pemerintahan lokal di Greater Sydney terstruktur secara administratif?',
+        options: [
+          'Terbagi ke dalam puluhan Local Government Areas (LGA / Council) mandiri seperti City of Sydney, Parramatta, dan Randwick, bukan dipimpin satu wali kota tunggal untuk seluruh metropolis',
+          'Seluruh wilayah dari Bondi hingga Blue Mountains dipimpin oleh satu kantor balai kota tunggal',
+          'Sydney dibagi menjadi 50 negara bagian terpisah',
+          'Tidak memiliki pemerintahan lokal di tingkat suburb'
+        ],
+        answer: 0,
+        explain: 'Greater Sydney terdiri dari 33 Local Government Areas (LGA) yang dikelompokkan dalam 5 Distrik Perencanaan oleh Pemerintah NSW untuk menyeimbangkan pembangunan.'
+      },
+      {
+        q: '2. Dalam visi perencanaan tata ruang metropolitan "Three Cities" Greater Sydney, wilayah mana yang ditetapkan sebagai "Central River City" atau CBD kedua?',
+        options: [
+          'City of Parramatta (Central City District)',
+          'Waverley Council (Bondi Beach)',
+          'Sutherland Shire (Cronulla)',
+          'Northern Beaches (Manly)'
+        ],
+        answer: 0,
+        explain: 'Parramatta berada di titik tengah geografis Greater Sydney dan dikembangkan sebagai Central River City untuk mendekatkan lapangan kerja, rumah sakit, dan kampus bagi warga barat Sydney.'
+      },
+      {
+        q: '3. Seorang mahasiswa baru dari Indonesia diterima di UNSW (University of New South Wales) dan ingin tinggal di dekat kampus dengan akses mudah ke restoran Indonesia serta pantai timur. LGA mana yang paling tepat?',
+        options: [
+          'Randwick City Council (suburb Kensington / Kingsford / Coogee)',
+          'Penrith City Council di kaki Blue Mountains',
+          'Blacktown City Council',
+          'The Hills Shire'
+        ],
+        answer: 0,
+        explain: 'Randwick City Council menaungi kampus utama UNSW Kensington, kawasan Kingsford yang terkenal dengan kuliner Indonesia, serta Pantai Coogee.'
+      },
+      {
+        q: '4. Mengapa City of Ryde (khususnya suburb Macquarie Park) sering dijuluki sebagai “Silicon Valley”-nya New South Wales?',
+        options: [
+          'Karena menjadi pusat inovasi teknologi, kantor pusat perusahaan global (seperti Microsoft Australia, Optus, Sony), farmasi, serta terhubung langsung dengan Macquarie University melalui jalur Sydney Metro',
+          'Karena merupakan pusat pertambangan emas terbesar di Sydney',
+          'Karena tidak memiliki akses transportasi kereta sama sekali',
+          'Karena lokasinya berada di tengah Laut Tasman'
+        ],
+        answer: 0,
+        explain: 'Macquarie Park adalah salah satu koridor bisnis teknologi dan riset terbesar di Australia yang terintegrasi penuh dengan jalur kereta otomatis Sydney Metro.'
+      },
+      {
+        q: '5. Proyek infrastruktur raksasa apa yang menjadi pendorong utama transformasi "Western Parkland City" (Liverpool, Penrith, dan sekitarnya)?',
+        options: [
+          'Pembangunan Bandara Internasional Western Sydney (Nancy-Bird Walton) di Badgerys Creek beserta kota baru Aerotropolis dan jalur kereta Metro Bandara',
+          'Pemindahan Sydney Opera House ke Parramatta',
+          'Penutupan Sydney Harbour Bridge untuk pejalan kaki',
+          'Penggabungan seluruh pantai timur menjadi satu pulau buatan'
+        ],
+        answer: 0,
+        explain: 'Bandara Internasional Western Sydney di Badgerys Creek menciptakan pusat ekonomi Aerotropolis baru yang akan menyerap ratusan ribu lapangan kerja di barat Sydney.'
+      },
+      {
+        q: '6. Jika Anda ingin tinggal di kawasan Northern Beaches (Manly) dan bekerja di Sydney CBD, dua moda transportasi publik utama (Opal Card) apa yang menjadi andalan utama karena belum adanya jalur kereta berat?',
+        options: [
+          'Manly Ferry menuju Circular Quay dan bus cepat B-Line menuju Wynyard',
+          'Light Rail L2 Randwick dan kereta bandara T8',
+          'Parramatta Rivercat F3 dan kereta menuju Blue Mountains',
+          'Taksi udara pribadi saja'
+        ],
+        answer: 0,
+        explain: 'Northern Beaches mengandalkan Manly Ferry yang ikonik (melintasi Sydney Harbour) serta koridor bus cepat B-Line karena wilayah semenanjung ini tidak memiliki jalur kereta berat.'
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+     * STATE & ANALYTICS (LOCALSTORAGE)
+     * ------------------------------------------------------------------- */
+    let activityLog = [];
+    let currentDistrictId = 'eastern';
+    let currentLGAFilter = 'Semua';
+    let compareColCount = 3;
+    let quizAnswers = {};
+    let analyticsChart = null;
+
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) activityLog = parsed;
+        }
+      } catch (e) {
+        activityLog = [];
+      }
+    }
+
+    function saveLog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      } catch (e) {
+        console.warn('Gagal menyimpan log:', e);
+      }
+      updateAllCounters();
+    }
+
+    function trackEvent(category, label, showToastMsg = true) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 250) activityLog.pop();
+      saveLog();
+      if (showToastMsg) showToast(`Tercatat: ${label}`);
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(i => i.label === label).length;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 3) container.removeChild(container.firstChild);
+
+      const el = document.createElement('div');
+      el.className = 'bg-harbour-950/95 border border-ocean-500/50 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xl transition-all duration-300';
+      el.textContent = `✓ ${msg}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 1800);
+    }
+
+    function updateAllCounters() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      const tabMap = {
+        peta: 'Tab: Peta & 5 Distrik',
+        lga: 'Tab: 16 LGA Utama',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Kota',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([id, lbl]) => {
+        const badge = document.getElementById(`badge-tab-${id}`);
+        if (badge) badge.textContent = getCountByLabel(lbl);
+      });
+
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        el.textContent = `👁️ ${getCountByLabel(key)}x dipelajari`;
+      });
+
+      // Refresh inspector count
+      const d = DISTRICTS_DATA[currentDistrictId];
+      if (d) {
+        const ic = document.getElementById('insp-count');
+        if (ic) ic.textContent = `👁️ ${getCountByLabel(d.name)}x dipelajari`;
+      }
+    }
+
+    /* -------------------------------------------------------------------
+     * NAVIGATION
+     * ------------------------------------------------------------------- */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-ocean-600', 'text-white');
+        btn.classList.add('bg-harbour-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-harbour-900', 'text-slate-300');
+        activeBtn.classList.add('bg-ocean-600', 'text-white');
+      }
+
+      const tabNames = {
+        peta: 'Tab: Peta & 5 Distrik',
+        lga: 'Tab: 16 LGA Utama',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Kota',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackEvent('Navigasi', tabNames[tabId], false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 1: SVG MAP & 5 DISTRICTS
+     * ------------------------------------------------------------------- */
+    function previewDistrict(id) {
+      const d = DISTRICTS_DATA[id];
+      if (!d) return;
+      updateInspectorUI(d);
+    }
+
+    function selectDistrict(id, shouldTrack = true) {
+      currentDistrictId = id;
+      const d = DISTRICTS_DATA[id];
+      if (!d) return;
+
+      document.querySelectorAll('.district-path').forEach(p => {
+        p.classList.remove('active-district');
+        p.setAttribute('stroke-width', '2');
+      });
+      const activePath = document.getElementById(`svg-${id}`);
+      if (activePath) {
+        activePath.classList.add('active-district');
+      }
+
+      document.querySelectorAll('.pill-dist').forEach(btn => {
+        if (btn.getAttribute('data-pill') === id) {
+          btn.className = 'pill-dist px-3 py-1.5 rounded-xl text-xs font-bold bg-ocean-600 text-white cursor-pointer';
+        } else {
+          btn.className = 'pill-dist px-3 py-1.5 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer';
+        }
+      });
+
+      updateInspectorUI(d);
+      if (shouldTrack) trackEvent('Distrik Sydney', d.name);
+    }
+
+    function updateInspectorUI(d) {
+      document.getElementById('insp-three-city').textContent = d.threeCity;
+      document.getElementById('insp-three-city').className = `inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border mb-1.5 ${d.badgeClass}`;
+      document.getElementById('insp-name').textContent = d.name;
+      document.getElementById('insp-count').textContent = `👁️ ${getCountByLabel(d.name)}x dipelajari`;
+      document.getElementById('insp-desc').textContent = d.desc;
+      document.getElementById('insp-lgas').textContent = d.lgas;
+      document.getElementById('insp-suburbs').textContent = d.suburbs;
+      document.getElementById('insp-transport').textContent = d.transport;
+
+      const cta = document.getElementById('insp-cta-btn');
+      cta.textContent = `Lihat Semua LGA di ${d.filterName} →`;
+      cta.setAttribute('onclick', `jumpToDistrictLGA('${d.filterName}')`);
+    }
+
+    function jumpToDistrictLGA(districtName) {
+      switchTab('lga');
+      currentLGAFilter = districtName;
+      document.querySelectorAll('.lga-filter-btn').forEach(btn => {
+        if (btn.textContent.includes(districtName)) {
+          btn.className = 'lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ocean-600 text-white cursor-pointer';
+        } else {
+          btn.className = 'lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer';
+        }
+      });
+      renderLGACatalog();
+    }
+
+    function renderDistrictCards() {
+      const grid = document.getElementById('districts-grid');
+      grid.innerHTML = Object.values(DISTRICTS_DATA).map(d => `
+        <div onclick="selectDistrict('${d.id}', true); document.getElementById('sydney-svg-map').scrollIntoView({behavior:'smooth', block:'center'});" class="glass-card border-t-4 ${d.colorClass} rounded-2xl p-4 flex flex-col justify-between space-y-3 hover:border-sandstone-400 transition cursor-pointer group">
+          <div>
+            <span class="text-[10px] font-mono text-slate-400 block mb-1" data-count-key="${d.name}">👁️ ${getCountByLabel(d.name)}x dipelajari</span>
+            <h4 class="font-extrabold text-white text-sm group-hover:text-ocean-400 transition">${d.name}</h4>
+            <span class="text-[10px] font-semibold text-sandstone-400 block mt-0.5 mb-2">${d.threeCity}</span>
+            <p class="text-[11px] text-slate-300 line-clamp-3 leading-relaxed">${d.desc}</p>
+          </div>
+          <span class="text-[11px] font-bold text-ocean-400 group-hover:underline">Sorot di Peta →</span>
+        </div>
+      `).join('');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 2: KATALOG 16 LGA UTAMA
+     * ------------------------------------------------------------------- */
+    function setLGAFilter(cat) {
+      currentLGAFilter = cat;
+      document.querySelectorAll('.lga-filter-btn').forEach(btn => {
+        btn.className = 'lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-900 text-slate-300 border border-slate-700 hover:bg-harbour-800 cursor-pointer';
+      });
+      event.target.className = 'lga-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ocean-600 text-white cursor-pointer';
+      renderLGACatalog();
+    }
+
+    function renderLGACatalog() {
+      const q = (document.getElementById('lga-search').value || '').toLowerCase();
+      const filtered = LGA_LIST.filter(lga => {
+        const matchDist = currentLGAFilter === 'Semua' || lga.district === currentLGAFilter;
+        const matchQ =
+          lga.name.toLowerCase().includes(q) ||
+          lga.suburbs.toLowerCase().includes(q) ||
+          lga.uniOrHub.toLowerCase().includes(q) ||
+          lga.summary.toLowerCase().includes(q);
+        return matchDist && matchQ;
+      });
+
+      const grid = document.getElementById('lga-catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada LGA yang cocok dengan kata kunci pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(lga => `
+        <div onclick="openLGAModal('${lga.id}')" class="glass-card hover:border-ocean-400/60 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-ocean-600/20 text-ocean-300 border border-ocean-400/30">${lga.district}</span>
+              <span class="text-[10px] font-mono text-slate-400" data-count-key="${lga.name}">👁️ ${getCountByLabel(lga.name)}x dipelajari</span>
+            </div>
+            <h3 class="font-extrabold text-white text-base group-hover:text-ocean-400 transition">${lga.name}</h3>
+            <span class="text-[11px] font-mono text-sandstone-400 block mt-1 mb-2">Sewa ± AUD $${lga.rentWeekly}/mgg</span>
+            <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${lga.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-400 text-[11px]">4 Aspek Wilayah</span>
+            <span class="text-botanical-400 font-extrabold group-hover:underline">Bedah LGA →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLGAModal(id) {
+      const lga = LGA_LIST.find(x => x.id === id);
+      if (!lga) return;
+      trackEvent('Profil LGA', lga.name);
+
+      document.getElementById('modal-category').textContent = `${lga.district} • ${lga.threeCity}`;
+      document.getElementById('modal-title').textContent = lga.name;
+      document.getElementById('modal-subtitle').textContent = `Estimasi Sewa: ± AUD $${lga.rentWeekly} / minggu  •  Suburb Utama: ${lga.suburbs}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-ocean-400">1. Profil Administratif &amp; Suburb Utama</h4>
+          <p class="text-slate-200">${lga.aspek1}</p>
+        </div>
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sandstone-400">2. Karakter Ekonomi &amp; Universitas / Landmark</h4>
+          <p class="text-slate-200">${lga.aspek2}</p>
+        </div>
+        <div class="bg-harbour-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-botanical-400">3. Akses Transportasi (Metro, Train, Ferry, Airport)</h4>
+          <p class="text-slate-200">${lga.aspek3}</p>
+        </div>
+        <div class="bg-ocean-950/40 border border-ocean-500/30 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">4. Catatan Demografi, Gaya Hidup &amp; Relevansi Pelajar Indonesia</h4>
+          <p class="text-slate-200">${lga.aspek4}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(lga.name)} kali`;
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 3: MATRIKS KOMPARASI
+     * ------------------------------------------------------------------- */
+    function initCompareDropdowns() {
+      const keys = Object.keys(COMPARE_DATA);
+      [1, 2, 3].forEach(col => {
+        const sel = document.getElementById(`cmp-sel-${col}`);
+        sel.innerHTML = keys.map(k => `<option value="${k}">${COMPARE_DATA[k].title} (${COMPARE_DATA[k].badge})</option>`).join('');
+      });
+      applyComparePreset('three_cities', false);
+    }
+
+    function setCompareCols(count) {
+      compareColCount = count;
+      const b2 = document.getElementById('btn-cols-2');
+      const b3 = document.getElementById('btn-cols-3');
+      const box3 = document.getElementById('cmp-box-3');
+      const wrap = document.getElementById('compare-dropdowns-wrap');
+
+      if (count === 2) {
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sandstone-500 text-harbour-950 cursor-pointer';
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.add('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      } else {
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sandstone-500 text-harbour-950 cursor-pointer';
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.remove('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      }
+      renderCompareTable(true);
+    }
+
+    function applyComparePreset(preset, shouldTrack = true) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-harbour-950 text-slate-300 border border-slate-700 hover:border-sandstone-500 cursor-pointer';
+      });
+      const active = document.getElementById(`preset-btn-${preset}`);
+      if (active) active.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-ocean-600 text-white shadow cursor-pointer';
+
+      if (preset === 'three_cities') {
+        document.getElementById('cmp-sel-1').value = 'dist_eastern';
+        document.getElementById('cmp-sel-2').value = 'dist_central';
+        document.getElementById('cmp-sel-3').value = 'dist_western';
+      } else if (preset === 'cbd_hubs') {
+        document.getElementById('cmp-sel-1').value = 'city-of-sydney';
+        document.getElementById('cmp-sel-2').value = 'parramatta';
+        document.getElementById('cmp-sel-3').value = 'ryde';
+      } else if (preset === 'student_life') {
+        document.getElementById('cmp-sel-1').value = 'randwick';
+        document.getElementById('cmp-sel-2').value = 'inner-west';
+        document.getElementById('cmp-sel-3').value = 'willoughby';
+      }
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+      renderCompareTable(false);
+    }
+
+    function renderCompareTable(shouldTrack = false) {
+      const d1 = COMPARE_DATA[document.getElementById('cmp-sel-1').value];
+      const d2 = COMPARE_DATA[document.getElementById('cmp-sel-2').value];
+      const d3 = compareColCount === 3 ? COMPARE_DATA[document.getElementById('cmp-sel-3').value] : null;
+      const cols = [d1, d2, d3].filter(Boolean);
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+
+      const table = document.getElementById('compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-harbour-950 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-52">6 Parameter Kunci</th>
+            ${cols.map(c => `
+              <th class="p-4 ${c.headerBg} text-white">
+                <span class="block text-[10px] font-mono uppercase text-amber-200 mb-0.5">${c.badge}</span>
+                <span class="text-sm font-extrabold">${c.title}</span>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+          ${COMPARE_PARAM_LABELS.map((pLabel, rIdx) => `
+            <tr class="hover:bg-harbour-900/50">
+              <td class="p-4 font-bold text-slate-200 bg-harbour-950/60">${pLabel}</td>
+              ${cols.map(c => `<td class="p-4 text-slate-200 leading-relaxed">${c.values[rIdx] || '-'}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 4: SIMULATOR KELAYAKAN HUNIAN & KOTA
+     * ------------------------------------------------------------------- */
+    function runCitySimulator(shouldTrack = true) {
+      const budget = parseInt(document.getElementById('sim-rent').value, 10);
+      const commutePref = parseInt(document.getElementById('sim-commute').value, 10);
+      const lifestyle = document.getElementById('sim-lifestyle').value;
+      const hub = document.getElementById('sim-hub').value;
+      const densityPref = parseInt(document.getElementById('sim-density').value, 10);
+
+      document.getElementById('val-sim-rent').textContent = `AUD $${budget} / minggu`;
+      document.getElementById('val-sim-commute').textContent = `${commutePref} / 10`;
+      document.getElementById('val-sim-density').textContent = `${densityPref} / 10`;
+
+      // Calculate Monthly Living Cost (4.33 weeks rent + ~AUD $870 living essentials)
+      const monthlyAUD = Math.round(budget * 4.33 + 870);
+      const monthlyIDR = monthlyAUD * AUD_TO_IDR;
+      document.getElementById('sim-out-aud').textContent = `AUD $${monthlyAUD.toLocaleString('en-AU')}`;
+      document.getElementById('sim-out-idr').textContent = `≈ Rp${monthlyIDR.toLocaleString('id-ID')} / bulan (kurs Rp10.500)`;
+
+      // Score all 16 LGAs
+      const scored = LGA_LIST.map(lga => {
+        let score = 100;
+        // Budget mismatch penalty
+        const rentDiff = lga.rentWeekly - budget;
+        if (rentDiff > 0) score -= Math.min(45, rentDiff * 0.22);
+        else score -= Math.min(10, Math.abs(rentDiff) * 0.03);
+
+        // Commute weight
+        score -= Math.abs(lga.commuteScore - commutePref) * 3.5;
+
+        // Lifestyle match bonus
+        if (lga.lifestyle === lifestyle) score += 12;
+        else score -= 8;
+
+        // Hub match bonus
+        if (lga.hubTag === hub) score += 15;
+
+        // Density match
+        score -= Math.abs(lga.density - densityPref) * 2.5;
+
+        const pct = Math.max(42, Math.min(99, Math.round(score)));
+        return { lga, pct };
+      }).sort((a, b) => b.pct - a.pct);
+
+      const top3 = scored.slice(0, 3);
+      document.getElementById('sim-top3-list').innerHTML = top3.map((item, idx) => `
+        <div onclick="openLGAModal('${item.lga.id}')" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-harbour-950/90 hover:bg-harbour-800 border border-slate-800 rounded-xl p-3.5 cursor-pointer transition">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold text-sandstone-400">#${idx + 1}</span>
+              <strong class="text-sm text-white">${item.lga.name}</strong>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-600/20 text-ocean-300 border border-ocean-400/30">${item.lga.district}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">${item.lga.suburbs} • ± AUD $${item.lga.rentWeekly}/mgg</p>
+          </div>
+          <div class="flex items-center gap-2 self-end sm:self-center">
+            <span class="text-xs font-mono font-extrabold text-botanical-400">${item.pct}% cocok</span>
+            <span class="text-xs text-ocean-400 font-bold">Detail →</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Transport recommendation
+      let transportText = 'Sydney Trains & Metro (Opal Card)';
+      if (top3[0].lga.id === 'northern-beaches') transportText = 'Manly Ferry & B-Line Express Bus';
+      else if (top3[0].lga.id === 'randwick') transportText = 'Light Rail L2/L3 & Bus Timur';
+      else if (top3[0].lga.id === 'ryde' || top3[0].lga.id === 'hills-shire') transportText = 'Sydney Metro (Otomatis)';
+      else if (top3[0].lga.id === 'parramatta') transportText = 'T1/T5 Trains, Light Rail & F3 Ferry';
+      document.getElementById('sim-out-transport').textContent = transportText;
+
+      // Strategic Planning Note
+      document.getElementById('sim-out-note').textContent =
+        budget < 360
+          ? 'Dengan anggaran hemat (< AUD $360/mgg), strategi terbaik adalah mencari hunian di Central City (Parramatta/Blacktown), South (Canterbury-Bankstown), atau Western City (Liverpool/Penrith) yang memiliki koneksi kereta langsung ke pusat kota.'
+          : lifestyle === 'beach'
+            ? 'Hunian pesisir Sydney memiliki permintaan sangat tinggi. Randwick (Coogee) dan Sutherland Shire (Cronulla) menawarkan keseimbangan gaya hidup pantai dengan biaya sewa lebih rasional dibandingkan Bondi.'
+            : 'Anda memiliki fleksibilitas tinggi untuk memilih suburb yang selaras dengan koridor Sydney Metro atau Light Rail. Mengoptimalkan kedekatan stasiun akan menghemat waktu komute secara signifikan.';
+
+      if (shouldTrack) trackEvent('Simulator Kota', 'Simulasi Hunian Sydney', false);
+    }
+
+    function resetSimulator() {
+      document.getElementById('sim-rent').value = 420;
+      document.getElementById('sim-commute').value = 7;
+      document.getElementById('sim-lifestyle').value = 'urban';
+      document.getElementById('sim-hub').value = 'cbd';
+      document.getElementById('sim-density').value = 6;
+      runCitySimulator(true);
+      showToast('Parameter Simulator Kota direset');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 5: KUIS STUDI KASUS
+     * ------------------------------------------------------------------- */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_CASES.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-harbour-900/95 hover:bg-harbour-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  else if (oIdx === userAns) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  else cls = 'bg-harbour-950/60 border-slate-800 text-slate-500';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-harbour-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-botanical-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_CASES[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackEvent('Kuis Studi Kasus', `Menjawab Soal Kuis #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    /* -------------------------------------------------------------------
+     * MODAL ANALITIK BELAJAR & EKSPOR JSON
+     * ------------------------------------------------------------------- */
+    function openAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalytics();
+    }
+
+    function closeAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveLog();
+      toggleResetConfirm(false);
+      renderAnalytics();
+      showToast('Statistik belajar SydneyExplorer telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const payload = {
+        aplikasi: 'SydneyExplorer — Peta Interaktif Wilayah Administratif (LGA), Distrik, & Tata Kelola Greater Sydney',
+        waktuEkspor: new Date().toISOString(),
+        totalInteraksi: activityLog.length,
+        log: activityLog
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SydneyExplorer_Analytics_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data analitik diekspor ke JSON');
+    }
+
+    function renderAnalytics() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      const distExplored = Object.values(DISTRICTS_DATA).filter(d => (labelCounts[d.name] || 0) > 0).length;
+      const lgaExplored = LGA_LIST.filter(l => (labelCounts[l.name] || 0) > 0).length;
+      const totalExplored = distExplored + lgaExplored;
+      const pct = Math.round((totalExplored / 21) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${totalExplored}/21)`;
+
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500 italic">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-harbour-900 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-sandstone-400 font-mono font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.length === 0
+        ? '<tr><td colspan="3" class="py-4 text-center text-slate-500 italic">Belum ada riwayat interaksi.</td></tr>'
+        : activityLog.slice(0, 25).map(row => `
+            <tr>
+              <td class="py-2 text-slate-400 font-mono">${row.time}</td>
+              <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-ocean-400">${row.category}</span></td>
+              <td class="py-2 text-slate-200">${row.label}</td>
+            </tr>
+          `).join('');
+
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#0284c7', '#f59e0b', '#10b981', '#0891b2', '#6366f1', '#ec4899']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * INITIALIZATION
+     * ------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLog();
+      selectDistrict('eastern', false);
+      renderDistrictCards();
+      renderLGACatalog();
+      initCompareDropdowns();
+      runCitySimulator(false);
+      renderQuiz();
+      updateAllCounters();
+    });
+  </script>
+</body>
+</html>
