@@ -50,10 +50,20 @@ textarea{width:100%;min-height:140px}
 const $=s=>document.querySelector(s);
 const L={id:['🇮🇩','Indonesia','id-ID'],ms:['🇲🇾','Melayu','ms-MY'],en:['🇬🇧','Inggris','en-GB'],nl:['🇳🇱','Belanda','nl-NL'],de:['🇩🇪','Jerman','de-DE'],es:['🇪🇸','Spanyol','es-ES'],fr:['🇫🇷','Prancis','fr-FR'],it:['🇮🇹','Italia','it-IT'],pt:['🇵🇹','Portugis','pt-PT'],ru:['🇷🇺','Rusia','ru-RU'],tr:['🇹🇷','Turki','tr-TR'],ar:['🇸🇦','Arab','ar-SA'],hi:['🇮🇳','Hindi','hi-IN'],zh:['🇨🇳','Mandarin','zh-CN'],ja:['🇯🇵','Jepang','ja-JP'],ko:['🇰🇷','Korea','ko-KR'],th:['🇹🇭','Thai','th-TH'],vi:['🇻🇳','Vietnam','vi-VN'],mi:['🇳🇿','Māori','mi-NZ'],haw:['🇺🇸','Hawaiʻi','haw-US'],jv:['🇮🇩','Jawa','jv-ID'],su:['🇮🇩','Sunda','su-ID'],tl:['🇵🇭','Tagalog','fil-PH'],sm:['🇼🇸','Samoa','sm-WS'],mg:['🇲🇬','Malagasi','mg-MG'],sv:['🇸🇪','Swedia','sv-SE'],pl:['🇵🇱','Polandia','pl-PL'],el:['🇬🇷','Yunani','el-GR'],fi:['🇫🇮','Finlandia','fi-FI'],he:['🇮🇱','Ibrani','he-IL'],fa:['🇮🇷','Persia','fa-IR'],ur:['🇵🇰','Urdu','ur-PK'],bn:['🇧🇩','Bengali','bn-BD'],ta:['🇮🇳','Tamil','ta-IN'],sw:['🇹🇿','Swahili','sw-TZ']};
 const info=c=>L[c]||['🏳️',c.toUpperCase(),c];
-const parse=(t)=>{const rows=t.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);if(rows.length<2)return null;
+const parseOld=(t)=>{const rows=t.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);if(rows.length<2)return null;
 const d=rows[0].includes('|')?'|':rows[0].includes('\t')?'\t':';';
 const h=rows[0].split(d).map(x=>x.trim().toLowerCase());
 return rows.slice(1).map(r=>{const c=r.split(d),o={};h.forEach((k,i)=>{if(k&&c[i]&&c[i].trim())o[k]=c[i].trim()});return o}).filter(o=>Object.keys(o).some(k=>k!='pembicara'))};
+const ALIAS={indonesia:'id',indonesian:'id','bahasa indonesia':'id',melayu:'ms',malay:'ms',inggris:'en',english:'en',belanda:'nl',dutch:'nl',jerman:'de',german:'de',spanyol:'es',spanish:'es',prancis:'fr',french:'fr',italia:'it',italian:'it',portugis:'pt',portuguese:'pt',rusia:'ru',russian:'ru',turki:'tr',turkish:'tr',arab:'ar',arabic:'ar',hindi:'hi',mandarin:'zh',chinese:'zh',cina:'zh',jepang:'ja',japanese:'ja',korea:'ko',korean:'ko',thai:'th',vietnam:'vi',vietnamese:'vi',maori:'mi',hawaii:'haw',hawaiian:'haw',jawa:'jv',javanese:'jv',sunda:'su',sundanese:'su',tagalog:'tl',filipino:'tl',samoa:'sm',samoan:'sm',malagasi:'mg',malagasy:'mg',swedia:'sv',swedish:'sv',polandia:'pl',polish:'pl',yunani:'el',greek:'el',finlandia:'fi',finnish:'fi',ibrani:'he',hebrew:'he',persia:'fa',persian:'fa',urdu:'ur',bengali:'bn',tamil:'ta',swahili:'sw',speaker:'pembicara',pembicara:'pembicara',penutur:'pembicara'};
+const codeOf=raw=>{const m=raw.match(/\(([a-z-]{2,8})\)/i);if(m)return m[1].toLowerCase();const n=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z\- ]/g,'').trim();return ALIAS[n]||(/^[a-z]{2,3}$/.test(n)?n:null)};
+const sp=(l,d)=>{const c=l.split(d).map(x=>x.trim());if(d=='|'){if(l.startsWith('|'))c.shift();if(l.endsWith('|'))c.pop()}return c};
+const dOf=l=>l.includes('|')?'|':l.includes('\t')?'\t':l.includes(';')?';':',';
+const parse=t=>{parse.err='';const lines=t.replace(/^\uFEFF/,'').split(/\r?\n/).map(r=>r.trim()).filter(r=>r&&!/^`{3}/.test(r)&&!/^[\s|:+-]+$/.test(r));
+let hi=-1,h,d;for(let i=0;i<Math.min(lines.length,5);i++){const dd=dOf(lines[i]),cs=sp(lines[i],dd).map(codeOf);if(cs.length>=2&&cs.every(Boolean)&&cs.some(c=>c!='pembicara')){hi=i;h=cs;d=dd;break}}
+if(hi<0){parse.err=lines.length?'judul kolom tidak dikenali. Baris pertama harus berisi kode bahasa, misalnya id|en|mi. Yang terbaca: '+lines[0].slice(0,60):'kotak masih kosong.';return null}
+const rows=lines.slice(hi+1).map(l=>{const c=sp(l,d),o={};h.forEach((k,i)=>{if(c[i])o[k]=c[i]});return o}).filter(o=>Object.keys(o).some(k=>k!='pembicara'));
+if(!rows.length){parse.err='tidak ada baris data di bawah judul kolom.';return null}
+rows.codes=[...new Set(h.filter(c=>c!='pembicara'))];return rows};
 const seed={kosakata:`id|ms|en|de|es|fr|ja|ar
 air|air|water|Wasser|agua|eau|水 (mizu)|ماء (mā')
 rumah|rumah|house|Haus|casa|maison|家 (ie)|بيت (bayt)
@@ -228,8 +238,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 if(b.dataset.tab){tab=b.dataset.tab;q='';draw()}
 else if(b.dataset.lang){const c=b.dataset.lang;S.sel=S.sel.includes(c)?S.sel.filter(x=>x!=c):[...S.sel,c];save();draw()}
 else if(b.id=='add'){const k=$('#type').value,rows=parse($('#txt').value);
-if(!rows||!rows.length){$('#msg').textContent='Gagal: isi baris kode bahasa dan minimal satu baris data.';return}
-S.data[k].push(...rows);save();draw();$('#msg').textContent=rows.length+' baris diimpor ke '+TYPES[k]+'.'}
+if(!rows||!rows.length){$('#msg').textContent='Gagal: '+(parse.err||'data tidak terbaca.');return}
+const cs=rows.codes;cs.forEach(c=>{if(!S.sel.includes(c))S.sel.push(c)});S.data[k].push(...rows);save();draw();$('#msg').textContent=rows.length+' baris diimpor ke '+TYPES[k]+'. Bahasa terdeteksi: '+cs.join(', ')+'.'}
 else if(b.id=='reset'){if(b.dataset.ok){S=fresh();fill();save();draw()}else{b.dataset.ok=1;b.textContent='Klik lagi untuk menghapus data impor'}}});
 document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;table()}});
 document.addEventListener('change',e=>{if(e.target.id=='file'&&e.target.files[0])e.target.files[0].text().then(x=>$('#txt').value=x.replace(/^\uFEFF/,''))});
