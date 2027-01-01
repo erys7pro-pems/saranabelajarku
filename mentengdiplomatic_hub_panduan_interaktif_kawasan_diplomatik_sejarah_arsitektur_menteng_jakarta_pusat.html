@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MentengDiplomatic Hub — Panduan Interaktif Kawasan Diplomatik, Sejarah, &amp; Arsitektur Menteng, Jakarta Pusat</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            heritageNavy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#070d19',
+            },
+            diplomaticGold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            botanicalEmerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            warmSlate: '#f8fafc',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(71, 85, 105, 0.55);
+    }
+    .hero-menteng {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 45%, rgba(5, 150, 105, 0.28) 78%, rgba(217, 119, 6, 0.26) 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    .map-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .map-pin:hover {
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.8));
+    }
+    .map-pin.active-pin circle.pin-core {
+      stroke: #fbbf24;
+      stroke-width: 3;
+    }
+    .park-zone {
+      cursor: pointer;
+      transition: filter 0.2s ease, stroke-width 0.2s ease;
+    }
+    .park-zone:hover {
+      filter: brightness(1.22);
+      stroke: #fbbf24;
+      stroke-width: 2.5;
+    }
+    @keyframes pulse-ring {
+      0% { r: 7; opacity: 0.9; }
+      100% { r: 19; opacity: 0; }
+    }
+    .pin-pulse {
+      animation: pulse-ring 2.2s infinite ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-diplomaticGold-500 selection:text-heritageNavy-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Statistik Belajar -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 gold-gradient hover:opacity-95 text-heritageNavy-900 font-extrabold px-4 py-3 rounded-full shadow-2xl shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer border border-amber-300/60">
+    <span class="text-base">📊</span>
+    <span class="text-xs sm:text-sm">Statistik Belajar</span>
+    <span id="fab-counter" class="bg-heritageNavy-900 text-diplomaticGold-400 text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- ==================== HEADER STICKY & NAVIGASI 5 TAB ==================== -->
+  <header class="sticky top-0 z-30 bg-heritageNavy-900/95 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div onclick="switchTab('beranda')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-diplomaticGold-500 via-botanicalEmerald-600 to-heritageNavy-800 flex items-center justify-center text-warmSlate font-mono font-extrabold text-xs tracking-wider shadow-md border border-amber-300/50 group-hover:scale-105 transition">
+            MTG
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-warmSlate">
+                MentengDiplomatic <span class="text-diplomaticGold-400">Hub</span>
+              </h1>
+              <span class="hidden md:inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-botanicalEmerald-600/20 border border-botanicalEmerald-400/40 text-botanicalEmerald-400">
+                Tuinstad 1910 • Cagar Budaya
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Panduan Interaktif Kawasan Diplomatik, Sejarah, &amp; Arsitektur Menteng, Jakarta Pusat</p>
+          </div>
+        </div>
+
+        <!-- Header Action -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-heritageNavy-800 hover:bg-slate-700 border border-slate-600 text-warmSlate px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            <span>📈 Statistik Belajar</span>
+            <span id="header-total-clicks" class="bg-botanicalEmerald-500/20 text-botanicalEmerald-400 border border-botanicalEmerald-500/35 px-2 py-0.5 rounded-full font-mono text-xs">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Responsive Navigation Tabs with Live Counter Badges -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Navigasi Utama">
+        <button onclick="switchTab('beranda')" id="tab-btn-beranda" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-diplomaticGold-500 text-heritageNavy-900">
+          <span>🗺️ Beranda &amp; Peta</span>
+          <span id="badge-tab-beranda" class="bg-heritageNavy-900/20 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-heritageNavy-800 text-slate-300 hover:bg-slate-700">
+          <span>🏛️ 12 Landmark &amp; Kedutaan</span>
+          <span id="badge-tab-katalog" class="bg-slate-900/70 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-heritageNavy-800 text-slate-300 hover:bg-slate-700">
+          <span>⚖️ Komparasi Koridor</span>
+          <span id="badge-tab-komparasi" class="bg-slate-900/70 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-heritageNavy-800 text-slate-300 hover:bg-slate-700">
+          <span>🚶 Simulator Rute</span>
+          <span id="badge-tab-simulator" class="bg-slate-900/70 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-heritageNavy-800 text-slate-300 hover:bg-slate-700">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-900/70 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: BERANDA & PETA INTERAKTIF MENTENG ==================== -->
+    <section id="tab-beranda" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl hero-menteng border border-botanicalEmerald-500/35 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-heritageNavy-900/80 border border-diplomaticGold-400/50 text-diplomaticGold-400">
+              🌿 Konsep Tuinstad (Kota Taman) • P.A.J. Moojen (1910)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-botanicalEmerald-600/20 border border-botanicalEmerald-400/40 text-botanicalEmerald-400">
+              Kawasan Pemugaran Cagar Budaya DKI Jakarta
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-warmSlate leading-tight">
+            Menelusuri <span class="text-diplomaticGold-400">Menteng</span>: Kota Taman, Poros Diplomasi, &amp; Saksi Kemerdekaan
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Dirancang arsitek Belanda <strong>P.A.J. Moojen</strong> sejak 1910 di atas tanah partikelir sebagai <em>Tuinstad</em> (Kota Taman) pertama di Batavia, Menteng memadukan boulevard hijau rindang, villa bergaya <em>Indis</em>, deretan <strong>misi diplomatik &amp; kedutaan besar</strong> dunia, hingga situs bersejarah <strong>perumusan &amp; proklamasi kemerdekaan Indonesia</strong>.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('katalog')" class="gold-gradient text-heritageNavy-900 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition cursor-pointer">
+              Jelajahi 12 Landmark &amp; Kedutaan →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-heritageNavy-900/85 hover:bg-heritageNavy-800 text-warmSlate border border-botanicalEmerald-500/50 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              Rancang Rute Heritage Walk
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Map + Right Inspector Panel -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-700/80 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-botanicalEmerald-400">Kartografi Interaktif Kawasan Menteng</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-warmSlate">Peta Blok Hijau, Koridor Diplomatik, &amp; Pin Situs Bersejarah</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Klik blok taman hijau atau pin pada peta untuk membuka informasi ringkas di Panel Inspektor sebelah kanan.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-heritageNavy-900 border border-slate-700 text-botanicalEmerald-400">● Blok Taman</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-heritageNavy-900 border border-slate-700 text-diplomaticGold-400">● Kedutaan / Diplomatik</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-heritageNavy-900 border border-slate-700 text-amber-200">● Sejarah / Museum</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- SVG Map (7 Cols) -->
+          <div class="lg:col-span-7 bg-[#0b1322] rounded-2xl border border-slate-700/70 p-3 sm:p-4 relative overflow-hidden">
+            <div class="absolute top-3 left-3 z-10 flex items-center gap-2 bg-heritageNavy-900/90 border border-slate-700 px-2.5 py-1 rounded-lg text-[10px] font-mono text-diplomaticGold-400">
+              <span>U ↑</span>
+              <span class="text-slate-600">|</span>
+              <span>Skema Kawasan Menteng</span>
+            </div>
+
+            <svg id="menteng-svg-map" viewBox="0 0 800 500" class="w-full h-auto select-none">
+              <defs>
+                <pattern id="mentengGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <!-- Base Canvas -->
+              <rect x="0" y="0" width="800" height="500" fill="#0d172a" rx="12"/>
+              <rect x="0" y="0" width="800" height="500" fill="url(#mentengGrid)" rx="12"/>
+
+              <!-- Stylized Residential / Heritage Blocks -->
+              <rect x="60" y="55" width="680" height="390" rx="18" fill="rgba(30, 41, 59, 0.45)" stroke="rgba(71,85,105,0.4)" stroke-width="1.5"/>
+
+              <!-- Major Corridors / Roads -->
+              <!-- Jl. Cut Meutia (North-West diagonal/curve) -->
+              <path d="M 110,120 Q 250,95 430,105 L 550,90" fill="none" stroke="#475569" stroke-width="14" stroke-linecap="round"/>
+              <path d="M 110,120 Q 250,95 430,105 L 550,90" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,6"/>
+
+              <!-- Jl. H.O.S. Cokroaminoto (Vertical West) -->
+              <path d="M 205,40 L 205,460" fill="none" stroke="#475569" stroke-width="16" stroke-linecap="round"/>
+              <path d="M 205,40 L 205,460" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="8,6"/>
+
+              <!-- Jl. Teuku Umar (Diagonal Central) -->
+              <path d="M 260,85 Q 370,190 430,275" fill="none" stroke="#475569" stroke-width="15" stroke-linecap="round"/>
+              <path d="M 260,85 Q 370,190 430,275" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="6,6" opacity="0.65"/>
+
+              <!-- Jl. Imam Bonjol (West to Suropati) -->
+              <path d="M 55,275 L 430,275" fill="none" stroke="#475569" stroke-width="18" stroke-linecap="round"/>
+              <path d="M 55,275 L 430,275" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="8,6" opacity="0.7"/>
+
+              <!-- Jl. Diponegoro (Suropati East to Proklamasi) -->
+              <path d="M 430,275 L 745,275" fill="none" stroke="#475569" stroke-width="18" stroke-linecap="round"/>
+              <path d="M 430,275 L 745,275" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="8,6" opacity="0.7"/>
+
+              <!-- Jl. Menteng Raya (Vertical East-North) -->
+              <path d="M 535,40 L 535,275" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+
+              <!-- Jl. Lembang / Situlembang connector -->
+              <path d="M 430,275 L 430,455" fill="none" stroke="#334155" stroke-width="12" stroke-linecap="round"/>
+
+              <!-- Road Labels -->
+              <text x="125" y="96" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans">Jl. Cut Meutia</text>
+              <text x="193" y="425" fill="#cbd5e1" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans" transform="rotate(-90, 193, 425)">Jl. H.O.S. Cokroaminoto</text>
+              <text x="315" y="160" fill="#fde68a" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans" transform="rotate(42, 315, 160)">Jl. Teuku Umar</text>
+              <text x="85" y="262" fill="#fde68a" font-size="11" font-weight="800" font-family="Plus Jakarta Sans">Jl. Imam Bonjol</text>
+              <text x="530" y="262" fill="#a7f3d0" font-size="11" font-weight="800" font-family="Plus Jakarta Sans">Jl. Diponegoro</text>
+              <text x="550" y="165" fill="#cbd5e1" font-size="10" font-weight="700" font-family="Plus Jakarta Sans">Jl. Menteng Raya</text>
+
+              <!-- 3 GREEN PARK BLOCKS -->
+              <!-- Taman Suropati (Central Roundabout) -->
+              <g class="park-zone" onclick="inspectMapItem('taman-suropati')">
+                <circle cx="430" cy="275" r="46" fill="rgba(16, 185, 129, 0.35)" stroke="#10b981" stroke-width="2.5"/>
+                <circle cx="430" cy="275" r="24" fill="rgba(5, 150, 105, 0.55)" stroke="#34d399" stroke-width="1.5"/>
+                <text x="430" y="272" fill="#ecfdf5" font-size="10" font-weight="800" text-anchor="middle">TAMAN</text>
+                <text x="430" y="284" fill="#ecfdf5" font-size="10" font-weight="800" text-anchor="middle">SUROPATI</text>
+              </g>
+
+              <!-- Taman Menteng -->
+              <g class="park-zone" onclick="inspectMapItem('taman-menteng')">
+                <rect x="225" y="315" width="118" height="72" rx="14" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981" stroke-width="2.2"/>
+                <text x="284" y="348" fill="#ecfdf5" font-size="10" font-weight="800" text-anchor="middle">TAMAN MENTENG</text>
+                <text x="284" y="362" fill="#a7f3d0" font-size="8.5" font-weight="600" text-anchor="middle">&amp; Rumah Kaca</text>
+              </g>
+
+              <!-- Taman Situlembang -->
+              <g class="park-zone" onclick="inspectMapItem('taman-situlembang')">
+                <ellipse cx="430" cy="398" rx="54" ry="32" fill="rgba(16, 185, 129, 0.32)" stroke="#34d399" stroke-width="2"/>
+                <ellipse cx="430" cy="398" rx="30" ry="16" fill="rgba(56, 189, 248, 0.3)" stroke="#38bdf8" stroke-width="1.2"/>
+                <text x="430" y="396" fill="#ecfdf5" font-size="9.5" font-weight="800" text-anchor="middle">TAMAN</text>
+                <text x="430" y="407" fill="#ecfdf5" font-size="9" font-weight="800" text-anchor="middle">SITULEMBANG</text>
+              </g>
+
+              <!-- INTERACTIVE PINS -->
+              <!-- Museum Perumusan Naskah Proklamasi -->
+              <g id="pin-munasprok" class="map-pin active-pin" onclick="inspectMapItem('munasprok')">
+                <circle cx="145" cy="275" r="7" fill="#fbbf24" class="pin-pulse"/>
+                <circle class="pin-core" cx="145" cy="275" r="8" fill="#d97706" stroke="#f8fafc" stroke-width="2"/>
+                <text x="145" y="302" fill="#fef3c7" font-size="9.5" font-weight="800" text-anchor="middle">Munasprok</text>
+              </g>
+
+              <!-- Bappenas -->
+              <g id="pin-bappenas" class="map-pin" onclick="inspectMapItem('bappenas')">
+                <circle class="pin-core" cx="355" cy="275" r="7.5" fill="#10b981" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="355" y="298" fill="#d1fae5" font-size="9" font-weight="700" text-anchor="middle">Bappenas</text>
+              </g>
+
+              <!-- Masjid Sunda Kelapa -->
+              <g id="pin-sunda-kelapa" class="map-pin" onclick="inspectMapItem('sunda-kelapa')">
+                <circle class="pin-core" cx="150" cy="365" r="7" fill="#059669" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="135" y="387" fill="#a7f3d0" font-size="8.8" font-weight="700" text-anchor="middle">Masjid Sunda Kelapa</text>
+              </g>
+
+              <!-- Kunstkring Paleis -->
+              <g id="pin-kunstkring" class="map-pin" onclick="inspectMapItem('kunstkring')">
+                <circle class="pin-core" cx="275" cy="112" r="7.5" fill="#f59e0b" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="275" y="96" fill="#fef3c7" font-size="9" font-weight="700" text-anchor="middle">Kunstkring Paleis</text>
+              </g>
+
+              <!-- Masjid Cut Meutia -->
+              <g id="pin-cut-meutia" class="map-pin" onclick="inspectMapItem('cut-meutia')">
+                <circle class="pin-core" cx="395" cy="105" r="7.5" fill="#10b981" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="395" y="88" fill="#d1fae5" font-size="9" font-weight="700" text-anchor="middle">Masjid Cut Meutia</text>
+              </g>
+
+              <!-- Kedubes Vietnam -->
+              <g id="pin-vietnam" class="map-pin" onclick="inspectMapItem('kedubes-vietnam')">
+                <circle class="pin-core" cx="348" cy="182" r="7" fill="#fbbf24" stroke="#0f172a" stroke-width="1.8"/>
+                <text x="382" y="185" fill="#fde68a" font-size="8.5" font-weight="700">Kedubes Vietnam</text>
+              </g>
+
+              <!-- Kedubes Irak -->
+              <g id="pin-irak" class="map-pin" onclick="inspectMapItem('kedubes-irak')">
+                <circle class="pin-core" cx="398" cy="215" r="7" fill="#fbbf24" stroke="#0f172a" stroke-width="1.8"/>
+                <text x="430" y="218" fill="#fde68a" font-size="8.5" font-weight="700">Kedubes Irak</text>
+              </g>
+
+              <!-- Museum Joang 45 -->
+              <g id="pin-joang45" class="map-pin" onclick="inspectMapItem('joang-45')">
+                <circle class="pin-core" cx="535" cy="102" r="7.5" fill="#d97706" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="605" y="106" fill="#fef3c7" font-size="9" font-weight="700">Museum Joang '45</text>
+              </g>
+
+              <!-- Kedubes Italia -->
+              <g id="pin-italia" class="map-pin" onclick="inspectMapItem('kedubes-italia')">
+                <circle class="pin-core" cx="545" cy="275" r="7.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.8"/>
+                <text x="545" y="302" fill="#fde68a" font-size="8.8" font-weight="700" text-anchor="middle">Kedubes Italia</text>
+              </g>
+
+              <!-- Kedubes Palestina -->
+              <g id="pin-palestina" class="map-pin" onclick="inspectMapItem('kedubes-palestina')">
+                <circle class="pin-core" cx="628" cy="275" r="7.5" fill="#10b981" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="628" y="302" fill="#a7f3d0" font-size="8.8" font-weight="700" text-anchor="middle">Kedubes Palestina</text>
+              </g>
+
+              <!-- Tugu Proklamasi -->
+              <g id="pin-tugu" class="map-pin" onclick="inspectMapItem('tugu-proklamasi')">
+                <circle cx="712" cy="275" r="7" fill="#fbbf24" class="pin-pulse"/>
+                <circle class="pin-core" cx="712" cy="275" r="8" fill="#d97706" stroke="#f8fafc" stroke-width="2"/>
+                <text x="705" y="304" fill="#fef3c7" font-size="9" font-weight="800" text-anchor="middle">Tugu Proklamasi</text>
+              </g>
+
+              <!-- Museum Sasmita Loka Ahmad Yani -->
+              <g id="pin-yani" class="map-pin" onclick="inspectMapItem('sasmita-loka')">
+                <circle class="pin-core" cx="535" cy="398" r="7" fill="#d97706" stroke="#f8fafc" stroke-width="1.8"/>
+                <text x="580" y="401" fill="#fef3c7" font-size="8.5" font-weight="700">Sasmita Loka</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Right Inspector Panel (5 Cols) -->
+          <div class="lg:col-span-5 bg-heritageNavy-900/95 border border-slate-700/80 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                  <span id="insp-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-diplomaticGold-500/20 text-diplomaticGold-400 border border-diplomaticGold-400/35 mb-1.5">Museum &amp; Situs Sejarah</span>
+                  <h4 id="insp-title" class="text-lg sm:text-xl font-extrabold text-warmSlate">Museum Perumusan Naskah Proklamasi</h4>
+                  <span id="insp-address" class="text-[11px] font-mono text-botanicalEmerald-400 block mt-0.5">📍 Jl. Imam Bonjol No. 1, Menteng</span>
+                </div>
+                <span id="insp-count" class="text-[11px] font-mono text-slate-400 whitespace-nowrap">👁️ 0x</span>
+              </div>
+
+              <p id="insp-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="bg-heritageNavy-800/80 border border-slate-700/70 rounded-xl p-3">
+                  <span class="text-diplomaticGold-400 font-bold block mb-0.5">🏛️ Arsitektur &amp; Nilai Sejarah:</span>
+                  <span id="insp-arch" class="text-slate-200"></span>
+                </div>
+                <div class="bg-heritageNavy-800/80 border border-slate-700/70 rounded-xl p-3">
+                  <span class="text-botanicalEmerald-400 font-bold block mb-0.5">🧭 Etika &amp; Protokol Kunjungan:</span>
+                  <span id="insp-etiquette" class="text-slate-200"></span>
+                </div>
+              </div>
+            </div>
+
+            <button id="insp-cta-btn" onclick="openLandmarkModal('munasprok')" class="w-full gold-gradient hover:opacity-95 text-heritageNavy-900 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-amber-500/15">
+              Buka Profil Lengkap 4 Aspek →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Kartu Pilar Sejarah & Tata Ruang Menteng -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-diplomaticGold-400">Fondasi Kawasan</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-warmSlate">4 Pilar Sejarah &amp; Tata Ruang Menteng</h3>
+        </div>
+        <div id="pillars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 12 LANDMARK, KEDUTAAN & SITUS BERSEJARAH ==================== -->
+    <section id="tab-katalog" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-botanicalEmerald-400">Direktori Cagar Budaya &amp; Misi Diplomatik</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-warmSlate">Katalog 12 Landmark, Kedutaan &amp; Situs Bersejarah</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Filter kategori atau cari nama situs/jalan. Klik kartu untuk membuka Modal Detail 4 Aspek lengkap.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="katalog-search" oninput="renderCatalog12()" placeholder="Cari Diponegoro, Palestina, Suropati..." class="w-full bg-heritageNavy-800 border border-slate-600 focus:border-diplomaticGold-400 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-warmSlate placeholder-slate-400 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="katalog-filters">
+        <button onclick="setCatalogFilter('Semua', this)" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-diplomaticGold-500 text-heritageNavy-900 cursor-pointer">Semua (12)</button>
+        <button onclick="setCatalogFilter('Kedutaan & Misi Diplomatik', this)" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-800 text-slate-300 border border-slate-700 hover:bg-slate-700 cursor-pointer">Kedutaan &amp; Misi Diplomatik</button>
+        <button onclick="setCatalogFilter('Museum & Situs Sejarah', this)" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-800 text-slate-300 border border-slate-700 hover:bg-slate-700 cursor-pointer">Museum &amp; Situs Sejarah</button>
+        <button onclick="setCatalogFilter('Taman & Ruang Publik', this)" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-800 text-slate-300 border border-slate-700 hover:bg-slate-700 cursor-pointer">Taman &amp; Ruang Publik</button>
+        <button onclick="setCatalogFilter('Arsitektur & Cagar Budaya', this)" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-800 text-slate-300 border border-slate-700 hover:bg-slate-700 cursor-pointer">Arsitektur &amp; Cagar Budaya</button>
+      </div>
+
+      <!-- Grid 12 Kartu -->
+      <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI KORIDOR & ZONASI ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-diplomaticGold-400">Analisis Tata Ruang Berdampingan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-warmSlate">Matriks Komparasi Koridor &amp; Zonasi Menteng</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Bandingkan 2 atau 3 koridor jalan dan kawasan utama di Menteng berdasarkan 6 parameter kunci.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Analisis Komparasi Koridor">👁️ 0x dianalisis</span>
+      </div>
+
+      <!-- 3 Quick Presets + Col Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 glass-card p-4 rounded-2xl">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyComparePreset('diplomatik')" id="preset-btn-diplomatik" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-diplomaticGold-500 text-heritageNavy-900 shadow cursor-pointer">
+            Poros Diplomatik
+          </button>
+          <button onclick="applyComparePreset('sejarah')" id="preset-btn-sejarah" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-900 text-slate-300 border border-slate-700 hover:border-botanicalEmerald-500 cursor-pointer">
+            Poros Sejarah Kemerdekaan
+          </button>
+          <button onclick="applyComparePreset('arsitektur')" id="preset-btn-arsitektur" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-900 text-slate-300 border border-slate-700 hover:border-botanicalEmerald-500 cursor-pointer">
+            Ruang Publik &amp; Arsitektur
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-heritageNavy-900 p-1 rounded-xl border border-slate-700 self-start lg:self-auto">
+          <button onclick="setCompareCols(2)" id="btn-cols-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-warmSlate cursor-pointer">2 Kolom</button>
+          <button onclick="setCompareCols(3)" id="btn-cols-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-botanicalEmerald-600 text-warmSlate cursor-pointer">3 Kolom</button>
+        </div>
+      </div>
+
+      <!-- Dropdown Selectors -->
+      <div id="compare-dropdowns-wrap" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-diplomaticGold-400 mb-1.5">Koridor 1</label>
+          <select id="cmp-sel-1" onchange="renderCompareTable(true)" class="w-full bg-heritageNavy-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-warmSlate font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-botanicalEmerald-400 mb-1.5">Koridor 2</label>
+          <select id="cmp-sel-2" onchange="renderCompareTable(true)" class="w-full bg-heritageNavy-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-warmSlate font-semibold outline-none"></select>
+        </div>
+        <div id="cmp-box-3">
+          <label class="block text-xs font-bold text-amber-300 mb-1.5">Koridor 3 (Opsional)</label>
+          <select id="cmp-sel-3" onchange="renderCompareTable(true)" class="w-full bg-heritageNavy-800 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-warmSlate font-semibold outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-left border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR RUTE HERITAGE WALK & ETIKA DIPLOMATIK ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-botanicalEmerald-400">Perencana Jalan Kaki Berbudaya</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-warmSlate">Simulator Rute Jalan Kaki (Heritage Walk) &amp; Etika Diplomatik</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Sesuaikan minat, durasi, dan waktu kunjungan untuk mendapatkan rute berurutan, estimasi jarak, panduan etika fotografi, dan akses transportasi umum.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Simulasi Rute Heritage Walk">👁️ 0x simulasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Controls (5 Cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+            <h3 class="font-extrabold text-warmSlate text-base">Preferensi Rute Anda</h3>
+            <button onclick="resetSimulator()" class="text-xs font-bold text-diplomaticGold-400 hover:underline cursor-pointer">↺ Reset</button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">1. Minat Utama Eksplorasi</label>
+            <select id="sim-interest" onchange="runWalkSimulator(true)" class="w-full bg-heritageNavy-900 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-warmSlate font-semibold outline-none">
+              <option value="sejarah">Sejarah Kemerdekaan</option>
+              <option value="arsitektur">Arsitektur Indis &amp; Taman</option>
+              <option value="diplomasi">Studi Diplomasi &amp; Kedutaan</option>
+              <option value="santais">Kuliner &amp; Santai</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">2. Durasi Perjalanan</label>
+            <select id="sim-duration" onchange="runWalkSimulator(true)" class="w-full bg-heritageNavy-900 border border-slate-600 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-warmSlate font-semibold outline-none">
+              <option value="2h">2 Jam Singkat</option>
+              <option value="4h" selected>4 Jam Setengah Hari</option>
+              <option value="6h">6 Jam Eksplorasi Penuh</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">3. Waktu Kunjungan</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="setSimTime('pagi')" id="btn-time-pagi" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-botanicalEmerald-600 text-warmSlate border border-botanicalEmerald-400 cursor-pointer transition">
+                🌅 Pagi Sejuk (07.00–10.30)
+              </button>
+              <button type="button" onclick="setSimTime('sore')" id="btn-time-sore" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-heritageNavy-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer transition">
+                🌇 Sore Santai (15.30–18.30)
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-heritageNavy-900/90 border border-slate-700/80 rounded-xl p-4 space-y-1.5">
+            <h4 class="text-xs font-extrabold text-diplomaticGold-400 uppercase">🚇 Rekomendasi Akses Transportasi Umum</h4>
+            <p id="sim-transit-tip" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Output Panel (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Summary Metric Cards -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="glass-card rounded-2xl p-4 border-t-4 border-diplomaticGold-500">
+              <span class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase block">Estimasi Jarak</span>
+              <div id="sim-out-distance" class="text-lg sm:text-2xl font-extrabold text-diplomaticGold-400 font-mono mt-1">3,8 km</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-t-4 border-botanicalEmerald-500">
+              <span class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase block">Titik Kunjungan</span>
+              <div id="sim-out-stops" class="text-lg sm:text-2xl font-extrabold text-botanicalEmerald-400 font-mono mt-1">5 titik</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-t-4 border-slate-400">
+              <span class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase block">Status Waktu</span>
+              <div id="sim-out-time-label" class="text-sm sm:text-base font-extrabold text-warmSlate mt-1.5">Pagi Sejuk</div>
+            </div>
+          </div>
+
+          <!-- Step-by-step Route -->
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
+            <h4 class="text-sm font-extrabold text-warmSlate border-b border-slate-700 pb-2">🗺️ Urutan Rute Heritage Walk Rekomendasi</h4>
+            <div id="sim-route-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Etiquette Card -->
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-diplomaticGold-500">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-diplomaticGold-400 mb-1.5">📷 Panduan Etika Memotret &amp; Protokol Kawasan Diplomatik</h4>
+            <p id="sim-out-etiquette" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS EVALUASI 6 STUDI KASUS ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-diplomaticGold-400">Evaluasi Wawasan Menteng</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-warmSlate">Kuis Evaluasi 6 Studi Kasus Kawasan Menteng</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji pemahaman Anda tentang konsep Tuinstad P.A.J. Moojen, situs kemerdekaan, arsitektur cagar budaya, dan protokol kawasan diplomatik.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-heritageNavy-800 border border-slate-600 px-4 py-2 rounded-xl text-xs font-bold text-diplomaticGold-400 font-mono">
+            Skor: <span id="quiz-score">0</span> / 6
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-heritageNavy-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-warmSlate cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-heritageNavy-950 border-t border-slate-800 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-bold text-warmSlate">MentengDiplomatic Hub • Panduan Interaktif Kawasan Diplomatik, Sejarah, &amp; Arsitektur Menteng</span>
+      <span class="text-slate-500">Edukasi Sejarah Urban &amp; Cagar Budaya • Jakarta Pusat, DKI Jakarta.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL (PILAR / 4 ASPEK LANDMARK) ==================== -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-heritageNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-heritageNavy-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-diplomaticGold-500/20 text-diplomaticGold-400 border border-diplomaticGold-400/35 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-warmSlate"></h3>
+          <p id="modal-subtitle" class="text-xs text-botanicalEmerald-400 font-mono mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-heritageNavy-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400 font-mono"></span>
+        <button onclick="closeDetailModal()" class="gold-gradient text-heritageNavy-900 font-extrabold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Tutup Profil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ANALITIK BELAJAR ==================== -->
+  <div id="analytics-modal" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-heritageNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-heritageNavy-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-warmSlate">📊 Statistik &amp; Analitik Belajar MentengDiplomatic Hub</h3>
+          <p class="text-xs text-slate-400">Riwayat interaksi tersimpan otomatis di peramban Anda (localStorage: <code class="text-diplomaticGold-400">menteng_diplomatic_log</code>).</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-heritageNavy-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Klik Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-diplomaticGold-400 font-mono mt-1">0</div>
+        </div>
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-base font-extrabold text-botanicalEmerald-400 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 12 Situs</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-warmSlate font-mono mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Doughnut Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Distribusi Interaksi per Kategori</h4>
+          <div class="w-52 h-52">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">🏆 Top 5 Situs Paling Sering Dipelajari</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Log Table -->
+      <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">Riwayat Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Timestamp</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Aktivitas / Situs</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer Actions & Inline Reset Confirmation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-botanicalEmerald-600 hover:bg-botanicalEmerald-500 text-warmSlate text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Statistik
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/90 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Hapus semua riwayat?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-heritageNavy-800 hover:bg-slate-700 text-warmSlate text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'menteng_diplomatic_log';
+
+    // 4 Pilar Sejarah & Tata Ruang Menteng (Tab 1)
+    const PILLARS_DATA = [
+      {
+        id: 'tuinstad',
+        icon: '🌿',
+        title: 'Konsep Tuinstad & P.A.J. Moojen',
+        subtitle: 'Kota Taman Pertama di Batavia (1910)',
+        borderClass: 'border-botanicalEmerald-500',
+        summary: 'Menteng dirancang sebagai kota taman modern yang memadukan jalan rindang, saluran air rapi, dan rumah berhalaman luas.',
+        content: [
+          { heading: 'Latar Belakang Pembentukan', text: 'Pada awal abad ke-20, pemerintah kolonial Hindia Belanda membeli tanah partikelir di selatan Weltevreden untuk memperluas kota secara sehat dan terencana. Arsitek P.A.J. Moojen merancang kawasan ini dengan mengadaptasi konsep Garden City (Tuinstad) dari Eropa yang disesuaikan dengan iklim tropis.' },
+          { heading: 'Ciri Tata Ruang Utama', text: 'Kepadatan bangunan rendah, garis sempadan bangunan luas untuk taman depan, pepohonan peneduh di sepanjang boulevard (Jl. Imam Bonjol, Jl. Diponegoro, Jl. Teuku Umar), serta simpul ruang hijau seperti Taman Suropati.' }
+        ]
+      },
+      {
+        id: 'diplomasi',
+        icon: '🤝',
+        title: 'Poros Diplomasi Dunia',
+        subtitle: 'Konsentrasi Kedutaan & Misi Asing',
+        borderClass: 'border-diplomaticGold-500',
+        summary: 'Sejak era kemerdekaan, villa-villa luas di Jl. Diponegoro dan Jl. Teuku Umar menjadi lokasi kedutaan besar dan kediaman duta besar.',
+        content: [
+          { heading: 'Mengapa Menteng?', text: 'Kedekatannya dengan pusat pemerintahan negara (Istana Merdeka & Kementerian Luar Negeri), keamanan lingkungan yang tertata, serta arsitektur villa yang representatif menjadikan Menteng pilihan utama misi diplomatik sejak 1950-an.' },
+          { heading: 'Perwakilan Strategis', text: 'Di koridor ini berdiri Kedutaan Besar Italia, Palestina, Vietnam, Irak, dan sejumlah kediaman resmi duta besar negara sahabat yang dijaga sesuai Konvensi Wina 1961 tentang Hubungan Diplomatik.' }
+        ]
+      },
+      {
+        id: 'proklamasi',
+        icon: '🇮🇩',
+        title: 'Situs Proklamasi & Kemerdekaan',
+        subtitle: 'Detik-Detik Lahirnya Republik',
+        borderClass: 'border-amber-400',
+        summary: 'Menteng menyimpan rangkaian situs krusial mulai dari perencanaan pemuda di Menteng Raya hingga pembacaan teks Proklamasi.',
+        content: [
+          { heading: 'Rangkaian Sejarah Agustus 1945', text: 'Pemuda pergerakan berkumpul di Gedung Menteng 31 (kini Museum Joang \'45), naskah proklamasi dirumuskan di rumah Laksamana Maeda (Jl. Imam Bonjol No. 1), dan dikumandangkan di kediaman Soekarno (Jl. Pegangsaan Timur 56, kini Tugu Proklamasi).' },
+          { heading: 'Warisan Kolektif', text: 'Jarak antar situs ini relatif dekat sehingga sangat ideal dipelajari melalui rute jalan kaki tematik (Heritage Walk).' }
+        ]
+      },
+      {
+        id: 'regulasi',
+        icon: '📜',
+        title: 'Regulasi Cagar Budaya DKI',
+        subtitle: 'Perlindungan Kawasan Pemugaran',
+        borderClass: 'border-slate-400',
+        summary: 'Menteng ditetapkan sebagai Kawasan Pemugaran/Cagar Budaya dengan aturan ketat terkait bentuk fasad, ketinggian, dan fungsi lahan.',
+        content: [
+          { heading: 'Aturan Pelestarian', text: 'Berdasarkan regulasi Pemerintah Provinsi DKI Jakarta (SK Gubernur kawasan pemugaran Menteng & UU Cagar Budaya), bangunan golongan A tidak boleh dibongkar dan perubahan fasad harus mempertahankan keaslian gaya arsitektur.' },
+          { heading: 'Tantangan Masa Kini', text: 'Tekanan komersialisasi menjadi kafe dan restoran membutuhkan pengawasan ketat agar identitas Menteng sebagai kota taman dan kawasan cagar budaya tetap terjaga.' }
+        ]
+      }
+    ];
+
+    // 12 Landmark, Kedutaan & Situs Bersejarah (Tab 2 & Peta SVG)
+    const LANDMARKS_12 = [
+      {
+        id: 'taman-suropati',
+        title: 'Taman Suropati',
+        address: 'Jl. Taman Suropati, Menteng',
+        category: 'Taman & Ruang Publik',
+        summary: 'Taman bundaran ikonik titik pertemuan lima jalan utama Menteng dengan koleksi patung persahabatan negara-negara ASEAN.',
+        sejarah: 'Awalnya bernama Burgemeester Bisschopplein (1920), dirancang sebagai ruang terbuka hijau sentral dalam masterplan kota taman Menteng. Setelah kemerdekaan berganti nama menjadi Taman Suropati untuk menghormati pahlawan nasional Untung Suropati.',
+        arsitektur: 'Berbentuk bundaran oval asri dikelilingi pohon mahoni dan tanjung berusia puluhan tahun, air mancur sentral, jalur pejalan kaki melingkar, serta 6 patung karya pematung dari negara anggota ASEAN.',
+        etika: 'Terbuka untuk umum secara gratis. Jaga kebersihan, tidak merusak patung atau tanaman hias, dan tetap tenang karena berbatasan langsung dengan kediaman resmi pejabat negara dan duta besar.',
+        fakta: 'Taman Suropati sering menjadi titik temu komunitas musik klasik jalanan (biola/cello) setiap akhir pekan pagi dan sore.'
+      },
+      {
+        id: 'munasprok',
+        title: 'Museum Perumusan Naskah Proklamasi',
+        address: 'Jl. Imam Bonjol No. 1, Menteng',
+        category: 'Museum & Situs Sejarah',
+        summary: 'Bekas kediaman Laksamana Tadashi Maeda tempat Soekarno, Hatta, dan Soebardjo merumuskan teks Proklamasi 16–17 Agustus 1945.',
+        sejarah: 'Dibangun tahun 1920 oleh arsitek J.F.L. Blankenberg. Pada malam 16 Agustus 1945, rumah dinas Kepala Kantor Penghubung Angkatan Laut Jepang ini digunakan sebagai lokasi aman untuk merumuskan dan mengetik naskah Proklamasi Kemerdekaan RI.',
+        arsitektur: 'Gaya Art Deco Indis dengan fasad simetris berwarna putih, atap limasan tropis, serambi luas, serta empat ruang utama bersejarah lengkap dengan diorama asli (ruang makan perumusan, ruang pengetikan Sayuti Melik).',
+        etika: 'Dilarang menyentuh koleksi asli dan gunakan suara pelan di dalam ruang bersejarah. Fotografi umumnya diperbolehkan tanpa lampu kilat (flash).',
+        fakta: 'Ruang pengetikan naskah proklamasi berada di bawah tangga dekat ruang makan tempat Sayuti Melik mengetik menggunakan mesin ketik pinjaman dari kantor perwakilan Jerman.'
+      },
+      {
+        id: 'tugu-proklamasi',
+        title: 'Tugu Proklamasi',
+        address: 'Jl. Proklamasi No. 56, Menteng',
+        category: 'Museum & Situs Sejarah',
+        summary: 'Monumen peringatan kemerdekaan yang berdiri di bekas lokasi kediaman Ir. Soekarno (Jl. Pegangsaan Timur No. 56).',
+        sejarah: 'Di lokasi inilah pada 17 Agustus 1945 pukul 10.00 WIB, Ir. Soekarno didampingi Drs. Mohammad Hatta membacakan teks Proklamasi Kemerdekaan Indonesia di hadapan rakyat.',
+        arsitektur: 'Kompleks taman luas dengan tiga monumen utama: Tugu Petir (titik asli pembacaan proklamasi), Tugu Peringatan Satu Tahun Kemerdekaan, serta patung proklamator Soekarno-Hatta karya Nyoman Nuarta dengan prasasti naskah proklamasi.',
+        etika: 'Hormati kesakralan area monumen, jangan memanjat tugu atau prasasti, dan gunakan pakaian sopan saat mengikuti upacara atau kunjungan edukasi.',
+        fakta: 'Rumah asli Soekarno di Pegangsaan Timur 56 telah dibongkar pada awal 1960-an untuk kemudian dibangun kompleks monumen Tugu Proklamasi yang kita lihat sekarang.'
+      },
+      {
+        id: 'kedubes-palestina',
+        title: 'Kedutaan Besar Palestina',
+        address: 'Jl. Diponegoro No. 59, Menteng',
+        category: 'Kedutaan & Misi Diplomatik',
+        summary: 'Perwakilan diplomatik resmi Negara Palestina di Indonesia yang berada di koridor strategis Jl. Diponegoro.',
+        sejarah: 'Indonesia secara konsisten mendukung kemerdekaan Palestina sejak Konferensi Asia-Afrika 1955. Kedutaan Besar Palestina secara resmi dibuka di Jakarta pada Oktober 1989 dan menjadi bagian penting dari koridor diplomatik Menteng.',
+        arsitektur: 'Menempati bangunan bergaya modern tropis yang beradaptasi dengan skala hunian dan villa kawasan pemugaran Menteng, dilengkapi pagar pengaman diplomatik dan halaman hijau.',
+        etika: 'Hormati batas keamanan kedutaan. Dilarang menghalangi gerbang masuk/keluar, dan hindari mengambil foto jarak dekat terhadap pos penjagaan atau personel keamanan tanpa izin.',
+        fakta: 'Lokasi kedutaan ini berada satu koridor lurus dengan Kedutaan Besar Italia dan tidak jauh dari Tugu Proklamasi.'
+      },
+      {
+        id: 'kedubes-italia',
+        title: 'Kedutaan Besar Italia',
+        address: 'Jl. Diponegoro No. 45, Menteng',
+        category: 'Kedutaan & Misi Diplomatik',
+        summary: 'Misi diplomatik Republik Italia di Indonesia yang menempati bangunan heritage berarsitektur Indis elegan di Jl. Diponegoro.',
+        sejarah: 'Hubungan diplomatik Indonesia–Italia dimulai sejak 1949. Gedung kedutaan di Jl. Diponegoro 45 menjadi pusat diplomasi bilateral sekaligus promosi budaya dan ekonomi Italia (berdekatan dengan Institut Kebudayaan Italia di kawasan yang sama).',
+        arsitektur: 'Mempertahankan karakter villa klasik Menteng berdinding putih dengan pilar simetris, halaman rimbun, dan rasio ruang terbuka hijau yang luas.',
+        etika: 'Kunjungan ke dalam gedung hanya untuk keperluan konsuler/visa dengan janji temu resmi. Fotografi dari seberang jalan harus tetap mematuhi etika privasi dan keamanan.',
+        fakta: 'Koridor Jl. Diponegoro terkenal dengan kanopi pohon rindang yang menjadikannya salah satu jalur pejalan kaki paling teduh di Jakarta Pusat.'
+      },
+      {
+        id: 'kedubes-vietnam',
+        title: 'Kedutaan Besar Vietnam',
+        address: 'Jl. Teuku Umar No. 25, Menteng',
+        category: 'Kedutaan & Misi Diplomatik',
+        summary: 'Kedutaan Besar Republik Sosialis Vietnam yang berlokasi di jalan diagonal bersejarah Jl. Teuku Umar.',
+        sejarah: 'Indonesia merupakan salah satu negara pertama yang menjalin hubungan diplomatik dengan Vietnam (1955). Gedung ini menjadi simbol persahabatan erat kedua negara di kawasan ASEAN.',
+        arsitektur: 'Gedung bergaya kolonial modern dengan sentuhan tropis, atap miring tinggi, serta taman depan yang rapi khas hunian elite Menteng.',
+        etika: 'Bersikap tertib saat melintas di trotoar depan kedutaan. Tidak diperkenankan merekam detail sistem keamanan atau wajah petugas jaga tanpa izin.',
+        fakta: 'Jl. Teuku Umar dinamai dari pahlawan nasional Aceh dan menjadi rumah bagi beberapa kedutaan besar sekaligus bangunan cagar budaya terkenal.'
+      },
+      {
+        id: 'kedubes-irak',
+        title: 'Kedutaan Besar Irak',
+        address: 'Jl. Teuku Umar No. 38, Menteng',
+        category: 'Kedutaan & Misi Diplomatik',
+        summary: 'Perwakilan diplomatik Republik Irak di Jakarta yang melengkapi poros diplomatik Jl. Teuku Umar.',
+        sejarah: 'Hubungan diplomatik Indonesia dan Irak terjalin sejak 1950. Irak termasuk negara Timur Tengah awal yang mengakui kedaulatan Republik Indonesia pascakemerdekaan.',
+        arsitektur: 'Mengadopsi karakter bangunan dua lantai berhalaman luas khas koridor Teuku Umar yang berada di zona perlindungan cagar budaya Menteng.',
+        etika: 'Akses masuk sangat terbatas bagi pengunjung berjanji temu. Saat melintas dalam Heritage Walk, cukup apresiasi bangunan dari sisi trotoar umum dengan tertib.',
+        fakta: 'Kedutaan ini berada tepat di jalur utama yang menghubungkan kawasan Cut Meutia menuju bundaran Taman Suropati.'
+      },
+      {
+        id: 'joang-45',
+        title: "Museum Joang '45",
+        address: 'Jl. Menteng Raya No. 31, Menteng',
+        category: 'Museum & Situs Sejarah',
+        summary: 'Saksi sejarah pergerakan pemuda Menteng 31 (Sukarni, Chaerul Saleh, Wikana) dalam memperjuangkan kemerdekaan Indonesia.',
+        sejarah: 'Pada masa kolonial gedung ini adalah Hotel Schomper. Saat pendudukan Jepang, tempat ini menjadi Asrama Angkatan Baru Indonesia (Gedung Menteng 31) tempat tokoh muda digembleng dan merancang strategi perjuangan kemerdekaan.',
+        arsitektur: 'Bangunan bergaya Indische Empire/kolonial dengan teras panjang melengkung, jendela tinggi berdaun kayu, serta halaman belakang tempat dipamerkannya mobil dinas kepresidenan bersejarah (REP-1 dan REP-2).',
+        etika: 'Dapat dikunjungi umum sesuai jam operasional museum. Jangan bersandar pada mobil bersejarah maupun lukisan diorama perjuangan.',
+        fakta: 'Di dalam museum tersimpan foto-foto dokumenter langka detik-detik pengibaran Sang Saka Merah Putih dan lukisan perjuangan karya pelukis legendaris.'
+      },
+      {
+        id: 'sasmita-loka',
+        title: 'Museum Sasmita Loka Ahmad Yani',
+        address: 'Jl. Lembang No. 58, Menteng',
+        category: 'Museum & Situs Sejarah',
+        summary: 'Bekas kediaman Pahlawan Revolusi Jenderal TNI (Anumerta) Ahmad Yani yang mengabadikan peristiwa bersejarah 1965.',
+        sejarah: 'Dibangun sekitar 1930-an dan ditempati oleh keluarga Ahmad Yani hingga peristiwa G30S pada 1 Oktober 1965. Diresmikan sebagai museum pada 1 Oktober 1966 untuk mengenang pengorbanan sang jenderal.',
+        arsitektur: 'Rumah tinggal bergaya kolonial tropis dengan interior asli tahun 1960-an yang masih dipertahankan hampir tanpa perubahan berarti.',
+        etika: 'Pemandu museum akan mendampingi rombongan. Jaga sikap hormat, tenang, dan patuhi aturan bagian ruangan yang tidak boleh difoto.',
+        fakta: 'Pintu kaca di ruang dalam museum masih mempertahankan bekas lubang peluru asli dari peristiwa 1965 sebagai pengingat sejarah.'
+      },
+      {
+        id: 'sunda-kelapa',
+        title: 'Masjid Agung Sunda Kelapa',
+        address: 'Jl. Taman Sunda Kelapa No. 16, Menteng',
+        category: 'Arsitektur & Cagar Budaya',
+        summary: 'Masjid berarsitektur modern unik tanpa kubah tradisional yang menyerupai bentuk perahu, dirancang oleh Ir. Gustaf Abbas.',
+        sejarah: 'Didirikan atas gagasan para jenderal dan tokoh masyarakat Menteng (termasuk A.H. Nasution) pada akhir 1960-an dan diresmikan Gubernur Ali Sadikin tahun 1971.',
+        arsitektur: 'Ikon arsitektur modern tropis Jakarta: meninggalkan bentuk kubah setengah bola dan menggantinya dengan bentuk trapesium menyerupai perahu sebagai simbol pelabuhan bersejarah Sunda Kelapa.',
+        etika: 'Gunakan pakaian sopan dan tertutup saat memasuki area masjid. Hindari memotret jamaah yang sedang beribadah.',
+        fakta: 'Di sekitar pelataran masjid pada sore hari terdapat deretan kuliner khas Jakarta yang populer di kalangan warga lokal dan pejalan kaki.'
+      },
+      {
+        id: 'cut-meutia',
+        title: 'Masjid Cut Meutia',
+        address: 'Jl. Taman Cut Meutia No. 1, Menteng',
+        category: 'Arsitektur & Cagar Budaya',
+        summary: 'Eks kantor pengembang kota taman Menteng (NV De Bouwploeg) karya P.A.J. Moojen yang kini menjadi masjid cagar budaya.',
+        sejarah: 'Dibangun sekitar 1912 sebagai kantor pusat NV De Bouwploeg—perusahaan pengembang kawasan Menteng. Pada 1987 bangunan ini resmi dialihfungsikan menjadi masjid oleh Pemprov DKI Jakarta.',
+        arsitektur: 'Karya monumental gaya Rasionalisme/Nieuwe Bouwen awal di Hindia Belanda dengan lengkungan bata besar, ventilasi silang tropis, dan tata cahaya alami yang megah.',
+        etika: 'Karena orientasi bangunan aslinya tidak menghadap tepat ke barat laut (kiblat), saf sholat disusun diagonal mengikuti arah kiblat. Harap jaga ketenangan di ruang sholat.',
+        fakta: 'Bagian menara kecil di sudut depan dulunya memiliki jam dinding yang menjadi penanda waktu bagi warga Menteng tempo dulu.'
+      },
+      {
+        id: 'taman-menteng',
+        title: 'Taman Menteng & Rumah Kaca',
+        address: 'Jl. H.O.S. Cokroaminoto, Menteng',
+        category: 'Taman & Ruang Publik',
+        summary: 'Taman kota modern seluas 2,9 hektare dengan ikon 44 bangunan rumah kaca modern di bekas lokasi Stadion Persija.',
+        sejarah: 'Dulunya merupakan Stadion Menteng (markas Persija Jakarta) yang kemudian dialihfungsikan oleh Pemprov DKI Jakarta menjadi ruang terbuka hijau publik yang diresmikan pada tahun 2007.',
+        arsitektur: 'Memadukan lanskap taman kota modern dengan 44 struktur rumah kaca bergaya kontemporer, lapangan olahraga (basket/futsal), jalur joging, dan sumur resapan.',
+        etika: 'Area publik bebas diakses. Gunakan fasilitas olahraga secara bergantian, buang sampah pada tempatnya, dan hindari aktivitas merusak rumput taman.',
+        fakta: 'Taman Menteng memiliki ratusan pohon dari 30 spesies berbeda serta lebih dari 1.000 sumur resapan untuk membantu mengendalikan banjir di Jakarta Pusat.'
+      },
+      {
+        id: 'taman-situlembang',
+        title: 'Taman Situlembang',
+        address: 'Jl. Lembang Terusan, Menteng',
+        category: 'Taman & Ruang Publik',
+        summary: 'Taman tenang dengan danau alami (situ), teratai, dan air mancur di jantung kawasan hunian hijau Menteng.',
+        sejarah: 'Awalnya merupakan kolam penampungan air dan bagian dari sistem drainase ekologis kota taman Menteng sebelum ditata menjadi taman danau rekreasi warga.',
+        arsitektur: 'Lanskap lembut berpusat pada danau bundar berisi ikan dan bunga teratai, dikelilingi jalur lari teduh, bangku taman, dan area bermain anak.',
+        etika: 'Dilarang memberi makan ikan sembarangan atau membuang sampah ke dalam danau. Suasana paling ideal dinikmati pada pagi hari.',
+        fakta: 'Nama "Situlembang" diambil dari kata Sunda "situ" (danau kecil) dan nama Jl. Lembang yang mengelilinginya.'
+      },
+      {
+        id: 'bappenas',
+        title: 'Gedung Bappenas (Eks Loge Adhuc Stat)',
+        address: 'Jl. Taman Suropati No. 2, Menteng',
+        category: 'Arsitektur & Cagar Budaya',
+        summary: 'Bangunan cagar budaya monumental tepat di tepi Taman Suropati yang kini menjadi kantor Kementerian PPN/Bappenas.',
+        sejarah: 'Dibangun tahun 1925 oleh arsitek N.E. Burhoven Jaspers sebagai gedung perkumpulan Freemason (Loge Adhuc Stat). Pasca-1960an digunakan oleh pemerintah Indonesia sebagai pusat perencanaan pembangunan nasional.',
+        arsitektur: 'Arsitektur Neo-Klasik Indis berskala megah dengan fasad putih simetris, pilar-pilar tinggi, jendela besar, serta serambi depan yang langsung menghadap rimbunnya Taman Suropati.',
+        etika: 'Merupakan objek vital kantor kementerian aktif. Pengunjung umum tanpa kepentingan dinas hanya diperkenankan mengamati dan memotret fasad dari sisi Taman Suropati.',
+        fakta: 'Bangunan ini merupakan salah satu saksi penting perumusan rencana pembangunan lima tahunan (Repelita) dan kebijakan ekonomi nasional Indonesia.'
+      },
+      {
+        id: 'kunstkring',
+        title: 'Kunstkring Paleis',
+        address: 'Jl. Teuku Umar No. 1, Menteng',
+        category: 'Arsitektur & Cagar Budaya',
+        summary: 'Eks galeri seni bergengsi karya P.A.J. Moojen (1914) yang pernah memamerkan karya asli Picasso dan Van Gogh.',
+        sejarah: 'Dibangun sebagai gedung Nederlandsch-Indische Kunstkring untuk pameran seni rupa, konser musik, dan diskusi budaya era kolonial. Kini direvitalisasi menjadi restoran fine dining, galeri seni, dan ruang acara berkelas.',
+        arsitektur: 'Salah satu mahakarya awal arsitektur modern Hindia Belanda rancangan P.A.J. Moojen dengan menara ganda ikonik, lengkungan fasad besar, dan tata cahaya alami ruang pamer.',
+        etika: 'Jika hanya ingin melihat fasad, lakukan dari trotoar Jl. Teuku Umar. Untuk menikmati interior lantai dua dan galeri, disarankan reservasi atau berpakaian rapi.',
+        fakta: 'Pada era 1930-an, Kunstkring Paleis pernah menggelar pameran koleksi lukisan maestro Eropa seperti Vincent van Gogh, Pablo Picasso, Paul Gauguin, dan Marc Chagall.'
+      }
+    ];
+
+    // Ensure catalog strictly shows the requested 12 items (plus Situlembang/Bappenas/Kunstkring mapped cleanly)
+    // Let's keep exactly 12 items in CATALOG_12 matching the prompt's 12 list
+    const CATALOG_12_IDS = [
+      'taman-suropati',
+      'munasprok',
+      'tugu-proklamasi',
+      'kedubes-palestina',
+      'kedubes-italia',
+      'kedubes-vietnam',
+      'kedubes-irak',
+      'joang-45',
+      'sasmita-loka',
+      'sunda-kelapa',
+      'cut-meutia',
+      'taman-menteng'
+    ];
+    const CATALOG_12 = CATALOG_12_IDS.map(id => LANDMARKS_12.find(x => x.id === id)).filter(Boolean);
+
+    // Koridor & Zonasi Komparasi (Tab 3)
+    const COMPARE_DATA = {
+      imam_bonjol: {
+        title: 'Jl. Imam Bonjol',
+        badge: 'Poros Sejarah & Diplomatik',
+        headerBg: 'bg-diplomaticGold-600',
+        values: [
+          'Boulevard lebar dan teduh yang menghubungkan Bundaran HI langsung ke Taman Suropati.',
+          'Museum Perumusan Naskah Proklamasi (No. 1), Gedung Bappenas (di ujung timur), kediaman dinas pejabat.',
+          'Art Deco Indis & Villa Klasik kolonial beratap limasan dengan taman depan luas.',
+          'Museum sejarah, kantor pemerintahan/lembaga, serta kediaman diplomatik kelas atas.',
+          'Sangat ketat: termasuk zona pemugaran cagar budaya Golongan A dengan larangan perubahan fasad.',
+          'Tenang dan teduh; waktu terbaik pagi hari (07.00–09.30) sebelum lalu lintas padat.'
+        ]
+      },
+      diponegoro: {
+        title: 'Jl. Diponegoro',
+        badge: 'Poros Diplomatik & Kesehatan',
+        headerBg: 'bg-botanicalEmerald-600',
+        values: [
+          'Koridor diplomatik utama sisi timur Menteng yang memanjang dari Taman Suropati hingga RSCM/Salemba.',
+          'Kedutaan Besar Italia (No. 45), Kedutaan Besar Palestina (No. 59), RSUPN Cipto Mangunkusumo (di sisi timur).',
+          'Campuran villa tropis modern, bangunan cagar budaya putih, dan gedung institusi besar.',
+          'Pusat misi diplomatik negara sahabat, fasilitas kesehatan nasional, dan perumahan elite.',
+          'Tinggi: pengawasan keamanan diplomatik sekaligus pelestarian kanopi pohon peneduh.',
+          'Rindang dengan trotoar cukup lebar; sangat nyaman untuk berjalan kaki pagi atau sore.'
+        ]
+      },
+      teuku_umar: {
+        title: 'Jl. Teuku Umar',
+        badge: 'Koridor Villa & Kedutaan',
+        headerBg: 'bg-amber-600',
+        values: [
+          'Jalan diagonal elegan yang memotong jantung kawasan hunian klasik Menteng.',
+          'Kunstkring Paleis (No. 1), Kedutaan Besar Vietnam (No. 25), Kedutaan Besar Irak (No. 38).',
+          'Rasionalisme Hindia Belanda (Kunstkring) serta villa dua lantai khas 1920–1930-an.',
+          'Misi diplomatik, galeri seni/fine dining cagar budaya, dan kediaman resmi pejabat.',
+          'Zona pemugaran ketat; banyak bangunan ditetapkan sebagai Cagar Budaya Golongan A/B.',
+          'Eksklusif dan fotogenik; sore hari (16.00–17.30) menghadirkan cahaya emas yang indah.'
+        ]
+      },
+      suropati: {
+        title: 'Kawasan Taman Suropati',
+        badge: 'Simpul Ruang Publik Sentral',
+        headerBg: 'bg-botanicalEmerald-700',
+        values: [
+          'Bundaran hijau sentral tempat bertemunya 5 jalan utama sekaligus simbol konsep Tuinstad.',
+          'Taman Suropati, 6 Patung ASEAN, Gedung Bappenas (Eks Loge Adhuc Stat), kediaman Wapres.',
+          'Arsitektur lanskap kota taman abad ke-20 dikelilingi bangunan Neo-Klasik & Indis.',
+          'Ruang terbuka hijau publik, olahraga santai, pentas musik akustik, dan simpul keamanan VIP.',
+          'Ruang hijau dilindungi dan zona pengamanan objek vital negara (ring 1–2 di sekitarnya).',
+          'Paling hidup dan sejuk pada akhir pekan pagi (06.30–09.00) atau sore hari.'
+        ]
+      },
+      menteng_raya: {
+        title: 'Kawasan Menteng Raya',
+        badge: 'Poros Pergerakan & Jasa',
+        headerBg: 'bg-slate-700',
+        values: [
+          'Koridor utara–selatan yang lebih dinamis dengan kepadatan aktivitas perkantoran dan sejarah pemuda.',
+          'Museum Joang \'45 (No. 31), Gedung Joang, serta deretan gedung perkantoran & hotel.',
+          'Kombinasi arsitektur kolonial (Indische Empire) dengan gedung perkantoran modern.',
+          'Pusat edukasi sejarah, perkantoran swasta/pemerintah, dan akses penghubung ke Cikini/Tugu Tani.',
+          'Bangunan bersejarah seperti Joang \'45 dilindungi ketat; area sekitar lebih fleksibel untuk komersial.',
+          'Ramai saat jam kerja; ideal dikunjungi pagi–siang saat jam operasional museum buka.'
+        ]
+      }
+    };
+
+    const COMPARE_PARAM_LABELS = [
+      '1. Karakteristik Utama',
+      '2. Bangunan / Ikon Penting',
+      '3. Gaya Arsitektur Dominan',
+      '4. Fungsi Hari Ini',
+      '5. Kebijakan Perlindungan / Cagar Budaya',
+      '6. Suasana & Waktu Terbaik Berkunjung'
+    ];
+
+    // 6 Soal Kuis Studi Kasus (Tab 5)
+    const QUIZ_CASES = [
+      {
+        q: '1. Siapakah arsitek Belanda yang merancang konsep awal Menteng sebagai "Tuinstad" (Kota Taman) modern pertama di Batavia pada tahun 1910?',
+        options: [
+          'P.A.J. Moojen',
+          'Herman Willem Daendels',
+          'Soekarno',
+          'G.W.J. Drewes'
+        ],
+        answer: 0,
+        explain: 'Pieter Adriaan Jacobus (P.A.J.) Moojen merancang masterplan Menteng pada 1910 dengan konsep kota taman (Tuinstad) yang memadukan jalan rindang, saluran air rapi, dan hunian berhalaman luas.'
+      },
+      {
+        q: '2. Museum Perumusan Naskah Proklamasi di Jl. Imam Bonjol No. 1 dulunya merupakan kediaman seorang perwira tinggi Jepang yang membantu menyediakan tempat aman bagi para pendiri bangsa. Siapakah beliau?',
+        options: [
+          'Laksamana Tadashi Maeda',
+          'Jenderal Hitoshi Imamura',
+          'Kumakichi Harada',
+          'Shigeru Yoshida'
+        ],
+        answer: 0,
+        explain: 'Laksamana Tadashi Maeda (Kepala Kantor Penghubung Angkatan Laut Jepang) meminjamkan rumah dinasnya di Jl. Imam Bonjol No. 1 pada malam 16–17 Agustus 1945 untuk perumusan naskah proklamasi.'
+      },
+      {
+        q: '3. Masjid Cut Meutia yang kini menjadi salah satu cagar budaya ikonik di Menteng awalnya dibangun sebagai...',
+        options: [
+          'Kantor pusat NV De Bouwploeg (pengembang kawasan kota taman Menteng)',
+          'Stasiun kereta api jalur selatan',
+          'Gudang penyimpanan rempah VOC',
+          'Rumah sakit militer Batavia'
+        ],
+        answer: 0,
+        explain: 'Masjid Cut Meutia adalah eks kantor NV De Bouwploeg rancangan P.A.J. Moojen (~1912) yang dialihfungsikan menjadi masjid pada tahun 1987.'
+      },
+      {
+        q: '4. Mengapa saf sholat di dalam Masjid Cut Meutia disusun secara diagonal?',
+        options: [
+          'Karena bangunan asli era kolonial tidak dibangun tepat menghadap arah kiblat, sehingga susunan saf disesuaikan secara diagonal',
+          'Untuk menyesuaikan posisi menara lonceng di belakang masjid',
+          'Karena aturan arsitektur modern tahun 2020',
+          'Agar dapat menampung kendaraan di dalam ruangan'
+        ],
+        answer: 0,
+        explain: 'Sebagai bangunan cagar budaya yang dipertahankan orientasi aslinya, arah kiblat di dalam Masjid Cut Meutia disiasati dengan menyusun saf sholat secara diagonal.'
+      },
+      {
+        q: '5. Kawasan Taman Suropati memiliki ciri khas unik yang melambangkan diplomasi regional Asia Tenggara, yaitu...',
+        options: [
+          'Keberadaan 6 patung karya pematung dari negara-negara anggota ASEAN',
+          'Replika Menara Eiffel setinggi 50 meter',
+          'Jalur kereta api cepat bawah tanah terbuka',
+          'Danau buatan untuk olahraga jet ski'
+        ],
+        answer: 0,
+        explain: 'Taman Suropati menyimpan koleksi patung persahabatan dari 6 negara pendiri/anggota ASEAN yang memperkuat identitas Menteng sebagai kawasan diplomatik.'
+      },
+      {
+        q: '6. Manakah etika kunjungan dan fotografi yang PALING tepat saat melintas di depan kedutaan besar negara sahabat di Jl. Diponegoro atau Jl. Teuku Umar?',
+        options: [
+          'Menjaga jarak di trotoar umum, tidak menghalangi gerbang masuk/keluar, serta tidak memotret detail pengamanan atau petugas tanpa izin',
+          'Masuk ke halaman kedutaan untuk berfoto tanpa janji temu',
+          'Menerbangkan drone tepat di atas atap gedung kedutaan',
+          'Mengetuk pos jaga berulang kali untuk meminta tur dadakan'
+        ],
+        answer: 0,
+        explain: 'Sesuai etika kawasan diplomatik dan Konvensi Wina 1961, pengunjung harus menghormati keamanan, privasi, dan batas area kedutaan besar.'
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+     * STATE & LOCALSTORAGE
+     * ------------------------------------------------------------------- */
+    let activityLog = [];
+    let currentCatalogFilter = 'Semua';
+    let compareColCount = 3;
+    let simTimeOfDay = 'pagi';
+    let quizAnswers = {};
+    let analyticsChart = null;
+    let currentMapItemId = 'munasprok';
+
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) activityLog = parsed;
+        }
+      } catch (e) {
+        activityLog = [];
+      }
+    }
+
+    function saveLog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      } catch (e) {
+        console.warn('Gagal menyimpan localStorage:', e);
+      }
+      updateAllCounters();
+    }
+
+    function trackEvent(category, label, showToastMsg = true) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 250) activityLog.pop();
+      saveLog();
+      if (showToastMsg) showToast(`Tercatat: ${label}`);
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(i => i.label === label).length;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 3) container.removeChild(container.firstChild);
+
+      const el = document.createElement('div');
+      el.className = 'bg-heritageNavy-900/95 border border-diplomaticGold-500/60 text-warmSlate text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xl transition-all duration-300';
+      el.textContent = `✓ ${msg}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 1800);
+    }
+
+    function updateAllCounters() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      const tabMap = {
+        beranda: 'Tab: Beranda & Peta',
+        katalog: 'Tab: 12 Landmark & Kedutaan',
+        komparasi: 'Tab: Komparasi Koridor',
+        simulator: 'Tab: Simulator Rute',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([id, lbl]) => {
+        const badge = document.getElementById(`badge-tab-${id}`);
+        if (badge) badge.textContent = getCountByLabel(lbl);
+      });
+
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        el.textContent = `👁️ ${getCountByLabel(key)}x`;
+      });
+
+      const cur = LANDMARKS_12.find(x => x.id === currentMapItemId);
+      if (cur) {
+        const ic = document.getElementById('insp-count');
+        if (ic) ic.textContent = `👁️ ${getCountByLabel(cur.title)}x`;
+      }
+    }
+
+    /* -------------------------------------------------------------------
+     * NAVIGATION
+     * ------------------------------------------------------------------- */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-diplomaticGold-500', 'text-heritageNavy-900');
+        btn.classList.add('bg-heritageNavy-800', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-heritageNavy-800', 'text-slate-300');
+        activeBtn.classList.add('bg-diplomaticGold-500', 'text-heritageNavy-900');
+      }
+
+      const tabNames = {
+        beranda: 'Tab: Beranda & Peta',
+        katalog: 'Tab: 12 Landmark & Kedutaan',
+        komparasi: 'Tab: Komparasi Koridor',
+        simulator: 'Tab: Simulator Rute',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackEvent('Navigasi', tabNames[tabId], false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 1: SVG MAP INSPECTOR & 4 PILLARS
+     * ------------------------------------------------------------------- */
+    function inspectMapItem(id, shouldTrack = true) {
+      const item = LANDMARKS_12.find(x => x.id === id);
+      if (!item) return;
+      currentMapItemId = id;
+
+      document.querySelectorAll('.map-pin').forEach(p => p.classList.remove('active-pin'));
+      const pinEl = document.getElementById(`pin-${id}`);
+      if (pinEl) pinEl.classList.add('active-pin');
+
+      document.getElementById('insp-badge').textContent = item.category;
+      document.getElementById('insp-title').textContent = item.title;
+      document.getElementById('insp-address').textContent = `📍 ${item.address}`;
+      document.getElementById('insp-desc').textContent = item.summary;
+      document.getElementById('insp-arch').textContent = item.arsitektur;
+      document.getElementById('insp-etiquette').textContent = item.etika;
+      document.getElementById('insp-count').textContent = `👁️ ${getCountByLabel(item.title)}x`;
+
+      const cta = document.getElementById('insp-cta-btn');
+      cta.setAttribute('onclick', `openLandmarkModal('${item.id}')`);
+
+      if (shouldTrack) trackEvent('Peta Menteng', item.title);
+    }
+
+    function renderPillars() {
+      const grid = document.getElementById('pillars-grid');
+      grid.innerHTML = PILLARS_DATA.map(p => `
+        <div onclick="openPillarModal('${p.id}')" class="glass-card border-t-4 ${p.borderClass} rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-diplomaticGold-400 transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">${p.icon}</span>
+              <span class="text-[10px] font-mono text-slate-400" data-count-key="${p.title}">👁️ ${getCountByLabel(p.title)}x</span>
+            </div>
+            <h4 class="font-extrabold text-warmSlate text-sm sm:text-base group-hover:text-diplomaticGold-400 transition">${p.title}</h4>
+            <span class="text-[11px] font-mono text-botanicalEmerald-400 block mt-0.5 mb-2">${p.subtitle}</span>
+            <p class="text-xs text-slate-300 leading-relaxed">${p.summary}</p>
+          </div>
+          <span class="text-xs font-bold text-diplomaticGold-400 group-hover:underline">Pelajari Pilar →</span>
+        </div>
+      `).join('');
+    }
+
+    function openPillarModal(id) {
+      const p = PILLARS_DATA.find(x => x.id === id);
+      if (!p) return;
+      trackEvent('Pilar Sejarah', p.title);
+
+      document.getElementById('modal-category').textContent = 'Pilar Sejarah & Tata Ruang Menteng';
+      document.getElementById('modal-title').textContent = `${p.icon} ${p.title}`;
+      document.getElementById('modal-subtitle').textContent = p.subtitle;
+      document.getElementById('modal-body').innerHTML = p.content.map(sec => `
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-diplomaticGold-400">${sec.heading}</h4>
+          <p class="text-slate-200">${sec.text}</p>
+        </div>
+      `).join('');
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(p.title)} kali`;
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 2: KATALOG 12 LANDMARK, KEDUTAAN & SITUS BERSEJARAH
+     * ------------------------------------------------------------------- */
+    function setCatalogFilter(cat, btnEl) {
+      currentCatalogFilter = cat;
+      document.querySelectorAll('.kat-filter-btn').forEach(btn => {
+        btn.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-800 text-slate-300 border border-slate-700 hover:bg-slate-700 cursor-pointer';
+      });
+      if (btnEl) {
+        btnEl.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-diplomaticGold-500 text-heritageNavy-900 cursor-pointer';
+      }
+      renderCatalog12();
+    }
+
+    function renderCatalog12() {
+      const q = (document.getElementById('katalog-search').value || '').toLowerCase();
+      const filtered = CATALOG_12.filter(item => {
+        const matchCat = currentCatalogFilter === 'Semua' || item.category === currentCatalogFilter;
+        const matchQ =
+          item.title.toLowerCase().includes(q) ||
+          item.address.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('catalog-12-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada landmark atau kedutaan yang cocok dengan pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openLandmarkModal('${item.id}')" class="glass-card hover:border-diplomaticGold-400/70 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-botanicalEmerald-500/15 text-botanicalEmerald-400 border border-botanicalEmerald-500/30">${item.category}</span>
+              <span class="text-[10px] font-mono text-slate-400" data-count-key="${item.title}">👁️ ${getCountByLabel(item.title)}x</span>
+            </div>
+            <h3 class="font-extrabold text-warmSlate text-base group-hover:text-diplomaticGold-400 transition">${item.title}</h3>
+            <span class="text-[11px] font-mono text-diplomaticGold-400/90 block mt-0.5 mb-2">📍 ${item.address}</span>
+            <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-700/70 flex items-center justify-between text-xs">
+            <span class="text-slate-400 text-[11px]">4 Aspek Lengkap</span>
+            <span class="text-diplomaticGold-400 font-extrabold group-hover:underline">Bedah Detail →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLandmarkModal(id) {
+      const item = LANDMARKS_12.find(x => x.id === id);
+      if (!item) return;
+      trackEvent(item.category, item.title);
+
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = `📍 ${item.address}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-diplomaticGold-400">1. Sejarah &amp; Signifikansi</h4>
+          <p class="text-slate-200">${item.sejarah}</p>
+        </div>
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-botanicalEmerald-400">2. Arsitektur &amp; Tata Ruang</h4>
+          <p class="text-slate-200">${item.arsitektur}</p>
+        </div>
+        <div class="bg-heritageNavy-950/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">3. Etika &amp; Protokol Kunjungan</h4>
+          <p class="text-slate-200">${item.etika}</p>
+        </div>
+        <div class="bg-botanicalEmerald-600/15 border border-botanicalEmerald-500/30 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-botanicalEmerald-400">4. Fakta Menarik</h4>
+          <p class="text-emerald-100/95">${item.fakta}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(item.title)} kali`;
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 3: MATRIKS KOMPARASI KORIDOR & ZONASI
+     * ------------------------------------------------------------------- */
+    function initCompareDropdowns() {
+      const keys = Object.keys(COMPARE_DATA);
+      [1, 2, 3].forEach(col => {
+        const sel = document.getElementById(`cmp-sel-${col}`);
+        sel.innerHTML = keys.map(k => `<option value="${k}">${COMPARE_DATA[k].title}</option>`).join('');
+      });
+      applyComparePreset('diplomatik', false);
+    }
+
+    function setCompareCols(count) {
+      compareColCount = count;
+      const b2 = document.getElementById('btn-cols-2');
+      const b3 = document.getElementById('btn-cols-3');
+      const box3 = document.getElementById('cmp-box-3');
+      const wrap = document.getElementById('compare-dropdowns-wrap');
+
+      if (count === 2) {
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-botanicalEmerald-600 text-warmSlate cursor-pointer';
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-warmSlate cursor-pointer';
+        box3.classList.add('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      } else {
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-botanicalEmerald-600 text-warmSlate cursor-pointer';
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-warmSlate cursor-pointer';
+        box3.classList.remove('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      }
+      renderCompareTable(true);
+    }
+
+    function applyComparePreset(preset, shouldTrack = true) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-heritageNavy-900 text-slate-300 border border-slate-700 hover:border-botanicalEmerald-500 cursor-pointer';
+      });
+      const active = document.getElementById(`preset-btn-${preset}`);
+      if (active) active.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-diplomaticGold-500 text-heritageNavy-900 shadow cursor-pointer';
+
+      compareColCount = 3;
+      document.getElementById('cmp-box-3').classList.remove('hidden');
+      document.getElementById('compare-dropdowns-wrap').className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      document.getElementById('btn-cols-3').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-botanicalEmerald-600 text-warmSlate cursor-pointer';
+      document.getElementById('btn-cols-2').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-warmSlate cursor-pointer';
+
+      if (preset === 'diplomatik') {
+        document.getElementById('cmp-sel-1').value = 'diponegoro';
+        document.getElementById('cmp-sel-2').value = 'teuku_umar';
+        document.getElementById('cmp-sel-3').value = 'imam_bonjol';
+      } else if (preset === 'sejarah') {
+        document.getElementById('cmp-sel-1').value = 'imam_bonjol';
+        document.getElementById('cmp-sel-2').value = 'menteng_raya';
+        document.getElementById('cmp-sel-3').value = 'diponegoro';
+      } else if (preset === 'arsitektur') {
+        document.getElementById('cmp-sel-1').value = 'suropati';
+        document.getElementById('cmp-sel-2').value = 'teuku_umar';
+        document.getElementById('cmp-sel-3').value = 'imam_bonjol';
+      }
+
+      if (shouldTrack) trackEvent('Komparasi Koridor', 'Analisis Komparasi Koridor');
+      renderCompareTable(false);
+    }
+
+    function renderCompareTable(shouldTrack = false) {
+      const d1 = COMPARE_DATA[document.getElementById('cmp-sel-1').value];
+      const d2 = COMPARE_DATA[document.getElementById('cmp-sel-2').value];
+      const d3 = compareColCount === 3 ? COMPARE_DATA[document.getElementById('cmp-sel-3').value] : null;
+      const cols = [d1, d2, d3].filter(Boolean);
+
+      if (shouldTrack) trackEvent('Komparasi Koridor', 'Analisis Komparasi Koridor');
+
+      const table = document.getElementById('compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-heritageNavy-950 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-52">6 Parameter Kunci</th>
+            ${cols.map(c => `
+              <th class="p-4 ${c.headerBg} text-warmSlate">
+                <span class="block text-[10px] font-mono uppercase text-amber-100/90 mb-0.5">${c.badge}</span>
+                <span class="text-sm font-extrabold">${c.title}</span>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 text-xs sm:text-sm">
+          ${COMPARE_PARAM_LABELS.map((pLabel, rIdx) => `
+            <tr class="hover:bg-heritageNavy-800/50">
+              <td class="p-4 font-bold text-warmSlate bg-heritageNavy-950/60">${pLabel}</td>
+              ${cols.map(c => `<td class="p-4 text-slate-200 leading-relaxed">${c.values[rIdx] || '-'}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 4: SIMULATOR RUTE HERITAGE WALK & ETIKA DIPLOMATIK
+     * ------------------------------------------------------------------- */
+    const WALK_ROUTES = {
+      sejarah: [
+        { id: 'munasprok', name: 'Museum Perumusan Naskah Proklamasi', note: 'Mulai dari Jl. Imam Bonjol No. 1 tempat teks proklamasi dirumuskan.' },
+        { id: 'suropati', name: 'Taman Suropati', note: 'Istirahat singkat di bundaran rindang penghubung koridor sejarah.' },
+        { id: 'tugu-proklamasi', name: 'Tugu Proklamasi', note: 'Lanjutkan menyusuri Jl. Diponegoro ke eks rumah Soekarno.' },
+        { id: 'sasmita-loka', name: 'Museum Sasmita Loka Ahmad Yani', note: 'Menelusuri sejarah revolusi di Jl. Lembang No. 58.' },
+        { id: 'joang-45', name: "Museum Joang '45", note: 'Akhiri rute di markas pergerakan pemuda Menteng Raya 31.' }
+      ],
+      arsitektur: [
+        { id: 'cut-meutia', name: 'Masjid Cut Meutia', note: 'Apresiasi arsitektur Rasionalisme P.A.J. Moojen (eks NV De Bouwploeg).' },
+        { id: 'kunstkring', name: 'Kunstkring Paleis', note: 'Amati fasad menara ganda galeri seni bersejarah di Jl. Teuku Umar No. 1.' },
+        { id: 'taman-suropati', name: 'Taman Suropati & Gedung Bappenas', note: 'Nikmati lanskap Tuinstad dan pilar Neo-Klasik eks Loge Adhuc Stat.' },
+        { id: 'taman-menteng', name: 'Taman Menteng & Rumah Kaca', note: 'Bandingkan arsitektur modern kontemporer di eks Stadion Persija.' },
+        { id: 'sunda-kelapa', name: 'Masjid Agung Sunda Kelapa', note: 'Tutup eksplorasi dengan melihat atap trapesium unik menyerupai perahu.' }
+      ],
+      diplomasi: [
+        { id: 'kedubes-vietnam', name: 'Kedutaan Besar Vietnam', note: 'Amati koridor diplomatik Jl. Teuku Umar No. 25 dari sisi trotoar.' },
+        { id: 'kedubes-irak', name: 'Kedutaan Besar Irak', note: 'Lanjutkan ke selatan di Jl. Teuku Umar No. 38.' },
+        { id: 'taman-suropati', name: 'Taman Suropati (Patung ASEAN)', note: 'Pelajari 6 patung persahabatan negara ASEAN di tengah bundaran.' },
+        { id: 'kedubes-italia', name: 'Kedutaan Besar Italia', note: 'Apresiasi fasad villa klasik Jl. Diponegoro No. 45.' },
+        { id: 'kedubes-palestina', name: 'Kedutaan Besar Palestina', note: 'Simpul akhir misi diplomatik di Jl. Diponegoro No. 59.' }
+      ],
+      santais: [
+        { id: 'taman-menteng', name: 'Taman Menteng & Rumah Kaca', note: 'Pemanasan santai dan joging ringan di area hijau.' },
+        { id: 'sunda-kelapa', name: 'Kuliner Sekitar Masjid Sunda Kelapa', note: 'Mencicipi ragam jajanan sore khas Jakarta.' },
+        { id: 'taman-suropati', name: 'Taman Suropati', note: 'Duduk santai menikmati musik akustik komunitas.' },
+        { id: 'taman-situlembang', name: 'Taman Situlembang', note: 'Berjalan mengitari danau teratai yang tenang.' },
+        { id: 'kunstkring', name: 'Kunstkring Paleis', note: 'Bersantai atau ngopi sore di kawasan heritage Teuku Umar.' }
+      ]
+    };
+
+    function setSimTime(t) {
+      simTimeOfDay = t;
+      const bPagi = document.getElementById('btn-time-pagi');
+      const bSore = document.getElementById('btn-time-sore');
+      if (t === 'pagi') {
+        bPagi.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-botanicalEmerald-600 text-warmSlate border border-botanicalEmerald-400 cursor-pointer transition';
+        bSore.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-heritageNavy-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer transition';
+      } else {
+        bSore.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-diplomaticGold-600 text-heritageNavy-900 border border-diplomaticGold-400 cursor-pointer transition';
+        bPagi.className = 'py-2.5 px-3 rounded-xl text-xs font-bold bg-heritageNavy-900 text-slate-300 border border-slate-700 hover:bg-slate-800 cursor-pointer transition';
+      }
+      runWalkSimulator(true);
+    }
+
+    function runWalkSimulator(shouldTrack = true) {
+      const interest = document.getElementById('sim-interest').value;
+      const duration = document.getElementById('sim-duration').value;
+
+      const allStops = WALK_ROUTES[interest] || WALK_ROUTES.sejarah;
+      let count = 3;
+      let distance = '2,4 km';
+      if (duration === '4h') { count = 4; distance = '3,6 km'; }
+      if (duration === '6h') { count = 5; distance = '5,1 km'; }
+
+      const selectedStops = allStops.slice(0, count);
+
+      document.getElementById('sim-out-distance').textContent = distance;
+      document.getElementById('sim-out-stops').textContent = `${count} titik`;
+      document.getElementById('sim-out-time-label').textContent = simTimeOfDay === 'pagi' ? 'Pagi Sejuk' : 'Sore Santai';
+
+      document.getElementById('sim-route-list').innerHTML = selectedStops.map((s, idx) => `
+        <div class="flex items-start gap-3 bg-heritageNavy-950/90 border border-slate-800 rounded-xl p-3.5">
+          <div class="w-7 h-7 rounded-full bg-diplomaticGold-500 text-heritageNavy-900 font-mono font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
+          <div>
+            <strong class="text-sm text-warmSlate block">${s.name}</strong>
+            <p class="text-xs text-slate-400 mt-0.5">${s.note}</p>
+          </div>
+        </div>
+      `).join('');
+
+      let etika = 'Saat melewati gedung kedutaan besar dan objek vital, tetap berjalan di trotoar umum, jangan menghalangi gerbang masuk/keluar, dan hindari memotret pos penjagaan atau petugas keamanan dari jarak dekat tanpa izin.';
+      if (interest === 'sejarah') {
+        etika = 'Museum di Menteng umumnya buka pukul 08.00–16.00 WIB (tutup Senin). Gunakan suara tenang, jangan menyentuh koleksi asli, dan hindari penggunaan lampu kilat (flash) saat memotret di ruang pamer.';
+      }
+      document.getElementById('sim-out-etiquette').textContent = etika;
+
+      document.getElementById('sim-transit-tip').textContent =
+        simTimeOfDay === 'pagi'
+          ? 'Turun di Stasiun MRT Bundaran HI (akses barat ke Jl. Imam Bonjol) atau KRL Stasiun Gondangdia (akses timur ke Cut Meutia & Menteng Raya). Dilayani pula oleh TransJakarta Koridor 1 & rute pengumpan Cikini.'
+          : 'KRL Stasiun Gondangdia atau Cikini sangat praktis di sore hari. Dari Bundaran HI, Anda dapat berjalan kaki santai ±12 menit menyusuri rindangnya Jl. Imam Bonjol menuju Taman Suropati.';
+
+      if (shouldTrack) trackEvent('Simulator Rute', 'Simulasi Rute Heritage Walk', false);
+    }
+
+    function resetSimulator() {
+      document.getElementById('sim-interest').value = 'sejarah';
+      document.getElementById('sim-duration').value = '4h';
+      setSimTime('pagi');
+      showToast('Simulator Rute direset');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 5: KUIS EVALUASI 6 STUDI KASUS
+     * ------------------------------------------------------------------- */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_CASES.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-warmSlate text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-heritageNavy-900 hover:bg-heritageNavy-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-botanicalEmerald-600/25 border-botanicalEmerald-500 text-emerald-200 font-semibold';
+                  else if (oIdx === userAns) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  else cls = 'bg-heritageNavy-950/60 border-slate-800 text-slate-500';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-heritageNavy-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-botanicalEmerald-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_CASES[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackEvent('Kuis Studi Kasus', `Menjawab Soal #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    /* -------------------------------------------------------------------
+     * MODAL ANALITIK BELAJAR & EKSPOR JSON
+     * ------------------------------------------------------------------- */
+    function openAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalytics();
+    }
+
+    function closeAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveLog();
+      toggleResetConfirm(false);
+      renderAnalytics();
+      showToast('Statistik belajar MentengDiplomatic Hub telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const payload = {
+        aplikasi: 'MentengDiplomatic Hub — Panduan Interaktif Kawasan Diplomatik, Sejarah, & Arsitektur Menteng, Jakarta Pusat',
+        waktuEkspor: new Date().toISOString(),
+        totalKlik: activityLog.length,
+        log: activityLog
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MentengDiplomatic_Log_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Riwayat belajar diekspor ke JSON');
+    }
+
+    function renderAnalytics() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      const explored = CATALOG_12.filter(k => (labelCounts[k.title] || 0) > 0).length;
+      const pct = Math.round((explored / 12) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${explored}/12)`;
+
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500 italic">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-heritageNavy-800 px-3 py-2 rounded-xl border border-slate-700">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-diplomaticGold-400 font-mono font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.length === 0
+        ? '<tr><td colspan="3" class="py-4 text-center text-slate-500 italic">Belum ada riwayat interaksi.</td></tr>'
+        : activityLog.slice(0, 25).map(row => `
+            <tr>
+              <td class="py-2 text-slate-400 font-mono">${row.time}</td>
+              <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-botanicalEmerald-400">${row.category}</span></td>
+              <td class="py-2 text-slate-200">${row.label}</td>
+            </tr>
+          `).join('');
+
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#f59e0b', '#10b981', '#d97706', '#059669', '#64748b', '#38bdf8']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * INIT
+     * ------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLog();
+      inspectMapItem('munasprok', false);
+      renderPillars();
+      renderCatalog12();
+      initCompareDropdowns();
+      runWalkSimulator(false);
+      renderQuiz();
+      updateAllCounters();
+    });
+  </script>
+</body>
+</html>
