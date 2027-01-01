@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JakartaExplorer — Peta Interaktif Wilayah Administratif, Kota, &amp; Tata Kelola Provinsi DKI Jakarta</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slateNavy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            monasGold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            betawiEmerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+            coastalSky: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.68);
+    }
+    .hero-jakarta {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 42%, rgba(2, 132, 199, 0.32) 72%, rgba(5, 150, 105, 0.35) 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    .sky-gradient {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .region-path {
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .region-path:hover {
+      filter: brightness(1.22);
+      stroke: #fbbf24;
+      stroke-width: 2.8;
+    }
+    .region-path.active-region {
+      filter: brightness(1.3);
+      stroke: #fbbf24;
+      stroke-width: 3.2;
+    }
+    .landmark-pin {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .landmark-pin:hover {
+      transform: scale(1.18);
+    }
+    @keyframes pulse-ring {
+      0% { r: 6; opacity: 0.9; }
+      100% { r: 16; opacity: 0; }
+    }
+    .pin-pulse {
+      animation: pulse-ring 2.2s infinite ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-monasGold-500 selection:text-slateNavy-950">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Floating Action Button (FAB) Statistik Belajar -->
+  <button onclick="openAnalyticsModal()" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 gold-gradient hover:opacity-95 text-slateNavy-950 font-extrabold px-4 py-3 rounded-full shadow-2xl shadow-amber-500/25 transition-all transform hover:scale-105 cursor-pointer border border-amber-300/60">
+    <span class="text-base">📊</span>
+    <span class="text-xs sm:text-sm">Statistik Belajar</span>
+    <span id="fab-counter" class="bg-slateNavy-950 text-monasGold-400 text-xs font-mono font-bold px-2 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- ==================== 1. HEADER STICKY & NAVIGASI 5 TAB ==================== -->
+  <header class="sticky top-0 z-30 bg-slateNavy-950/92 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <div onclick="switchTab('peta')" class="flex items-center gap-3 cursor-pointer group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-monasGold-500 via-betawiEmerald-600 to-coastalSky-600 flex items-center justify-center text-slateNavy-950 font-mono font-extrabold text-xs tracking-wider shadow-md border border-amber-300/50 group-hover:scale-105 transition">
+            JKT
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                Jakarta<span class="text-monasGold-400">Explorer</span>
+              </h1>
+              <span class="hidden md:inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-betawiEmerald-600/20 border border-betawiEmerald-400/40 text-betawiEmerald-400">
+                DKI Jakarta • 5 Kota + 1 Kab
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Peta Interaktif Wilayah Administratif, Kota, &amp; Tata Kelola Provinsi DKI Jakarta</p>
+          </div>
+        </div>
+
+        <!-- Header Action -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAnalyticsModal()" class="flex items-center gap-2 bg-slateNavy-900 hover:bg-slateNavy-800 border border-slate-700 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+            <span>📈 Statistik Belajar</span>
+            <span id="header-total-clicks" class="bg-coastalSky-500/20 text-coastalSky-400 border border-coastalSky-500/35 px-2 py-0.5 rounded-full font-mono text-xs">0 klik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Responsive Navigation Tabs -->
+      <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-2.5 pt-1" aria-label="Navigasi Utama">
+        <button onclick="switchTab('peta')" id="tab-btn-peta" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-monasGold-500 text-slateNavy-950">
+          <span>🗺️ Peta &amp; 6 Wilayah</span>
+          <span id="badge-tab-peta" class="bg-slateNavy-950/20 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('katalog')" id="tab-btn-katalog" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slateNavy-900 text-slate-300 hover:bg-slateNavy-800">
+          <span>🏛️ 12 Kawasan Strategis</span>
+          <span id="badge-tab-katalog" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('komparasi')" id="tab-btn-komparasi" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slateNavy-900 text-slate-300 hover:bg-slateNavy-800">
+          <span>⚖️ Matriks Komparasi</span>
+          <span id="badge-tab-komparasi" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="tab-btn-simulator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slateNavy-900 text-slate-300 hover:bg-slateNavy-800">
+          <span>🎛️ Simulator Kota</span>
+          <span id="badge-tab-simulator" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slateNavy-900 text-slate-300 hover:bg-slateNavy-800">
+          <span>🧠 Kuis Studi Kasus</span>
+          <span id="badge-tab-kuis" class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full text-[11px] font-mono">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: PETA INTERAKTIF & 6 WILAYAH ADMINISTRATIF ==================== -->
+    <section id="tab-peta" class="tab-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl hero-jakarta border border-betawiEmerald-500/35 p-6 sm:p-10 shadow-2xl">
+        <div class="max-w-4xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slateNavy-950/80 border border-monasGold-400/50 text-monasGold-400">
+              🇮🇩 5 Kota Administrasi + 1 Kabupaten Administrasi
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-coastalSky-600/20 border border-coastalSky-400/40 text-coastalSky-400">
+              44 Kecamatan • 267 Kelurahan • ±10,6+ Juta Jiwa
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+            Memahami Peta Administratif &amp; Tata Kelola <span class="text-monasGold-400">Provinsi DKI Jakarta</span>
+          </h2>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Berbeda dari provinsi lain di Indonesia, wilayah tingkat II di <strong>Provinsi DKI Jakarta</strong> berstatus <strong>administratif</strong> (bukan daerah otonom penuh)—wali kota dan bupati ditunjuk langsung oleh Gubernur DKI Jakarta tanpa DPRD kota/kabupaten. Jelajahi peran strategis setiap wilayah dari jantung bisnis Jakarta Pusat, gerbang maritim Jakarta Utara, hingga kawasan bahari Kepulauan Seribu.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="switchTab('katalog')" class="gold-gradient text-slateNavy-950 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition cursor-pointer">
+              Bedah 12 Kawasan Strategis →
+            </button>
+            <button onclick="switchTab('simulator')" class="bg-slateNavy-950/85 hover:bg-slateNavy-900 text-white border border-betawiEmerald-500/50 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              Simulator Biaya Hidup &amp; Komuter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive SVG Map + Real-Time Inspector Panel -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-betawiEmerald-400">Kartografi Interaktif 6 Wilayah</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">Peta Skematis DKI Jakarta &amp; Teluk Jakarta (Kepulauan Seribu)</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Arahkan kursor atau klik wilayah di peta SVG / tombol cepat untuk memeriksa jumlah kecamatan, pusat pemerintahan, dan hub transportasi.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="map-quick-pills">
+            <button onclick="selectRegion('jakpus', true)" data-pill="jakpus" class="pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-monasGold-500 text-slateNavy-950 cursor-pointer">Jakpus</button>
+            <button onclick="selectRegion('jakut', true)" data-pill="jakut" class="pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Jakut</button>
+            <button onclick="selectRegion('jakbar', true)" data-pill="jakbar" class="pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Jakbar</button>
+            <button onclick="selectRegion('jaksel', true)" data-pill="jaksel" class="pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Jaksel</button>
+            <button onclick="selectRegion('jaktim', true)" data-pill="jaktim" class="pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Jaktim</button>
+            <button onclick="selectRegion('seribu', true)" data-pill="seribu" class="pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Kep. Seribu</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- SVG Map (7 Cols) -->
+          <div class="lg:col-span-7 bg-[#061325] rounded-2xl border border-coastalSky-700/40 p-3 sm:p-4 relative overflow-hidden">
+            <div class="absolute top-3 left-3 z-10 flex items-center gap-2 bg-slateNavy-950/85 border border-slate-700 px-2.5 py-1 rounded-lg text-[10px] font-mono text-coastalSky-300">
+              <span>U ↑</span>
+              <span class="text-slate-600">|</span>
+              <span>Klik wilayah / pin landmark</span>
+            </div>
+
+            <svg id="jakarta-svg-map" viewBox="0 0 800 520" class="w-full h-auto select-none">
+              <defs>
+                <linearGradient id="javaSea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#06223c"/>
+                  <stop offset="100%" stop-color="#031324"/>
+                </linearGradient>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <!-- Sea Background -->
+              <rect x="0" y="0" width="800" height="520" fill="url(#javaSea)" rx="12"/>
+              <rect x="0" y="0" width="800" height="520" fill="url(#mapGrid)" rx="12"/>
+
+              <!-- Sea Label -->
+              <text x="380" y="65" fill="rgba(56,189,248,0.4)" font-size="14" font-weight="800" font-family="Plus Jakarta Sans" text-anchor="middle">TELUK JAKARTA &amp; LAUT JAWA</text>
+
+              <!-- Inset Panel: Kepulauan Seribu -->
+              <g id="svg-seribu" class="region-path" data-region="seribu" onclick="selectRegion('seribu', true)" onmouseenter="previewRegion('seribu')">
+                <rect x="30" y="38" width="215" height="108" rx="12" fill="rgba(2, 132, 199, 0.22)" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4"/>
+                <text x="44" y="58" fill="#bae6fd" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans">INSET: KEP. SERIBU</text>
+                <!-- Stylized islands -->
+                <circle cx="65" cy="90" r="8" fill="#38bdf8" opacity="0.85"/>
+                <circle cx="95" cy="78" r="6" fill="#0ea5e9" opacity="0.85"/>
+                <circle cx="128" cy="100" r="9" fill="#10b981" opacity="0.9"/>
+                <circle cx="165" cy="84" r="7" fill="#38bdf8" opacity="0.85"/>
+                <circle cx="195" cy="108" r="6" fill="#0ea5e9" opacity="0.85"/>
+                <circle cx="215" cy="76" r="5" fill="#fbbf24" opacity="0.9"/>
+                <text x="108" y="128" fill="#e0f2fe" font-size="9" font-weight="700" font-family="JetBrains Mono">Pulau Pramuka</text>
+              </g>
+
+              <!-- 1. Jakarta Utara -->
+              <path id="svg-jakut"
+                class="region-path"
+                data-region="jakut"
+                onclick="selectRegion('jakut', true)"
+                onmouseenter="previewRegion('jakut')"
+                d="M 185,180 Q 280,152 385,165 Q 515,135 660,155 L 675,215 L 510,232 L 420,210 L 315,212 L 195,215 Z"
+                fill="rgba(2, 132, 199, 0.38)" stroke="#38bdf8" stroke-width="2" />
+
+              <!-- 2. Jakarta Barat -->
+              <path id="svg-jakbar"
+                class="region-path"
+                data-region="jakbar"
+                onclick="selectRegion('jakbar', true)"
+                onmouseenter="previewRegion('jakbar')"
+                d="M 145,220 L 315,212 L 330,275 L 285,355 L 155,342 L 118,280 Z"
+                fill="rgba(16, 185, 129, 0.32)" stroke="#10b981" stroke-width="2" />
+
+              <!-- 3. Jakarta Pusat -->
+              <path id="svg-jakpus"
+                class="region-path active-region"
+                data-region="jakpus"
+                onclick="selectRegion('jakpus', true)"
+                onmouseenter="previewRegion('jakpus')"
+                d="M 315,212 L 420,210 L 455,248 L 442,300 L 330,295 L 330,275 Z"
+                fill="rgba(245, 158, 11, 0.45)" stroke="#fbbf24" stroke-width="3" />
+
+              <!-- 4. Jakarta Timur -->
+              <path id="svg-jaktim"
+                class="region-path"
+                data-region="jaktim"
+                onclick="selectRegion('jaktim', true)"
+                onmouseenter="previewRegion('jaktim')"
+                d="M 420,210 L 675,215 L 640,360 L 545,455 L 435,418 L 442,300 L 455,248 Z"
+                fill="rgba(5, 150, 105, 0.34)" stroke="#34d399" stroke-width="2" />
+
+              <!-- 5. Jakarta Selatan -->
+              <path id="svg-jaksel"
+                class="region-path"
+                data-region="jaksel"
+                onclick="selectRegion('jaksel', true)"
+                onmouseenter="previewRegion('jaksel')"
+                d="M 285,355 L 330,295 L 442,300 L 435,418 L 365,480 L 235,462 L 220,400 Z"
+                fill="rgba(14, 165, 233, 0.32)" stroke="#0ea5e9" stroke-width="2" />
+
+              <!-- Region Labels -->
+              <text x="415" y="182" fill="#e0f2fe" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">JAKARTA UTARA</text>
+              <text x="172" y="292" fill="#a7f3d0" font-size="11" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">JAKARTA</text>
+              <text x="180" y="307" fill="#a7f3d0" font-size="11" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">BARAT</text>
+              <text x="350" y="256" fill="#fef3c7" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">JAKPUS</text>
+              <text x="515" y="318" fill="#d1fae5" font-size="12" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">JAKARTA</text>
+              <text x="522" y="334" fill="#d1fae5" font-size="12" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">TIMUR</text>
+              <text x="315" y="405" fill="#bae6fd" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">JAKARTA</text>
+              <text x="318" y="421" fill="#bae6fd" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans" pointer-events="none">SELATAN</text>
+
+              <!-- Neighbor Labels -->
+              <text x="65" y="315" fill="rgba(148,163,184,0.45)" font-size="10" font-family="JetBrains Mono" transform="rotate(-90,65,315)">TANGERANG</text>
+              <text x="698" y="305" fill="rgba(148,163,184,0.45)" font-size="10" font-family="JetBrains Mono" transform="rotate(90,698,305)">BEKASI</text>
+              <text x="360" y="505" fill="rgba(148,163,184,0.45)" font-size="10" font-family="JetBrains Mono" text-anchor="middle">DEPOK &amp; BOGOR</text>
+
+              <!-- Landmark Pins -->
+              <!-- Monas / Gambir (Jakpus) -->
+              <g class="landmark-pin" onclick="selectRegion('jakpus', true)">
+                <circle cx="385" cy="236" r="6" fill="#fbbf24" class="pin-pulse"/>
+                <circle cx="385" cy="236" r="5.5" fill="#fbbf24" stroke="#020617" stroke-width="2"/>
+                <text x="362" y="226" fill="#ffffff" font-size="8.5" font-weight="800">Monas/Gambir</text>
+              </g>
+              <!-- Tanjung Priok (Jakut) -->
+              <g class="landmark-pin" onclick="selectRegion('jakut', true)">
+                <circle cx="515" cy="172" r="5" fill="#38bdf8" stroke="#020617" stroke-width="1.8"/>
+                <text x="524" y="175" fill="#bae6fd" font-size="8.5" font-weight="700">Tanjung Priok</text>
+              </g>
+              <!-- Kota Tua / Taman Sari (Jakbar) -->
+              <g class="landmark-pin" onclick="selectRegion('jakbar', true)">
+                <circle cx="290" cy="232" r="4.8" fill="#34d399" stroke="#020617" stroke-width="1.6"/>
+                <text x="235" y="236" fill="#d1fae5" font-size="8" font-weight="700">Kota Tua</text>
+              </g>
+              <!-- SCBD / Kebayoran Baru (Jaksel) -->
+              <g class="landmark-pin" onclick="selectRegion('jaksel', true)">
+                <circle cx="342" cy="340" r="5.5" fill="#38bdf8" class="pin-pulse"/>
+                <circle cx="342" cy="340" r="5.2" fill="#38bdf8" stroke="#020617" stroke-width="1.8"/>
+                <text x="352" y="343" fill="#ffffff" font-size="8.5" font-weight="800">SCBD / Blok M</text>
+              </g>
+              <!-- Cakung / JIEP (Jaktim) -->
+              <g class="landmark-pin" onclick="selectRegion('jaktim', true)">
+                <circle cx="595" cy="260" r="5" fill="#34d399" stroke="#020617" stroke-width="1.8"/>
+                <text x="550" y="250" fill="#d1fae5" font-size="8" font-weight="700">Cakung / JIEP</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Real-Time Map Inspector Panel (5 Cols) -->
+          <div class="lg:col-span-5 bg-slateNavy-950/90 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                  <span id="insp-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-monasGold-500/20 text-monasGold-300 border border-monasGold-400/35 mb-1.5">Kota Administrasi</span>
+                  <h4 id="insp-name" class="text-xl font-extrabold text-white">Jakarta Pusat</h4>
+                  <span id="insp-stats" class="text-[11px] font-mono text-coastalSky-400 block mt-0.5">8 Kecamatan • 44 Kelurahan</span>
+                </div>
+                <span id="insp-count" class="text-[11px] font-mono text-slate-400 whitespace-nowrap">👁️ 0x dipelajari</span>
+              </div>
+
+              <p id="insp-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+              <div class="space-y-2.5 text-xs">
+                <div class="bg-slateNavy-900/90 border border-slate-800 rounded-xl p-3">
+                  <span class="text-monasGold-400 font-bold block mb-0.5">🏛️ Pusat Pemerintahan:</span>
+                  <span id="insp-gov" class="text-slate-200"></span>
+                </div>
+                <div class="bg-slateNavy-900/90 border border-slate-800 rounded-xl p-3">
+                  <span class="text-betawiEmerald-400 font-bold block mb-0.5">🏗️ Karakter &amp; Zonasi Utama:</span>
+                  <span id="insp-zone" class="text-slate-200"></span>
+                </div>
+                <div class="bg-slateNavy-900/90 border border-slate-800 rounded-xl p-3">
+                  <span class="text-coastalSky-400 font-bold block mb-0.5">🚆 Hub Transportasi Utama:</span>
+                  <span id="insp-transport" class="text-slate-200"></span>
+                </div>
+                <div class="bg-slateNavy-900/90 border border-slate-800 rounded-xl p-3">
+                  <span class="text-amber-300 font-bold block mb-0.5">📍 Landmark Ikonik:</span>
+                  <span id="insp-landmarks" class="text-slate-200"></span>
+                </div>
+              </div>
+            </div>
+
+            <button id="insp-cta-btn" onclick="jumpToCatalogByRegion('Jakarta Pusat')" class="w-full gold-gradient hover:opacity-95 text-slateNavy-950 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-amber-500/15">
+              Lihat Kawasan Strategis di Wilayah Ini →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Administrative Region Summary Cards -->
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-coastalSky-400">Ringkasan Administrasi Provinsi</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">6 Wilayah Administratif DKI Jakarta</h3>
+        </div>
+        <div id="regions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KATALOG 12 KECAMATAN & KAWASAN STRATEGIS ==================== -->
+    <section id="tab-katalog" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-betawiEmerald-400">Direktori Kawasan Strategis Ibu Kota</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Katalog 12 Kecamatan &amp; Kawasan Strategis Jakarta</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Filter berdasarkan fungsi zonasi atau cari nama kecamatan (Gambir, SCBD, Tanjung Priok, Cakung, Kelapa Gading). Klik kartu untuk bedah 4 aspek lengkap.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input type="text" id="katalog-search" oninput="renderCatalog12()" placeholder="Cari Gambir, Setiabudi, Cakung..." class="w-full bg-slateNavy-900 border border-slate-700 focus:border-monasGold-400 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="katalog-filters">
+        <button onclick="setCatalogFilter('Semua')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-monasGold-500 text-slateNavy-950 cursor-pointer">Semua (12)</button>
+        <button onclick="setCatalogFilter('Pusat Pemerintahan & Bisnis')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Pusat Pemerintahan &amp; Bisnis</button>
+        <button onclick="setCatalogFilter('Pesisir & Bahari')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Pesisir &amp; Bahari</button>
+        <button onclick="setCatalogFilter('Industri & Logistik')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Industri &amp; Logistik</button>
+        <button onclick="setCatalogFilter('Hunian & Kreatif')" class="kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer">Hunian &amp; Kreatif</button>
+      </div>
+
+      <!-- Grid 12 Kartu -->
+      <div id="catalog-12-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: MATRIKS KOMPARASI WILAYAH ==================== -->
+    <section id="tab-komparasi" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-coastalSky-400">Analisis Tata Kota Berdampingan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Matriks Komparasi Wilayah Administratif (6 Parameter Kunci)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Bandingkan 2 atau 3 wilayah DKI Jakarta menggunakan preset cepat atau pilihan bebas.</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Analisis Matriks Komparasi">👁️ 0x dianalisis</span>
+      </div>
+
+      <!-- 3 Quick Presets + Col Toggle -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slateNavy-900/80 p-4 rounded-2xl border border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="applyComparePreset('bisnis')" id="preset-btn-bisnis" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-monasGold-500 text-slateNavy-950 shadow cursor-pointer">
+            Preset 1: Pusat Bisnis (Jakpus vs Jaksel vs Jakbar)
+          </button>
+          <button onclick="applyComparePreset('gerbang')" id="preset-btn-gerbang" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-950 text-slate-300 border border-slate-700 hover:border-betawiEmerald-500 cursor-pointer">
+            Preset 2: Gerbang Ekonomi (Jakut vs Jaktim vs Kep. Seribu)
+          </button>
+          <button onclick="applyComparePreset('hunian_industri')" id="preset-btn-hunian_industri" class="preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-950 text-slate-300 border border-slate-700 hover:border-betawiEmerald-500 cursor-pointer">
+            Preset 3: Fokus Hunian vs Industri (Jaksel vs Jaktim)
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slateNavy-950 p-1 rounded-xl border border-slate-800 self-start lg:self-auto">
+          <button onclick="setCompareCols(2)" id="btn-cols-2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">2 Kolom</button>
+          <button onclick="setCompareCols(3)" id="btn-cols-3" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-betawiEmerald-600 text-white cursor-pointer">3 Kolom</button>
+        </div>
+      </div>
+
+      <!-- Dropdown Selectors -->
+      <div id="compare-dropdowns-wrap" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-monasGold-400 mb-1.5">Wilayah Pembanding 1</label>
+          <select id="cmp-sel-1" onchange="renderCompareTable(true)" class="w-full bg-slateNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-coastalSky-400 mb-1.5">Wilayah Pembanding 2</label>
+          <select id="cmp-sel-2" onchange="renderCompareTable(true)" class="w-full bg-slateNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+        <div id="cmp-box-3">
+          <label class="block text-xs font-bold text-betawiEmerald-400 mb-1.5">Wilayah Pembanding 3</label>
+          <select id="cmp-sel-3" onchange="renderCompareTable(true)" class="w-full bg-slateNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none"></select>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table id="compare-table" class="w-full text-left border-collapse"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR TATA KELOLA & BIAYA HIDUP JAKARTA ==================== -->
+    <section id="tab-simulator" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-betawiEmerald-400">Asesmen Hunian &amp; Komuter Ibu Kota</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Simulator Tata Kelola &amp; Biaya Hidup Jakarta</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Atur preferensi kerja, gaya hidup, anggaran hunian, dan moda transportasi untuk menemukan Top 3 rekomendasi wilayah beserta rincian biaya hidup bulanan (Rupiah).</p>
+        </div>
+        <span class="text-xs font-mono text-slate-400" data-count-key="Simulasi Hidup Jakarta">👁️ 0x simulasi</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Controls (5 Cols) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h3 class="font-extrabold text-white text-base">5 Parameter Preferensi Anda</h3>
+            <button onclick="resetSimulator()" class="text-xs font-bold text-monasGold-400 hover:underline cursor-pointer">↺ Reset</button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">1. Preferensi Kawasan Kerja</label>
+            <select id="sim-work" onchange="runJakartaSimulator(true)" class="w-full bg-slateNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="scbd">Sudirman – Thamrin / SCBD</option>
+              <option value="priok">Tanjung Priok / Kelapa Gading / Pluit</option>
+              <option value="cakung">Cakung / Pulogadung / JIEP</option>
+              <option value="wfh">Fleksibel / WFH / Hybrid</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">2. Prioritas Gaya Hidup Utama</label>
+            <select id="sim-lifestyle" onchange="runJakartaSimulator(true)" class="w-full bg-slateNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="transit">Akses MRT / LRT / KRL Cepat</option>
+              <option value="luas">Hunian Luas &amp; Tenang</option>
+              <option value="hemat">Ramah Anggaran (Budget-Friendly)</option>
+              <option value="kreatif">Dekat Pusat Kuliner &amp; Kreatif</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">3. Anggaran Tempat Tinggal (IDR/bulan)</span>
+              <span id="val-sim-budget" class="text-monasGold-400 font-mono">Rp4.500.000</span>
+            </div>
+            <input type="range" id="sim-budget" min="1500000" max="15000000" step="500000" value="4500000" oninput="runJakartaSimulator(true)" class="w-full accent-amber-500 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-500 font-mono"><span>Rp1,5 jt (Kost)</span><span>Rp15 jt (Premium)</span></div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-200">4. Toleransi Waktu Komuter (sekali jalan)</span>
+              <span id="val-sim-commute" class="text-coastalSky-400 font-mono">40 menit</span>
+            </div>
+            <input type="range" id="sim-commute" min="15" max="90" step="5" value="40" oninput="runJakartaSimulator(true)" class="w-full accent-sky-500 cursor-pointer" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-200 mb-1.5">5. Moda Transportasi Utama</label>
+            <select id="sim-mode" onchange="runJakartaSimulator(true)" class="w-full bg-slateNavy-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold outline-none">
+              <option value="jaklingko">Transportasi Publik (MRT/LRT/TransJakarta/KRL)</option>
+              <option value="motor">Sepeda Motor Pribadi</option>
+              <option value="mobil">Mobil Pribadi (Tol / Ganjil-Genap)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Panel (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Cost Breakdown Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="glass-card rounded-2xl p-4 border-t-4 border-monasGold-500">
+              <span class="text-[11px] font-bold text-slate-400 uppercase block">Total / Bulan</span>
+              <div id="sim-out-total" class="text-lg sm:text-xl font-extrabold text-monasGold-400 font-mono mt-1">Rp7.500.000</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-t-4 border-coastalSky-500">
+              <span class="text-[11px] font-bold text-slate-400 uppercase block">Transportasi</span>
+              <div id="sim-out-trans" class="text-lg sm:text-xl font-extrabold text-coastalSky-400 font-mono mt-1">Rp500.000</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4 border-t-4 border-betawiEmerald-500">
+              <span class="text-[11px] font-bold text-slate-400 uppercase block">Makan &amp; Lainnya</span>
+              <div id="sim-out-living" class="text-lg sm:text-xl font-extrabold text-betawiEmerald-400 font-mono mt-1">Rp2.500.000</div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <h4 class="text-sm font-extrabold text-white border-b border-slate-800 pb-2">🏆 Top 3 Rekomendasi Wilayah DKI Jakarta</h4>
+            <div id="sim-top3-list" class="space-y-3"></div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border-l-4 border-coastalSky-500">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-coastalSky-400 mb-1">📋 Catatan Kebijakan Urban &amp; Mobilitas</h4>
+            <p id="sim-out-policy" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: KUIS EVALUASI STUDI KASUS ==================== -->
+    <section id="tab-kuis" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-monasGold-400">Evaluasi Pemahaman Tata Kelola DKI Jakarta</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">Kuis Evaluasi 6 Studi Kasus Provinsi DKI Jakarta</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Uji wawasan Anda tentang status kota administratif, Kepulauan Seribu, integrasi MRT/LRT/TransJakarta, serta tantangan banjir dan rob.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-slateNavy-900 border border-slate-700 px-4 py-2 rounded-xl text-xs font-bold text-monasGold-400 font-mono">
+            Skor: <span id="quiz-score">0</span> / 6
+          </div>
+          <button onclick="resetQuiz()" class="px-3.5 py-2 rounded-xl bg-slateNavy-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+            Ulangi Kuis
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slateNavy-950 border-t border-slate-800/80 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="font-bold text-slate-200">JakartaExplorer • Peta Interaktif Wilayah Administratif, Kota, &amp; Tata Kelola Provinsi DKI Jakarta</span>
+      <span class="text-slate-500">Edukasi Tata Kota &amp; Geografi Metropolitan • 5 Kota Administrasi + 1 Kabupaten Administrasi.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL (4 ASPEK KAWASAN) ==================== -->
+  <div id="detail-modal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-slateNavy-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-monasGold-500/20 text-monasGold-400 border border-monasGold-400/35 mb-2"></span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+          <p id="modal-subtitle" class="text-xs text-coastalSky-400 font-mono mt-1"></p>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="modal-body" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+
+      <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+        <span id="modal-view-count" class="text-xs text-slate-400 font-mono"></span>
+        <button onclick="closeDetailModal()" class="gold-gradient text-slateNavy-950 font-extrabold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Tutup Profil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ANALITIK BELAJAR ==================== -->
+  <div id="analytics-modal" onclick="if(event.target===this) closeAnalyticsModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slateNavy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-slateNavy-900 border border-slate-700 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-white">📊 Statistik &amp; Analitik Belajar JakartaExplorer</h3>
+          <p class="text-xs text-slate-400">Riwayat eksplorasi 6 wilayah administratif &amp; 12 kawasan strategis DKI Jakarta tersimpan otomatis di peramban Anda.</p>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- 3 Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Total Interaksi Belajar</span>
+          <div id="stat-total-clicks" class="text-2xl font-extrabold text-monasGold-400 font-mono mt-1">0</div>
+        </div>
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Kategori Paling Aktif</span>
+          <div id="stat-top-category" class="text-base font-extrabold text-betawiEmerald-400 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4">
+          <span class="text-xs text-slate-400 font-semibold">Cakupan 18 Target (6W + 12K)</span>
+          <div id="stat-coverage" class="text-2xl font-extrabold text-coastalSky-400 font-mono mt-1">0%</div>
+        </div>
+      </div>
+
+      <!-- Doughnut Chart + Top 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4 flex flex-col items-center">
+          <h4 class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Distribusi Interaksi per Kategori</h4>
+          <div class="w-52 h-52">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">🏆 Top 5 Materi Terpopuler</h4>
+          <div id="stat-top-items" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Log Table -->
+      <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4">
+        <h4 class="text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">Log Interaksi Terbaru</h4>
+        <div class="max-h-44 overflow-y-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-2">Waktu</th>
+                <th class="py-2">Kategori</th>
+                <th class="py-2">Wilayah / Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="stat-log-table" class="divide-y divide-slate-800/70 text-slate-300"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Footer Actions & Inline Reset Confirmation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportAnalyticsJSON()" class="px-4 py-2 rounded-xl bg-betawiEmerald-600 hover:bg-betawiEmerald-500 text-white text-xs font-bold cursor-pointer">
+            ⬇️ Ekspor JSON
+          </button>
+          <button id="btn-ask-reset" onclick="toggleResetConfirm(true)" class="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold cursor-pointer">
+            🗑️ Reset Data
+          </button>
+          <div id="reset-confirm-box" class="hidden items-center gap-2 bg-rose-950/90 border border-rose-500/40 px-3 py-1.5 rounded-xl">
+            <span class="text-xs text-rose-200 font-semibold">Yakin hapus semua log?</span>
+            <button onclick="confirmResetAnalytics()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">Ya, Hapus</button>
+            <button onclick="toggleResetConfirm(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold cursor-pointer">Batal</button>
+          </div>
+        </div>
+        <button onclick="closeAnalyticsModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'jakarta_explorer_activity_log';
+
+    // 6 Wilayah Administratif DKI Jakarta
+    const REGIONS_DATA = {
+      jakpus: {
+        id: 'jakpus',
+        name: 'Jakarta Pusat',
+        badge: 'Kota Administrasi',
+        borderClass: 'border-monasGold-500',
+        badgeClass: 'bg-monasGold-500/20 text-monasGold-300 border-monasGold-400/35',
+        stats: '8 Kecamatan • 44 Kelurahan',
+        gov: 'Kantor Wali Kota Jakarta Pusat (Jl. Tanah Abang I, Petojo Selatan)',
+        zone: 'Pusat Pemerintahan Nasional, Perkantoran/Keuangan, Perdagangan Besar, & Cagar Budaya',
+        transport: 'Stasiun Gambir, MRT Bundaran HI–Dukuh Atas, LRT Jabodebek Dukuh Atas, KRL Manggarai/Tanah Abang, TransJakarta Koridor 1',
+        landmarks: 'Monas, Istana Merdeka, Masjid Istiqlal, Gereja Katedral, Bundaran HI, GBK Senayan, Pasar Tanah Abang',
+        desc: 'Wilayah terkecil namun paling strategis di DKI Jakarta. Menjadi pusat pemerintahan negara, perbankan utama (Thamrin), pusat perbelanjaan grosir terbesar Asia Tenggara (Tanah Abang), serta kawasan diplomatik Menteng.'
+      },
+      jakut: {
+        id: 'jakut',
+        name: 'Jakarta Utara',
+        badge: 'Kota Administrasi',
+        borderClass: 'border-coastalSky-500',
+        badgeClass: 'bg-coastalSky-500/20 text-coastalSky-300 border-coastalSky-400/35',
+        stats: '6 Kecamatan • 31 Kelurahan',
+        gov: 'Kantor Wali Kota Jakarta Utara (Jl. Yos Sudarso, Kebon Bawang)',
+        zone: 'Pelabuhan Internasional, Logistik Maritim, Perdagangan Pesisir, & Hunian Modern (PIK / Kelapa Gading)',
+        transport: 'LRT Jakarta (Pegangsaan Dua–Velodrome), KRL Tanjung Priok, TransJakarta Koridor 10/12, Akses Tol Pelabuhan/Sedyatmo',
+        landmarks: 'Pelabuhan Tanjung Priok, Taman Impian Jaya Ancol, Pantai Indah Kapuk (PIK), Kelapa Gading, Sunda Kelapa',
+        desc: 'Gerbang maritim dan logistik utama Indonesia di pesisir Teluk Jakarta. Memadukan fungsi pelabuhan peti kemas nasional, kawasan industri/pergudangan, pusat kuliner & hunian modern Kelapa Gading–Pluit, serta wisata bahari Ancol.'
+      },
+      jakbar: {
+        id: 'jakbar',
+        name: 'Jakarta Barat',
+        badge: 'Kota Administrasi',
+        borderClass: 'border-betawiEmerald-500',
+        badgeClass: 'bg-betawiEmerald-500/20 text-betawiEmerald-300 border-betawiEmerald-400/35',
+        stats: '8 Kecamatan • 56 Kelurahan',
+        gov: 'Kantor Wali Kota Jakarta Barat (Jl. Raya Kembangan No. 2)',
+        zone: 'Perdagangan & Jasa, Wisata Sejarah Kota Tua, Pendidikan Tinggi, & Koridor Akses Bandara',
+        transport: 'Stasiun Jakarta Kota, KRL Duri/Kalideres, TransJakarta Koridor 3/8/9, Akses Tol Jakarta–Tangerang',
+        landmarks: 'Kota Tua Jakarta (Museum Fatahillah), Glodok (Pecinan), Central Park/Mall Taman Anggrek, Puri Indah, Kampus Trisakti/Untar',
+        desc: 'Memiliki perpaduan unik antara warisan sejarah kolonial & pecinan (Taman Sari/Glodok), kawasan bisnis berkembang Puri Indah, serta koridor kampus besar di Grogol Petamburan dan Palmerah.'
+      },
+      jaksel: {
+        id: 'jaksel',
+        name: 'Jakarta Selatan',
+        badge: 'Kota Administrasi',
+        borderClass: 'border-sky-400',
+        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-400/35',
+        stats: '10 Kecamatan • 65 Kelurahan',
+        gov: 'Kantor Wali Kota Jakarta Selatan (Jl. Prapanca Raya, Kebayoran Baru)',
+        zone: 'Pusat Bisnis Keuangan Modern (SCBD/Kuningan), Hunian Hijau/Mewah, & Pusat Gaya Hidup/Kreatif',
+        transport: 'MRT Jakarta Jalur Utara–Selatan (Lebak Bulus–Senayan), LRT Jabodebek Kuningan/Pancoran, KRL Sudirman/Cawang, TransJakarta',
+        landmarks: 'SCBD, Blok M, Kemang, Mega Kuningan, Kebun Binatang Ragunan, Pondok Indah, Taman Tebet Eco Park',
+        desc: 'LGA dengan jumlah kecamatan dan kelurahan terbanyak di DKI Jakarta. Menjadi pusat ekonomi kreatif, kuliner, startup, kantor multinasional di SCBD–Kuningan, serta kawasan hunian rindang dan ruang terbuka hijau selatan.'
+      },
+      jaktim: {
+        id: 'jaktim',
+        name: 'Jakarta Timur',
+        badge: 'Kota Administrasi',
+        borderClass: 'border-emerald-400',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35',
+        stats: '10 Kecamatan • 65 Kelurahan',
+        gov: 'Kantor Wali Kota Jakarta Timur (Jl. Dr. Sumarno, Pulo Gebang)',
+        zone: 'Industri & Manufaktur (JIEP), Pergudangan/Logistik, Bandara Domestik, & Hunian Keluarga Luas',
+        transport: 'Terminal Terpadu Pulo Gebang, Kereta Cepat Whoosh (Halim), LRT Jabodebek Cawang–Harjamukti, Bandara Halim Perdanakusuma, KRL Jatinegara',
+        landmarks: 'TMII (Taman Mini Indonesia Indah), Bandara Halim Perdanakusuma, Kawasan Industri Pulogadung (JIEP), Jatinegara',
+        desc: 'Wilayah daratan terluas dan berpenduduk terbanyak di DKI Jakarta. Berperan penting sebagai basis industri/logistik nasional, simpul transportasi darat–udara–kereta cepat (Halim & Pulo Gebang), serta kawasan hunian keluarga terjangkau.'
+      },
+      seribu: {
+        id: 'seribu',
+        name: 'Kepulauan Seribu',
+        badge: 'Kabupaten Administrasi',
+        borderClass: 'border-cyan-400',
+        badgeClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/35',
+        stats: '2 Kecamatan • 6 Kelurahan',
+        gov: 'Kantor Bupati Kepulauan Seribu (Pulau Pramuka)',
+        zone: 'Pariwisata Bahari, Konservasi Ekosistem Laut/Terumbu Karang, & Perikanan Rakyat',
+        transport: 'Kapal Dishub (Pelabuhan Muara Angke) & Speedboat Wisata (Marina Ancol)',
+        landmarks: 'Pulau Pramuka, Pulau Tidung (Jembatan Cinta), Pulau Pari, Pulau Harapan, Taman Nasional Laut Kepulauan Seribu',
+        desc: 'Satu-satunya Kabupaten Administrasi di Provinsi DKI Jakarta yang membawahi lebih dari 100 pulau di Teluk Jakarta dan Laut Jawa. Berfokus pada konservasi laut, pariwisata bahari berkelanjutan, dan peningkatan akses layanan dasar kepulauan.'
+      }
+    };
+
+    // 12 Kecamatan & Kawasan Strategis Jakarta (Tab 2)
+    const CATALOG_12 = [
+      {
+        id: 'gambir',
+        title: 'Gambir',
+        region: 'Jakarta Pusat',
+        category: 'Pusat Pemerintahan & Bisnis',
+        summary: 'Jantung kekuasaan negara dan pusat administrasi Provinsi DKI Jakarta yang menaungi Monas dan Istana Merdeka.',
+        aspek1: 'Kecamatan Gambir terletak di bagian utara Jakarta Pusat, menjadi pusat pemerintahan nasional (Istana Merdeka, Kementerian) serta Balai Kota DKI Jakarta.',
+        aspek2: 'Zonasi pemerintahan, perkantoran BUMN, perbankan (Jl. Medan Merdeka & Kebon Sirih), serta wisata sejarah-nasional di kawasan Monumen Nasional.',
+        aspek3: 'Dilayani Stasiun Kereta Api Jarak Jauh Gambir, koridor TransJakarta 1/2/3/5C, serta terhubung langsung dengan area Thamrin.',
+        aspek4: 'Tantangan penataan lalu lintas di sekitar jalan protokol saat acara kenegaraan/demonstrasi dan pemeliharaan kawasan cagar budaya.'
+      },
+      {
+        id: 'menteng',
+        title: 'Menteng',
+        region: 'Jakarta Pusat',
+        category: 'Hunian & Kreatif',
+        summary: 'Kawasan hunian taman bersejarah, zona diplomatik kedutaan besar, dan pusat bisnis Jl. M.H. Thamrin.',
+        aspek1: 'Salah satu kawasan hunian terencana pertama di Jakarta sejak era kolonial. Kini mencakup poros bisnis bergengsi Jl. M.H. Thamrin dan Bundaran HI.',
+        aspek2: 'Fungsi ganda sebagai kawasan pemukiman cagar budaya berdensitas rendah, kantor kedutaan besar asing, serta hotel dan mal bintang lima.',
+        aspek3: 'Dilewati MRT Jakarta (Stasiun Bundaran HI), KRL (Stasiun Cikini & Gondangdia), serta simpul TransJakarta Koridor 1.',
+        aspek4: 'Menjaga keseimbangan antara pelestarian bangunan cagar budaya Menteng dengan tekanan komersialisasi dan kepadatan parkir.'
+      },
+      {
+        id: 'tanah-abang',
+        title: 'Tanah Abang',
+        region: 'Jakarta Pusat',
+        category: 'Pusat Pemerintahan & Bisnis',
+        summary: 'Pusat perdagangan tekstil/grosir terbesar di Asia Tenggara sekaligus bagian dari poros perkantoran Jl. Sudirman.',
+        aspek1: 'Kecamatan di sisi barat Jakarta Pusat yang membentang dari Gelora Bung Karno/Sudirman hingga kawasan perdagangan Tanah Abang.',
+        aspek2: 'Roda ekonomi digerakkan oleh perdagangan grosir tekstil/pakaian lintas negara (Pasar Tanah Abang) serta gedung pencakar langit korporasi di Jl. Sudirman.',
+        aspek3: 'Memiliki salah satu stasiun KRL tersibuk di Indonesia (Stasiun Tanah Abang), MRT (Istora–Senayan–Bendungan Hilir), serta bus TransJakarta.',
+        aspek4: 'Kepadatan ekstrem pejalan kaki dan angkutan umum di sekitar pasar, sehingga penataan kawasan transit terpadu (TOD) menjadi prioritas utama.'
+      },
+      {
+        id: 'kebayoran-baru',
+        title: 'Kebayoran Baru',
+        region: 'Jakarta Selatan',
+        category: 'Pusat Pemerintahan & Bisnis',
+        summary: 'Rumah bagi SCBD (Sudirman Central Business District), Blok M, dan pusat gaya hidup modern ibu kota.',
+        aspek1: 'Kota satelit pertama yang dirancang pascakemerdekaan RI oleh arsitek Indonesia (Moh. Soesilo). Kini menjadi pusat bisnis modern Jakarta Selatan.',
+        aspek2: 'SCBD menjadi pusat bursa efek, perbankan investasi, startup teknologi, dan apartemen mewah; sementara Blok M berkembang sebagai hub kuliner & budaya pop.',
+        aspek3: 'Sangat prima: 4 stasiun MRT (Senayan, Istora, ASEAN, Blok M BCA) yang terintegrasi langsung dengan CSW dan TransJakarta Koridor 1/13.',
+        aspek4: 'Tingginya harga properti dan potensi kemacetan jam pulang kerja di sekitar persimpangan Semanggi–Senopati.'
+      },
+      {
+        id: 'setiabudi',
+        title: 'Setiabudi',
+        region: 'Jakarta Selatan',
+        category: 'Pusat Pemerintahan & Bisnis',
+        summary: 'Koridor Segitiga Emas Jakarta (Sudirman–Gatot Subroto–Rasuna Said) dan kawasan bisnis Mega Kuningan.',
+        aspek1: 'Berbatasan langsung dengan Jakarta Pusat, menjadi lokasi konsentrasi kedutaan besar asing dan gedung perkantoran kelas A terbanyak di Jakarta.',
+        aspek2: 'Zonasi bisnis internasional, perkantoran multinasional, rumah sakit swasta besar, pusat perbelanjaan, dan hunian apartemen vertikal.',
+        aspek3: 'Terhubung lengkap dengan LRT Jabodebek (Setiabudi, Rasuna Said, Kuningan, Dukuh Atas), MRT Jakarta, dan TransJakarta Koridor 6/9.',
+        aspek4: 'Kebijakan ganjil-genap sangat ketat di sepanjang Jl. HR Rasuna Said dan Sudirman; dorongan penggunaan transportasi publik tinggi.'
+      },
+      {
+        id: 'cilandak',
+        title: 'Cilandak',
+        region: 'Jakarta Selatan',
+        category: 'Hunian & Kreatif',
+        summary: 'Koridor selatan yang memadukan perkantoran TB Simatupang dengan hunian hijau, sekolah internasional, dan ruang kreatif.',
+        aspek1: 'Kecamatan strategis di selatan Jakarta yang berbatasan dengan Kota Depok dan dilintasi jalur lingkar luar tol JORR.',
+        aspek2: 'Kawasan perkantoran baru TB Simatupang (energi, teknologi, perbankan) berdampingan dengan perumahan asri Cipete dan Pondok Labu.',
+        aspek3: 'Akses langsung MRT Jakarta jalur utara-selatan (Fatmawati Indomaret, Cipete Raya, Haji Nawi, Lebak Bulus) dan tol JORR.',
+        aspek4: 'Menjaga daerah resapan air dan mengatasi kemacetan parah di koridor TB Simatupang saat jam sibuk.'
+      },
+      {
+        id: 'penjaringan',
+        title: 'Penjaringan',
+        region: 'Jakarta Utara',
+        category: 'Pesisir & Bahari',
+        summary: 'Kawasan pesisir barat laut yang mencakup Pantai Indah Kapuk (PIK), Pluit, Muara Angke, dan pelabuhan bersejarah.',
+        aspek1: 'Terletak di pesisir utara Jakarta berbatasan dengan Kabupaten Tangerang dan Teluk Jakarta. Gerbang utama akses laut menuju Kepulauan Seribu.',
+        aspek2: 'Perikanan rakyat & pelelangan ikan (Muara Angke), hunian reklamasi & destinasi kuliner modern (PIK), serta kawasan perniagaan Pluit.',
+        aspek3: 'Akses tol bandara Prof. Dr. Sedyatmo, TransJakarta Koridor 9/12, serta pelabuhan penyeberangan Muara Angke ke Kepulauan Seribu.',
+        aspek4: 'Sangat rentan terhadap banjir rob dan penurunan muka tanah (land subsidence); proyek tanggul laut raksasa/NCICD menjadi isu krusial.'
+      },
+      {
+        id: 'tanjung-priok',
+        title: 'Tanjung Priok',
+        region: 'Jakarta Utara',
+        category: 'Industri & Logistik',
+        summary: 'Pelabuhan peti kemas tersibuk di Indonesia yang menjadi urat nadi perdagangan ekspor-impor nasional.',
+        aspek1: 'Kecamatan pesisir utara yang menjadi pusat pemerintahan Jakarta Utara sekaligus tulang punggung logistik maritim nasional.',
+        aspek2: 'Layanan kepelabuhanan internasional, pergudangan kontainer, jasa ekspedisi, serta industri otomotif di sekitarnya (Sunter).',
+        aspek3: 'Dilayani KRL Commuter Line (Stasiun Tanjung Priok), jalan tol akses pelabuhan, dan jalur TransJakarta Koridor 10/12.',
+        aspek4: 'Kemacetan truk kontainer di jalan arteri, polusi udara koridor pelabuhan, dan mitigasi banjir rob pesisir.'
+      },
+      {
+        id: 'kelapa-gading',
+        title: 'Kelapa Gading',
+        region: 'Jakarta Utara',
+        category: 'Hunian & Kreatif',
+        summary: 'Kawasan kota mandiri populer di utara-timur yang terkenal sebagai surga kuliner dan pusat perbelanjaan keluarga.',
+        aspek1: 'Berkembang sejak era 1970-an dari kawasan rawa menjadi distrik hunian dan komersial modern paling tertata di Jakarta Utara.',
+        aspek2: 'Ekonomi ritel, pusat perbelanjaan besar (Mall Kelapa Gading), kuliner malam terkenal, serta jasa pendidikan & kesehatan.',
+        aspek3: 'Dilayani penuh oleh koridor LRT Jakarta Fase 1 (Pegangsaan Dua, Boulevard Utara, Boulevard Selatan) dan TransJakarta.',
+        aspek4: 'Topografi rendah membuatnya secara historis sensitif terhadap genangan curah hujan tinggi, membutuhkan sistem pompa dan waduk optimal.'
+      },
+      {
+        id: 'taman-sari',
+        title: 'Taman Sari',
+        region: 'Jakarta Barat',
+        category: 'Hunian & Kreatif',
+        summary: 'Kawasan sejarah Kota Tua Jakarta dan pecinan Glodok yang menjadi episentrum pariwisata heritage ibu kota.',
+        aspek1: 'Salah satu kawasan tertua di Jakarta yang menyimpan jejak arsitektur Batavia abad ke-17 dan budaya Tionghoa-Betawi.',
+        aspek2: 'Pariwisata sejarah (Museum Fatahillah, Bank Indonesia), perdagangan elektronik & grosir legendaris di Glodok–Mangga Dua.',
+        aspek3: 'Terhubung Stasiun Jakarta Kota (KRL), TransJakarta Koridor 1, serta sedang dikembangkan proyek MRT Jakarta Fase 2A menuju Kota.',
+        aspek4: 'Pelestarian bangunan tua, penataan pedagang kaki lima, dan penanganan kepadatan permukiman di sekitar bantaran kanal.'
+      },
+      {
+        id: 'cakung',
+        title: 'Cakung',
+        region: 'Jakarta Timur',
+        category: 'Industri & Logistik',
+        summary: 'Pusat industri manufaktur (JIEP Pulogadung), kawasan logistik timur, dan Terminal Terpadu Pulo Gebang.',
+        aspek1: 'Kecamatan terbesar di Jakarta Timur yang berbatasan langsung dengan Kota Bekasi, Jawa Barat.',
+        aspek2: 'Kawasan Industri Pulogadung (JIEP), pergudangan modern, pusat perumahan skala kota (Jakarta Garden City), serta terminal bus antarprovinsi.',
+        aspek3: 'Terminal Terpadu Pulo Gebang (terbesar di Asia Tenggara), akses langsung Tol JORR, dan KRL jalur Bekasi (Cakung/Klender Baru).',
+        aspek4: 'Integrasi transportasi massal timur-barat dan pengelolaan kualitas udara serta limbah industri manufaktur.'
+      },
+      {
+        id: 'kep-seribu-utara',
+        title: 'Kepulauan Seribu Utara',
+        region: 'Kepulauan Seribu',
+        category: 'Pesisir & Bahari',
+        summary: 'Pusat pemerintahan kabupaten di Pulau Pramuka dan kawasan konservasi Taman Nasional Laut Kepulauan Seribu.',
+        aspek1: 'Meliputi gugusan pulau-pulau utara termasuk Pulau Pramuka (ibu kota kabupaten), Pulau Panggang, Pulau Harapan, dan Pulau Kelapa.',
+        aspek2: 'Ekowisata bahari (snorkeling, diving), budidaya perikanan laut, konservasi penyu sisik dan terumbu karang.',
+        aspek3: 'Mengandalkan transportasi laut: kapal penumpang Dishub dari Muara Angke serta speedboat reguler dari Marina Ancol.',
+        aspek4: 'Pengelolaan sampah laut kiriman dari daratan Jakarta, ketersediaan air bersih (SWRO), dan akses layanan kesehatan darurat antar pulau.'
+      }
+    ];
+
+    // Matriks Komparasi (6 Parameter Kunci)
+    const COMPARE_DATA = {
+      jakpus: {
+        title: 'Jakarta Pusat',
+        badge: 'Kota Administrasi',
+        headerBg: 'bg-monasGold-600',
+        values: [
+          '8 Kecamatan / 44 Kelurahan',
+          'Pemerintahan pusat, keuangan (Thamrin), grosir tekstil (Tanah Abang), diplomatik.',
+          'Sangat padat secara komersial siang hari; lahan terbatas & harga properti tinggi.',
+          'Paling lengkap: Stasiun Gambir, MRT, KRL Manggarai/Tanah Abang, LRT Dukuh Atas, TJ.',
+          'Kemacetan koridor protokol, kepadatan pasar grosir, & polusi udara jam sibuk.',
+          'Revitalisasi kawasan TOD (Transit-Oriented Development) dan pelestarian heritage.'
+        ]
+      },
+      jaksel: {
+        title: 'Jakarta Selatan',
+        badge: 'Kota Administrasi',
+        headerBg: 'bg-coastalSky-700',
+        values: [
+          '10 Kecamatan / 65 Kelurahan',
+          'Pusat bisnis modern (SCBD/Kuningan), startup, kuliner kreatif, hunian hijau.',
+          'Tinggi di utara (SCBD/Setiabudi), lebih rindang & lapang di selatan (Cilandak/Jagakarsa).',
+          'Prima: MRT Utara–Selatan (Lebak Bulus–Senayan), LRT Jabodebek, KRL, TJ.',
+          'Kemacetan TB Simatupang & Gatot Subroto; tekanan alih fungsi lahan resapan air.',
+          'Perluasan ruang terbuka hijau (RTH) dan konektivitas transportasi selatan–timur.'
+        ]
+      },
+      jakbar: {
+        title: 'Jakarta Barat',
+        badge: 'Kota Administrasi',
+        headerBg: 'bg-betawiEmerald-600',
+        values: [
+          '8 Kecamatan / 56 Kelurahan',
+          'Perdagangan, wisata sejarah (Kota Tua/Glodok), kampus (Trisakti/Untar), CBD Puri Indah.',
+          'Sangat padat di permukiman kota tua/Grogol; modern terencana di Kembangan.',
+          'Stasiun Jakarta Kota, KRL Duri, Tol Jakarta–Tangerang, proyek MRT Fase 2A.',
+          'Genangan air musim hujan & kepadatan lalu lintas perbatasan Tangerang.',
+          'Revitalisasi wisata heritage Kota Tua & rampungnya jalur MRT Fase 2A.'
+        ]
+      },
+      jakut: {
+        title: 'Jakarta Utara',
+        badge: 'Kota Administrasi',
+        headerBg: 'bg-coastalSky-600',
+        values: [
+          '6 Kecamatan / 31 Kelurahan',
+          'Pelabuhan internasional (Tanjung Priok), logistik, perikanan, hunian pesisir (PIK/Kelapa Gading).',
+          'Campuran pelabuhan/industri berat, permukiman pesisir padat, & kota mandiri modern.',
+          'LRT Jakarta, KRL Tanjung Priok, Tol Pelabuhan/Bandara, Pelabuhan Muara Angke.',
+          'Banjir rob pesisir, penurunan muka tanah (land subsidence), & macet truk kontainer.',
+          'Pengamanan tanggul laut/pesisir, logistik modern, dan wisata bahari Ancol–PIK.'
+        ]
+      },
+      jaktim: {
+        title: 'Jakarta Timur',
+        badge: 'Kota Administrasi',
+        headerBg: 'bg-betawiEmerald-600',
+        values: [
+          '10 Kecamatan / 65 Kelurahan',
+          'Industri manufaktur (JIEP Pulogadung), pergudangan, bandara domestik, hunian keluarga.',
+          'Wilayah daratan terluas dengan keseimbangan kawasan industri dan perumahan luas.',
+          'Whoosh (Halim), Bandara Halim, Terminal Pulo Gebang, LRT Jabodebek, KRL Bekasi.',
+          'Kemacetan pintu tol perbatasan Bekasi & pengendalian banjir kali besar (Ciliwung/Cipinang).',
+          'Pengembangan simpul transportasi nasional Halim & modernisasi industri ramah lingkungan.'
+        ]
+      },
+      seribu: {
+        title: 'Kepulauan Seribu',
+        badge: 'Kabupaten Administrasi',
+        headerBg: 'bg-cyan-700',
+        values: [
+          '2 Kecamatan / 6 Kelurahan',
+          'Pariwisata bahari, konservasi laut/terumbu karang, dan perikanan tangkap.',
+          'Sangat rendah & tersebar di lebih dari 100 pulau kecil di Teluk Jakarta.',
+          'Transportasi laut: Kapal Dishub (Muara Angke) & Speedboat (Marina Ancol).',
+          'Sampah laut kiriman, ketersediaan air bersih (SWRO), & konektivitas cuaca ekstrem.',
+          'Ekowisata berkelanjutan, energi surya pulau, & penguatan layanan publik kepulauan.'
+        ]
+      }
+    };
+
+    const COMPARE_PARAM_LABELS = [
+      '1. Jumlah Kecamatan / Kelurahan',
+      '2. Karakter Ekonomi Utama',
+      '3. Kepadatan & Tata Ruang',
+      '4. Infrastruktur Transportasi',
+      '5. Tantangan Utama',
+      '6. Potensi Pengembangan'
+    ];
+
+    // 6 Soal Kuis Studi Kasus (Tab 5)
+    const QUIZ_CASES = [
+      {
+        q: '1. Apa perbedaan mendasar status pemerintahan wilayah tingkat II (Kota/Kabupaten) di Provinsi DKI Jakarta dibandingkan provinsi lain di Indonesia?',
+        options: [
+          'Berstatus administratif (bukan daerah otonom penuh): Wali Kota dan Bupati ditunjuk oleh Gubernur DKI Jakarta dan tidak memiliki DPRD Kota/Kabupaten',
+          'Memiliki gubernur tersendiri di setiap kota administrasi',
+          'Dipilih langsung melalui pemilu wali kota serentak setiap 5 tahun sekali dengan DPRD Kota penuh',
+          'Hanya memiliki 1 kota tunggal tanpa kecamatan'
+        ],
+        answer: 0,
+        explain: 'DKI Jakarta memiliki kekhususan pemerintahan di mana 5 Kota dan 1 Kabupatennya berstatus administratif di bawah koordinasi langsung Pemerintah Provinsi DKI Jakarta.'
+      },
+      {
+        q: '2. Wilayah administratif manakah yang menjadi satu-satunya Kabupaten Administrasi di Provinsi DKI Jakarta dengan ibu kota pemerintahan di Pulau Pramuka?',
+        options: [
+          'Kabupaten Administrasi Kepulauan Seribu',
+          'Kota Administrasi Jakarta Utara',
+          'Kota Administrasi Jakarta Timur',
+          'Kota Administrasi Jakarta Barat'
+        ],
+        answer: 0,
+        explain: 'Kepulauan Seribu adalah satu-satunya Kabupaten Administrasi di DKI Jakarta yang membawahi 2 kecamatan (Kepulauan Seribu Utara & Selatan) dan 6 kelurahan.'
+      },
+      {
+        q: '3. Seorang pekerja muda bekerja di kawasan SCBD (Sudirman Central Business District) dan sangat mengutamakan akses transportasi MRT yang cepat tanpa macet. Wilayah mana yang paling relevan?',
+        options: [
+          'Jakarta Selatan (Kebayoran Baru / Setiabudi / Cilandak)',
+          'Kepulauan Seribu Utara',
+          'Penjaringan (Muara Angke)',
+          'Cakung (perbatasan Bekasi)'
+        ],
+        answer: 0,
+        explain: 'Jalur MRT Jakarta Utara–Selatan membentang langsung melalui Lebak Bulus, Fatmawati, Blok M, ASEAN, Senayan, hingga Sudirman/Bundaran HI di Jakarta Selatan & Pusat.'
+      },
+      {
+        q: '4. Tantangan lingkungan dan tata ruang paling khas yang dihadapi wilayah pesisir Jakarta Utara (seperti Penjaringan dan Tanjung Priok) adalah...',
+        options: [
+          'Banjir rob air laut, penurunan muka tanah (land subsidence), serta kepadatan truk kontainer logistik',
+          'Letusan gunung berapi aktif di tengah kota',
+          'Kekeringan salju musim dingin',
+          'Ketiadaan akses laut dan pelabuhan'
+        ],
+        answer: 0,
+        explain: 'Sebagai dataran rendah pesisir Teluk Jakarta yang menopang pelabuhan terbesar Indonesia, Jakarta Utara berfokus pada mitigasi banjir rob, tanggul laut, dan pengaturan lalu lintas kargo.'
+      },
+      {
+        q: '5. Wilayah mana di DKI Jakarta yang menjadi simpul transportasi nasional modern karena menaungi Stasiun Kereta Cepat Whoosh (Halim), Bandara Halim Perdanakusuma, sekaligus Terminal Terpadu Pulo Gebang?',
+        options: [
+          'Jakarta Timur',
+          'Jakarta Pusat',
+          'Jakarta Barat',
+          'Kepulauan Seribu'
+        ],
+        answer: 0,
+        explain: 'Jakarta Timur berperan sebagai gerbang darat–udara–kereta cepat strategis di sisi timur ibu kota sekaligus pusat industri manufaktur (JIEP Pulogadung).'
+      },
+      {
+        q: '6. Apa fungsi utama kebijakan Transit-Oriented Development (TOD) dan integrasi tarif JakLingko di DKI Jakarta?',
+        options: [
+          'Mendorong warga beralih dari kendaraan pribadi ke transportasi publik (MRT/LRT/TransJakarta/KRL) dengan mengintegrasikan hunian, perkantoran, dan simpul transit',
+          'Melarang pejalan kaki menggunakan trotoar di sekitar stasiun',
+          'Menaikkan biaya parkir kendaraan umum',
+          'Menutup seluruh jalur TransJakarta di pusat kota'
+        ],
+        answer: 0,
+        explain: 'TOD dan integrasi JakLingko dirancang untuk mengurangi kemacetan, menekan emisi udara, serta memudahkan mobilitas jutaan komuter Jabodetabek.'
+      }
+    ];
+
+    /* -------------------------------------------------------------------
+     * STATE & ANALYTICS (LOCALSTORAGE)
+     * ------------------------------------------------------------------- */
+    let activityLog = [];
+    let currentRegionId = 'jakpus';
+    let currentCatalogFilter = 'Semua';
+    let compareColCount = 3;
+    let quizAnswers = {};
+    let analyticsChart = null;
+
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) activityLog = parsed;
+        }
+      } catch (e) {
+        activityLog = [];
+      }
+    }
+
+    function saveLog() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(activityLog));
+      } catch (e) {
+        console.warn('Gagal menyimpan log:', e);
+      }
+      updateAllCounters();
+    }
+
+    function trackEvent(category, label, showToastMsg = true) {
+      activityLog.unshift({
+        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        category,
+        label
+      });
+      if (activityLog.length > 250) activityLog.pop();
+      saveLog();
+      if (showToastMsg) showToast(`Tercatat: ${label}`);
+    }
+
+    function getCountByLabel(label) {
+      return activityLog.filter(i => i.label === label).length;
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      while (container.children.length >= 3) container.removeChild(container.firstChild);
+
+      const el = document.createElement('div');
+      el.className = 'bg-slateNavy-950/95 border border-monasGold-500/50 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xl transition-all duration-300';
+      el.textContent = `✓ ${msg}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 1800);
+    }
+
+    function updateAllCounters() {
+      const total = activityLog.length;
+      document.getElementById('header-total-clicks').textContent = `${total} klik`;
+      document.getElementById('fab-counter').textContent = total;
+
+      const tabMap = {
+        peta: 'Tab: Peta & 6 Wilayah',
+        katalog: 'Tab: 12 Kawasan Strategis',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Kota',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      Object.entries(tabMap).forEach(([id, lbl]) => {
+        const badge = document.getElementById(`badge-tab-${id}`);
+        if (badge) badge.textContent = getCountByLabel(lbl);
+      });
+
+      document.querySelectorAll('[data-count-key]').forEach(el => {
+        const key = el.getAttribute('data-count-key');
+        el.textContent = `👁️ ${getCountByLabel(key)}x dipelajari`;
+      });
+
+      const r = REGIONS_DATA[currentRegionId];
+      if (r) {
+        const ic = document.getElementById('insp-count');
+        if (ic) ic.textContent = `👁️ ${getCountByLabel(r.name)}x dipelajari`;
+      }
+    }
+
+    /* -------------------------------------------------------------------
+     * NAVIGATION
+     * ------------------------------------------------------------------- */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-monasGold-500', 'text-slateNavy-950');
+        btn.classList.add('bg-slateNavy-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slateNavy-900', 'text-slate-300');
+        activeBtn.classList.add('bg-monasGold-500', 'text-slateNavy-950');
+      }
+
+      const tabNames = {
+        peta: 'Tab: Peta & 6 Wilayah',
+        katalog: 'Tab: 12 Kawasan Strategis',
+        komparasi: 'Tab: Matriks Komparasi',
+        simulator: 'Tab: Simulator Kota',
+        kuis: 'Tab: Kuis Studi Kasus'
+      };
+      trackEvent('Navigasi', tabNames[tabId], false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 1: SVG MAP & 6 REGIONS
+     * ------------------------------------------------------------------- */
+    function previewRegion(id) {
+      const r = REGIONS_DATA[id];
+      if (!r) return;
+      updateInspectorUI(r);
+    }
+
+    function selectRegion(id, shouldTrack = true) {
+      currentRegionId = id;
+      const r = REGIONS_DATA[id];
+      if (!r) return;
+
+      document.querySelectorAll('.region-path').forEach(p => {
+        p.classList.remove('active-region');
+        p.setAttribute('stroke-width', '2');
+      });
+      const activeEl = document.getElementById(`svg-${id}`);
+      if (activeEl) activeEl.classList.add('active-region');
+
+      document.querySelectorAll('.pill-reg').forEach(btn => {
+        if (btn.getAttribute('data-pill') === id) {
+          btn.className = 'pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-monasGold-500 text-slateNavy-950 cursor-pointer';
+        } else {
+          btn.className = 'pill-reg px-3 py-1.5 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer';
+        }
+      });
+
+      updateInspectorUI(r);
+      if (shouldTrack) trackEvent('Wilayah DKI', r.name);
+    }
+
+    function updateInspectorUI(r) {
+      document.getElementById('insp-badge').textContent = r.badge;
+      document.getElementById('insp-badge').className = `inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border mb-1.5 ${r.badgeClass}`;
+      document.getElementById('insp-name').textContent = r.name;
+      document.getElementById('insp-stats').textContent = r.stats;
+      document.getElementById('insp-count').textContent = `👁️ ${getCountByLabel(r.name)}x dipelajari`;
+      document.getElementById('insp-desc').textContent = r.desc;
+      document.getElementById('insp-gov').textContent = r.gov;
+      document.getElementById('insp-zone').textContent = r.zone;
+      document.getElementById('insp-transport').textContent = r.transport;
+      document.getElementById('insp-landmarks').textContent = r.landmarks;
+
+      const cta = document.getElementById('insp-cta-btn');
+      cta.textContent = `Cari Kawasan Strategis di ${r.name} →`;
+      cta.setAttribute('onclick', `jumpToCatalogByRegion('${r.name}')`);
+    }
+
+    function jumpToCatalogByRegion(regionName) {
+      switchTab('katalog');
+      document.getElementById('katalog-search').value = regionName === 'Kepulauan Seribu' ? 'Seribu' : '';
+      renderCatalog12();
+      showToast(`Menampilkan katalog kawasan terkait ${regionName}`);
+    }
+
+    function renderRegionCards() {
+      const grid = document.getElementById('regions-grid');
+      grid.innerHTML = Object.values(REGIONS_DATA).map(r => `
+        <div onclick="selectRegion('${r.id}', true); document.getElementById('jakarta-svg-map').scrollIntoView({behavior:'smooth', block:'center'});" class="glass-card border-t-4 ${r.borderClass} rounded-2xl p-5 flex flex-col justify-between space-y-3 hover:border-monasGold-400 transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${r.badgeClass}">${r.badge}</span>
+              <span class="text-[10px] font-mono text-slate-400" data-count-key="${r.name}">👁️ ${getCountByLabel(r.name)}x dipelajari</span>
+            </div>
+            <h4 class="font-extrabold text-white text-base group-hover:text-monasGold-400 transition">${r.name}</h4>
+            <span class="text-[11px] font-mono text-coastalSky-400 block mt-0.5 mb-2">${r.stats}</span>
+            <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${r.desc}</p>
+          </div>
+          <span class="text-xs font-bold text-betawiEmerald-400 group-hover:underline">Sorot di Peta →</span>
+        </div>
+      `).join('');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 2: KATALOG 12 KECAMATAN & KAWASAN STRATEGIS
+     * ------------------------------------------------------------------- */
+    function setCatalogFilter(cat) {
+      currentCatalogFilter = cat;
+      document.querySelectorAll('.kat-filter-btn').forEach(btn => {
+        btn.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-900 text-slate-300 border border-slate-700 hover:bg-slateNavy-800 cursor-pointer';
+      });
+      event.target.className = 'kat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-monasGold-500 text-slateNavy-950 cursor-pointer';
+      renderCatalog12();
+    }
+
+    function renderCatalog12() {
+      const q = (document.getElementById('katalog-search').value || '').toLowerCase();
+      const filtered = CATALOG_12.filter(item => {
+        const matchCat = currentCatalogFilter === 'Semua' || item.category === currentCatalogFilter;
+        const matchQ =
+          item.title.toLowerCase().includes(q) ||
+          item.region.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('catalog-12-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-sm">Tidak ada kawasan strategis yang cocok dengan pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openCatalogModal('${item.id}')" class="glass-card hover:border-monasGold-400/60 rounded-2xl p-5 flex flex-col justify-between transition cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-betawiEmerald-500/15 text-betawiEmerald-400 border border-betawiEmerald-500/30">${item.category}</span>
+              <span class="text-[10px] font-mono text-slate-400" data-count-key="${item.title}">👁️ ${getCountByLabel(item.title)}x dipelajari</span>
+            </div>
+            <h3 class="font-extrabold text-white text-base group-hover:text-monasGold-400 transition">${item.title}</h3>
+            <span class="text-[11px] font-mono text-coastalSky-400 block mt-0.5 mb-2">📍 ${item.region}</span>
+            <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <span class="text-slate-400 text-[11px]">4 Aspek Kawasan</span>
+            <span class="text-monasGold-400 font-extrabold group-hover:underline">Bedah Detail →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCatalogModal(id) {
+      const item = CATALOG_12.find(m => m.id === id);
+      if (!item) return;
+      trackEvent('Kawasan Strategis', item.title);
+
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = `Wilayah Administratif: ${item.region}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-monasGold-400">1. Profil &amp; Letak Administratif</h4>
+          <p class="text-slate-200">${item.aspek1}</p>
+        </div>
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-betawiEmerald-400">2. Fungsi Ekonomi &amp; Tata Ruang</h4>
+          <p class="text-slate-200">${item.aspek2}</p>
+        </div>
+        <div class="bg-slateNavy-950/85 border border-slate-800 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-coastalSky-400">3. Konektivitas Transportasi Publik</h4>
+          <p class="text-slate-200">${item.aspek3}</p>
+        </div>
+        <div class="bg-rose-950/35 border border-rose-500/30 rounded-2xl p-4 space-y-1">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-rose-400">4. Isu Perkotaan &amp; Tantangan Kebijakan</h4>
+          <p class="text-rose-100/90">${item.aspek4}</p>
+        </div>
+      `;
+      document.getElementById('modal-view-count').textContent = `Dipelajari ${getCountByLabel(item.title)} kali`;
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 3: MATRIKS KOMPARASI
+     * ------------------------------------------------------------------- */
+    function initCompareDropdowns() {
+      const keys = Object.keys(COMPARE_DATA);
+      [1, 2, 3].forEach(col => {
+        const sel = document.getElementById(`cmp-sel-${col}`);
+        sel.innerHTML = keys.map(k => `<option value="${k}">${COMPARE_DATA[k].title}</option>`).join('');
+      });
+      applyComparePreset('bisnis', false);
+    }
+
+    function setCompareCols(count) {
+      compareColCount = count;
+      const b2 = document.getElementById('btn-cols-2');
+      const b3 = document.getElementById('btn-cols-3');
+      const box3 = document.getElementById('cmp-box-3');
+      const wrap = document.getElementById('compare-dropdowns-wrap');
+
+      if (count === 2) {
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-betawiEmerald-600 text-white cursor-pointer';
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.add('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      } else {
+        b3.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-betawiEmerald-600 text-white cursor-pointer';
+        b2.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer';
+        box3.classList.remove('hidden');
+        wrap.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+      }
+      renderCompareTable(true);
+    }
+
+    function applyComparePreset(preset, shouldTrack = true) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slateNavy-950 text-slate-300 border border-slate-700 hover:border-betawiEmerald-500 cursor-pointer';
+      });
+      const active = document.getElementById(`preset-btn-${preset}`);
+      if (active) active.className = 'preset-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-monasGold-500 text-slateNavy-950 shadow cursor-pointer';
+
+      if (preset === 'bisnis') {
+        compareColCount = 3;
+        document.getElementById('cmp-box-3').classList.remove('hidden');
+        document.getElementById('compare-dropdowns-wrap').className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+        document.getElementById('cmp-sel-1').value = 'jakpus';
+        document.getElementById('cmp-sel-2').value = 'jaksel';
+        document.getElementById('cmp-sel-3').value = 'jakbar';
+      } else if (preset === 'gerbang') {
+        compareColCount = 3;
+        document.getElementById('cmp-box-3').classList.remove('hidden');
+        document.getElementById('compare-dropdowns-wrap').className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
+        document.getElementById('cmp-sel-1').value = 'jakut';
+        document.getElementById('cmp-sel-2').value = 'jaktim';
+        document.getElementById('cmp-sel-3').value = 'seribu';
+      } else if (preset === 'hunian_industri') {
+        compareColCount = 2;
+        document.getElementById('cmp-box-3').classList.add('hidden');
+        document.getElementById('compare-dropdowns-wrap').className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+        document.getElementById('cmp-sel-1').value = 'jaksel';
+        document.getElementById('cmp-sel-2').value = 'jaktim';
+      }
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+      renderCompareTable(false);
+    }
+
+    function renderCompareTable(shouldTrack = false) {
+      const d1 = COMPARE_DATA[document.getElementById('cmp-sel-1').value];
+      const d2 = COMPARE_DATA[document.getElementById('cmp-sel-2').value];
+      const d3 = compareColCount === 3 ? COMPARE_DATA[document.getElementById('cmp-sel-3').value] : null;
+      const cols = [d1, d2, d3].filter(Boolean);
+
+      if (shouldTrack) trackEvent('Matriks Komparasi', 'Analisis Matriks Komparasi');
+
+      const table = document.getElementById('compare-table');
+      table.innerHTML = `
+        <thead>
+          <tr class="bg-slateNavy-950 border-b border-slate-800">
+            <th class="p-4 text-xs font-extrabold uppercase tracking-wider text-slate-400 w-52">6 Parameter Kunci</th>
+            ${cols.map(c => `
+              <th class="p-4 ${c.headerBg} text-white">
+                <span class="block text-[10px] font-mono uppercase text-amber-200 mb-0.5">${c.badge}</span>
+                <span class="text-sm font-extrabold">${c.title}</span>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+          ${COMPARE_PARAM_LABELS.map((pLabel, rIdx) => `
+            <tr class="hover:bg-slateNavy-900/50">
+              <td class="p-4 font-bold text-slate-200 bg-slateNavy-950/60">${pLabel}</td>
+              ${cols.map(c => `<td class="p-4 text-slate-200 leading-relaxed">${c.values[rIdx] || '-'}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 4: SIMULATOR TATA KELOLA & BIAYA HIDUP JAKARTA
+     * ------------------------------------------------------------------- */
+    function formatRupiah(num) {
+      return 'Rp' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function runJakartaSimulator(shouldTrack = true) {
+      const work = document.getElementById('sim-work').value;
+      const lifestyle = document.getElementById('sim-lifestyle').value;
+      const budget = parseInt(document.getElementById('sim-budget').value, 10);
+      const commute = parseInt(document.getElementById('sim-commute').value, 10);
+      const mode = document.getElementById('sim-mode').value;
+
+      document.getElementById('val-sim-budget').textContent = formatRupiah(budget);
+      document.getElementById('val-sim-commute').textContent = `${commute} menit`;
+
+      // Cost Breakdown
+      let transCost = 500000;
+      if (mode === 'motor') transCost = 650000;
+      if (mode === 'mobil') transCost = 2200000;
+
+      const livingCost = budget >= 7000000 ? 4000000 : budget >= 4000000 ? 2500000 : 1800000;
+      const totalCost = budget + transCost + livingCost;
+
+      document.getElementById('sim-out-total').textContent = formatRupiah(totalCost);
+      document.getElementById('sim-out-trans').textContent = formatRupiah(transCost);
+      document.getElementById('sim-out-living').textContent = formatRupiah(livingCost);
+
+      // Score Regions
+      const candidates = [
+        { id: 'jakpus', name: 'Jakarta Pusat (Gambir/Menteng/Tanah Abang)', score: 65, reason: 'Sangat dekat poros bisnis Sudirman–Thamrin dan simpul TransJakarta/MRT.' },
+        { id: 'jaksel', name: 'Jakarta Selatan (Kebayoran/Setiabudi/Cilandak)', score: 68, reason: 'Akses MRT terbaik, pusat kuliner & kreatif, ideal untuk pekerja SCBD.' },
+        { id: 'jakbar', name: 'Jakarta Barat (Grogol/Puri/Taman Sari)', score: 62, reason: 'Harga lebih variatif dengan akses KRL dan koridor TransJakarta ke pusat kota.' },
+        { id: 'jakut', name: 'Jakarta Utara (Kelapa Gading/Pluit/Priok)', score: 58, reason: 'Dekat pelabuhan, pusat logistik, dan LRT Jakarta Kelapa Gading.' },
+        { id: 'jaktim', name: 'Jakarta Timur (Cakung/Pulogadung/Halim)', score: 60, reason: 'Hunian keluarga lebih luas, ramah anggaran, dekat Whoosh Halim & JIEP.' }
+      ];
+
+      candidates.forEach(c => {
+        if (work === 'scbd' && (c.id === 'jaksel' || c.id === 'jakpus')) c.score += 24;
+        if (work === 'priok' && c.id === 'jakut') c.score += 28;
+        if (work === 'cakung' && c.id === 'jaktim') c.score += 28;
+        if (work === 'wfh' && (c.id === 'jaktim' || c.id === 'jakbar' || c.id === 'jaksel')) c.score += 12;
+
+        if (lifestyle === 'transit' && (c.id === 'jaksel' || c.id === 'jakpus')) c.score += 14;
+        if (lifestyle === 'luas' && (c.id === 'jaktim' || c.id === 'jakbar')) c.score += 14;
+        if (lifestyle === 'hemat' && (c.id === 'jaktim' || c.id === 'jakbar')) c.score += 16;
+        if (lifestyle === 'kreatif' && (c.id === 'jaksel' || c.id === 'jakbar')) c.score += 14;
+
+        if (budget < 3000000 && (c.id === 'jakpus' || c.id === 'jaksel')) c.score -= 14;
+        if (budget >= 6500000 && (c.id === 'jaksel' || c.id === 'jakpus')) c.score += 10;
+
+        c.score = Math.max(45, Math.min(98, c.score));
+      });
+
+      const top3 = candidates.sort((a, b) => b.score - a.score).slice(0, 3);
+      document.getElementById('sim-top3-list').innerHTML = top3.map((item, idx) => `
+        <div onclick="selectRegion('${item.id}', true); switchTab('peta');" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slateNavy-950/90 hover:bg-slateNavy-800 border border-slate-800 rounded-xl p-3.5 cursor-pointer transition">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold text-monasGold-400">#${idx + 1}</span>
+              <strong class="text-sm text-white">${item.name}</strong>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">${item.reason}</p>
+          </div>
+          <div class="flex items-center gap-2 self-end sm:self-center">
+            <span class="text-xs font-mono font-extrabold text-betawiEmerald-400">${item.score}% cocok</span>
+            <span class="text-xs text-coastalSky-400 font-bold">Lihat Peta →</span>
+          </div>
+        </div>
+      `).join('');
+
+      let policyNote = 'Manfaatkan integrasi tarif JakLingko (MRT + LRT + TransJakarta + Mikrotrans) untuk membatasi biaya komuter harian secara efisien.';
+      if (mode === 'mobil') {
+        policyNote = 'Pengguna mobil pribadi wajib memperhatikan aturan Ganjil-Genap di 25+ ruas jalan utama (termasuk Sudirman, Thamrin, Gatot Subroto, Rasuna Said) pada pukul 06.00–10.00 dan 16.00–21.00 WIB.';
+      } else if (lifestyle === 'transit') {
+        policyNote = 'Kawasan TOD (Transit-Oriented Development) seperti Dukuh Atas, Blok M, dan Lebak Bulus memudahkan mobilitas tanpa bergantung pada kendaraan pribadi.';
+      }
+      document.getElementById('sim-out-policy').textContent = policyNote;
+
+      if (shouldTrack) trackEvent('Simulator Kota', 'Simulasi Hidup Jakarta', false);
+    }
+
+    function resetSimulator() {
+      document.getElementById('sim-work').value = 'scbd';
+      document.getElementById('sim-lifestyle').value = 'transit';
+      document.getElementById('sim-budget').value = 4500000;
+      document.getElementById('sim-commute').value = 40;
+      document.getElementById('sim-mode').value = 'jaklingko';
+      runJakartaSimulator(true);
+      showToast('Parameter Simulator Jakarta direset');
+    }
+
+    /* -------------------------------------------------------------------
+     * TAB 5: KUIS STUDI KASUS
+     * ------------------------------------------------------------------- */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = QUIZ_CASES.map((item, qIdx) => {
+        const userAns = quizAnswers[qIdx];
+        const answered = userAns !== undefined;
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm sm:text-base leading-relaxed">${item.q}</h3>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'bg-slateNavy-900/95 hover:bg-slateNavy-800 border-slate-700 text-slate-200';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  else if (oIdx === userAns) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  else cls = 'bg-slateNavy-950/60 border-slate-800 text-slate-500';
+                }
+                return `
+                  <button ${answered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})" class="text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition cursor-pointer ${cls}">
+                    <span class="font-extrabold mr-2">${String.fromCharCode(65 + oIdx)}.</span> ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-4 rounded-xl bg-slateNavy-950/90 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <span class="font-extrabold ${userAns === item.answer ? 'text-betawiEmerald-400' : 'text-rose-400'}">
+                  ${userAns === item.answer ? '✓ Tepat!' : '✕ Kurang Tepat.'}
+                </span>
+                ${item.explain}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== undefined) return;
+      quizAnswers[qIdx] = oIdx;
+      const score = Object.entries(quizAnswers).filter(([qi, oi]) => QUIZ_CASES[qi].answer === oi).length;
+      document.getElementById('quiz-score').textContent = score;
+      trackEvent('Kuis Studi Kasus', `Menjawab Soal Kuis #${qIdx + 1}`);
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = {};
+      document.getElementById('quiz-score').textContent = '0';
+      renderQuiz();
+      showToast('Kuis berhasil diulang');
+    }
+
+    /* -------------------------------------------------------------------
+     * MODAL ANALITIK BELAJAR & EKSPOR JSON
+     * ------------------------------------------------------------------- */
+    function openAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      toggleResetConfirm(false);
+      renderAnalytics();
+    }
+
+    function closeAnalyticsModal() {
+      const m = document.getElementById('analytics-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('reset-confirm-box');
+      const btn = document.getElementById('btn-ask-reset');
+      if (show) {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+        btn.classList.add('hidden');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        btn.classList.remove('hidden');
+      }
+    }
+
+    function confirmResetAnalytics() {
+      activityLog = [];
+      saveLog();
+      toggleResetConfirm(false);
+      renderAnalytics();
+      showToast('Statistik belajar JakartaExplorer telah direset');
+    }
+
+    function exportAnalyticsJSON() {
+      const payload = {
+        aplikasi: 'JakartaExplorer — Peta Interaktif Wilayah Administratif, Kota, & Tata Kelola Provinsi DKI Jakarta',
+        waktuEkspor: new Date().toISOString(),
+        totalInteraksi: activityLog.length,
+        log: activityLog
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `JakartaExplorer_Analytics_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data analitik diekspor ke JSON');
+    }
+
+    function renderAnalytics() {
+      document.getElementById('stat-total-clicks').textContent = activityLog.length;
+
+      const catCounts = {};
+      const labelCounts = {};
+      activityLog.forEach(item => {
+        catCounts[item.category] = (catCounts[item.category] || 0) + 1;
+        labelCounts[item.label] = (labelCounts[item.label] || 0) + 1;
+      });
+
+      const topCat = Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('stat-top-category').textContent = topCat ? `${topCat[0]} (${topCat[1]}x)` : '-';
+
+      const regExplored = Object.values(REGIONS_DATA).filter(r => (labelCounts[r.name] || 0) > 0).length;
+      const katExplored = CATALOG_12.filter(k => (labelCounts[k.title] || 0) > 0).length;
+      const totalExplored = regExplored + katExplored;
+      const pct = Math.round((totalExplored / 18) * 100);
+      document.getElementById('stat-coverage').textContent = `${pct}% (${totalExplored}/18)`;
+
+      const top5 = Object.entries(labelCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const top5El = document.getElementById('stat-top-items');
+      top5El.innerHTML = top5.length === 0
+        ? '<p class="text-slate-500 italic">Belum ada aktivitas tercatat.</p>'
+        : top5.map(([lbl, cnt], i) => `
+            <div class="flex items-center justify-between bg-slateNavy-900 px-3 py-2 rounded-xl border border-slate-800">
+              <span class="text-slate-200 truncate pr-2">${i + 1}. ${lbl}</span>
+              <span class="text-monasGold-400 font-mono font-bold whitespace-nowrap">${cnt}x</span>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('stat-log-table');
+      tbody.innerHTML = activityLog.length === 0
+        ? '<tr><td colspan="3" class="py-4 text-center text-slate-500 italic">Belum ada riwayat interaksi.</td></tr>'
+        : activityLog.slice(0, 25).map(row => `
+            <tr>
+              <td class="py-2 text-slate-400 font-mono">${row.time}</td>
+              <td class="py-2"><span class="px-2 py-0.5 rounded bg-slate-800 text-coastalSky-400">${row.category}</span></td>
+              <td class="py-2 text-slate-200">${row.label}</td>
+            </tr>
+          `).join('');
+
+      const ctx = document.getElementById('analytics-chart').getContext('2d');
+      if (analyticsChart) analyticsChart.destroy();
+      const labels = Object.keys(catCounts);
+      const values = Object.values(catCounts);
+
+      analyticsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['Belum ada data'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: values.length
+              ? ['#f59e0b', '#0284c7', '#10b981', '#0891b2', '#6366f1', '#ec4899']
+              : ['#1e293b'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '60%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#cbd5e1', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+     * INITIALIZATION
+     * ------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLog();
+      selectRegion('jakpus', false);
+      renderRegionCards();
+      renderCatalog12();
+      initCompareDropdowns();
+      runJakartaSimulator(false);
+      renderQuiz();
+      updateAllCounters();
+    });
+  </script>
+</body>
+</html>
